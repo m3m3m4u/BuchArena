@@ -1,78 +1,38 @@
-"use client";
+import { ObjectId } from "mongodb";
+import { notFound } from "next/navigation";
+import { getBlogCollection } from "@/lib/blog";
+import BlogDetailClient from "./blog-detail-client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
-import { sanitizeHtml } from "@/lib/sanitize-html";
-
-type BlogPost = {
-  _id: string;
-  title: string;
-  htmlContent: string;
-  authorUsername: string;
-  authorDisplayName: string;
-  createdAt: string;
+type PageProps = {
+  params: Promise<{ id: string }>;
 };
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("de-DE", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  });
-}
+export default async function BlogDetailPage({ params }: PageProps) {
+  const { id } = await params;
+  if (!id || !ObjectId.isValid(id)) {
+    notFound();
+  }
 
-export default function BlogDetailPage() {
-  const params = useParams();
-  const id = params?.id as string;
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const col = await getBlogCollection();
+  const post = await col.findOne({ _id: new ObjectId(id), status: "approved" });
 
-  useEffect(() => {
-    if (!id) return;
-    fetch(`/api/blog/${id}`)
-      .then((r) => {
-        if (r.status === 404) { setNotFound(true); return null; }
-        return r.json();
-      })
-      .then((d: { post?: BlogPost } | null) => {
-        if (d?.post) setPost(d.post);
-      })
-      .catch(() => setNotFound(true))
-      .finally(() => setLoading(false));
-  }, [id]);
+  if (!post) {
+    notFound();
+  }
 
   return (
-    <main className="top-centered-main">
-      <section className="card gap-4">
-        <Link href="/blog" className="text-sm text-arena-blue hover:underline">
-          ← Zurück zur Übersicht
-        </Link>
-
-        {loading && <p className="text-arena-muted text-sm">Wird geladen …</p>}
-
-        {notFound && (
-          <p className="text-arena-muted text-sm">Dieser Beitrag wurde nicht gefunden.</p>
-        )}
-
-        {post && (
-          <>
-            <h1 className="text-2xl font-bold text-arena-blue">{post.title}</h1>
-            <p className="text-xs text-gray-400">
-              von{" "}
-              <Link href={`/profil?user=${encodeURIComponent(post.authorUsername)}`} className="hover:underline">
-                {post.authorDisplayName}
-              </Link>
-              {" "}· {formatDate(post.createdAt)}
-            </p>
-            <div
-              className="ProseMirror text-[0.93rem] leading-relaxed text-gray-700 mt-2"
-              dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.htmlContent) }}
-            />
-          </>
-        )}
-      </section>
-    </main>
+    <BlogDetailClient
+      initialPost={{
+        _id: post._id!.toString(),
+        title: post.title,
+        htmlContent: post.htmlContent,
+        authorUsername: post.authorUsername,
+        authorDisplayName: post.authorDisplayName ?? post.authorUsername,
+        createdAt:
+          post.createdAt instanceof Date
+            ? post.createdAt.toISOString()
+            : String(post.createdAt ?? ""),
+      }}
+    />
   );
 }

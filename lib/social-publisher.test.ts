@@ -1,0 +1,248 @@
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import test from "node:test";
+import {
+  buildCarouselChildParams,
+  buildCarouselParentParams,
+  buildReelContainerParams,
+  buildSingleImageContainerParams,
+  computeNextAvailableSlot,
+  getUpcomingSlotPreviews,
+  normalizeCollaborators,
+  validateInstagramPostInput,
+} from "./social-publisher";
+import {
+  createOAuthStateToken,
+  decryptSecret,
+  encryptSecret,
+  parseMetaSignedRequest,
+  signMediaAccessParams,
+  verifyMediaAccessParams,
+  verifyOAuthStateToken,
+} from "./social-publisher-crypto";
+import { getMetaOAuthScopes } from "./social-publisher-meta";
+
+test("encryptSecret / decryptSecret roundtrip and tamper rejection", () => {
+  const token = "EAAGm0PX4ZCpsBA-example-secret-token";
+  const encrypted = encryptSecret(token);
+  assert.ok(encrypted.startsWith("v1:"));
+  assert.notEqual(encrypted, token);
+  assert.equal(decryptSecret(encrypted), token);
+
+  const tampered = encrypted.slice(0, -2) + (encrypted.endsWith("AA") ? "BB" : "AA");
+  assert.throws(() => decryptSecret(tampered));
+});
+
+test("signMediaAccessParams / verifyMediaAccessParams validates expiry and signature", () => {
+  const now = Date.UTC(2026, 11, 2, 10, 0, 0);
+  const { exp, sig } = signMediaAccessParams("507f1f77bcf86cd799439011", 3600, now);
+
+  assert.equal(verifyMediaAccessParams("507f1f77bcf86cd799439011", String(exp), sig, now + 1000), true);
+  assert.equal(verifyMediaAccessParams("507f1f77bcf86cd799439011", String(exp), sig, now + 3_700_000), false);
+  assert.equal(verifyMediaAccessParams("507f1f77bcf86cd799439099", String(exp), sig, now + 1000), false);
+  assert.equal(verifyMediaAccessParams("507f1f77bcf86cd799439011", String(exp), "wrongsig", now + 1000), false);
+});
+
+test("createOAuthStateToken / verifyOAuthStateToken roundtrip", () => {
+  const now = Date.UTC(2026, 11, 2, 10, 0, 0);
+  const token = createOAuthStateToken({ username: "Kopernikus", nonce: "abc123" }, 600, now);
+  const decoded = verifyOAuthStateToken(token, now + 10_000);
+  assert.deepEqual(decoded, { username: "Kopernikus", nonce: "abc123" });
+  assert.equal(verifyOAuthStateToken(token, now + 700_000), null);
+  assert.equal(verifyOAuthStateToken(`${token}x`, now + 10_000), null);
+});
+
+test("parseMetaSignedRequest validates HMAC-SHA256 and rejects invalid signatures", () => {
+  const secret = "test_meta_app_secret_12345";
+  const payload = Buffer.from(
+    JSON.stringify({ user_id: "1234567890", algorithm: "HMAC-SHA256", issued_at: 1700000000 }),
+    "utf8",
+  ).toString("base64url");
+  const sig = createHmac("sha256", secret).update(payload, "utf8").digest("base64url");
+  const signedRequest = `${sig}.${payload}`;
+
+  const parsed = parseMetaSignedRequest(signedRequest, secret);
+  assert.equal(parsed.user_id, "1234567890");
+
+  assert.throws(() => parseMetaSignedRequest(signedRequest, "wrong_secret"));
+
+  const wrongAlgoPayload = Buffer.from(
+    JSON.stringify({ user_id: "123", algorithm: "MD5" }),
+    "utf8",
+  ).toString("base64url");
+  const wrongAlgoSig = createHmac("sha256", secret).update(wrongAlgoPayload, "utf8").digest("base64url");
+  assert.throws(() => parseMetaSignedRequest(`${wrongAlgoSig}.${wrongAlgoPayload}`, secret));
+});
+
+test("normalizeCollaborators strips @, deduplicates, lowercases, and flags invalid names", () => {
+  const res = normalizeCollaborators(["@BuchArena.AT", "bucharena.at", " @Autor_1 ", "ungültig!"]);
+  assert.deepEqual(res.collaborators, ["bucharena.at", "autor_1"]);
+  assert.deepEqual(res.invalid, ["ungültig!"]);
+});
+
+test("validateInstagramPostInput enforces format rules and limits", () => {
+  const now = new Date("2026-12-02T10:00:00Z");
+
+  const validImage = validateInstagramPostInput(
+    {
+      accountId: "acc1",
+      format: "image",
+      items: [{ mediaId: "m1", kind: "image", mimeType: "image/jpeg", altText: "Buchcover" }],
+      caption: "Neues Buch!",
+      collaborators: ["@partner1"],
+      isAiGenerated: true,
+      firstComment: "#buchtipp",
+      scheduleMode: "now",
+    },
+    now,
+  );
+  assert.equal(validImage.ok, true);
+  if (validImage.ok) {
+    assert.deepEqual(validImage.data.collaborators, ["partner1"]);
+    assert.equal(validImage.data.isAiGenerated, true);
+  }
+
+  const badCarouselCount = validateInstagramPostInput(
+    {
+      accountId: "acc1",
+      format: "carousel",
+      items: [{ mediaId: "m1", kind: "image", mimeType: "image/png" }],
+      caption: "Nur eins",
+      scheduleMode: "now",
+    },
+    now,
+  );
+  assert.equal(badCarouselCount.ok, false);
+
+  const altTextOnVideo = validateInstagramPostInput(
+    {
+      accountId: "acc1",
+      format: "reel",
+      items: [{ mediaId: "v1", kind: "video", mimeType: "video/mp4", altText: "Nicht erlaubt" }],
+      caption: "Reel",
+      scheduleMode: "now",
+    },
+    now,
+  );
+  assert.equal(altTextOnVideo.ok, false);
+
+  const pastSchedule = validateInstagramPostInput(
+    {
+      accountId: "acc1",
+      format: "image",
+      items: [{ mediaId: "m1", kind: "image", mimeType: "image/jpeg" }],
+      caption: "Alt",
+      scheduleMode: "scheduled",
+      scheduledFor: "2026-12-02T09:00:00Z",
+    },
+    now,
+  );
+  assert.equal(pastSchedule.ok, false);
+});
+
+test("Instagram container payload builders follow Meta API rules", () => {
+  const imgParams = buildSingleImageContainerParams({
+    imageUrl: "https://bucharena.org/m/1.jpg",
+    caption: "Hallo",
+    altText: "Cover",
+    collaborators: ["a", "b"],
+    isAiGenerated: true,
+  });
+  assert.equal(imgParams.image_url, "https://bucharena.org/m/1.jpg");
+  assert.equal(imgParams.alt_text, "Cover");
+  assert.equal(imgParams.collaborators, '["a","b"]');
+  assert.equal(imgParams.is_ai_generated, "true");
+
+  // coverUrl hat Vorrang vor thumbOffsetMs
+  const reelWithCover = buildReelContainerParams({
+    videoUrl: "https://bucharena.org/m/r.mp4",
+    caption: "Reel",
+    shareToFeed: false,
+    coverUrl: "https://bucharena.org/m/cover.jpg",
+    thumbOffsetMs: 2500,
+    collaborators: ["partner"],
+    isAiGenerated: true,
+  });
+  assert.equal(reelWithCover.media_type, "REELS");
+  assert.equal(reelWithCover.share_to_feed, "false");
+  assert.equal(reelWithCover.cover_url, "https://bucharena.org/m/cover.jpg");
+  assert.equal(reelWithCover.thumb_offset, undefined);
+
+  const reelWithOffset = buildReelContainerParams({
+    videoUrl: "https://bucharena.org/m/r.mp4",
+    thumbOffsetMs: 3200,
+  });
+  assert.equal(reelWithOffset.thumb_offset, "3200");
+  assert.equal(reelWithOffset.share_to_feed, "true");
+
+  // Karussell-Kinder dürfen KEINE collaborators oder is_ai_generated enthalten
+  const childImg = buildCarouselChildParams({
+    kind: "image",
+    mediaUrl: "https://bucharena.org/m/1.jpg",
+    altText: "Slide 1",
+  });
+  assert.equal(childImg.is_carousel_item, "true");
+  assert.equal(childImg.alt_text, "Slide 1");
+  assert.equal("collaborators" in childImg, false);
+  assert.equal("is_ai_generated" in childImg, false);
+
+  const parent = buildCarouselParentParams({
+    childrenIds: ["c1", "c2"],
+    caption: "Karussell",
+    collaborators: ["partner1"],
+    isAiGenerated: true,
+  });
+  assert.equal(parent.media_type, "CAROUSEL");
+  assert.equal(parent.children, "c1,c2");
+  assert.equal(parent.collaborators, '["partner1"]');
+  assert.equal(parent.is_ai_generated, "true");
+});
+
+test("computeNextAvailableSlot picks next free slot in Europe/Vienna and skips occupied/disabled", () => {
+  // 2026-12-02 ist Mittwoch (weekday = 3)
+  // 09:00 UTC = 10:00 Europe/Vienna (Winterzeit CET = UTC+1)
+  const now = new Date("2026-12-02T09:00:00Z");
+
+  const slots = [
+    { id: "s1", weekday: 3, time: "10:30", timezone: "Europe/Vienna", enabled: true },
+    { id: "s2", weekday: 3, time: "18:00", timezone: "Europe/Vienna", enabled: true },
+    { id: "s3", weekday: 4, time: "09:00", timezone: "Europe/Vienna", enabled: false },
+    { id: "s4", weekday: 5, time: "12:00", timezone: "Europe/Vienna", enabled: true },
+  ];
+
+  // s1 (heute 10:30 Wien = 09:30 UTC) ist bereits belegt
+  const occupied = [new Date("2026-12-02T09:30:00Z")];
+
+  const next = computeNextAvailableSlot(slots, occupied, now, "Europe/Vienna");
+  assert.ok(next);
+  assert.equal(next.slotId, "s2");
+  assert.equal(next.scheduledFor.toISOString(), "2026-12-02T17:00:00.000Z");
+
+  const previews = getUpcomingSlotPreviews(slots, occupied, now, "Europe/Vienna", 2);
+  assert.equal(previews.length, 2);
+  assert.equal(previews[0].slotId, "s2");
+  assert.equal(previews[1].slotId, "s4"); // s3 (Donnerstag) ist deaktiviert
+  assert.equal(previews[1].scheduledFor.toISOString(), "2026-12-04T11:00:00.000Z");
+});
+
+test("getMetaOAuthScopes excludes unused business_management by default and supports override", () => {
+  const previous = process.env.META_OAUTH_SCOPES;
+  try {
+    delete process.env.META_OAUTH_SCOPES;
+    const defaults = getMetaOAuthScopes();
+    assert.deepEqual(defaults, [
+      "instagram_basic",
+      "instagram_content_publish",
+      "instagram_manage_comments",
+      "pages_show_list",
+      "pages_read_engagement",
+    ]);
+    assert.equal(defaults.includes("business_management"), false);
+
+    process.env.META_OAUTH_SCOPES = "instagram_basic, pages_show_list, instagram_basic";
+    assert.deepEqual(getMetaOAuthScopes(), ["instagram_basic", "pages_show_list"]);
+  } finally {
+    if (previous === undefined) delete process.env.META_OAUTH_SCOPES;
+    else process.env.META_OAUTH_SCOPES = previous;
+  }
+});

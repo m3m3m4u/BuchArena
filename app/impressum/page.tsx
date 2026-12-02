@@ -113,6 +113,7 @@ export default function ImpressumPage() {
                 <tr><td className="p-2.5 max-sm:p-1.5">Diskussionsbeiträge, Rezensionen, Schnipsel</td><td className="p-2.5 max-sm:p-1.5">Community-Funktionen</td><td className="p-2.5 max-sm:p-1.5">Vertragserfüllung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO)</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">Support-Tickets</td><td className="p-2.5 max-sm:p-1.5">Nutzersupport</td><td className="p-2.5 max-sm:p-1.5">Berechtigtes Interesse (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO)</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">Social-Media-Einreichungen (Bilder, Videos)</td><td className="p-2.5 max-sm:p-1.5">Buchvorstellungen auf Social Media</td><td className="p-2.5 max-sm:p-1.5">Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO)</td></tr>
+                <tr><td className="p-2.5 max-sm:p-1.5">Social-Media-Planer (Meta / Instagram / Facebook API): verschlüsselte OAuth-Tokens, Konto-/Seiten-IDs, Profilname, Profilbild, geplante Beiträge &amp; Medien</td><td className="p-2.5 max-sm:p-1.5">Verbinden eigener Konten &amp; Planen/Veröffentlichen von Beiträgen und Reels</td><td className="p-2.5 max-sm:p-1.5">Einwilligung &amp; Vertragserfüllung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a, b DSGVO)</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">Technische Protokolldaten (IP, User-Agent)</td><td className="p-2.5 max-sm:p-1.5">Sicherheit &amp; Betrieb</td><td className="p-2.5 max-sm:p-1.5">Berechtigtes Interesse (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO)</td></tr>
               </tbody>
             </table>
@@ -139,11 +140,52 @@ export default function ImpressumPage() {
           </p>
         </div>
 
+        <div className="mb-8" id="social-media-api">
+          <h3 className="mb-3 text-xl text-arena-text">Social-Media-Veröffentlichung (Meta / Instagram / Facebook API)</h3>
+          <p className="my-2 leading-relaxed text-[#444]">
+            Wenn Nutzer ihre professionellen Social-Media-Konten (z.&nbsp;B. Instagram Business- oder
+            Creator-Konten über Facebook Login) freiwillig mit der BuchArena verbinden, verarbeiten wir
+            folgende Meta-Plattformdaten und vom Nutzer bereitgestellte Inhalte:
+          </p>
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+            <li><strong>Meta-Kontodaten:</strong> App-spezifische Meta User ID, verknüpfte Facebook-Seiten-ID und -Name, Instagram-Business-/Creator-Account-ID, Benutzername, Anzeigename, Profilbild-URL, erteilte Berechtigungs-Scopes sowie das AES-256-GCM-verschlüsselte OAuth-Zugriffstoken.</li>
+            <li><strong>Veröffentlichungs- und Planungsdaten:</strong> Vom Nutzer hochgeladene Bilder und Videos (gespeichert auf unserem EU-WebDAV-Speicher und bei Veröffentlichung über zeitlich begrenzt signierte HTTPS-URLs für Meta bereitgestellt), Captions, Collabpartner-Benutzernamen, „Mit KI erstellt“-Kennzeichnung (<code>is_ai_generated</code>), optionaler erster Kommentar, Alt-Text, Veröffentlichungszeitpunkte/Zeitslots sowie die von Meta zurückgelieferte Media-ID und Permalink-URL.</li>
+          </ul>
+          <p className="my-2 leading-relaxed text-[#444]">
+            Zweck und Umfang der genutzten Meta-Berechtigungen: <code>pages_show_list</code> und{" "}
+            <code>pages_read_engagement</code> zum Ermitteln der mit dem Nutzerkonto verknüpften Facebook-Seiten
+            und Instagram-Professionell-Konten, <code>instagram_basic</code> zur Anzeige von Benutzername
+            und Profilbild, <code>instagram_content_publish</code> zum Erstellen und Veröffentlichen von
+            Beiträgen, Karussells und Reels sowie <code>instagram_manage_comments</code> ausschließlich zum
+            optionalen Veröffentlichen eines vom Nutzer gewünschten ersten Kommentars unter dem eigenen Beitrag.
+            Meta-Plattformdaten werden ausschließlich für die vom Nutzer selbst ausgelöste Veröffentlichung
+            genutzt – es erfolgt <strong>kein Verkauf, kein Werbe-Tracking oder Profiling und keine Weitergabe an unbefugte Dritte</strong>.
+          </p>
+          <p className="my-2 leading-relaxed text-[#444]">
+            Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO (ausdrückliche Einwilligung über den
+            OAuth-Dialog) sowie Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Bereitstellung der
+            Veröffentlichungsfunktion). Empfänger bei aktiver Veröffentlichung ist Meta Platforms Ireland Ltd.
+            bzw. Meta Platforms, Inc. (USA, zertifiziert unter dem EU-US Data Privacy Framework).
+          </p>
+          <p className="my-2 leading-relaxed text-[#444]">
+            Nutzer können die Verknüpfung jederzeit direkt im Social-Media-Planer („Trennen“ bzw.
+            „Konto trennen &amp; alle zugehörigen Daten löschen“), über die Facebook-/Instagram-Kontoeinstellungen
+            (automatischer Deauthorize- und Datenlöschungs-Callback) oder per E-Mail an{" "}
+            <a href="mailto:info@erklaerung-und-mehr.org" className="text-arena-link underline">info@erklaerung-und-mehr.org</a>{" "}
+            widerrufen. Status und Anleitung zur Datenlöschung sind öffentlich unter{" "}
+            <Link href="/datenschutz/social-media-loeschung" className="text-arena-link underline">Datenlöschung Social Media</Link>{" "}
+            abrufbar.
+          </p>
+        </div>
+
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">4. Speicherdauer</h3>
           <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
             <li><strong>Konto-Daten</strong> (Benutzername, E-Mail, Passwort): Bis zur Kontolöschung durch den Nutzer oder auf Anfrage.</li>
             <li><strong>Vom Nutzer erstellte Inhalte</strong> (Bücher, Nachrichten, Diskussionen, Rezensionen, Schnipsel, Sprechproben, Medien): Bis zur Löschung durch den Nutzer oder auf Anfrage.</li>
+            <li><strong>Social-Media-OAuth-Tokens &amp; Meta-Kontodaten</strong>: Nur solange die Verbindung aktiv ist; sofortige Löschung beim Trennen im Planer oder bei Meta-Deauthorize-/Datenlöschungs-Callback; automatische Löschung ungültiger oder inaktiver Verbindungen nach spätestens <strong>90 Tagen</strong>.</li>
+            <li><strong>Social-Media-Beiträge, Zeitslots &amp; WebDAV-Medien</strong>: Bis zur Löschung durch den Nutzer, vollständiger Kontotrennung oder automatischer Bereinigung im Rahmen einer Meta-Datenlöschungsanfrage.</li>
+            <li><strong>Datenlöschungs-Bestätigungsprotokolle</strong> (Bestätigungscode &amp; kryptografischer Hash ohne Klartext-Kontodaten): Automatische Löschung nach <strong>180 Tagen</strong>.</li>
             <li><strong>Support-Tickets</strong>: Bis 12 Monate nach Abschluss des Anliegens.</li>
             <li><strong>Technische Protokolldaten</strong>: Maximal 30 Tage.</li>
             <li><strong>Cookie-Einwilligung</strong>: 6 Monate.</li>
@@ -168,6 +210,7 @@ export default function ImpressumPage() {
               <tbody className="divide-y divide-arena-border">
                 <tr><td className="p-2.5 max-sm:p-1.5">cookie_consent</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Speichert Cookie-Einwilligung</td><td className="p-2.5 max-sm:p-1.5">6 Monate</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">bucharena_account (localStorage)</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Login-Status</td><td className="p-2.5 max-sm:p-1.5">Session</td></tr>
+                <tr><td className="p-2.5 max-sm:p-1.5">social_meta_oauth_nonce</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">CSRF-Schutz beim Verbinden von Meta-/Instagram-Konten</td><td className="p-2.5 max-sm:p-1.5">15 Minuten</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">YouTube-Cookies (von Google LLC)</td><td className="p-2.5 max-sm:p-1.5">Optional</td><td className="p-2.5 max-sm:p-1.5">Video-Wiedergabe</td><td className="p-2.5 max-sm:p-1.5">Siehe Google-Datenschutz</td></tr>
               </tbody>
             </table>
@@ -187,6 +230,7 @@ export default function ImpressumPage() {
             <li><strong>MongoDB, Inc.</strong> (MongoDB Atlas) – Datenbankhosting. Serverstandort: EU (Frankfurt). <a href="https://www.mongodb.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
             <li><strong>WebDAV-Hosting</strong> – Speicherung von Profilbildern, Buchcovern, Audiodateien und Medien. Serverstandort: EU.</li>
             <li><strong>Google LLC</strong> (YouTube) – Einbettung von Videos, nur nach Einwilligung. Datenübertragung in die USA möglich. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
+            <li><strong>Meta Platforms Ireland Ltd. / Meta Platforms, Inc.</strong> (Instagram / Facebook Graph API) – Authentifizierung und Veröffentlichung von Beiträgen/Reels nur nach aktiver Kontoverknüpfung durch den Nutzer. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
             <li><strong>Amazon Europe Core S.à r.l.</strong> – Teilnahme am Amazon EU-Partnerprogramm (Affiliate). Über Affiliate-Links können Provisionen verdient werden. Beim Klick auf einen solchen Link werden Daten an Amazon übermittelt (u.&nbsp;a. Referrer-URL, IP-Adresse, Zeitpunkt des Klicks). Amazon setzt ggf. Cookies, um die Zuordnung zum Partnerprogramm zu ermöglichen. <a href="https://www.amazon.de/gp/help/customer/display.html?nodeId=201909010" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
           </ul>
         </div>
@@ -217,7 +261,9 @@ export default function ImpressumPage() {
           <h3 className="mb-3 text-xl text-arena-text">8. Datenübermittlung in Drittländer</h3>
           <p className="my-2 leading-relaxed text-[#444]">
             Beim Abspielen von YouTube-Videos können Daten an Google LLC in den USA übermittelt werden.
-            Die Übermittlung erfolgt auf Basis Ihrer Einwilligung (Art.&nbsp;49 Abs.&nbsp;1 lit.&nbsp;a DSGVO) und des
+            Bei aktiver Verbindung und Veröffentlichung über die Instagram-/Facebook-API können
+            Kontodaten und veröffentlichte Inhalte an Meta Platforms, Inc. in den USA übermittelt werden.
+            Die Übermittlung erfolgt auf Basis Ihrer Einwilligung (Art.&nbsp;49 Abs.&nbsp;1 lit.&nbsp;a DSGVO) sowie des
             EU-US Data Privacy Frameworks. Weitere Informationen:{" "}
             <a href="https://www.dataprivacyframework.gov" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">
               dataprivacyframework.gov
@@ -275,7 +321,7 @@ export default function ImpressumPage() {
             Rechtslagen oder Änderungen des Dienstes anzupassen. Die aktuelle Version gilt ab dem Datum
             des letzten Updates.
           </p>
-          <p className="my-2 text-sm text-arena-muted">Stand: 25. November 2026</p>
+          <p className="my-2 text-sm text-arena-muted">Stand: 2. Dezember 2026</p>
         </div>
 
         <div className="mt-10 border-t border-gray-200 pt-6">

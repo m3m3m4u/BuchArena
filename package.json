@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test tests/*.test.mjs && node --import tsx --test lib/werbebudget.test.ts lib/werbebudget-db.test.ts app/api/social-media/werbebudget/route.test.ts",
+    "test": "node --test tests/*.test.mjs && node --import tsx --test lib/werbebudget.test.ts lib/werbebudget-db.test.ts lib/social-publisher.test.ts app/api/social-media/werbebudget/route.test.ts",
     "test:regressions": "node --test tests/*.test.mjs",
     "dev": "next dev",
     "build": "node scripts/copy-ffmpeg.mjs && next build",

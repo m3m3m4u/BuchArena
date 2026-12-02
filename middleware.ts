@@ -1,7 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
-export function middleware() {
+export function middleware(request: NextRequest) {
   const response = NextResponse.next();
+
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
 
   // Security headers
   response.headers.set("X-Content-Type-Options", "nosniff");

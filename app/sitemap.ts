@@ -27,22 +27,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/social-media`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/info`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.4 },
     { url: `${baseUrl}/impressum`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.2 },
+    { url: `${baseUrl}/nutzungsbedingungen`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.2 },
     { url: `${baseUrl}/datenschutz`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.2 },
   ];
 
   try {
+    const users = await getUsersCollection();
+    const hiddenUsers = await users
+      .find(
+        {
+          $or: [
+            { status: "deactivated" as const },
+            { "profile.deaktiviert": true },
+          ],
+        },
+        { projection: { username: 1 } },
+      )
+      .toArray();
+    const hiddenUsernames = new Set(hiddenUsers.map((u) => u.username));
+
     const books = await getBooksCollection();
     const bookDocs = await books
-      .find({}, { projection: { _id: 1, createdAt: 1 } })
+      .find({}, { projection: { _id: 1, createdAt: 1, ownerUsername: 1 } })
       .limit(5000)
       .toArray();
 
-    const bookPages: MetadataRoute.Sitemap = bookDocs.map((b) => ({
-      url: `${baseUrl}/buch/${b._id!.toString()}`,
-      lastModified: b.createdAt ?? new Date(),
-      changeFrequency: "weekly",
-      priority: 0.6,
-    }));
+    const bookPages: MetadataRoute.Sitemap = bookDocs
+      .filter((b) => !hiddenUsernames.has(b.ownerUsername))
+      .map((b) => ({
+        url: `${baseUrl}/buch/${b._id!.toString()}`,
+        lastModified: b.createdAt ?? new Date(),
+        changeFrequency: "weekly",
+        priority: 0.6,
+      }));
 
     let blogPages: MetadataRoute.Sitemap = [];
     try {
@@ -62,7 +79,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // blog collection fallback
     }
 
-    const users = await getUsersCollection();
     const authorDocs = await users
       .find(
         {

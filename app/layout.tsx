@@ -53,15 +53,6 @@ export const metadata: Metadata = {
       "Die Community für Autoren, Sprecher, Lektoren, Testleser, Verlage und Leser.",
     images: ["/logo.png"],
   },
-  alternates: {
-    canonical: "/",
-    languages: {
-      "de-DE": "/",
-      "de-AT": "/",
-      "de-CH": "/",
-      "x-default": "/",
-    },
-  },
   verification: {
     google: "QLwdhZctTXMDNbCg3ABgu9W2MbU3sex9wc-MAKWP0Fc",
   },

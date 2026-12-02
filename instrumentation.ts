@@ -20,5 +20,8 @@ export async function register() {
 
     const { startBuchzirkelReminderWorker } = await import("@/lib/buchzirkel-reminder");
     startBuchzirkelReminderWorker();
+
+    const { startSocialPublisherWorker } = await import("@/lib/social-publisher-worker");
+    startSocialPublisherWorker();
   }
 }

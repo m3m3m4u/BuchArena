@@ -139,6 +139,7 @@ export default function SiteFooter() {
 
           {/* Always visible on mobile and desktop */}
           <Link href="/impressum" className="btn whitespace-nowrap">Impressum &amp; Datenschutz</Link>
+          <Link href="/nutzungsbedingungen" className="btn whitespace-nowrap hidden sm:inline-flex">Nutzungsbedingungen</Link>
 
           {/* Desktop only links */}
           <div className="hidden lg:contents">
@@ -170,6 +171,7 @@ export default function SiteFooter() {
                 )}
                 <Link href="/info" className="block px-4 py-2 text-sm hover:bg-gray-50" onClick={() => setMenuOpen(false)}>FAQ</Link>
                 <Link href="/impressum" className="block px-4 py-2 text-sm hover:bg-gray-50" onClick={() => setMenuOpen(false)}>Impressum &amp; Datenschutz</Link>
+                <Link href="/nutzungsbedingungen" className="block px-4 py-2 text-sm hover:bg-gray-50" onClick={() => setMenuOpen(false)}>Nutzungsbedingungen</Link>
                 <button type="button" className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-50" onClick={() => { openCookieSettings(); setMenuOpen(false); }}>Cookies</button>
                 {account && (
                   <button type="button" className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-50" onClick={() => { setSupportMsg(""); setShowSupport(true); setMenuOpen(false); }}>Support</button>
