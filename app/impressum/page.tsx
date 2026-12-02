@@ -152,12 +152,15 @@ export default function ImpressumPage() {
             <li><strong>Veröffentlichungs- und Planungsdaten:</strong> Vom Nutzer hochgeladene Bilder und Videos (gespeichert auf unserem EU-WebDAV-Speicher und bei Veröffentlichung über zeitlich begrenzt signierte HTTPS-URLs für Meta bereitgestellt), Captions, Collabpartner-Benutzernamen, „Mit KI erstellt“-Kennzeichnung (<code>is_ai_generated</code>), optionaler erster Kommentar, Alt-Text, Veröffentlichungszeitpunkte/Zeitslots sowie die von Meta zurückgelieferte Media-ID und Permalink-URL.</li>
           </ul>
           <p className="my-2 leading-relaxed text-[#444]">
-            Zweck und Umfang der genutzten Meta-Berechtigungen: <code>pages_show_list</code> und{" "}
-            <code>pages_read_engagement</code> zum Ermitteln der mit dem Nutzerkonto verknüpften Facebook-Seiten
-            und Instagram-Professionell-Konten, <code>instagram_basic</code> zur Anzeige von Benutzername
-            und Profilbild, <code>instagram_content_publish</code> zum Erstellen und Veröffentlichen von
-            Beiträgen, Karussells und Reels sowie <code>instagram_manage_comments</code> ausschließlich zum
-            optionalen Veröffentlichen eines vom Nutzer gewünschten ersten Kommentars unter dem eigenen Beitrag.
+            Zweck und Umfang der genutzten Meta-/Instagram-Berechtigungen: Beim direkten Instagram-Login{" "}
+            <code>instagram_business_basic</code> (Anzeige von Benutzername, Profilbild und Konto-ID),{" "}
+            <code>instagram_business_content_publish</code> (Erstellen und Veröffentlichen von
+            Beiträgen, Karussells und Reels) sowie <code>instagram_business_manage_comments</code>{" "}
+            (ausschließlich für den optionalen ersten Kommentar unter dem eigenen Beitrag). Bei
+            Verbindung über Facebook Login kommen entsprechend <code>pages_show_list</code>,{" "}
+            <code>pages_read_engagement</code>, <code>instagram_basic</code>,{" "}
+            <code>instagram_content_publish</code> und <code>instagram_manage_comments</code> zum
+            Einsatz.
             Meta-Plattformdaten werden ausschließlich für die vom Nutzer selbst ausgelöste Veröffentlichung
             genutzt – es erfolgt <strong>kein Verkauf, kein Werbe-Tracking oder Profiling und keine Weitergabe an unbefugte Dritte</strong>.
           </p>
@@ -210,7 +213,7 @@ export default function ImpressumPage() {
               <tbody className="divide-y divide-arena-border">
                 <tr><td className="p-2.5 max-sm:p-1.5">cookie_consent</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Speichert Cookie-Einwilligung</td><td className="p-2.5 max-sm:p-1.5">6 Monate</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">bucharena_account (localStorage)</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Login-Status</td><td className="p-2.5 max-sm:p-1.5">Session</td></tr>
-                <tr><td className="p-2.5 max-sm:p-1.5">social_meta_oauth_nonce</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">CSRF-Schutz beim Verbinden von Meta-/Instagram-Konten</td><td className="p-2.5 max-sm:p-1.5">15 Minuten</td></tr>
+                <tr><td className="p-2.5 max-sm:p-1.5">social_ig_oauth_nonce / social_meta_oauth_nonce</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">CSRF-Schutz beim Verbinden von Instagram-/Meta-Konten</td><td className="p-2.5 max-sm:p-1.5">15 Minuten</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">YouTube-Cookies (von Google LLC)</td><td className="p-2.5 max-sm:p-1.5">Optional</td><td className="p-2.5 max-sm:p-1.5">Video-Wiedergabe</td><td className="p-2.5 max-sm:p-1.5">Siehe Google-Datenschutz</td></tr>
               </tbody>
             </table>

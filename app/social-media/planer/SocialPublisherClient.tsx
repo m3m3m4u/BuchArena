@@ -41,12 +41,15 @@ type TabId = "composer" | "queue" | "slots" | "media" | "accounts";
 
 interface PublisherStatusResponse {
   configured: {
+    instagramAppId?: boolean;
+    instagramAppSecret?: boolean;
     metaAppId: boolean;
     metaAppSecret: boolean;
     tokenEncryptionKey: boolean;
     graphApiVersion: string;
   };
   urls: {
+    instagramOAuthCallback?: string;
     oauthCallback: string;
     deauthorizeCallback: string;
     dataDeletionCallback: string;
@@ -64,12 +67,15 @@ interface PublisherStatusResponse {
 interface ConnectedAccount {
   id: string;
   platform: "instagram" | "facebook" | "youtube";
+  authProvider?: "instagram_login" | "facebook_login";
+  accountType?: string | null;
   externalAccountId: string;
   username: string;
   displayName: string;
   profilePictureUrl: string | null;
   linkedPageId: string | null;
   linkedPageName: string | null;
+  tokenExpiresAt?: string | null;
   scopes: string[];
   status: "active" | "needs_reconnect";
   lastError: string | null;
@@ -796,8 +802,12 @@ export default function SocialPublisherClient({
     await loadAll(false);
   }
 
+  const igReady =
+    Boolean(statusData?.configured.instagramAppId) &&
+    Boolean(statusData?.configured.instagramAppSecret);
   const metaReady =
-    Boolean(statusData?.configured.metaAppId) && Boolean(statusData?.configured.metaAppSecret);
+    igReady ||
+    (Boolean(statusData?.configured.metaAppId) && Boolean(statusData?.configured.metaAppSecret));
 
   return (
     <main className="top-centered-main">
@@ -869,11 +879,16 @@ export default function SocialPublisherClient({
             </div>
             <p className="m-0 text-xs leading-relaxed">
               Trage diese URLs in deiner Meta-App (<code>developers.facebook.com</code>) ein und
-              hinterlege <code>META_APP_ID</code>, <code>META_APP_SECRET</code> sowie optional{" "}
+              hinterlege für den direkten Instagram-Login <code>INSTAGRAM_APP_ID</code> &amp;{" "}
+              <code>INSTAGRAM_APP_SECRET</code> (oder <code>META_APP_ID</code> /{" "}
+              <code>META_APP_SECRET</code>) sowie optional{" "}
               <code>SOCIAL_TOKEN_ENCRYPTION_KEY</code> in <code>.env.local</code>:
             </p>
             <div className="grid gap-1 text-xs font-mono bg-white/80 rounded-lg p-2.5 border border-amber-200 overflow-x-auto">
-              <div>OAuth Redirect URI: {statusData.urls.oauthCallback}</div>
+              {statusData.urls.instagramOAuthCallback && (
+                <div>Instagram OAuth Redirect URI: {statusData.urls.instagramOAuthCallback}</div>
+              )}
+              <div>Facebook OAuth Redirect URI: {statusData.urls.oauthCallback}</div>
               <div>Deauthorize Callback: {statusData.urls.deauthorizeCallback}</div>
               <div>Datenlöschung Callback: {statusData.urls.dataDeletionCallback}</div>
               <div>Datenlöschung Statusseite: {statusData.urls.dataDeletionStatusPage}</div>
@@ -1963,20 +1978,25 @@ export default function SocialPublisherClient({
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="grid gap-1">
                       <strong className="text-base text-arena-blue">
-                        Instagram-Konto verbinden (Meta Graph API)
+                        Instagram-Konto verbinden
                       </strong>
                       <p className="m-0 text-sm text-arena-muted">
-                        Die Verbindung läuft über Facebook Login, damit Beiträge, Reels,
-                        Collabpartner, „Mit KI erstellt“-Kennzeichnung und erste Kommentare
-                        vollständig über die offizielle API funktionieren.
+                        Verbinde dein Instagram Business- oder Creator-Konto direkt über Instagram
+                        (ohne Facebook-Seite) – oder optional über eine verknüpfte Facebook-Seite.
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <a
-                        href="/api/social-media/publisher/meta/connect"
+                        href="/api/social-media/publisher/instagram/connect"
                         className="btn btn-primary no-underline"
                       >
-                        <LinkIcon className="size-4" /> Instagram verbinden
+                        <LinkIcon className="size-4" /> Instagram direkt verbinden
+                      </a>
+                      <a
+                        href="/api/social-media/publisher/meta/connect"
+                        className="btn btn-sm no-underline"
+                      >
+                        Über Facebook-Seite verbinden
                       </a>
                       {isAdmin && (
                         <button
@@ -1996,12 +2016,12 @@ export default function SocialPublisherClient({
                       <strong>Creator</strong> umgestellt sein.
                     </li>
                     <li>
-                      Das Instagram-Konto muss mit einer <strong>Facebook-Seite</strong> verknüpft
-                      sein, auf der du Verwaltungsrechte hast.
+                      Für <strong>„Instagram direkt verbinden“</strong> ist{" "}
+                      <strong>keine Facebook-Seite</strong> erforderlich.
                     </li>
                     <li>
-                      Solange sich die Meta-App im Entwicklungsmodus befindet, können nur bei Meta
-                      hinterlegte App-Administratoren und Tester Konten verbinden.
+                      Solange sich die App bei Meta im Entwicklungsmodus befindet, können nur bei
+                      Meta eingetragene App-Administratoren und Tester Konten verbinden.
                     </li>
                   </ul>
                 </div>
@@ -2042,10 +2062,17 @@ export default function SocialPublisherClient({
                                 <CheckCircleIcon className="size-3.5" />
                                 {acc.status === "active" ? "Verbunden" : "Neu verbinden"}
                               </span>
+                              <span className="rounded-full bg-arena-bg px-2 py-0.5 text-[11px] font-semibold text-arena-blue">
+                                {acc.authProvider === "instagram_login"
+                                  ? "Instagram Direkt-Login"
+                                  : "Facebook-Login"}
+                              </span>
                             </div>
                             <span className="text-xs text-arena-muted">
-                              Facebook-Seite: {acc.linkedPageName || acc.linkedPageId || "–"} · IG
-                              ID: {acc.externalAccountId}
+                              {acc.authProvider === "instagram_login"
+                                ? `Direkte Instagram-Verbindung${acc.accountType ? ` (${acc.accountType})` : ""}`
+                                : `Facebook-Seite: ${acc.linkedPageName || acc.linkedPageId || "–"}`}{" "}
+                              · IG ID: {acc.externalAccountId}
                             </span>
                             {acc.quota && typeof acc.quota.quotaUsage === "number" && (
                               <span className="text-xs text-arena-muted">

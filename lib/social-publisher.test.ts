@@ -20,7 +20,11 @@ import {
   verifyMediaAccessParams,
   verifyOAuthStateToken,
 } from "./social-publisher-crypto";
-import { getMetaOAuthScopes } from "./social-publisher-meta";
+import {
+  buildInstagramOAuthUrl,
+  getInstagramLoginScopes,
+  getMetaOAuthScopes,
+} from "./social-publisher-meta";
 
 test("encryptSecret / decryptSecret roundtrip and tamper rejection", () => {
   const token = "EAAGm0PX4ZCpsBA-example-secret-token";
@@ -244,5 +248,40 @@ test("getMetaOAuthScopes excludes unused business_management by default and supp
   } finally {
     if (previous === undefined) delete process.env.META_OAUTH_SCOPES;
     else process.env.META_OAUTH_SCOPES = previous;
+  }
+});
+
+test("getInstagramLoginScopes and buildInstagramOAuthUrl use instagram.com OAuth without Facebook Page", () => {
+  const prevIgId = process.env.INSTAGRAM_APP_ID;
+  const prevScopes = process.env.INSTAGRAM_OAUTH_SCOPES;
+  try {
+    delete process.env.INSTAGRAM_OAUTH_SCOPES;
+    assert.deepEqual(getInstagramLoginScopes(), [
+      "instagram_business_basic",
+      "instagram_business_content_publish",
+      "instagram_business_manage_comments",
+    ]);
+
+    process.env.INSTAGRAM_APP_ID = "ig-app-12345";
+    const authUrl = new URL(
+      buildInstagramOAuthUrl(
+        "state-token-xyz",
+        "https://bucharena.org/api/social-media/publisher/instagram/callback",
+      ),
+    );
+    assert.equal(authUrl.origin, "https://www.instagram.com");
+    assert.equal(authUrl.pathname, "/oauth/authorize");
+    assert.equal(authUrl.searchParams.get("enable_fb_login"), "0");
+    assert.equal(authUrl.searchParams.get("client_id"), "ig-app-12345");
+    assert.equal(
+      authUrl.searchParams.get("scope"),
+      "instagram_business_basic,instagram_business_content_publish,instagram_business_manage_comments",
+    );
+    assert.equal(authUrl.searchParams.get("state"), "state-token-xyz");
+  } finally {
+    if (prevIgId === undefined) delete process.env.INSTAGRAM_APP_ID;
+    else process.env.INSTAGRAM_APP_ID = prevIgId;
+    if (prevScopes === undefined) delete process.env.INSTAGRAM_OAUTH_SCOPES;
+    else process.env.INSTAGRAM_OAUTH_SCOPES = prevScopes;
   }
 });

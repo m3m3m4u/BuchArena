@@ -38,8 +38,8 @@ export async function DELETE(
     return NextResponse.json({ message: "Konto nicht gefunden." }, { status: 404 });
   }
 
-  // Nur bei Meta widerrufen, falls keine weiteren Verknüpfungen mit derselben metaUserId existieren
-  if (target.metaUserId) {
+  // Nur bei Facebook-Login über graph.facebook.com widerrufen (sofern keine weiteren Verknüpfungen bestehen)
+  if (target.authProvider !== "instagram_login" && target.metaUserId) {
     const siblingCount = await accountsCol.countDocuments({
       ownerUsername: account.username,
       metaUserId: target.metaUserId,

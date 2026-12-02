@@ -15,6 +15,8 @@ export type SocialAccountDoc = {
   _id?: ObjectId;
   ownerUsername: string;
   platform: SocialPlatform;
+  authProvider?: "instagram_login" | "facebook_login";
+  accountType?: string;
   externalAccountId: string; // z. B. IG User ID
   username: string;
   displayName?: string;
@@ -128,6 +130,10 @@ export async function getSocialAccountsCollection(): Promise<Collection<SocialAc
       { unique: true, name: "social_accounts_owner_platform_ext_uniq" },
     );
     await col.createIndex({ metaUserId: 1 }, { name: "social_accounts_meta_user" });
+    await col.createIndex(
+      { authProvider: 1, status: 1, tokenExpiresAt: 1 },
+      { name: "social_accounts_refresh_idx" },
+    );
   })().catch((err) => {
     accountsIndexSetup = undefined;
     throw err;

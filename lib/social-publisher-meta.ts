@@ -9,7 +9,9 @@ import {
 import {
   decryptSecret,
   encryptSecret,
+  parseMetaSignedRequest,
   signMediaAccessParams,
+  type MetaSignedRequestPayload,
 } from "@/lib/social-publisher-crypto";
 import {
   deleteWebdavAssetSafe,
@@ -29,6 +31,12 @@ export const META_INSTAGRAM_SCOPES = [
   "pages_read_engagement",
 ] as const;
 
+export const INSTAGRAM_LOGIN_SCOPES = [
+  "instagram_business_basic",
+  "instagram_business_content_publish",
+  "instagram_business_manage_comments",
+] as const;
+
 export function getMetaOAuthScopes(): string[] {
   const raw = process.env.META_OAUTH_SCOPES?.trim();
   if (!raw) return [...META_INSTAGRAM_SCOPES];
@@ -39,6 +47,16 @@ export function getMetaOAuthScopes(): string[] {
   return parsed.length > 0 ? [...new Set(parsed)] : [...META_INSTAGRAM_SCOPES];
 }
 
+export function getInstagramLoginScopes(): string[] {
+  const raw = process.env.INSTAGRAM_OAUTH_SCOPES?.trim();
+  if (!raw) return [...INSTAGRAM_LOGIN_SCOPES];
+  const parsed = raw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return parsed.length > 0 ? [...new Set(parsed)] : [...INSTAGRAM_LOGIN_SCOPES];
+}
+
 export function getMetaConfig() {
   return {
     appId: process.env.META_APP_ID?.trim() ?? "",
@@ -47,8 +65,53 @@ export function getMetaConfig() {
   };
 }
 
+export function getInstagramLoginConfig() {
+  return {
+    appId:
+      process.env.INSTAGRAM_APP_ID?.trim() ||
+      process.env.META_APP_ID?.trim() ||
+      "",
+    appSecret:
+      process.env.INSTAGRAM_APP_SECRET?.trim() ||
+      process.env.META_APP_SECRET?.trim() ||
+      "",
+    graphVersion: process.env.META_GRAPH_API_VERSION?.trim() || "v25.0",
+  };
+}
+
+export function getAllMetaWebhookSecrets(): string[] {
+  const secrets = [
+    process.env.INSTAGRAM_APP_SECRET?.trim() ?? "",
+    process.env.META_APP_SECRET?.trim() ?? "",
+  ].filter(Boolean);
+  return [...new Set(secrets)];
+}
+
+export function verifyMetaSignedRequestAnySecret(
+  signedRequest: string,
+): MetaSignedRequestPayload {
+  const secrets = getAllMetaWebhookSecrets();
+  if (secrets.length === 0) {
+    throw new Error("INSTAGRAM_APP_SECRET oder META_APP_SECRET nicht konfiguriert.");
+  }
+  let lastError: Error | null = null;
+  for (const secret of secrets) {
+    try {
+      return parseMetaSignedRequest(signedRequest, secret);
+    } catch (err) {
+      lastError = err instanceof Error ? err : new Error(String(err));
+    }
+  }
+  throw lastError ?? new Error("Ungültige signed_request-Signatur.");
+}
+
 export function isMetaConfigured(): boolean {
   const cfg = getMetaConfig();
+  return Boolean(cfg.appId && cfg.appSecret);
+}
+
+export function isInstagramLoginConfigured(): boolean {
+  const cfg = getInstagramLoginConfig();
   return Boolean(cfg.appId && cfg.appSecret);
 }
 
@@ -83,11 +146,16 @@ async function graphRequest<T>(
     method?: "GET" | "POST" | "DELETE";
     query?: Record<string, string>;
     form?: Record<string, string>;
+    host?: "facebook" | "instagram";
+    skipVersion?: boolean;
   },
 ): Promise<T> {
   const { graphVersion } = getMetaConfig();
   const cleanPath = path.replace(/^\/+/, "");
-  const url = new URL(`https://graph.facebook.com/${graphVersion}/${cleanPath}`);
+  const baseHost =
+    opts?.host === "instagram" ? "https://graph.instagram.com" : "https://graph.facebook.com";
+  const prefix = opts?.skipVersion ? "" : `${graphVersion}/`;
+  const url = new URL(`${baseHost}/${prefix}${cleanPath}`);
 
   if (opts?.query) {
     for (const [k, v] of Object.entries(opts.query)) {
@@ -150,6 +218,216 @@ export function buildMetaOAuthUrl(state: string, redirectUri: string): string {
   url.searchParams.set("response_type", "code");
   url.searchParams.set("auth_type", "rerequest");
   return url.toString();
+}
+
+export function buildInstagramOAuthUrl(state: string, redirectUri: string): string {
+  const { appId } = getInstagramLoginConfig();
+  if (!appId) {
+    throw new Error("INSTAGRAM_APP_ID (oder META_APP_ID) ist nicht konfiguriert.");
+  }
+  const url = new URL("https://www.instagram.com/oauth/authorize");
+  url.searchParams.set("enable_fb_login", "0");
+  url.searchParams.set("force_authentication", "1");
+  url.searchParams.set("client_id", appId);
+  url.searchParams.set("redirect_uri", redirectUri);
+  url.searchParams.set("response_type", "code");
+  url.searchParams.set("scope", getInstagramLoginScopes().join(","));
+  url.searchParams.set("state", state);
+  return url.toString();
+}
+
+export interface DirectInstagramAccountInfo {
+  externalAccountId: string;
+  username: string;
+  displayName?: string;
+  profilePictureUrl?: string;
+  accountType?: string;
+  accessToken: string;
+  tokenExpiresAt: Date;
+}
+
+export async function completeInstagramOAuth(
+  rawCode: string,
+  redirectUri: string,
+): Promise<{
+  metaUserId: string;
+  account: DirectInstagramAccountInfo;
+  scopes: string[];
+}> {
+  const { appId, appSecret } = getInstagramLoginConfig();
+  if (!appId || !appSecret) {
+    throw new Error("INSTAGRAM_APP_ID oder INSTAGRAM_APP_SECRET fehlt.");
+  }
+
+  const code = rawCode.replace(/#_$/, "").trim();
+
+  // 1. Code gegen kurzlebiges Instagram-User-Token tauschen
+  const formBody = new URLSearchParams();
+  formBody.set("client_id", appId);
+  formBody.set("client_secret", appSecret);
+  formBody.set("grant_type", "authorization_code");
+  formBody.set("redirect_uri", redirectUri);
+  formBody.set("code", code);
+
+  const tokenRes = await fetch("https://api.instagram.com/oauth/access_token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: formBody.toString(),
+    cache: "no-store",
+  });
+  const tokenText = await tokenRes.text();
+  let tokenJson: Record<string, unknown> | null = null;
+  try {
+    tokenJson = tokenText ? (JSON.parse(tokenText) as Record<string, unknown>) : null;
+  } catch {
+    // non-json
+  }
+
+  const tokenData =
+    Array.isArray(tokenJson?.data) && tokenJson.data.length > 0
+      ? (tokenJson.data[0] as Record<string, unknown>)
+      : tokenJson;
+
+  if (!tokenRes.ok || typeof tokenData?.access_token !== "string") {
+    const errMsg =
+      (typeof tokenJson?.error_message === "string" && tokenJson.error_message) ||
+      (typeof tokenJson?.error === "object" &&
+        tokenJson.error &&
+        typeof (tokenJson.error as { message?: unknown }).message === "string" &&
+        (tokenJson.error as { message: string }).message) ||
+      `Instagram Token-Austausch fehlgeschlagen (HTTP ${tokenRes.status}).`;
+    throw new MetaGraphError(errMsg, { status: tokenRes.status });
+  }
+
+  const shortToken = tokenData.access_token;
+  const fallbackUserId =
+    tokenData.user_id !== undefined && tokenData.user_id !== null
+      ? String(tokenData.user_id)
+      : "";
+
+  // 2. In langlebiges 60-Tage-Instagram-Token tauschen
+  const longTokenRes = await graphRequest<{
+    access_token: string;
+    token_type?: string;
+    expires_in?: number;
+  }>("access_token", {
+    host: "instagram",
+    skipVersion: true,
+    query: {
+      grant_type: "ig_exchange_token",
+      client_secret: appSecret,
+      access_token: shortToken,
+    },
+  });
+
+  const longToken = longTokenRes.access_token || shortToken;
+  const expiresInSec =
+    typeof longTokenRes.expires_in === "number" && longTokenRes.expires_in > 0
+      ? longTokenRes.expires_in
+      : 60 * 24 * 60 * 60;
+  const tokenExpiresAt = new Date(Date.now() + expiresInSec * 1000);
+
+  // 3. Instagram-Profildaten abrufen
+  const me = await graphRequest<{
+    id?: string;
+    user_id?: string;
+    username?: string;
+    name?: string;
+    profile_picture_url?: string;
+    account_type?: string;
+  }>("me", {
+    host: "instagram",
+    query: {
+      fields: "user_id,username,name,profile_picture_url,account_type",
+      access_token: longToken,
+    },
+  });
+
+  const externalAccountId = String(me.user_id || me.id || fallbackUserId).trim();
+  if (!externalAccountId) {
+    throw new MetaGraphError("Instagram-Benutzer-ID konnte nicht ermittelt werden.");
+  }
+
+  return {
+    metaUserId: externalAccountId,
+    account: {
+      externalAccountId,
+      username: me.username || externalAccountId,
+      displayName: me.name || me.username || externalAccountId,
+      profilePictureUrl: me.profile_picture_url,
+      accountType: me.account_type,
+      accessToken: longToken,
+      tokenExpiresAt,
+    },
+    scopes: getInstagramLoginScopes(),
+  };
+}
+
+export async function refreshInstagramLongLivedToken(accessToken: string): Promise<{
+  accessToken: string;
+  tokenExpiresAt: Date;
+}> {
+  const res = await graphRequest<{
+    access_token: string;
+    expires_in?: number;
+  }>("refresh_access_token", {
+    host: "instagram",
+    skipVersion: true,
+    query: {
+      grant_type: "ig_refresh_token",
+      access_token: accessToken,
+    },
+  });
+
+  const expiresInSec =
+    typeof res.expires_in === "number" && res.expires_in > 0
+      ? res.expires_in
+      : 60 * 24 * 60 * 60;
+
+  return {
+    accessToken: res.access_token || accessToken,
+    tokenExpiresAt: new Date(Date.now() + expiresInSec * 1000),
+  };
+}
+
+export async function upsertDirectInstagramAccount(opts: {
+  ownerUsername: string;
+  account: DirectInstagramAccountInfo;
+  scopes: string[];
+}): Promise<void> {
+  const col = await getSocialAccountsCollection();
+  const now = new Date();
+  const encryptedAccessToken = encryptSecret(opts.account.accessToken);
+
+  await col.updateOne(
+    {
+      ownerUsername: opts.ownerUsername,
+      platform: "instagram",
+      externalAccountId: opts.account.externalAccountId,
+    },
+    {
+      $set: {
+        authProvider: "instagram_login",
+        accountType: opts.account.accountType,
+        username: opts.account.username,
+        displayName: opts.account.displayName,
+        profilePictureUrl: opts.account.profilePictureUrl,
+        linkedPageId: undefined,
+        linkedPageName: undefined,
+        metaUserId: opts.account.externalAccountId,
+        encryptedAccessToken,
+        tokenExpiresAt: opts.account.tokenExpiresAt,
+        scopes: opts.scopes,
+        status: "active",
+        lastError: null,
+        updatedAt: now,
+      },
+      $setOnInsert: {
+        createdAt: now,
+      },
+    },
+    { upsert: true },
+  );
 }
 
 export interface ConnectedInstagramAccountInfo {
@@ -271,6 +549,7 @@ export async function revokeMetaAccess(accessToken: string): Promise<void> {
 export async function fetchInstagramQuota(
   igUserId: string,
   accessToken: string,
+  host: "facebook" | "instagram" = "facebook",
 ): Promise<{ quotaUsage?: number; quotaTotal?: number } | null> {
   try {
     const res = await graphRequest<{
@@ -279,6 +558,7 @@ export async function fetchInstagramQuota(
         config?: { quota_total?: number };
       }>;
     }>(`${igUserId}/content_publishing_limit`, {
+      host,
       query: {
         fields: "config,quota_usage",
         access_token: accessToken,
@@ -306,6 +586,7 @@ async function waitForContainerReady(
   accessToken: string,
   maxWaitMs: number,
   pollIntervalMs: number = 4000,
+  host: "facebook" | "instagram" = "facebook",
 ): Promise<void> {
   const deadline = Date.now() + maxWaitMs;
   while (Date.now() < deadline) {
@@ -314,6 +595,7 @@ async function waitForContainerReady(
       status_code?: string;
       status?: string;
     }>(containerId, {
+      host,
       query: {
         fields: "status_code,status",
         access_token: accessToken,
@@ -404,6 +686,8 @@ export async function publishInstagramPost(
 
     const accessToken = decryptSecret(account.encryptedAccessToken);
     const igUserId = account.externalAccountId;
+    const apiHost: "instagram" | "facebook" =
+      account.authProvider === "instagram_login" ? "instagram" : "facebook";
 
     const mediaIds = claimed.items.map((i) => i.mediaId);
     if (claimed.coverMediaId) mediaIds.push(claimed.coverMediaId);
@@ -435,11 +719,12 @@ export async function publishInstagramPost(
         isAiGenerated: claimed.isAiGenerated,
       });
       const container = await graphRequest<{ id: string }>(`${igUserId}/media`, {
+        host: apiHost,
         method: "POST",
         form: { ...params, access_token: accessToken },
       });
       finalContainerId = container.id;
-      await waitForContainerReady(finalContainerId, accessToken, 60_000, 3_000);
+      await waitForContainerReady(finalContainerId, accessToken, 60_000, 3_000, apiHost);
     } else if (claimed.format === "reel") {
       const item = claimed.items[0];
       const videoUrl = buildSignedPublicMediaUrl(effectiveBaseUrl, item.mediaId.toString());
@@ -456,11 +741,12 @@ export async function publishInstagramPost(
         isAiGenerated: claimed.isAiGenerated,
       });
       const container = await graphRequest<{ id: string }>(`${igUserId}/media`, {
+        host: apiHost,
         method: "POST",
         form: { ...params, access_token: accessToken },
       });
       finalContainerId = container.id;
-      await waitForContainerReady(finalContainerId, accessToken, 4 * 60_000, 4_000);
+      await waitForContainerReady(finalContainerId, accessToken, 4 * 60_000, 4_000, apiHost);
     } else {
       // Karussell: erst Kinder anlegen & abwarten, dann Eltern-Container anlegen & abwarten
       const childIds: string[] = [];
@@ -472,6 +758,7 @@ export async function publishInstagramPost(
           altText: item.altText,
         });
         const child = await graphRequest<{ id: string }>(`${igUserId}/media`, {
+          host: apiHost,
           method: "POST",
           form: { ...childParams, access_token: accessToken },
         });
@@ -480,6 +767,7 @@ export async function publishInstagramPost(
           accessToken,
           item.kind === "video" ? 4 * 60_000 : 60_000,
           item.kind === "video" ? 4_000 : 2_500,
+          apiHost,
         );
         childIds.push(child.id);
       }
@@ -491,15 +779,17 @@ export async function publishInstagramPost(
         isAiGenerated: claimed.isAiGenerated,
       });
       const parent = await graphRequest<{ id: string }>(`${igUserId}/media`, {
+        host: apiHost,
         method: "POST",
         form: { ...parentParams, access_token: accessToken },
       });
       finalContainerId = parent.id;
-      await waitForContainerReady(finalContainerId, accessToken, 90_000, 3_000);
+      await waitForContainerReady(finalContainerId, accessToken, 90_000, 3_000, apiHost);
     }
 
     // Container veröffentlichen
     const published = await graphRequest<{ id: string }>(`${igUserId}/media_publish`, {
+      host: apiHost,
       method: "POST",
       form: {
         creation_id: finalContainerId,
@@ -512,6 +802,7 @@ export async function publishInstagramPost(
     let remotePermalink: string | undefined;
     try {
       const mediaInfo = await graphRequest<{ permalink?: string }>(remoteMediaId, {
+        host: apiHost,
         query: {
           fields: "permalink",
           access_token: accessToken,
@@ -530,6 +821,7 @@ export async function publishInstagramPost(
     if (claimed.firstComment?.trim()) {
       try {
         const commentRes = await graphRequest<{ id: string }>(`${remoteMediaId}/comments`, {
+          host: apiHost,
           method: "POST",
           form: {
             message: claimed.firstComment.trim(),
@@ -606,9 +898,10 @@ export async function handleMetaDeauthorize(metaUserId: string): Promise<void> {
   if (!metaUserId) return;
   const accountsCol = await getSocialAccountsCollection();
   const postsCol = await getSocialPostsCollection();
+  const accountMatch = { $or: [{ metaUserId }, { externalAccountId: metaUserId }] };
 
   const matchingAccounts = await accountsCol
-    .find({ metaUserId }, { projection: { _id: 1 } })
+    .find(accountMatch, { projection: { _id: 1 } })
     .toArray();
   const accountIds = matchingAccounts.map((a) => a._id!).filter(Boolean);
 
@@ -625,7 +918,7 @@ export async function handleMetaDeauthorize(metaUserId: string): Promise<void> {
     );
   }
 
-  await accountsCol.deleteMany({ metaUserId });
+  await accountsCol.deleteMany(accountMatch);
 }
 
 export async function handleMetaDataDeletion(
@@ -639,8 +932,9 @@ export async function handleMetaDataDeletion(
   const logsCol = await getSocialDeletionLogsCollection();
 
   const requestedAt = new Date();
+  const accountMatch = { $or: [{ metaUserId }, { externalAccountId: metaUserId }] };
   const matchingAccounts = await accountsCol
-    .find({ metaUserId }, { projection: { _id: 1, ownerUsername: 1 } })
+    .find(accountMatch, { projection: { _id: 1, ownerUsername: 1 } })
     .toArray();
 
   const accountIds = matchingAccounts.map((a) => a._id!).filter(Boolean);
@@ -659,7 +953,7 @@ export async function handleMetaDataDeletion(
     deletedSlots = slotRes.deletedCount ?? 0;
   }
 
-  const accRes = await accountsCol.deleteMany({ metaUserId });
+  const accRes = await accountsCol.deleteMany(accountMatch);
   const deletedAccounts = accRes.deletedCount ?? 0;
 
   // Medien & nutzerweite Zeitslots aufräumen, sofern keine weiteren Konten oder Posts existieren
@@ -750,6 +1044,7 @@ export async function upsertConnectedInstagramAccounts(opts: {
       },
       {
         $set: {
+          authProvider: "facebook_login",
           username: acc.username,
           displayName: acc.displayName,
           profilePictureUrl: acc.profilePictureUrl,

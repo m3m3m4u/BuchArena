@@ -1,21 +1,20 @@
 import { NextResponse } from "next/server";
 import { getPublicAppBaseUrl } from "@/lib/social-publisher-auth";
-import { parseMetaSignedRequest } from "@/lib/social-publisher-crypto";
 import { getSocialDeletionLogsCollection } from "@/lib/social-publisher-db";
 import {
   extractSignedRequestFromRequest,
-  getMetaConfig,
+  getAllMetaWebhookSecrets,
   handleMetaDataDeletion,
+  verifyMetaSignedRequestAnySecret,
 } from "@/lib/social-publisher-meta";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
-    const { appSecret } = getMetaConfig();
-    if (!appSecret) {
+    if (getAllMetaWebhookSecrets().length === 0) {
       return NextResponse.json(
-        { message: "META_APP_SECRET nicht konfiguriert." },
+        { message: "INSTAGRAM_APP_SECRET oder META_APP_SECRET nicht konfiguriert." },
         { status: 500 },
       );
     }
@@ -28,7 +27,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const payload = parseMetaSignedRequest(signedRequest, appSecret);
+    const payload = verifyMetaSignedRequestAnySecret(signedRequest);
     if (typeof payload.user_id !== "string" || !payload.user_id) {
       return NextResponse.json(
         { message: "user_id fehlt im signed_request." },

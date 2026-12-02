@@ -23,11 +23,16 @@ export async function GET(request: Request) {
 
   const accounts = await Promise.all(
     docs.map(async (doc) => {
+      const authProvider = doc.authProvider ?? "facebook_login";
       let quota: { quotaUsage?: number; quotaTotal?: number } | null = null;
       if (withQuota && doc.platform === "instagram" && doc.status === "active") {
         try {
           const token = decryptSecret(doc.encryptedAccessToken);
-          quota = await fetchInstagramQuota(doc.externalAccountId, token);
+          quota = await fetchInstagramQuota(
+            doc.externalAccountId,
+            token,
+            authProvider === "instagram_login" ? "instagram" : "facebook",
+          );
         } catch {
           quota = null;
         }
@@ -36,12 +41,15 @@ export async function GET(request: Request) {
       return {
         id: doc._id!.toString(),
         platform: doc.platform,
+        authProvider,
+        accountType: doc.accountType ?? null,
         externalAccountId: doc.externalAccountId,
         username: doc.username,
         displayName: doc.displayName ?? doc.username,
         profilePictureUrl: doc.profilePictureUrl ?? null,
         linkedPageId: doc.linkedPageId ?? null,
         linkedPageName: doc.linkedPageName ?? null,
+        tokenExpiresAt: doc.tokenExpiresAt ?? null,
         scopes: doc.scopes,
         status: doc.status,
         lastError: doc.lastError ?? null,

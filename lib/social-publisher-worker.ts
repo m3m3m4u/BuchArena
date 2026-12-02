@@ -6,17 +6,23 @@
  * und erholt hängen gebliebene "publishing"-Jobs nach Zeitüberschreitung.
  */
 
+import { decryptSecret, encryptSecret } from "@/lib/social-publisher-crypto";
 import {
   getSocialAccountsCollection,
   getSocialPostsCollection,
 } from "@/lib/social-publisher-db";
-import { publishInstagramPost } from "@/lib/social-publisher-meta";
+import {
+  publishInstagramPost,
+  refreshInstagramLongLivedToken,
+} from "@/lib/social-publisher-meta";
 
 const CHECK_INTERVAL_MS = 60 * 1000; // jede Minute
 const INITIAL_DELAY_MS = 15 * 1000;
 const STALE_PUBLISHING_MS = 15 * 60 * 1000;
 const RETENTION_CHECK_INTERVAL_MS = 60 * 60 * 1000; // stündlich
 const INACTIVE_ACCOUNT_RETENTION_MS = 90 * 24 * 60 * 60 * 1000; // 90 Tage
+const TOKEN_REFRESH_WINDOW_MS = 14 * 24 * 60 * 60 * 1000; // 14 Tage vor Ablauf
+const MIN_TOKEN_AGE_FOR_REFRESH_MS = 24 * 60 * 60 * 1000; // frühestens nach 24h
 
 let workerStarted = false;
 let tickRunning = false;
@@ -62,7 +68,7 @@ async function processSocialPublisherQueue(): Promise<void> {
       await publishInstagramPost(post._id.toString());
     }
 
-    // Aufbewahrungsfrist: getrennte/ungültige Konten spätestens nach 90 Tagen bereinigen
+    // Aufbewahrungsfrist & Token-Erneuerung (stündlich)
     if (now.getTime() - lastRetentionCleanupMs >= RETENTION_CHECK_INTERVAL_MS) {
       lastRetentionCleanupMs = now.getTime();
       const cutoff = new Date(now.getTime() - INACTIVE_ACCOUNT_RETENTION_MS);
@@ -71,6 +77,41 @@ async function processSocialPublisherQueue(): Promise<void> {
         status: "needs_reconnect",
         updatedAt: { $lt: cutoff },
       });
+
+      const refreshBefore = new Date(now.getTime() + TOKEN_REFRESH_WINDOW_MS);
+      const minUpdatedBefore = new Date(now.getTime() - MIN_TOKEN_AGE_FOR_REFRESH_MS);
+      const expiringAccounts = await accountsCol
+        .find({
+          authProvider: "instagram_login",
+          status: "active",
+          tokenExpiresAt: { $gt: now, $lte: refreshBefore },
+          updatedAt: { $lte: minUpdatedBefore },
+        })
+        .limit(20)
+        .toArray();
+
+      for (const acc of expiringAccounts) {
+        try {
+          const currentToken = decryptSecret(acc.encryptedAccessToken);
+          const refreshed = await refreshInstagramLongLivedToken(currentToken);
+          await accountsCol.updateOne(
+            { _id: acc._id },
+            {
+              $set: {
+                encryptedAccessToken: encryptSecret(refreshed.accessToken),
+                tokenExpiresAt: refreshed.tokenExpiresAt,
+                updatedAt: new Date(),
+              },
+            },
+          );
+        } catch (err) {
+          console.warn(
+            "[SocialPublisher-Worker] Token-Refresh fehlgeschlagen:",
+            acc.username,
+            err instanceof Error ? err.message : err,
+          );
+        }
+      }
     }
   } finally {
     tickRunning = false;

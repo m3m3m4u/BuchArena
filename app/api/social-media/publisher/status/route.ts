@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getPublicAppBaseUrl, requirePublisherAccess } from "@/lib/social-publisher-auth";
 import { getSocialAccountsCollection, getSocialMediaCollection } from "@/lib/social-publisher-db";
-import { getMetaConfig } from "@/lib/social-publisher-meta";
+import { getInstagramLoginConfig, getMetaConfig } from "@/lib/social-publisher-meta";
 
 export const runtime = "nodejs";
 
@@ -12,6 +12,7 @@ export async function GET(request: Request) {
   }
 
   const meta = getMetaConfig();
+  const ig = getInstagramLoginConfig();
   const baseUrl = getPublicAppBaseUrl(request);
 
   const [accountsCol, mediaCol] = await Promise.all([
@@ -30,12 +31,15 @@ export async function GET(request: Request) {
 
   return NextResponse.json({
     configured: {
+      instagramAppId: Boolean(ig.appId),
+      instagramAppSecret: Boolean(ig.appSecret),
       metaAppId: Boolean(meta.appId),
       metaAppSecret: Boolean(meta.appSecret),
       tokenEncryptionKey: Boolean(process.env.SOCIAL_TOKEN_ENCRYPTION_KEY?.trim()),
       graphApiVersion: meta.graphVersion,
     },
     urls: {
+      instagramOAuthCallback: `${baseUrl}/api/social-media/publisher/instagram/callback`,
       oauthCallback: `${baseUrl}/api/social-media/publisher/meta/callback`,
       deauthorizeCallback: `${baseUrl}/api/social-media/publisher/meta/deauthorize`,
       dataDeletionCallback: `${baseUrl}/api/social-media/publisher/meta/data-deletion`,
