@@ -5,6 +5,8 @@ import { createOAuthStateToken } from "@/lib/social-publisher-crypto";
 import {
   buildInstagramOAuthUrl,
   isInstagramLoginConfigured,
+  isMetaUnifiedLoginConfigured,
+  redactOAuthUrlForLog,
 } from "@/lib/social-publisher-meta";
 
 export const runtime = "nodejs";
@@ -18,12 +20,18 @@ export async function GET(request: Request) {
   }
 
   const baseUrl = getPublicAppBaseUrl(request);
+
+  // Wenn Unified Login (META_CONFIG_ID) konfiguriert ist, immer über facebook.com/dialog/oauth leiten!
+  if (isMetaUnifiedLoginConfigured()) {
+    return NextResponse.redirect(new URL("/api/social-media/publisher/meta/connect", baseUrl));
+  }
+
   if (!isInstagramLoginConfigured()) {
     const redirectBack = new URL("/social-media/planer", baseUrl);
     redirectBack.searchParams.set("tab", "accounts");
     redirectBack.searchParams.set(
       "error",
-      "INSTAGRAM_APP_ID / INSTAGRAM_APP_SECRET (oder META_APP_ID / META_APP_SECRET) ist noch nicht konfiguriert.",
+      "META_APP_ID / META_APP_SECRET / META_CONFIG_ID (oder INSTAGRAM_APP_ID) ist noch nicht konfiguriert.",
     );
     return NextResponse.redirect(redirectBack);
   }
@@ -36,6 +44,11 @@ export async function GET(request: Request) {
   });
   const redirectUri = `${baseUrl}/api/social-media/publisher/instagram/callback`;
   const authUrl = buildInstagramOAuthUrl(state, redirectUri);
+
+  console.info("[social-publisher] Standalone Instagram OAuth redirect:", {
+    redirectUri,
+    oauthUrl: redactOAuthUrlForLog(authUrl),
+  });
 
   const response = NextResponse.redirect(authUrl);
   response.cookies.set(INSTAGRAM_OAUTH_NONCE_COOKIE, nonce, {

@@ -45,8 +45,19 @@ interface PublisherStatusResponse {
     instagramAppSecret?: boolean;
     metaAppId: boolean;
     metaAppSecret: boolean;
+    metaConfigId?: boolean;
+    metaRedirectUriOverride?: boolean;
     tokenEncryptionKey: boolean;
     graphApiVersion: string;
+    authMode?: "unified_login" | "legacy_scopes";
+  };
+  debug?: {
+    oauthPreviewUrl: string | null;
+    usesFacebookDialogOAuth: boolean;
+    passesConfigId: boolean;
+    passesOverrideDefaultResponseType: boolean;
+    passesInlineScopes: boolean;
+    effectiveRedirectUri: string;
   };
   urls: {
     instagramOAuthCallback?: string;
@@ -802,12 +813,10 @@ export default function SocialPublisherClient({
     await loadAll(false);
   }
 
-  const igReady =
-    Boolean(statusData?.configured.instagramAppId) &&
-    Boolean(statusData?.configured.instagramAppSecret);
   const metaReady =
-    igReady ||
-    (Boolean(statusData?.configured.metaAppId) && Boolean(statusData?.configured.metaAppSecret));
+    Boolean(statusData?.configured.metaAppId) && Boolean(statusData?.configured.metaAppSecret);
+  const unifiedReady =
+    metaReady && Boolean(statusData?.configured.metaConfigId);
 
   return (
     <main className="top-centered-main">
@@ -857,17 +866,19 @@ export default function SocialPublisherClient({
           </div>
         </div>
 
-        {/* Status-Hinweis wenn Meta Env-Variablen noch fehlen (nur für Admins sichtbar) */}
-        {isAdmin && statusData && (!metaReady || showSetupDetails) && (
-          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 grid gap-2 text-sm text-amber-950">
+        {/* Status-Hinweis & Live-Diagnose (nur für Admins sichtbar) */}
+        {isAdmin && statusData && (!unifiedReady || showSetupDetails) && (
+          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 grid gap-2.5 text-sm text-amber-950">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-bold">
                 <ExclamationTriangleIcon className="size-5 shrink-0" />
-                {metaReady
-                  ? "Meta-App-Konfiguration & Callback-URLs"
-                  : "Meta-App-Zugangsdaten (META_APP_ID / META_APP_SECRET) noch nicht gesetzt"}
+                {unifiedReady
+                  ? "Meta Unified Login – Live-Diagnose & Callback-URLs"
+                  : !metaReady
+                    ? "Meta-App-Zugangsdaten (META_APP_ID / META_APP_SECRET) auf diesem Server nicht gesetzt"
+                    : "META_CONFIG_ID auf diesem Server nicht gesetzt (läuft ohne Unified-Login-Konfiguration)"}
               </div>
-              {metaReady && (
+              {unifiedReady && (
                 <button
                   type="button"
                   onClick={() => setShowSetupDetails(false)}
@@ -877,18 +888,57 @@ export default function SocialPublisherClient({
                 </button>
               )}
             </div>
-            <p className="m-0 text-xs leading-relaxed">
-              Trage diese URLs in deiner Meta-App (<code>developers.facebook.com</code>) ein und
-              hinterlege für den direkten Instagram-Login <code>INSTAGRAM_APP_ID</code> &amp;{" "}
-              <code>INSTAGRAM_APP_SECRET</code> (oder <code>META_APP_ID</code> /{" "}
-              <code>META_APP_SECRET</code>) sowie optional{" "}
-              <code>SOCIAL_TOKEN_ENCRYPTION_KEY</code> in <code>.env.local</code>:
-            </p>
+
+            {/* Live-Status der Umgebungsvariablen auf dem Server */}
+            <div className="flex flex-wrap gap-1.5 text-xs">
+              {(
+                [
+                  ["META_APP_ID", statusData.configured.metaAppId],
+                  ["META_APP_SECRET", statusData.configured.metaAppSecret],
+                  ["META_CONFIG_ID", Boolean(statusData.configured.metaConfigId)],
+                  ["SOCIAL_TOKEN_ENCRYPTION_KEY", statusData.configured.tokenEncryptionKey],
+                ] as const
+              ).map(([envName, isSet]) => (
+                <span
+                  key={envName}
+                  className={`rounded-full px-2.5 py-0.5 font-mono font-semibold ${
+                    isSet
+                      ? "bg-green-100 text-green-900 border border-green-300"
+                      : "bg-red-100 text-red-900 border border-red-300"
+                  }`}
+                >
+                  {envName}: {isSet ? "vorhanden" : "FEHLT"}
+                </span>
+              ))}
+              <span className="rounded-full px-2.5 py-0.5 font-mono bg-white border border-amber-200">
+                API: {statusData.configured.graphApiVersion} · Modus:{" "}
+                {statusData.configured.authMode === "unified_login"
+                  ? "Unified Login (config_id)"
+                  : "Legacy Scopes"}
+              </span>
+            </div>
+
+            {statusData.debug && (
+              <div className="grid gap-1 text-xs bg-white/80 rounded-lg p-2.5 border border-amber-200 overflow-x-auto">
+                <div className="font-semibold">
+                  OAuth-URL-Vorschau (ohne sensible Daten):
+                </div>
+                <div className="font-mono break-all text-[11px]">
+                  {statusData.debug.oauthPreviewUrl ||
+                    "Nicht erzeugbar, da META_APP_ID auf dem Server fehlt."}
+                </div>
+                <div className="text-[11px] text-amber-900 pt-1">
+                  Endpoint: {statusData.debug.usesFacebookDialogOAuth ? "facebook.com/dialog/oauth" : "–"} ·{" "}
+                  config_id: {statusData.debug.passesConfigId ? "ja" : "nein"} ·{" "}
+                  override_default_response_type=true:{" "}
+                  {statusData.debug.passesOverrideDefaultResponseType ? "ja" : "nein"} ·{" "}
+                  inline scope: {statusData.debug.passesInlineScopes ? "ja (Fallback)" : "nein"}
+                </div>
+              </div>
+            )}
+
             <div className="grid gap-1 text-xs font-mono bg-white/80 rounded-lg p-2.5 border border-amber-200 overflow-x-auto">
-              {statusData.urls.instagramOAuthCallback && (
-                <div>Instagram OAuth Redirect URI: {statusData.urls.instagramOAuthCallback}</div>
-              )}
-              <div>Facebook OAuth Redirect URI: {statusData.urls.oauthCallback}</div>
+              <div>OAuth Redirect URI: {statusData.urls.oauthCallback}</div>
               <div>Deauthorize Callback: {statusData.urls.deauthorizeCallback}</div>
               <div>Datenlöschung Callback: {statusData.urls.dataDeletionCallback}</div>
               <div>Datenlöschung Statusseite: {statusData.urls.dataDeletionStatusPage}</div>
@@ -1978,25 +2028,20 @@ export default function SocialPublisherClient({
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="grid gap-1">
                       <strong className="text-base text-arena-blue">
-                        Instagram-Konto verbinden
+                        Instagram-Konto verbinden (Meta Unified Login)
                       </strong>
                       <p className="m-0 text-sm text-arena-muted">
-                        Verbinde dein Instagram Business- oder Creator-Konto direkt über Instagram
-                        (ohne Facebook-Seite) – oder optional über eine verknüpfte Facebook-Seite.
+                        Verbinde dein Instagram Business- oder Creator-Konto über den Meta
+                        Unified-Login-Dialog (<code>facebook.com/dialog/oauth</code> mit{" "}
+                        <code>config_id</code>).
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <a
-                        href="/api/social-media/publisher/instagram/connect"
+                        href="/api/social-media/publisher/meta/connect"
                         className="btn btn-primary no-underline"
                       >
-                        <LinkIcon className="size-4" /> Instagram direkt verbinden
-                      </a>
-                      <a
-                        href="/api/social-media/publisher/meta/connect"
-                        className="btn btn-sm no-underline"
-                      >
-                        Über Facebook-Seite verbinden
+                        <LinkIcon className="size-4" /> Instagram verbinden
                       </a>
                       {isAdmin && (
                         <button
@@ -2004,7 +2049,7 @@ export default function SocialPublisherClient({
                           onClick={() => setShowSetupDetails((v) => !v)}
                           className="btn btn-sm"
                         >
-                          App-Review &amp; Callback-URLs
+                          Live-Diagnose &amp; Callback-URLs
                         </button>
                       )}
                     </div>
@@ -2016,8 +2061,8 @@ export default function SocialPublisherClient({
                       <strong>Creator</strong> umgestellt sein.
                     </li>
                     <li>
-                      Für <strong>„Instagram direkt verbinden“</strong> ist{" "}
-                      <strong>keine Facebook-Seite</strong> erforderlich.
+                      Wähle im Meta-Login-Dialog dein Business-Portfolio bzw. das gewünschte
+                      Instagram-Konto aus.
                     </li>
                     <li>
                       Solange sich die App bei Meta im Entwicklungsmodus befindet, können nur bei
@@ -2065,13 +2110,17 @@ export default function SocialPublisherClient({
                               <span className="rounded-full bg-arena-bg px-2 py-0.5 text-[11px] font-semibold text-arena-blue">
                                 {acc.authProvider === "instagram_login"
                                   ? "Instagram Direkt-Login"
-                                  : "Facebook-Login"}
+                                  : acc.linkedPageName
+                                    ? "Facebook-Seite"
+                                    : "Meta Unified Login"}
                               </span>
                             </div>
                             <span className="text-xs text-arena-muted">
                               {acc.authProvider === "instagram_login"
                                 ? `Direkte Instagram-Verbindung${acc.accountType ? ` (${acc.accountType})` : ""}`
-                                : `Facebook-Seite: ${acc.linkedPageName || acc.linkedPageId || "–"}`}{" "}
+                                : acc.linkedPageName || acc.linkedPageId
+                                  ? `Facebook-Seite: ${acc.linkedPageName || acc.linkedPageId}`
+                                  : "Meta Unified Login"}{" "}
                               · IG ID: {acc.externalAccountId}
                             </span>
                             {acc.quota && typeof acc.quota.quotaUsage === "number" && (

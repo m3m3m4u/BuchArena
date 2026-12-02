@@ -22,8 +22,10 @@ import {
 } from "./social-publisher-crypto";
 import {
   buildInstagramOAuthUrl,
+  buildMetaOAuthUrl,
   getInstagramLoginScopes,
   getMetaOAuthScopes,
+  redactOAuthUrlForLog,
 } from "./social-publisher-meta";
 
 test("encryptSecret / decryptSecret roundtrip and tamper rejection", () => {
@@ -283,5 +285,56 @@ test("getInstagramLoginScopes and buildInstagramOAuthUrl use instagram.com OAuth
     else process.env.INSTAGRAM_APP_ID = prevIgId;
     if (prevScopes === undefined) delete process.env.INSTAGRAM_OAUTH_SCOPES;
     else process.env.INSTAGRAM_OAUTH_SCOPES = prevScopes;
+  }
+});
+
+test("buildMetaOAuthUrl uses facebook.com/dialog/oauth with config_id and NO inline scopes when META_CONFIG_ID is set", () => {
+  const prevAppId = process.env.META_APP_ID;
+  const prevConfigId = process.env.META_CONFIG_ID;
+  const prevVersion = process.env.META_GRAPH_API_VERSION;
+  try {
+    process.env.META_APP_ID = "meta-app-999";
+    process.env.META_CONFIG_ID = "cfg-777";
+    process.env.META_GRAPH_API_VERSION = "v25.0";
+
+    const raw = buildMetaOAuthUrl(
+      "secret-state-token",
+      "https://bucharena.org/api/social-media/publisher/meta/callback",
+    );
+    const parsed = new URL(raw);
+    assert.equal(parsed.origin, "https://www.facebook.com");
+    assert.equal(parsed.pathname, "/v25.0/dialog/oauth");
+    assert.equal(parsed.searchParams.get("client_id"), "meta-app-999");
+    assert.equal(parsed.searchParams.get("config_id"), "cfg-777");
+    assert.equal(parsed.searchParams.get("response_type"), "code");
+    assert.equal(parsed.searchParams.get("override_default_response_type"), "true");
+    assert.equal(
+      parsed.searchParams.get("redirect_uri"),
+      "https://bucharena.org/api/social-media/publisher/meta/callback",
+    );
+    assert.equal(parsed.searchParams.has("scope"), false);
+    assert.equal(parsed.searchParams.has("auth_type"), false);
+
+    const redacted = new URL(redactOAuthUrlForLog(raw));
+    assert.equal(redacted.searchParams.get("state"), "<redacted>");
+    assert.equal(redacted.searchParams.get("config_id"), "cfg-777");
+
+    delete process.env.META_CONFIG_ID;
+    const legacy = new URL(
+      buildMetaOAuthUrl(
+        "secret-state-token",
+        "https://bucharena.org/api/social-media/publisher/meta/callback",
+      ),
+    );
+    assert.equal(legacy.searchParams.has("config_id"), false);
+    assert.equal(legacy.searchParams.has("override_default_response_type"), false);
+    assert.ok(legacy.searchParams.get("scope")?.includes("instagram_content_publish"));
+  } finally {
+    if (prevAppId === undefined) delete process.env.META_APP_ID;
+    else process.env.META_APP_ID = prevAppId;
+    if (prevConfigId === undefined) delete process.env.META_CONFIG_ID;
+    else process.env.META_CONFIG_ID = prevConfigId;
+    if (prevVersion === undefined) delete process.env.META_GRAPH_API_VERSION;
+    else process.env.META_GRAPH_API_VERSION = prevVersion;
   }
 });

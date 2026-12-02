@@ -4,6 +4,7 @@ import { getPublicAppBaseUrl, requirePublisherAccess } from "@/lib/social-publis
 import { verifyOAuthStateToken } from "@/lib/social-publisher-crypto";
 import {
   completeMetaOAuth,
+  getMetaConfig,
   upsertConnectedInstagramAccounts,
 } from "@/lib/social-publisher-meta";
 import { META_OAUTH_NONCE_COOKIE } from "@/app/api/social-media/publisher/meta/connect/route";
@@ -68,13 +69,15 @@ export async function GET(request: Request) {
   }
 
   try {
-    const redirectUri = `${baseUrl}/api/social-media/publisher/meta/callback`;
+    const meta = getMetaConfig();
+    const redirectUri =
+      meta.redirectUriOverride || `${baseUrl}/api/social-media/publisher/meta/callback`;
     const result = await completeMetaOAuth(code, redirectUri);
 
     if (result.accounts.length === 0) {
       return buildPlanerRedirect(baseUrl, {
         error:
-          "Es wurde kein Instagram Business- oder Creator-Konto gefunden, das mit einer deiner Facebook-Seiten verknüpft ist.",
+          "Es wurde kein Instagram Business- oder Creator-Konto gefunden. Bitte prüfe im Meta-Login-Dialog, ob du das Instagram-Konto (bzw. das Business Portfolio) ausgewählt hast und im Entwicklungsmodus als Tester eingetragen bist.",
       });
     }
 

@@ -61,8 +61,15 @@ export function getMetaConfig() {
   return {
     appId: process.env.META_APP_ID?.trim() ?? "",
     appSecret: process.env.META_APP_SECRET?.trim() ?? "",
+    configId: process.env.META_CONFIG_ID?.trim() ?? "",
+    redirectUriOverride: process.env.META_REDIRECT_URI?.trim() ?? "",
     graphVersion: process.env.META_GRAPH_API_VERSION?.trim() || "v25.0",
   };
+}
+
+export function isMetaUnifiedLoginConfigured(): boolean {
+  const cfg = getMetaConfig();
+  return Boolean(cfg.appId && cfg.appSecret && cfg.configId);
 }
 
 export function getInstagramLoginConfig() {
@@ -205,18 +212,42 @@ async function graphRequest<T>(
   return (json ?? {}) as T;
 }
 
+export function redactOAuthUrlForLog(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    for (const key of ["state", "client_secret", "access_token", "code"]) {
+      if (parsed.searchParams.has(key)) {
+        parsed.searchParams.set(key, "<redacted>");
+      }
+    }
+    return parsed.toString();
+  } catch {
+    return "<invalid-url>";
+  }
+}
+
 export function buildMetaOAuthUrl(state: string, redirectUri: string): string {
-  const { appId, graphVersion } = getMetaConfig();
+  const { appId, configId, graphVersion } = getMetaConfig();
   if (!appId) {
     throw new Error("META_APP_ID ist nicht konfiguriert.");
   }
   const url = new URL(`https://www.facebook.com/${graphVersion}/dialog/oauth`);
   url.searchParams.set("client_id", appId);
   url.searchParams.set("redirect_uri", redirectUri);
-  url.searchParams.set("state", state);
-  url.searchParams.set("scope", getMetaOAuthScopes().join(","));
   url.searchParams.set("response_type", "code");
-  url.searchParams.set("auth_type", "rerequest");
+  url.searchParams.set("state", state);
+
+  if (configId) {
+    // Meta Unified Login / Facebook Login for Business:
+    // Berechtigungen stammen ausschließlich aus der Konfiguration (config_id),
+    // daher KEIN inline scope-Parameter und override_default_response_type=true.
+    url.searchParams.set("config_id", configId);
+    url.searchParams.set("override_default_response_type", "true");
+  } else {
+    url.searchParams.set("scope", getMetaOAuthScopes().join(","));
+    url.searchParams.set("auth_type", "rerequest");
+  }
+
   return url.toString();
 }
 
@@ -435,8 +466,8 @@ export interface ConnectedInstagramAccountInfo {
   username: string;
   displayName?: string;
   profilePictureUrl?: string;
-  linkedPageId: string;
-  linkedPageName: string;
+  linkedPageId?: string;
+  linkedPageName?: string;
   accessToken: string;
 }
 
@@ -448,12 +479,12 @@ export async function completeMetaOAuth(
   accounts: ConnectedInstagramAccountInfo[];
   scopes: string[];
 }> {
-  const { appId, appSecret } = getMetaConfig();
+  const { appId, appSecret, configId } = getMetaConfig();
   if (!appId || !appSecret) {
     throw new Error("META_APP_ID oder META_APP_SECRET fehlt.");
   }
 
-  // 1. Code gegen kurzlebiges User-Token tauschen
+  // 1. Code gegen Access Token tauschen
   const shortTokenRes = await graphRequest<{ access_token: string; expires_in?: number }>(
     "oauth/access_token",
     {
@@ -466,69 +497,277 @@ export async function completeMetaOAuth(
     },
   );
 
-  // 2. Kurzlebiges Token in langlebiges User-Token (ca. 60 Tage) tauschen
-  const longTokenRes = await graphRequest<{ access_token: string; expires_in?: number }>(
-    "oauth/access_token",
-    {
+  // 2. Bei klassischem Login in 60-Tage-Token tauschen; bei Unified Login (config_id)
+  // liefert Meta bereits ein System-User-Access-Token, das fb_exchange_token ggf. nicht unterstützt.
+  let effectiveToken = shortTokenRes.access_token;
+  if (!configId) {
+    try {
+      const longTokenRes = await graphRequest<{ access_token: string; expires_in?: number }>(
+        "oauth/access_token",
+        {
+          query: {
+            grant_type: "fb_exchange_token",
+            client_id: appId,
+            client_secret: appSecret,
+            fb_exchange_token: shortTokenRes.access_token,
+          },
+        },
+      );
+      if (longTokenRes.access_token) {
+        effectiveToken = longTokenRes.access_token;
+      }
+    } catch {
+      // Fallback auf erhaltenes Token
+    }
+  }
+
+  // 3. Meta-User-ID abrufen (Fallback auf debug_token.user_id für System-User-Tokens)
+  let metaUserId = "";
+  try {
+    const meRes = await graphRequest<{ id: string; name?: string }>("me", {
       query: {
-        grant_type: "fb_exchange_token",
-        client_id: appId,
-        client_secret: appSecret,
-        fb_exchange_token: shortTokenRes.access_token,
+        fields: "id,name",
+        access_token: effectiveToken,
       },
-    },
-  );
-  const longUserToken = longTokenRes.access_token || shortTokenRes.access_token;
+    });
+    metaUserId = meRes.id || "";
+  } catch {
+    // Wird über debug_token aufgelöst
+  }
 
-  // 3. Meta-User-ID abrufen (wichtig für Deauthorize & Data-Deletion Callbacks)
-  const meRes = await graphRequest<{ id: string; name?: string }>("me", {
-    query: {
-      fields: "id,name",
-      access_token: longUserToken,
-    },
-  });
+  const accountMap = new Map<string, ConnectedInstagramAccountInfo>();
+  const strategiesTried: string[] = [];
 
-  // 4. Verknüpfte Facebook-Seiten und deren Instagram-Business/Creator-Konten abrufen
-  const accountsRes = await graphRequest<{
-    data?: Array<{
-      id: string;
-      name: string;
-      access_token?: string;
-      instagram_business_account?: {
+  // Strategie A: Unified Login (/me/assigned_instagram_accounts – ohne Facebook-Seite)
+  strategiesTried.push("assigned_instagram_accounts");
+  try {
+    const assignedRes = await graphRequest<{
+      data?: Array<{
         id: string;
         username?: string;
         name?: string;
         profile_picture_url?: string;
-      };
-    }>;
-  }>("me/accounts", {
-    query: {
-      fields:
-        "id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}",
-      limit: "100",
-      access_token: longUserToken,
-    },
-  });
-
-  const igAccounts: ConnectedInstagramAccountInfo[] = [];
-  for (const page of accountsRes.data ?? []) {
-    const ig = page.instagram_business_account;
-    if (!ig?.id) continue;
-    igAccounts.push({
-      externalAccountId: ig.id,
-      username: ig.username || ig.id,
-      displayName: ig.name || ig.username,
-      profilePictureUrl: ig.profile_picture_url,
-      linkedPageId: page.id,
-      linkedPageName: page.name,
-      accessToken: page.access_token || longUserToken,
+      }>;
+    }>("me/assigned_instagram_accounts", {
+      query: {
+        fields: "id,username,name,profile_picture_url",
+        limit: "100",
+        access_token: effectiveToken,
+      },
     });
+
+    for (const ig of assignedRes.data ?? []) {
+      if (!ig?.id) continue;
+      accountMap.set(ig.id, {
+        externalAccountId: ig.id,
+        username: ig.username || ig.id,
+        displayName: ig.name || ig.username || ig.id,
+        profilePictureUrl: ig.profile_picture_url,
+        accessToken: effectiveToken,
+      });
+    }
+  } catch {
+    // Fallback ohne Feldauswahl, falls Graph-API nur IDs liefert
+    try {
+      const assignedIdsRes = await graphRequest<{
+        data?: Array<{ id: string; username?: string }>;
+      }>("me/assigned_instagram_accounts", {
+        query: { limit: "100", access_token: effectiveToken },
+      });
+      for (const entry of assignedIdsRes.data ?? []) {
+        if (!entry?.id) continue;
+        let username = entry.username || entry.id;
+        let displayName = username;
+        let profilePictureUrl: string | undefined;
+        try {
+          const detail = await graphRequest<{
+            id: string;
+            username?: string;
+            name?: string;
+            profile_picture_url?: string;
+          }>(entry.id, {
+            query: {
+              fields: "id,username,name,profile_picture_url",
+              access_token: effectiveToken,
+            },
+          });
+          username = detail.username || username;
+          displayName = detail.name || username;
+          profilePictureUrl = detail.profile_picture_url;
+        } catch {
+          // Minimaldaten behalten
+        }
+        accountMap.set(entry.id, {
+          externalAccountId: entry.id,
+          username,
+          displayName,
+          profilePictureUrl,
+          accessToken: effectiveToken,
+        });
+      }
+    } catch {
+      // Weiter mit Strategie B
+    }
   }
 
+  // Strategie B: Über verknüpfte Facebook-Seiten (/me/accounts)
+  strategiesTried.push("me_accounts");
+  try {
+    const accountsRes = await graphRequest<{
+      data?: Array<{
+        id: string;
+        name: string;
+        access_token?: string;
+        instagram_business_account?: {
+          id: string;
+          username?: string;
+          name?: string;
+          profile_picture_url?: string;
+        };
+      }>;
+    }>("me/accounts", {
+      query: {
+        fields:
+          "id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}",
+        limit: "100",
+        access_token: effectiveToken,
+      },
+    });
+
+    for (const page of accountsRes.data ?? []) {
+      const ig = page.instagram_business_account;
+      if (!ig?.id) continue;
+      if (!accountMap.has(ig.id)) {
+        accountMap.set(ig.id, {
+          externalAccountId: ig.id,
+          username: ig.username || ig.id,
+          displayName: ig.name || ig.username,
+          profilePictureUrl: ig.profile_picture_url,
+          linkedPageId: page.id,
+          linkedPageName: page.name,
+          accessToken: page.access_token || effectiveToken,
+        });
+      }
+    }
+  } catch {
+    // Bei Unified Login ohne Pages-Auswahl erlaubt
+  }
+
+  // Strategie C: debug_token + granular_scopes (extrahiert ggf. Ziel-IDs & erteilte Scopes)
+  let grantedScopes: string[] = [];
+  try {
+    const debugRes = await graphRequest<{
+      data?: {
+        user_id?: string;
+        scopes?: string[];
+        granular_scopes?: Array<{ scope?: string; target_ids?: string[] }>;
+      };
+    }>("debug_token", {
+      query: {
+        input_token: effectiveToken,
+        access_token: `${appId}|${appSecret}`,
+      },
+    });
+    const d = debugRes.data;
+    if (!metaUserId && d?.user_id) {
+      metaUserId = String(d.user_id);
+    }
+    if (Array.isArray(d?.scopes)) {
+      grantedScopes = d.scopes;
+    }
+
+    if (accountMap.size === 0 && Array.isArray(d?.granular_scopes)) {
+      strategiesTried.push("debug_token_granular_scopes");
+      const targetIds = new Set<string>();
+      for (const gs of d.granular_scopes) {
+        for (const tid of gs.target_ids ?? []) {
+          if (tid) targetIds.add(String(tid));
+        }
+      }
+
+      for (const targetId of targetIds) {
+        // Prüfen, ob targetId direkt ein IG-Konto oder eine Facebook-Seite mit verknüpftem IG-Konto ist
+        try {
+          const igNode = await graphRequest<{
+            id: string;
+            username?: string;
+            name?: string;
+            profile_picture_url?: string;
+          }>(targetId, {
+            query: {
+              fields: "id,username,name,profile_picture_url",
+              access_token: effectiveToken,
+            },
+          });
+          if (igNode.username) {
+            accountMap.set(igNode.id, {
+              externalAccountId: igNode.id,
+              username: igNode.username,
+              displayName: igNode.name || igNode.username,
+              profilePictureUrl: igNode.profile_picture_url,
+              accessToken: effectiveToken,
+            });
+            continue;
+          }
+        } catch {
+          // Keine direkte IG-Node, als Page prüfen
+        }
+
+        try {
+          const pageNode = await graphRequest<{
+            id: string;
+            name?: string;
+            access_token?: string;
+            instagram_business_account?: {
+              id: string;
+              username?: string;
+              name?: string;
+              profile_picture_url?: string;
+            };
+          }>(targetId, {
+            query: {
+              fields:
+                "id,name,access_token,instagram_business_account{id,username,name,profile_picture_url}",
+              access_token: effectiveToken,
+            },
+          });
+          const ig = pageNode.instagram_business_account;
+          if (ig?.id) {
+            accountMap.set(ig.id, {
+              externalAccountId: ig.id,
+              username: ig.username || ig.id,
+              displayName: ig.name || ig.username,
+              profilePictureUrl: ig.profile_picture_url,
+              linkedPageId: pageNode.id,
+              linkedPageName: pageNode.name,
+              accessToken: pageNode.access_token || effectiveToken,
+            });
+          }
+        } catch {
+          // Ignorieren
+        }
+      }
+    }
+  } catch {
+    // debug_token optional
+  }
+
+  const igAccounts = Array.from(accountMap.values());
+  if (!metaUserId && igAccounts[0]) {
+    metaUserId = igAccounts[0].externalAccountId;
+  }
+
+  console.info("[social-publisher] Meta OAuth discovery:", {
+    mode: configId ? "unified_login" : "legacy_scopes",
+    foundCount: igAccounts.length,
+    strategiesTried,
+    hasMeId: Boolean(metaUserId),
+  });
+
   return {
-    metaUserId: meRes.id,
+    metaUserId,
     accounts: igAccounts,
-    scopes: getMetaOAuthScopes(),
+    scopes: grantedScopes.length > 0 ? grantedScopes : getMetaOAuthScopes(),
   };
 }
 
@@ -1048,8 +1287,8 @@ export async function upsertConnectedInstagramAccounts(opts: {
           username: acc.username,
           displayName: acc.displayName,
           profilePictureUrl: acc.profilePictureUrl,
-          linkedPageId: acc.linkedPageId,
-          linkedPageName: acc.linkedPageName,
+          linkedPageId: acc.linkedPageId || undefined,
+          linkedPageName: acc.linkedPageName || undefined,
           metaUserId: opts.metaUserId,
           encryptedAccessToken,
           tokenExpiresAt: null, // Page-Tokens aus Long-Lived User-Token laufen regulär nicht ab

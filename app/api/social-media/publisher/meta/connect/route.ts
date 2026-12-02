@@ -2,7 +2,12 @@ import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getPublicAppBaseUrl, requirePublisherAccess } from "@/lib/social-publisher-auth";
 import { createOAuthStateToken } from "@/lib/social-publisher-crypto";
-import { buildMetaOAuthUrl, isMetaConfigured } from "@/lib/social-publisher-meta";
+import {
+  buildMetaOAuthUrl,
+  getMetaConfig,
+  isMetaConfigured,
+  redactOAuthUrlForLog,
+} from "@/lib/social-publisher-meta";
 
 export const runtime = "nodejs";
 
@@ -15,7 +20,14 @@ export async function GET(request: Request) {
   }
 
   const baseUrl = getPublicAppBaseUrl(request);
+  const meta = getMetaConfig();
+
   if (!isMetaConfigured()) {
+    console.warn("[social-publisher] Meta OAuth connect aborted: missing credentials", {
+      hasMetaAppId: Boolean(meta.appId),
+      hasMetaAppSecret: Boolean(meta.appSecret),
+      hasMetaConfigId: Boolean(meta.configId),
+    });
     const redirectBack = new URL("/social-media/planer", baseUrl);
     redirectBack.searchParams.set("tab", "accounts");
     redirectBack.searchParams.set(
@@ -31,8 +43,19 @@ export async function GET(request: Request) {
     userId: account.userId,
     nonce,
   });
-  const redirectUri = `${baseUrl}/api/social-media/publisher/meta/callback`;
+  const redirectUri =
+    meta.redirectUriOverride || `${baseUrl}/api/social-media/publisher/meta/callback`;
   const authUrl = buildMetaOAuthUrl(state, redirectUri);
+
+  console.info("[social-publisher] Meta OAuth redirect:", {
+    authMode: meta.configId ? "unified_login" : "legacy_scopes",
+    hasMetaAppId: Boolean(meta.appId),
+    hasMetaAppSecret: Boolean(meta.appSecret),
+    hasMetaConfigId: Boolean(meta.configId),
+    graphVersion: meta.graphVersion,
+    redirectUri,
+    oauthUrl: redactOAuthUrlForLog(authUrl),
+  });
 
   const response = NextResponse.redirect(authUrl);
   response.cookies.set(META_OAUTH_NONCE_COOKIE, nonce, {
