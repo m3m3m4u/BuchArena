@@ -26,14 +26,18 @@ export async function POST(request: Request) {
     }
 
     const payload = verifyMetaSignedRequestAnySecret(signedRequest);
-    if (typeof payload.user_id !== "string" || !payload.user_id) {
+    const metaUserId =
+      payload.user_id !== undefined && payload.user_id !== null
+        ? String(payload.user_id).trim()
+        : "";
+    if (!metaUserId) {
       return NextResponse.json(
         { message: "user_id fehlt im signed_request." },
         { status: 400 },
       );
     }
 
-    await handleMetaDeauthorize(payload.user_id);
+    await handleMetaDeauthorize(metaUserId);
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("[social-publisher] Deauthorize callback error:", err);
@@ -42,4 +46,8 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
+}
+
+export async function GET() {
+  return NextResponse.json({ status: "ok" });
 }

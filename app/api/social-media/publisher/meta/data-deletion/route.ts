@@ -28,7 +28,11 @@ export async function POST(request: Request) {
     }
 
     const payload = verifyMetaSignedRequestAnySecret(signedRequest);
-    if (typeof payload.user_id !== "string" || !payload.user_id) {
+    const metaUserId =
+      payload.user_id !== undefined && payload.user_id !== null
+        ? String(payload.user_id).trim()
+        : "";
+    if (!metaUserId) {
       return NextResponse.json(
         { message: "user_id fehlt im signed_request." },
         { status: 400 },
@@ -36,7 +40,7 @@ export async function POST(request: Request) {
     }
 
     const baseUrl = getPublicAppBaseUrl(request);
-    const result = await handleMetaDataDeletion(payload.user_id, baseUrl);
+    const result = await handleMetaDataDeletion(metaUserId, baseUrl);
     return NextResponse.json(result);
   } catch (err) {
     console.error("[social-publisher] Data deletion callback error:", err);
@@ -51,7 +55,11 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code")?.trim().toUpperCase() ?? "";
   if (!code) {
-    return NextResponse.json({ found: false }, { status: 400 });
+    const baseUrl = getPublicAppBaseUrl(request);
+    return NextResponse.json({
+      status: "ok",
+      instructionsUrl: `${baseUrl}/datenschutz/social-media-loeschung`,
+    });
   }
 
   const logsCol = await getSocialDeletionLogsCollection();
