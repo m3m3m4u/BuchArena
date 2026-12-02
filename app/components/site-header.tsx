@@ -9,6 +9,7 @@ import { fetchUnreadCountShared } from "@/lib/client-unread-count";
 
 export default function SiteHeader() {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [hasPublisherAccess, setHasPublisherAccess] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [impersonating, setImpersonating] = useState<string | null>(null);
@@ -49,16 +50,33 @@ export default function SiteHeader() {
       .catch(() => {});
   }, []);
 
-  // Unread count polling
+  // Unread count polling & Social-Media-Planer access check
   useEffect(() => {
-    if (!loggedIn) { setUnreadCount(0); return; }
+    if (!loggedIn) {
+      setUnreadCount(0);
+      setHasPublisherAccess(false);
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/social-media/publisher/access", { credentials: "same-origin" })
+      .then((r) => (r.ok ? r.json() : { hasAccess: false }))
+      .then((d: { hasAccess?: boolean }) => {
+        if (!cancelled) setHasPublisherAccess(Boolean(d.hasAccess));
+      })
+      .catch(() => {
+        if (!cancelled) setHasPublisherAccess(false);
+      });
+
     const fetchCount = (force = false) =>
       fetchUnreadCountShared(force)
         .then((count) => setUnreadCount(count))
         .catch(() => {});
     fetchCount(false);
     const interval = setInterval(() => fetchCount(true), 30_000);
-    return () => clearInterval(interval);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
   }, [loggedIn]);
 
   // Menü bei Seitenwechsel schließen
@@ -134,7 +152,12 @@ export default function SiteHeader() {
   );
 
   const socialMediaLink = (
-    <Link href="/social-media" className="header-link-member w-full xl:w-auto">Reels und Beiträge für Social Media</Link>
+    <>
+      {hasPublisherAccess && (
+        <Link href="/social-media/planer" className="header-link-member w-full xl:w-auto">Social-Media-Planer</Link>
+      )}
+      <Link href="/social-media" className="header-link-member w-full xl:w-auto">Reels und Beiträge für Social Media</Link>
+    </>
   );
 
   return (

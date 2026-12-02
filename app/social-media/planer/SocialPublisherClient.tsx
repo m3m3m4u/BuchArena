@@ -9,7 +9,6 @@ import {
   CheckCircleIcon,
   ClockIcon,
   CloudArrowUpIcon,
-  ExclamationTriangleIcon,
   FilmIcon,
   LinkIcon,
   PaperAirplaneIcon,
@@ -38,42 +37,6 @@ import {
 } from "@/lib/social-publisher";
 
 type TabId = "composer" | "queue" | "slots" | "media" | "accounts";
-
-interface PublisherStatusResponse {
-  configured: {
-    instagramAppId?: boolean;
-    instagramAppSecret?: boolean;
-    metaAppId: boolean;
-    metaAppSecret: boolean;
-    metaConfigId?: boolean;
-    metaRedirectUriOverride?: boolean;
-    tokenEncryptionKey: boolean;
-    graphApiVersion: string;
-    authMode?: "unified_login" | "legacy_scopes";
-  };
-  debug?: {
-    oauthPreviewUrl: string | null;
-    usesFacebookDialogOAuth: boolean;
-    passesConfigId: boolean;
-    passesOverrideDefaultResponseType: boolean;
-    passesInlineScopes: boolean;
-    effectiveRedirectUri: string;
-  };
-  urls: {
-    instagramOAuthCallback?: string;
-    oauthCallback: string;
-    deauthorizeCallback: string;
-    dataDeletionCallback: string;
-    dataDeletionStatusPage: string;
-    privacyPolicy: string;
-    termsOfService?: string;
-  };
-  accountCount: number;
-  storage: {
-    totalBytes: number;
-    fileCount: number;
-  };
-}
 
 interface ConnectedAccount {
   id: string;
@@ -243,21 +206,13 @@ async function readLocalMediaMetadata(
   }
 }
 
-export default function SocialPublisherClient({
-  username,
-  isAdmin = false,
-}: {
-  username: string;
-  isAdmin?: boolean;
-}) {
+export default function SocialPublisherClient({ username }: { username: string }) {
   const [activeTab, setActiveTab] = useState<TabId>("composer");
   const [loading, setLoading] = useState(true);
   const [banner, setBanner] = useState<{ type: "success" | "error" | "info"; text: string } | null>(
     null,
   );
-  const [showSetupDetails, setShowSetupDetails] = useState(false);
 
-  const [statusData, setStatusData] = useState<PublisherStatusResponse | null>(null);
   const [accounts, setAccounts] = useState<ConnectedAccount[]>([]);
   const [mediaAssets, setMediaAssets] = useState<MediaAsset[]>([]);
   const [storageStats, setStorageStats] = useState({ totalBytes: 0, fileCount: 0 });
@@ -300,18 +255,13 @@ export default function SocialPublisherClient({
 
   const loadAll = useCallback(async (withQuota: boolean = false) => {
     try {
-      const [statusRes, accountsRes, mediaRes, slotsRes, postsRes] = await Promise.all([
-        fetch("/api/social-media/publisher/status"),
+      const [accountsRes, mediaRes, slotsRes, postsRes] = await Promise.all([
         fetch(`/api/social-media/publisher/accounts${withQuota ? "?withQuota=1" : ""}`),
         fetch("/api/social-media/publisher/media"),
         fetch("/api/social-media/publisher/slots?platform=instagram"),
         fetch("/api/social-media/publisher/posts"),
       ]);
 
-      if (statusRes.ok) {
-        const s = (await statusRes.json()) as PublisherStatusResponse;
-        setStatusData(s);
-      }
       if (accountsRes.ok) {
         const a = (await accountsRes.json()) as { accounts: ConnectedAccount[] };
         setAccounts(a.accounts);
@@ -813,27 +763,15 @@ export default function SocialPublisherClient({
     await loadAll(false);
   }
 
-  const metaReady =
-    Boolean(statusData?.configured.metaAppId) && Boolean(statusData?.configured.metaAppSecret);
-  const unifiedReady =
-    metaReady && Boolean(statusData?.configured.metaConfigId);
-
   return (
     <main className="top-centered-main">
       <section className="card max-w-6xl w-full">
         {/* Kopfzeile */}
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-arena-border pb-4">
           <div className="grid gap-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-sans text-2xl sm:text-3xl font-extrabold text-arena-blue tracking-tight">
-                Social-Media-Planer
-              </h1>
-              {isAdmin && (
-                <span className="rounded-full bg-arena-yellow/25 px-2.5 py-0.5 text-xs font-bold text-arena-blue">
-                  Admin-Testphase · Nicht verlinkt
-                </span>
-              )}
-            </div>
+            <h1 className="font-sans text-2xl sm:text-3xl font-extrabold text-arena-blue tracking-tight">
+              Social-Media-Planer
+            </h1>
             <p className="font-sans text-sm text-arena-muted m-0">
               Angemeldet als <strong>{username}</strong> · Medien werden dauerhaft auf WebDAV gespeichert.
             </p>
@@ -865,90 +803,6 @@ export default function SocialPublisherClient({
             </button>
           </div>
         </div>
-
-        {/* Status-Hinweis & Live-Diagnose (nur für Admins sichtbar) */}
-        {isAdmin && statusData && (!unifiedReady || showSetupDetails) && (
-          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 grid gap-2.5 text-sm text-amber-950">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 font-bold">
-                <ExclamationTriangleIcon className="size-5 shrink-0" />
-                {unifiedReady
-                  ? "Meta Unified Login – Live-Diagnose & Callback-URLs"
-                  : !metaReady
-                    ? "Meta-App-Zugangsdaten (META_APP_ID / META_APP_SECRET) auf diesem Server nicht gesetzt"
-                    : "META_CONFIG_ID auf diesem Server nicht gesetzt (läuft ohne Unified-Login-Konfiguration)"}
-              </div>
-              {unifiedReady && (
-                <button
-                  type="button"
-                  onClick={() => setShowSetupDetails(false)}
-                  className="text-xs underline cursor-pointer bg-transparent border-none text-amber-900"
-                >
-                  Ausblenden
-                </button>
-              )}
-            </div>
-
-            {/* Live-Status der Umgebungsvariablen auf dem Server */}
-            <div className="flex flex-wrap gap-1.5 text-xs">
-              {(
-                [
-                  ["META_APP_ID", statusData.configured.metaAppId],
-                  ["META_APP_SECRET", statusData.configured.metaAppSecret],
-                  ["META_CONFIG_ID", Boolean(statusData.configured.metaConfigId)],
-                  ["SOCIAL_TOKEN_ENCRYPTION_KEY", statusData.configured.tokenEncryptionKey],
-                ] as const
-              ).map(([envName, isSet]) => (
-                <span
-                  key={envName}
-                  className={`rounded-full px-2.5 py-0.5 font-mono font-semibold ${
-                    isSet
-                      ? "bg-green-100 text-green-900 border border-green-300"
-                      : "bg-red-100 text-red-900 border border-red-300"
-                  }`}
-                >
-                  {envName}: {isSet ? "vorhanden" : "FEHLT"}
-                </span>
-              ))}
-              <span className="rounded-full px-2.5 py-0.5 font-mono bg-white border border-amber-200">
-                API: {statusData.configured.graphApiVersion} · Modus:{" "}
-                {statusData.configured.authMode === "unified_login"
-                  ? "Unified Login (config_id)"
-                  : "Legacy Scopes"}
-              </span>
-            </div>
-
-            {statusData.debug && (
-              <div className="grid gap-1 text-xs bg-white/80 rounded-lg p-2.5 border border-amber-200 overflow-x-auto">
-                <div className="font-semibold">
-                  OAuth-URL-Vorschau (ohne sensible Daten):
-                </div>
-                <div className="font-mono break-all text-[11px]">
-                  {statusData.debug.oauthPreviewUrl ||
-                    "Nicht erzeugbar, da META_APP_ID auf dem Server fehlt."}
-                </div>
-                <div className="text-[11px] text-amber-900 pt-1">
-                  Endpoint: {statusData.debug.usesFacebookDialogOAuth ? "facebook.com/dialog/oauth" : "–"} ·{" "}
-                  config_id: {statusData.debug.passesConfigId ? "ja" : "nein"} ·{" "}
-                  override_default_response_type=true:{" "}
-                  {statusData.debug.passesOverrideDefaultResponseType ? "ja" : "nein"} ·{" "}
-                  inline scope: {statusData.debug.passesInlineScopes ? "ja (Fallback)" : "nein"}
-                </div>
-              </div>
-            )}
-
-            <div className="grid gap-1 text-xs font-mono bg-white/80 rounded-lg p-2.5 border border-amber-200 overflow-x-auto">
-              <div>OAuth Redirect URI: {statusData.urls.oauthCallback}</div>
-              <div>Deauthorize Callback: {statusData.urls.deauthorizeCallback}</div>
-              <div>Datenlöschung Callback: {statusData.urls.dataDeletionCallback}</div>
-              <div>Datenlöschung Statusseite: {statusData.urls.dataDeletionStatusPage}</div>
-              <div>Datenschutz-URL: {statusData.urls.privacyPolicy}</div>
-              {statusData.urls.termsOfService && (
-                <div>Nutzungsbedingungen-URL: {statusData.urls.termsOfService}</div>
-              )}
-            </div>
-          </div>
-        )}
 
         {/* Feedback-Banner */}
         {banner && (
@@ -2028,12 +1882,11 @@ export default function SocialPublisherClient({
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="grid gap-1">
                       <strong className="text-base text-arena-blue">
-                        Instagram-Konto verbinden (Meta Unified Login)
+                        Instagram-Konto verbinden
                       </strong>
                       <p className="m-0 text-sm text-arena-muted">
-                        Verbinde dein Instagram Business- oder Creator-Konto über den Meta
-                        Unified-Login-Dialog (<code>facebook.com/dialog/oauth</code> mit{" "}
-                        <code>config_id</code>).
+                        Verbinde dein Instagram Business- oder Creator-Konto, um Beiträge, Karussells
+                        und Reels direkt über BuchArena zu planen und zu veröffentlichen.
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -2043,15 +1896,6 @@ export default function SocialPublisherClient({
                       >
                         <LinkIcon className="size-4" /> Instagram verbinden
                       </a>
-                      {isAdmin && (
-                        <button
-                          type="button"
-                          onClick={() => setShowSetupDetails((v) => !v)}
-                          className="btn btn-sm"
-                        >
-                          Live-Diagnose &amp; Callback-URLs
-                        </button>
-                      )}
                     </div>
                   </div>
 
