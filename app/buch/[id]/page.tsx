@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getPublicBookDetail } from "@/lib/book-detail";
 import BookDetailClient from "./book-detail-client";
 
@@ -13,6 +13,7 @@ export default async function BookDetailPage({ params }: PageProps) {
   if (!data) {
     notFound();
   }
+  if (id !== data.book.id) permanentRedirect(`/buch/${data.book.id}`);
 
   return (
     <BookDetailClient

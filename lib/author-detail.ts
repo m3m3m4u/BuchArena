@@ -1,5 +1,6 @@
-import { findUserBySlugOrUsername, getBooksCollection } from "@/lib/mongodb";
+import { getBooksCollection } from "@/lib/mongodb";
 import { createDefaultProfile, type ProfileData } from "@/lib/profile";
+import { getPublicProfileUser } from "@/lib/public-profile";
 
 export type AuthorBookDto = {
   id: string;
@@ -13,6 +14,7 @@ export type AuthorBookDto = {
 
 export type AuthorDetailData = {
   username: string;
+  profileSlug?: string;
   displayName?: string;
   isUnclaimed?: boolean;
   profile: ProfileData;
@@ -27,13 +29,7 @@ export async function getPublicAuthorDetail(
     return null;
   }
 
-  const user = await findUserBySlugOrUsername(trimmed, {
-    username: 1,
-    status: 1,
-    profile: 1,
-    isUnclaimed: 1,
-    displayName: 1,
-  });
+  const user = await getPublicProfileUser(trimmed);
 
   if (!user || user.status === "deactivated" || user.profile?.deaktiviert) {
     return null;
@@ -83,6 +79,7 @@ export async function getPublicAuthorDetail(
 
   return {
     username: user.username,
+    profileSlug: user.profileSlug,
     displayName: user.displayName || user.profile?.name?.value || user.username,
     isUnclaimed: Boolean(user.isUnclaimed),
     profile: mergedProfile,

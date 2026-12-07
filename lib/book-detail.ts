@@ -1,4 +1,5 @@
 import { ObjectId } from "mongodb";
+import { cache } from "react";
 import { applyAmazonOverride } from "@/lib/books";
 import { getBooksCollection, getUsersCollection } from "@/lib/mongodb";
 import { createDefaultProfile } from "@/lib/profile";
@@ -40,12 +41,14 @@ export type AuthorInfoDto = {
   name: string;
   imageUrl: string;
   isUnclaimed?: boolean;
+  profileSlug?: string;
 };
 
 export type CoAuthorInfoDto = {
   username: string;
   name: string;
   imageUrl: string;
+  profileSlug?: string;
 };
 
 export type AuthorBookSummaryDto = {
@@ -61,7 +64,7 @@ export type PublicBookDetailData = {
   authorBooks: AuthorBookSummaryDto[];
 };
 
-export async function getPublicBookDetail(id: string): Promise<PublicBookDetailData | null> {
+export const getPublicBookRecord = cache(async (id: string) => {
   if (!id || !ObjectId.isValid(id)) {
     return null;
   }
@@ -75,12 +78,20 @@ export async function getPublicBookDetail(id: string): Promise<PublicBookDetailD
   const users = await getUsersCollection();
   const user = await users.findOne(
     { username: book.ownerUsername },
-    { projection: { profile: 1, status: 1, isUnclaimed: 1 } },
+    { projection: { profile: 1, status: 1, isUnclaimed: 1, displayName: 1, profileSlug: 1 } },
   );
 
   if (user?.status === "deactivated" || user?.profile?.deaktiviert) {
     return null;
   }
+  return { book, user };
+});
+
+export async function getPublicBookDetail(id: string): Promise<PublicBookDetailData | null> {
+  const record = await getPublicBookRecord(id);
+  if (!record) return null;
+
+  const { book, user } = record;
 
   const profile = user?.profile ?? createDefaultProfile();
   const authorImageUrl =
@@ -88,18 +99,19 @@ export async function getPublicBookDetail(id: string): Promise<PublicBookDetailD
       ? profile.profileImage.value
       : "";
   const authorName =
-    profile.name?.visibility === "public" ? profile.name.value : "";
+    (profile.name?.visibility === "public" ? profile.name.value : "") || user?.displayName || "";
 
   const confirmedCoAuthors = (book.coAuthors ?? []).filter(
     (c) => c.status === "confirmed",
   );
   let coAuthorInfos: CoAuthorInfoDto[] = [];
   if (confirmedCoAuthors.length > 0) {
+    const users = await getUsersCollection();
     const caUsernames = confirmedCoAuthors.map((c) => c.username);
     const caUsers = await users
       .find(
         { username: { $in: caUsernames } },
-        { projection: { username: 1, profile: 1, displayName: 1 } },
+        { projection: { username: 1, profile: 1, displayName: 1, profileSlug: 1 } },
       )
       .toArray();
     const caMap = new Map(caUsers.map((u) => [u.username, u]));
@@ -108,7 +120,8 @@ export async function getPublicBookDetail(id: string): Promise<PublicBookDetailD
       const caProfile = caUser?.profile ?? createDefaultProfile();
       return {
         username: ca.username,
-        name: caProfile.name?.visibility === "public" ? (caProfile.name.value ?? "") : "",
+        name: (caProfile.name?.visibility === "public" ? caProfile.name.value : "") || caUser?.displayName || "",
+        profileSlug: caUser?.profileSlug,
         imageUrl:
           caProfile.profileImage?.visibility === "public"
             ? (caProfile.profileImage.value ?? "")
@@ -117,6 +130,7 @@ export async function getPublicBookDetail(id: string): Promise<PublicBookDetailD
     });
   }
 
+  const books = await getBooksCollection();
   const otherBooks = await books
     .find(
       { _id: { $ne: book._id }, ownerUsername: book.ownerUsername },
@@ -175,6 +189,7 @@ export async function getPublicBookDetail(id: string): Promise<PublicBookDetailD
       name: authorName,
       imageUrl: authorImageUrl,
       isUnclaimed: Boolean(user?.isUnclaimed),
+      profileSlug: user?.profileSlug,
     },
     coAuthors: coAuthorInfos,
     authorBooks: otherBooks.map((b) => ({

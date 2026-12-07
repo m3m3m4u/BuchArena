@@ -197,7 +197,7 @@ export default function BookDetailClient({
               {author && (
                 <span className="block text-base font-normal text-arena-muted mt-1 font-sans">
                   von{" "}
-                  <Link href={`/autor/${author.username}`} className="text-arena-link hover:underline">
+                  <Link href={`/autor/${encodeURIComponent(author.profileSlug || author.username)}`} className="text-arena-link hover:underline">
                     {author.name || author.username}
                   </Link>
                   {author.isUnclaimed && (
@@ -211,7 +211,7 @@ export default function BookDetailClient({
             {book.isUnclaimed && (
               <p className="my-2 text-xs text-arena-muted font-sans">
                 Katalogeintrag. Du bist der Autor? Auf dem{" "}
-                <Link href={`/autor/${book.ownerUsername}`} className="text-arena-link hover:underline font-medium">
+                <Link href={`/autor/${encodeURIComponent(author?.profileSlug || book.ownerUsername)}`} className="text-arena-link hover:underline font-medium">
                   Autorenprofil
                 </Link>{" "}
                 kannst du diesen Eintrag beanspruchen.
@@ -228,7 +228,7 @@ export default function BookDetailClient({
               {author && (
                 <p className="font-sans my-1">
                   <strong>Autor*in:</strong>{" "}
-                  <Link href={`/autor/${author.username}`} className="font-sans text-arena-link hover:underline">
+                  <Link href={`/autor/${encodeURIComponent(author.profileSlug || author.username)}`} className="font-sans text-arena-link hover:underline">
                     {author.name || author.username}
                   </Link>
                 </p>
@@ -239,7 +239,7 @@ export default function BookDetailClient({
                   {coAuthors.map((ca, i) => (
                     <span key={ca.username} className="font-sans">
                       {i > 0 && ", "}
-                      <Link href={`/autor/${ca.username}`} className="font-sans text-arena-link hover:underline">
+                      <Link href={`/autor/${encodeURIComponent(ca.profileSlug || ca.username)}`} className="font-sans text-arena-link hover:underline">
                         {ca.name || ca.username}
                       </Link>
                     </span>
@@ -366,7 +366,7 @@ export default function BookDetailClient({
             <h2 className="font-sans text-xl font-bold text-arena-blue tracking-tight mb-2">Mehr zum Autor</h2>
             <p className="font-sans mb-2">
               Hier kommst du zum Profil von{" "}
-              <Link href={`/autor/${author.username}`} className="font-sans text-arena-link hover:underline">
+              <Link href={`/autor/${encodeURIComponent(author.profileSlug || author.username)}`} className="font-sans text-arena-link hover:underline">
                 {author.name || author.username}
               </Link>.
             </p>

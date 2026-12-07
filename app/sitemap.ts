@@ -1,139 +1,68 @@
 import type { MetadataRoute } from "next";
-import { getBooksCollection, getUsersCollection } from "@/lib/mongodb";
+import { getBooksCollection, getUsersCollection, type UserDocument } from "@/lib/mongodb";
 import { getBlogCollection } from "@/lib/blog";
+import { getActiveProfile, PROFILE_FIELDS, publicProfilePath, type ProfileRole } from "@/lib/public-profile";
+
+export const dynamic = "force-dynamic";
+
+const BASE_URL = "https://bucharena.org";
+const STATIC_PATHS = [
+  "/", "/buecher", "/autoren", "/blog", "/kalender", "/blogger", "/sprecher", "/lektoren",
+  "/testleser", "/verlage", "/diskussionen", "/buchempfehlung", "/tauschboerse",
+  "/podcast", "/news", "/quiz", "/schnipsel", "/social-media", "/info",
+  "/impressum", "/nutzungsbedingungen",
+];
+const PROFILE_ROLES = Object.keys(PROFILE_FIELDS) as ProfileRole[];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://bucharena.org";
+  const [books, users, blog] = await Promise.all([
+    getBooksCollection(),
+    getUsersCollection(),
+    getBlogCollection(),
+  ]);
 
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
-    { url: `${baseUrl}/buecher`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-    { url: `${baseUrl}/autoren`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
-    { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
-    { url: `${baseUrl}/kalender`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
-    { url: `${baseUrl}/blogger`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
-    { url: `${baseUrl}/sprecher`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
-    { url: `${baseUrl}/lektoren`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/testleser`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/verlage`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/fuer-autoren`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/diskussionen`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
-    { url: `${baseUrl}/buchempfehlung`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
-    { url: `${baseUrl}/tauschboerse`, lastModified: new Date(), changeFrequency: "daily", priority: 0.6 },
-    { url: `${baseUrl}/podcast`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
-    { url: `${baseUrl}/news`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.6 },
-    { url: `${baseUrl}/quiz`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.5 },
-    { url: `${baseUrl}/schnipsel`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.5 },
-    { url: `${baseUrl}/social-media`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${baseUrl}/info`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.4 },
-    { url: `${baseUrl}/impressum`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.2 },
-    { url: `${baseUrl}/nutzungsbedingungen`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.2 },
-    { url: `${baseUrl}/datenschutz`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.2 },
-  ];
+  const [bookDocs, userDocs, blogDocs] = await Promise.all([
+    books.find({}, { projection: { _id: 1, createdAt: 1, ownerUsername: 1 } }).toArray(),
+    users.find({}, { projection: {
+      username: 1, profileSlug: 1, status: 1,
+      "profile.name": 1, "profile.deaktiviert": 1,
+      "speakerProfile.deaktiviert": 1, "speakerProfile.name": 1,
+      "bloggerProfile.deaktiviert": 1, "bloggerProfile.name": 1,
+      "lektorenProfile.deaktiviert": 1, "lektorenProfile.name": 1,
+      "testleserProfile.deaktiviert": 1, "testleserProfile.name": 1,
+      "verlageProfile.deaktiviert": 1, "verlageProfile.name": 1,
+    } }).toArray(),
+    blog.find({ status: "approved" }, { projection: { _id: 1, createdAt: 1, updatedAt: 1 } }).toArray(),
+  ]);
 
-  try {
-    const users = await getUsersCollection();
-    const hiddenUsers = await users
-      .find(
-        {
-          $or: [
-            { status: "deactivated" as const },
-            { "profile.deaktiviert": true },
-          ],
-        },
-        { projection: { username: 1 } },
-      )
-      .toArray();
-    const hiddenUsernames = new Set(hiddenUsers.map((u) => u.username));
+  const usersByName = new Map<string, UserDocument>(userDocs.map((user) => [user.username, user]));
+  const slugs = new Set(userDocs.map((user) => user.profileSlug).filter(Boolean));
+  const ownerNames = new Set(bookDocs.map((book) => book.ownerUsername));
 
-    const books = await getBooksCollection();
-    const bookDocs = await books
-      .find({}, { projection: { _id: 1, createdAt: 1, ownerUsername: 1 } })
-      .limit(5000)
-      .toArray();
+  const profiles: MetadataRoute.Sitemap = userDocs.flatMap((user) => {
+    // Die Auflösung bevorzugt Profil-Slugs gegenüber gleichlautenden Benutzernamen.
+    if (!user.username || (!user.profileSlug && slugs.has(user.username))) return [];
 
-    const bookPages: MetadataRoute.Sitemap = bookDocs
-      .filter((b) => !hiddenUsernames.has(b.ownerUsername))
-      .map((b) => ({
-        url: `${baseUrl}/buch/${b._id!.toString()}`,
-        lastModified: b.createdAt ?? new Date(),
-        changeFrequency: "weekly",
-        priority: 0.6,
-      }));
-
-    let blogPages: MetadataRoute.Sitemap = [];
-    try {
-      const blogCol = await getBlogCollection();
-      const blogDocs = await blogCol
-        .find({ status: "approved" }, { projection: { _id: 1, createdAt: 1, updatedAt: 1 } })
-        .limit(2000)
-        .toArray();
-
-      blogPages = blogDocs.map((p) => ({
-        url: `${baseUrl}/blog/${p._id!.toString()}`,
-        lastModified: p.updatedAt ?? p.createdAt ?? new Date(),
-        changeFrequency: "weekly",
-        priority: 0.7,
-      }));
-    } catch {
-      // blog collection fallback
-    }
-
-    const authorDocs = await users
-      .find(
-        {
-          status: { $ne: "deactivated" as const },
-          $or: [
-            { profile: { $exists: true } },
-            { speakerProfile: { $exists: true } },
-            { bloggerProfile: { $exists: true } },
-            { lektorenProfile: { $exists: true } },
-            { testleserProfile: { $exists: true } },
-            { verlageProfile: { $exists: true } },
-          ],
-        },
-        {
-          projection: {
-            username: 1,
-            profileSlug: 1,
-            profile: 1,
-            speakerProfile: 1,
-            bloggerProfile: 1,
-            lektorenProfile: 1,
-            testleserProfile: 1,
-            verlageProfile: 1,
-          },
-        },
-      )
-      .limit(5000)
-      .toArray();
-
-    const authorPages: MetadataRoute.Sitemap = authorDocs.flatMap((u) => {
-      const slug = u.profileSlug || u.username;
-      const pages: MetadataRoute.Sitemap = [];
-      if (u.profile && !u.profile.deaktiviert) {
-        pages.push({ url: `${baseUrl}/autor/${slug}`, changeFrequency: "weekly", priority: 0.5 });
-      }
-      if (u.speakerProfile && !u.speakerProfile.deaktiviert) {
-        pages.push({ url: `${baseUrl}/sprecher/${slug}`, changeFrequency: "weekly", priority: 0.5 });
-      }
-      if (u.bloggerProfile && !u.bloggerProfile.deaktiviert) {
-        pages.push({ url: `${baseUrl}/blogger/${slug}`, changeFrequency: "weekly", priority: 0.5 });
-      }
-      if (u.lektorenProfile && !u.lektorenProfile.deaktiviert) {
-        pages.push({ url: `${baseUrl}/lektoren/${slug}`, changeFrequency: "weekly", priority: 0.5 });
-      }
-      if (u.testleserProfile && !u.testleserProfile.deaktiviert) {
-        pages.push({ url: `${baseUrl}/testleser/${slug}`, changeFrequency: "weekly", priority: 0.5 });
-      }
-      if (u.verlageProfile && !u.verlageProfile.deaktiviert) {
-        pages.push({ url: `${baseUrl}/verlage/${slug}`, changeFrequency: "weekly", priority: 0.5 });
-      }
-      return pages;
+    return PROFILE_ROLES.flatMap((role) => {
+      const profile = getActiveProfile(user, role);
+      if (!profile) return [];
+      const name = profile.name?.value;
+      if (role === "autor" && !(typeof name === "string" && name.trim()) && !ownerNames.has(user.username)) return [];
+      return [{ url: BASE_URL + publicProfilePath(role, user) }];
     });
+  });
 
-    return [...staticPages, ...bookPages, ...blogPages, ...authorPages];
-  } catch {
-    return staticPages;
-  }
+  return [
+    ...STATIC_PATHS.map((path) => ({ url: path === "/" ? BASE_URL : BASE_URL + path })),
+    ...bookDocs.flatMap((book) => {
+      const owner = usersByName.get(book.ownerUsername);
+      if (owner?.status === "deactivated" || owner?.profile?.deaktiviert) return [];
+      return [{ url: `${BASE_URL}/buch/${book._id}`, lastModified: book.createdAt }];
+    }),
+    ...blogDocs.map((post) => ({
+      url: `${BASE_URL}/blog/${post._id}`,
+      lastModified: post.updatedAt ?? post.createdAt,
+    })),
+    ...profiles,
+  ];
 }

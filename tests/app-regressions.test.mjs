@@ -183,6 +183,56 @@ test("calendar validation rejects impossible dates and times", () => {
   for (const time of ["00:00", "23:59", "12:30"]) assert.equal(calendar.isValidCalendarTime(time), true);
 });
 
+test("legacy profiles resolve encoded names without including private fields in the rendered payload", async () => {
+  const username = "Altes Profil@beispiel.invalid";
+  const profiles = load("lib/public-profile.ts", {
+    react: { cache: (fn) => fn },
+    "@/lib/mongodb": {
+      findUserBySlugOrUsername: async (identifier) => identifier === username ? {
+        username,
+        speakerProfile: {
+          name: { value: "Öffentlicher Name", visibility: "public" },
+          socialEmail: { value: "privat@beispiel.invalid", visibility: "internal" },
+        },
+        lektorenProfile: { deaktiviert: true },
+      } : null,
+    },
+  });
+  const payload = await profiles.getPublicRoleProfile(encodeURIComponent(username), "sprecher");
+  assert.equal(payload.profile.name.value, "Öffentlicher Name");
+  assert.equal(payload.profile.socialEmail, undefined);
+  assert.equal(profiles.publicProfilePath("sprecher", payload), "/sprecher/Altes%20Profil%40beispiel.invalid");
+  assert.equal(await profiles.getPublicRoleProfile(username, "lektoren"), null);
+  assert.equal(await profiles.getPublicRoleProfile(username, "verlage"), null);
+  assert.equal(await profiles.getPublicRoleProfile("ungültig%", "sprecher"), null);
+});
+
+test("the sitemap lists canonical, active URLs and does not invent modification dates", async () => {
+  const active = { username: "Altes Profil", speakerProfile: {}, profile: { name: { value: "" } } };
+  const inactive = { username: "abgeschaltet", status: "deactivated", profile: { name: { value: "Archiv" } } };
+  const userDocs = [active, inactive];
+  const books = [{ _id: "sichtbar", ownerUsername: active.username }, { _id: "inaktiv", ownerUsername: inactive.username }];
+  const mongodb = {
+    getUsersCollection: async () => ({ find: () => ({ toArray: async () => userDocs }) }),
+    getBooksCollection: async () => ({ find: () => ({ toArray: async () => books }) }),
+  };
+  const profiles = load("lib/public-profile.ts", { react: { cache: (fn) => fn }, "@/lib/mongodb": mongodb });
+  const { default: sitemap } = load("app/sitemap.ts", {
+    "@/lib/mongodb": mongodb,
+    "@/lib/public-profile": profiles,
+    "@/lib/blog": { getBlogCollection: async () => ({ find: () => ({ toArray: async () => [] }) }) },
+  });
+  const pages = await sitemap();
+  const paths = pages.map((page) => new URL(page.url).pathname);
+  assert.ok(paths.includes("/buch/sichtbar"));
+  assert.ok(paths.includes("/sprecher/Altes%20Profil"));
+  assert.ok(!paths.includes("/buch/inaktiv"));
+  assert.ok(!paths.includes("/autor/abgeschaltet"));
+  assert.ok(!paths.includes("/datenschutz"));
+  assert.ok(!paths.includes("/fuer-autoren"));
+  assert.ok(pages.every((entry) => entry.lastModified === undefined));
+});
+
 test("the calendar endpoint rejects invalid dates before writing a record", async () => {
   const calendar = load("lib/kalender.ts");
   let writes = 0;

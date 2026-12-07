@@ -1,51 +1,43 @@
 import type { Metadata } from "next";
-import { findUserBySlugOrUsername, type UserDocument } from "@/lib/mongodb";
-
-export type ProfileRole = "autor" | "sprecher" | "blogger" | "lektoren" | "testleser" | "verlage";
+import type { UserDocument } from "@/lib/mongodb";
+import { getActiveProfile, getPublicProfileUser, publicProfilePath, type ProfileRole } from "@/lib/public-profile";
 
 const ROLE_CONFIG: Record<
   ProfileRole,
   {
     roleLabel: string;
     jobTitle: string;
-    pathSegment: string;
     schemaType: "Person" | "Organization";
   }
 > = {
   autor: {
     roleLabel: "Autor/in",
     jobTitle: "Autor / Autorin",
-    pathSegment: "autor",
     schemaType: "Person",
   },
   sprecher: {
     roleLabel: "Hörbuch-Sprecher/in",
     jobTitle: "Hörbuch-Sprecher / Sprecherin",
-    pathSegment: "sprecher",
     schemaType: "Person",
   },
   blogger: {
     roleLabel: "Buchblogger/in",
     jobTitle: "Buchblogger / Rezensent",
-    pathSegment: "blogger",
     schemaType: "Person",
   },
   lektoren: {
     roleLabel: "Lektor/in",
     jobTitle: "Lektor / Korrektor",
-    pathSegment: "lektoren",
     schemaType: "Person",
   },
   testleser: {
     roleLabel: "Testleser/in",
     jobTitle: "Testleser / Beta-Leser",
-    pathSegment: "testleser",
     schemaType: "Person",
   },
   verlage: {
     roleLabel: "Verlag",
     jobTitle: "Buchverlag",
-    pathSegment: "verlage",
     schemaType: "Organization",
   },
 };
@@ -90,45 +82,23 @@ interface ExtractedProfile {
   city: string;
   country: string;
   socialUrls: string[];
-  canonicalSlug: string;
 }
 
 function extractProfileData(user: UserDocument, role: ProfileRole): ExtractedProfile | null {
-  if (user.status === "deactivated") return null;
-
-  let rawProfile: Record<string, unknown> | undefined;
-  switch (role) {
-    case "autor":
-      rawProfile = user.profile;
-      break;
-    case "sprecher":
-      rawProfile = user.speakerProfile;
-      break;
-    case "blogger":
-      rawProfile = user.bloggerProfile;
-      break;
-    case "lektoren":
-      rawProfile = user.lektorenProfile;
-      break;
-    case "testleser":
-      rawProfile = user.testleserProfile;
-      break;
-    case "verlage":
-      rawProfile = user.verlageProfile;
-      break;
-  }
-
-  if (!rawProfile || rawProfile.deaktiviert) return null;
+  const rawProfile: Record<string, unknown> | null = getActiveProfile(user, role);
+  if (!rawProfile) return null;
 
   const name =
     getField(rawProfile.name) ||
     user.displayName ||
+    user.profileSlug ||
     user.username;
 
   const bio =
     getField(rawProfile.ueberMich) ||
     getField(rawProfile.beschreibung) ||
     (typeof rawProfile.beschreibung === "string" ? rawProfile.beschreibung : "") ||
+    (typeof rawProfile.zuMir === "string" ? rawProfile.zuMir : "") ||
     getField(rawProfile.motto) ||
     (typeof rawProfile.motto === "string" ? rawProfile.motto : "");
 
@@ -161,8 +131,6 @@ function extractProfileData(user: UserDocument, role: ProfileRole): ExtractedPro
     socialUrls.push(websiteVal);
   }
 
-  const canonicalSlug = user.profileSlug || user.username;
-
   return {
     name,
     bio,
@@ -170,7 +138,6 @@ function extractProfileData(user: UserDocument, role: ProfileRole): ExtractedPro
     city,
     country,
     socialUrls,
-    canonicalSlug,
   };
 }
 
@@ -180,7 +147,7 @@ export async function buildProfileMetadata(
 ): Promise<Metadata> {
   const config = ROLE_CONFIG[role];
   try {
-    const user = await findUserBySlugOrUsername(identifier);
+    const user = await getPublicProfileUser(identifier);
     if (!user) {
       return { title: `${config.roleLabel} nicht gefunden` };
     }
@@ -198,7 +165,7 @@ export async function buildProfileMetadata(
         : cleanBio
       : `Profil von ${data.name} (${config.roleLabel}) auf BuchArena entdecken. Bücher, Infos und Kontakt.`;
 
-    const canonicalUrl = `https://bucharena.org/${config.pathSegment}/${data.canonicalSlug}`;
+    const canonicalUrl = `https://bucharena.org${publicProfilePath(role, user)}`;
 
     return {
       title,
@@ -233,13 +200,13 @@ export async function buildProfileJsonLd(
 ): Promise<Record<string, unknown> | null> {
   const config = ROLE_CONFIG[role];
   try {
-    const user = await findUserBySlugOrUsername(identifier);
+    const user = await getPublicProfileUser(identifier);
     if (!user) return null;
 
     const data = extractProfileData(user, role);
     if (!data) return null;
 
-    const url = `https://bucharena.org/${config.pathSegment}/${data.canonicalSlug}`;
+    const url = `https://bucharena.org${publicProfilePath(role, user)}`;
 
     if (config.schemaType === "Organization") {
       return {

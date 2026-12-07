@@ -8,8 +8,7 @@ type PageProps = {
 
 export default async function AuthorProfilePage({ params }: PageProps) {
   const { username } = await params;
-  const decodedUsername = decodeURIComponent(username);
-  const author = await getPublicAuthorDetail(decodedUsername);
+  const author = await getPublicAuthorDetail(username);
 
   if (!author) {
     notFound();
@@ -17,7 +16,7 @@ export default async function AuthorProfilePage({ params }: PageProps) {
 
   return (
     <AuthorProfileClient
-      initialUsername={decodedUsername}
+      initialUsername={author.profileSlug || author.username}
       initialAuthor={author}
     />
   );
