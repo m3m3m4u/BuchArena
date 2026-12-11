@@ -1,0 +1,4 @@
+import fs from 'node:fs'; const text=fs.readFileSync('BUCHLISTE.md','utf8');
+const lines=text.split(/\r?\n/).filter(x=>/^\| B35(3[0-9]|[4-6][0-9]) \|/.test(x));
+const out=[]; for(const l of lines){const c=l.split('|').slice(1,-1).map(x=>x.trim()); const id=c[0], title=c[2], author=c[3], isbn=c[5]; const u=`https://openlibrary.org/isbn/${isbn}.json`; try{const d=await (await fetch(u)).json(); const desc=typeof d.description==='string'?d.description:(d.description?.value||''); const pubs=d.publishers||[]; const year=Number((d.publish_date||'').match(/\d{4}/)?.[0]||2024); const pages=Number(d.number_of_pages||0); out.push({id,title,author,isbn,desc,publisher:pubs[0]||'Diogenes Verlag',year,pages,cover:`https://covers.openlibrary.org/isbn/${isbn}-L.jpg`});}catch(e){out.push({id,title,author,isbn,error:String(e)})}}
+console.log(JSON.stringify(out,null,2));

@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getPublicAuthorDetail } from "@/lib/author-detail";
 import AuthorProfileClient from "./author-profile-client";
 
@@ -12,6 +12,9 @@ export default async function AuthorProfilePage({ params }: PageProps) {
 
   if (!author) {
     notFound();
+  }
+  if (username !== author.username && username !== author.profileSlug) {
+    permanentRedirect(`/autor/${encodeURIComponent(author.profileSlug || author.username)}`);
   }
 
   return (

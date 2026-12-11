@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getBooksCollection, findUserBySlugOrUsername } from "@/lib/mongodb";
+import { getBooksCollection } from "@/lib/mongodb";
+import { getPublicProfileUser } from "@/lib/public-profile";
 import { createDefaultProfile } from "@/lib/profile";
 
 export async function GET(request: Request) {
@@ -16,7 +17,7 @@ export async function GET(request: Request) {
 
     const books = await getBooksCollection();
 
-    const user = await findUserBySlugOrUsername(username, { username: 1, profile: 1, isUnclaimed: 1, displayName: 1 });
+    const user = await getPublicProfileUser(username);
 
     if (!user) {
       return NextResponse.json(

@@ -25,7 +25,7 @@ function weightedShuffleBooks(books: DiscoverBook[], seed: number): DiscoverBook
     book: b,
     score: 0.5 * rng() + 0.5 * b.empfehlungenCount / maxEmpf,
   }));
-  scored.sort((a, b) => b.score - a.score);
+  scored.sort((a, b) => Number(b.book.isSelfCreated) - Number(a.book.isSelfCreated) || b.score - a.score);
   return scored.map((s) => s.book);
 }
 

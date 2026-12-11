@@ -233,6 +233,79 @@ test("the sitemap lists canonical, active URLs and does not invent modification 
   assert.ok(pages.every((entry) => entry.lastModified === undefined));
 });
 
+test("author discovery prioritizes self-created profiles, including older ones without source", async () => {
+  const profile = { name: { value: "Author", visibility: "public" } };
+  const users = [
+    { username: "imported", profile, source: "imported", isUnclaimed: true },
+    { username: "claimed", profile, source: "imported", isUnclaimed: false },
+    { username: "legacy-catalog", profile, isUnclaimed: true },
+    { username: "legacy-user", profile },
+    { username: "manual", profile, source: "manual" },
+  ];
+  const find = (docs) => ({ find: () => ({ toArray: async () => docs }) });
+  const route = load("app/api/authors/discover/route.ts", {
+    "@/lib/catalog-settings": {
+      isRegisteredAuthorUser: async () => false,
+      getCatalogSettings: async () => ({ hideUnclaimedAuthors: false, hideUnclaimedBooks: false }),
+    },
+    "@/lib/mongodb": {
+      getBooksCollection: async () => find([]),
+      getUsersCollection: async () => ({
+        find: (_filter, { projection }) => ({
+          toArray: async () => users.map((user) => Object.fromEntries(
+            Object.entries(user).filter(([field]) => projection[field]),
+          )),
+        }),
+      }),
+    },
+    "@/lib/lesezeichen": { getLesezeichenCollection: async () => find([{ username: "claimed", total: 999 }]) },
+  });
+  const response = await route.GET();
+  assert.equal(response.status, 200);
+  const { authors } = await response.json();
+  assert.deepEqual(authors.map(({ username, isSelfCreated }) => [username, isSelfCreated]), [
+    ["legacy-user", true], ["manual", true], ["imported", false], ["claimed", false], ["legacy-catalog", false],
+  ]);
+});
+
+test("book discovery sorts by origin before pagination and includes priority in search results", async () => {
+  const pipelines = [];
+  const book = { _id: new ObjectId(), title: "Author's book", isSelfCreated: true };
+  const { discoverBooks } = load("lib/book-discovery.ts", {
+    "@/lib/mongodb": {
+      getBooksCollection: async () => ({
+        aggregate: (pipeline) => {
+          pipelines.push(pipeline);
+          const rows = pipeline.at(-1).$facet ? [{ items: [book], count: [{ total: 11 }] }] : [book];
+          return { toArray: async () => rows };
+        },
+      }),
+      getDatabase: async () => ({ collection: () => ({ aggregate: () => ({ toArray: async () => [] }) }) }),
+    },
+    "@/lib/books": load("lib/books.ts"),
+    "@/lib/genres": load("lib/genres.ts"),
+    "@/lib/book-catalog-path": load("lib/book-catalog-path.ts"),
+    "@/lib/catalog-settings": {
+      isRegisteredAuthorUser: async () => false,
+      getCatalogSettings: async () => ({ hideUnclaimedAuthors: false, hideUnclaimedBooks: false }),
+    },
+  });
+  const browse = await discoverBooks({ page: 2 });
+  const search = await discoverBooks({ q: "book" });
+  assert.equal(browse.total, 11);
+  assert.equal(browse.books[0].isSelfCreated, true);
+  assert.equal(search.books[0].isSelfCreated, true);
+
+  const [browsePipeline, searchPipeline] = pipelines;
+  const [{ $sort }, { $skip }, { $limit }] = browsePipeline.at(-1).$facet.items;
+  assert.deepEqual(Object.entries($sort), [["isSelfCreated", -1], ["createdAt", -1], ["_id", -1]]);
+  assert.equal($skip, 10);
+  assert.equal($limit, 10);
+  assert.equal(browsePipeline.at(-2).$project.isSelfCreated, 1);
+  assert.equal(searchPipeline.at(-1).$project.isSelfCreated, 1);
+  assert.deepEqual(Object.entries(searchPipeline.at(-2).$sort), Object.entries($sort));
+});
+
 test("the calendar endpoint rejects invalid dates before writing a record", async () => {
   const calendar = load("lib/kalender.ts");
   let writes = 0;

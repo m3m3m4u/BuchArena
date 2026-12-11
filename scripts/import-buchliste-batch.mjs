@@ -1,10 +1,11 @@
+import { selectAuthor } from "./catalog-quality.mjs";
 import dotenv from "dotenv";
 import { MongoClient } from "mongodb";
 import { readFileSync } from "node:fs";
 
 dotenv.config({ path: ".env.local" });
 
-const DRY_RUN = process.argv.includes("--dry-run");
+if (!process.argv.includes("--dry-run")) throw Error("Dieser Rechercheimport ist nur lesend verfügbar (--dry-run). Zum Speichern geprüfte Ausgabendaten mit import-reviewed-buchliste.mjs --apply verwenden.");
 const BATCH_IDS = new Set(process.argv.slice(2).filter((arg) => /^B\d{3}$/.test(arg)));
 const DEFAULT_IDS = ["B001", "B002", "B003", "B004", "B005", "B006", "B007", "B008", "B009", "B010"];
 const ids = BATCH_IDS.size > 0 ? [...BATCH_IDS] : DEFAULT_IDS;
@@ -199,18 +200,6 @@ function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function profileFor(author) {
-  const empty = (visibility = "hidden") => ({ value: "", visibility });
-  return {
-    profileImage: { value: "", visibility: "hidden", crop: { x: 50, y: 50, zoom: 1 } },
-    name: { value: author, visibility: "public" },
-    motto: empty(), ueberMich: empty(), beruf: empty(), postalCode: empty(), city: empty(), country: empty(),
-    socialInstagram: empty(), socialFacebook: empty(), socialLinkedin: empty(), socialTiktok: empty(), socialYoutube: empty(),
-    socialPinterest: empty(), socialReddit: empty(), socialWebsite: empty(), socialLinktree: empty(), socialNewsletter: empty(),
-    socialWhatsapp: empty(), socialEmail: empty(), socialVerlag: empty(),
-  };
-}
-
 async function lookup(title, author) {
   const query = encodeURIComponent(`title:${title} author:${author}`);
   const response = await fetch(`https://openlibrary.org/search.json?q=${query}&limit=20&fields=title,author_name,isbn,first_publish_year,publisher,number_of_pages_median,cover_i,key,subject,language`, { signal: AbortSignal.timeout(5000) });
@@ -309,16 +298,6 @@ async function lookupGermanEdition(title, author) {
   };
 }
 
-function replaceStatus(markdown, row, replacement) {
-  const oldCells = row.line.split("|").slice(1, -1).map((cell) => cell.trim());
-  oldCells[5] = replacement.isbn;
-  oldCells[6] = replacement.status;
-  oldCells[7] = replacement.assignee;
-  oldCells[8] = replacement.reference;
-  const newLine = `| ${oldCells.join(" | ")} |`;
-  return markdown.replace(row.line, newLine);
-}
-
 async function mapWithConcurrency(items, limit, mapper) {
   const results = new Array(items.length);
   let nextIndex = 0;
@@ -337,7 +316,7 @@ async function mapWithConcurrency(items, limit, mapper) {
 }
 
 const markdownPath = "BUCHLISTE.md";
-let markdown = readFileSync(markdownPath, "utf8");
+const markdown = readFileSync(markdownPath, "utf8");
 const rows = parseRows(markdown);
 const selected = ids.map((id) => rows.find((row) => row.id === id)).filter(Boolean);
 if (selected.length !== ids.length) throw new Error(`Nicht alle IDs in BUCHLISTE.md gefunden: ${ids.join(", ")}`);
@@ -353,6 +332,7 @@ try {
   const db = client.db(dbName);
   const users = db.collection("users");
   const books = db.collection("books");
+  const profiles = await users.find({}, { projection: { username: 1, displayName: 1, name: 1, "profile.name": 1, "profile.deaktiviert": 1, mergedInto: 1, isUnclaimed: 1, status: 1 } }).toArray();
   const results = [];
   const resolvedMetadata = await mapWithConcurrency(selected, 30, async (row) => {
     const edition = FIRST_BATCH_EDITIONS[row.title];
@@ -386,77 +366,17 @@ try {
       results.push({ id: row.id, title: row.title, status: "error", reason: "Keine verifizierte deutschsprachige Ausgabe gefunden" });
       continue;
     }
-    const now = new Date();
-    const preferredAuthorUsername = `autor-${slugify(row.author)}`;
-    const existingUser = await users.findOne({
-      $or: [
-        { displayName: row.author },
-        { "profile.name.value": row.author },
-        { username: preferredAuthorUsername },
-      ],
-    }, { sort: { createdAt: 1 }, projection: { username: 1 } });
-    const authorUsername = existingUser?.username || preferredAuthorUsername;
+    const existingUser = selectAuthor(profiles, row.author);
+    const authorUsername = existingUser?.username || `autor-${slugify(row.author)}`;
     const existingBook = await books.findOne({
       $or: [
         { isbn: metadata.isbn },
         { title: { $regex: `^${escapeRegex(row.title)}$`, $options: "i" }, ownerUsername: authorUsername },
       ],
     }, { projection: { _id: 1, title: 1, isbn: 1, coverImageUrl: 1 } });
-    if (DRY_RUN) {
-      results.push({ id: row.id, title: row.title, status: existingBook ? "already-present" : "ready", isbn: metadata.isbn, authorUsername, existingUser: Boolean(existingUser), reference: existingBook ? `/buch/${existingBook._id.toString()}` : undefined });
-      continue;
-    }
-    if (!existingUser) {
-      await users.insertOne({
-        username: authorUsername,
-        email: `${authorUsername}@bucharena.local`,
-        passwordHash: "!UNCLAIMED_PROFILE!",
-        role: "USER",
-        displayName: row.author,
-        profile: profileFor(row.author),
-        isUnclaimed: true,
-        source: "imported",
-        createdAt: now,
-      });
-    }
-    let insertedBook = existingBook;
-    if (!existingBook) {
-      const insertResult = await books.insertOne({
-        ownerUsername: authorUsername,
-        coverImageUrl: metadata.coverImageUrl,
-        title: row.title,
-        subtitle: "",
-        publicationYear: metadata.publicationYear,
-        genre: row.focus,
-        ageFrom: row.focus.includes("Kinder") || row.focus.includes("Jugend") ? 10 : 12,
-        ageTo: 99,
-        publisher: metadata.publisher || "",
-        isbn: metadata.isbn,
-        pageCount: metadata.pageCount,
-        language: "Deutsch",
-        description: `Importierter Katalogeintrag. Schlagwörter: ${metadata.subjects || row.focus}.`,
-        buyLinks: [`https://www.amazon.de/s?k=${encodeURIComponent(metadata.isbn)}`],
-        presentationVideoUrl: "",
-        presentationVideoInternal: true,
-        excerpts: [],
-        isUnclaimed: true,
-        source: "imported",
-        createdAt: now,
-      });
-      insertedBook = { _id: insertResult.insertedId };
-    }
-    const reference = `/buch/${insertedBook._id.toString()}`;
-    markdown = replaceStatus(markdown, row, { isbn: existingBook?.isbn || metadata.isbn, status: existingBook ? "Bereits vorhanden" : "Eingebaut", assignee: "Codex / 26.11.2026", reference: `${reference} / geprüft am 26.11.2026` });
-    row.line = markdown.split(/\r?\n/).find((line) => line.includes(`| ${row.id} |`)) ?? row.line;
-    results.push({ id: row.id, title: row.title, status: existingBook ? "already-present" : "created", isbn: metadata.isbn, reference });
+    results.push({ id: row.id, title: row.title, status: existingBook ? "already-present" : "ready", isbn: metadata.isbn, authorUsername, existingUser: Boolean(existingUser), reference: existingBook ? `/buch/${existingBook._id.toString()}` : undefined });
   }
-  if (!DRY_RUN) {
-    const stillOpen = results.filter((result) => result.status === "error");
-    if (stillOpen.length > 0) console.warn(`Nicht importiert: ${stillOpen.map((result) => result.id).join(", ")}`);
-    const { writeFileSync } = await import("node:fs");
-    writeFileSync(markdownPath, markdown, "utf8");
-  }
-  console.log(JSON.stringify({ dryRun: DRY_RUN, selected: selected.length, results }, null, 2));
+  console.log(JSON.stringify({ dryRun: true, selected: selected.length, results }, null, 2));
 } finally {
   await client.close();
 }

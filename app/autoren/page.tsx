@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import { normalizeGenre } from "@/lib/genres";
 
 type AuthorBook = { title: string; genre: string; ageFrom: number; ageTo: number };
-type DiscoverAuthor = { username: string; displayName: string; profileSlug: string; profileImageUrl: string; profileImageCrop?: { x: number; y: number; zoom: number }; lastOnline: string | null; lesezeichenTotal: number; isUnclaimed?: boolean; books: AuthorBook[] };
+type DiscoverAuthor = { username: string; displayName: string; profileSlug: string; profileImageUrl: string; profileImageCrop?: { x: number; y: number; zoom: number }; lastOnline: string | null; lesezeichenTotal: number; isSelfCreated: boolean; isUnclaimed?: boolean; books: AuthorBook[] };
 
 const PAGE_SIZE = 10;
 
@@ -20,7 +20,7 @@ function mulberry32(seed: number) {
   };
 }
 
-/** Weighted-random shuffle: 50 % lesezeichen-Score + 50 % Zufall */
+/** Eigene Profile zuerst, innerhalb der Gruppen nach Lesezeichen und Zufall. */
 function weightedShuffle(authors: DiscoverAuthor[], seed: number): DiscoverAuthor[] {
   const rng = mulberry32(seed);
   const maxLz = Math.max(1, ...authors.map((a) => a.lesezeichenTotal));
@@ -28,7 +28,7 @@ function weightedShuffle(authors: DiscoverAuthor[], seed: number): DiscoverAutho
     author: a,
     score: 0.5 * rng() + 0.5 * Math.log1p(a.lesezeichenTotal) / Math.log1p(maxLz),
   }));
-  scored.sort((a, b) => b.score - a.score);
+  scored.sort((a, b) => Number(b.author.isSelfCreated) - Number(a.author.isSelfCreated) || b.score - a.score);
   return scored.map((s) => s.author);
 }
 

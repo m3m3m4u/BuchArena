@@ -1,0 +1,364 @@
+[
+  {
+    "id": "B3530",
+    "title": "Die Heldin reist",
+    "author": "Doris Dörrie",
+    "isbn": "9783257247268",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3531",
+    "title": "Die Hoffnung der Chani Kaufman",
+    "author": "Eve Harris",
+    "isbn": "9783257072556",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3532",
+    "title": "Die Jagd",
+    "author": "Saša Filipenko",
+    "isbn": "9783257247534",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3533",
+    "title": "Die Käserei in der Vehfreude",
+    "author": "Jeremias Gotthelf",
+    "isbn": "9783257073034",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3534",
+    "title": "Die Libanonzeder",
+    "author": "Raffaella Romagnolo",
+    "isbn": "9783257072327",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3535",
+    "title": "Die Partie seines Lebens",
+    "author": "Walter S. Tevis",
+    "isbn": "9783257072686",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3536",
+    "title": "Die Sterne ordnen",
+    "author": "Raffaella Romagnolo",
+    "isbn": "9783257073102",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3537",
+    "title": "Die weiße Rose",
+    "author": "B. Traven",
+    "isbn": "9783257072808",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3538",
+    "title": "Die Zeit der Zikaden",
+    "author": "Moritz Heger",
+    "isbn": "9783257072747",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3539",
+    "title": "Dürrst",
+    "author": "Simon Froehling",
+    "isbn": "9783257247473",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3540",
+    "title": "Dunkelheit nimm meine Hand",
+    "author": "Dennis Lehane",
+    "isbn": "9783257247572",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3541",
+    "title": "Ein Sohn der Stadt",
+    "author": "Kent Haruf",
+    "isbn": "9783257247541",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3542",
+    "title": "Einer von euch",
+    "author": "Martin Suter",
+    "isbn": "9783257247497",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3543",
+    "title": "Elf Minuten",
+    "author": "Paulo Coelho",
+    "isbn": "9783257247480",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3544",
+    "title": "Elyssa, Königin von Karthago",
+    "author": "Irene Vallejo",
+    "isbn": "9783257072877",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3545",
+    "title": "Feuerprobe",
+    "author": "Donna Leon",
+    "isbn": "9783257072839",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3546",
+    "title": "Gnadenfrist",
+    "author": "Arnon Grunberg",
+    "isbn": "9783257247442",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3547",
+    "title": "Gotthard",
+    "author": "Zora Del Buono",
+    "isbn": "9783257247466",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3548",
+    "title": "Gruß aus der Küche",
+    "author": "Ingrid Noll",
+    "isbn": "9783257072778",
+    "desc": "",
+    "publisher": "Diogenes Verlag AG",
+    "year": 2024,
+    "pages": 304,
+    "cover": "https://covers.openlibrary.org/isbn/9783257072778-L.jpg"
+  },
+  {
+    "id": "B3549",
+    "title": "Hinter den Mauern der Ozean",
+    "author": "Anne Reinecke",
+    "isbn": "9783257073164",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3550",
+    "title": "Ich bleibe hier",
+    "author": "Marco Balzano",
+    "isbn": "9783257261806",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3551",
+    "title": "Im Château",
+    "author": "Martin Walker",
+    "isbn": "9783257072884",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3552",
+    "title": "Ins Unbekannte",
+    "author": "Lukas Hartmann",
+    "isbn": "9783257247282",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3553",
+    "title": "Irgendwann werden wir uns alles erzählen",
+    "author": "Daniela Krien",
+    "isbn": "9783257245462",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3554",
+    "title": "Joe Country",
+    "author": "Mick Herron",
+    "isbn": "9783257247558",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3555",
+    "title": "Judiths Liebe",
+    "author": "Meʾir Shaleṿ",
+    "isbn": "9783257261790",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3556",
+    "title": "Lektionen: Roman",
+    "author": "Ian McEwan",
+    "isbn": "9783257247602",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3557",
+    "title": "Abseits des Krieges",
+    "author": "Gunnar Hindrichs",
+    "isbn": "9783406814570",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3558",
+    "title": "AGB-Recht",
+    "author": "Markus Stoffels",
+    "isbn": "9783406811814",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3559",
+    "title": "al-Andalus",
+    "author": "Brian A. Catlos",
+    "isbn": "9783406830655",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3560",
+    "title": "Alexander der Grosse",
+    "author": "Alexander Demandt",
+    "isbn": "9783406815386",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3561",
+    "title": "Alexander von Humboldt",
+    "author": "Andreas W. Daum",
+    "isbn": "9783406824180",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3562",
+    "title": "Allein gegen Hitler",
+    "author": "Wolfgang Benz",
+    "isbn": "9783406800610",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3563",
+    "title": "Allgemeines Schuldrecht",
+    "author": "Wolf-Dietrich Walker",
+    "isbn": "9783406810497",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3564",
+    "title": "Allgemeines Verwaltungsrecht",
+    "author": "Steffen Detterbeck",
+    "isbn": "9783406823282",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3565",
+    "title": "Antragslexikon Arbeitsrecht",
+    "author": "Anno Hamacher",
+    "isbn": "9783406812026",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3566",
+    "title": "Arbeitshandbuch für die Hauptversammlung",
+    "author": "Jochem Reichert",
+    "isbn": "9783800670468",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3567",
+    "title": "Atatürk",
+    "author": "Klaus Kreiser",
+    "isbn": "9783406817649",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3568",
+    "title": "Atlas der KI",
+    "author": "Kate Crawford",
+    "isbn": "9783406823336",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  },
+  {
+    "id": "B3569",
+    "title": "Auf der Suche nach einer neuen Ordnung",
+    "author": "Ralf Dahrendorf",
+    "isbn": "9783406807831",
+    "error": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+    "desc": "",
+    "pages": 0
+  }
+]

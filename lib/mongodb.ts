@@ -126,6 +126,8 @@ export type UserStatus = "active" | "deactivated";
 
 export type UserDocument = {
   username: string;
+  /** Archived catalog identity; public author links resolve to this username. */
+  mergedInto?: string;
   email: string;
   passwordHash: string;
   sessionVersion?: number;

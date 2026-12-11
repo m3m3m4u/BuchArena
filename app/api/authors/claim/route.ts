@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     const users = await getUsersCollection();
     const author = await users.findOne({ username: authorUsername });
 
-    if (!author) {
+    if (!author || author.mergedInto || author.status === "deactivated" || author.profile?.deaktiviert) {
       return NextResponse.json(
         { message: "Autorenprofil nicht gefunden." },
         { status: 404 }
@@ -142,8 +142,9 @@ export async function PUT(request: Request) {
       const booksCol = await getBooksCollection();
 
       // Autor als beansprucht markieren
-      await usersCol.updateOne(
-        { username: claim.authorUsername },
+      const updated = await usersCol.updateOne(
+        { username: claim.authorUsername, mergedInto: { $exists: false }, status: { $ne: "deactivated" },
+          $or: [{ isUnclaimed: true }, { claimedByEmail: claim.requesterEmail, isUnclaimed: false }] },
         {
           $set: {
             isUnclaimed: false,
@@ -152,6 +153,9 @@ export async function PUT(request: Request) {
           },
         }
       );
+      if (!updated.matchedCount) {
+        return NextResponse.json({ message: "Profil nicht mehr zur Übernahme verfügbar." }, { status: 409 });
+      }
 
       // Bücher des Autors ebenfalls als beansprucht markieren
       await booksCol.updateMany(

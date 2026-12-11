@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { findUserBySlugOrUsername, type UserDocument } from "@/lib/mongodb";
+import { findUserBySlugOrUsername, getUsersCollection, type UserDocument } from "@/lib/mongodb";
 
 export const PROFILE_FIELDS = {
   autor: "profile",
@@ -25,12 +25,15 @@ export function getActiveProfile<Role extends ProfileRole>(user: UserDocument, r
 
 export const getPublicProfileUser = cache(async (identifier: string): Promise<UserDocument | null> => {
   const projection = {
-    username: 1, profileSlug: 1, displayName: 1, status: 1, isUnclaimed: 1,
+    username: 1, profileSlug: 1, displayName: 1, status: 1, isUnclaimed: 1, mergedInto: 1,
     profile: 1, speakerProfile: 1, bloggerProfile: 1, lektorenProfile: 1, testleserProfile: 1, verlageProfile: 1,
   };
-  const lookup = (value: string) => {
+  const lookup = async (value: string) => {
     const trimmed = value.trim();
-    return trimmed ? findUserBySlugOrUsername(trimmed, projection) : null;
+    const user = trimmed ? await findUserBySlugOrUsername(trimmed, projection) : null;
+    if (!user?.mergedInto) return user;
+    const users = await getUsersCollection();
+    return users.findOne({ username: user.mergedInto }, { projection });
   };
   const exact = await lookup(identifier);
   if (exact || !identifier.includes("%")) return exact;

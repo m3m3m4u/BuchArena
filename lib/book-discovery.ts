@@ -11,6 +11,7 @@ function escapeRegex(str: string): string {
 
 export type BookCard = {
   id: string;
+  isSelfCreated: boolean;
   authorDisplayName: string;
   coverImageUrl: string;
   title: string;
@@ -35,6 +36,7 @@ function toBookCard(book: DiscoverBookRow): BookCard {
   const name = owner?.profile?.name;
   return {
     id: book._id.toString(),
+    isSelfCreated: book.isSelfCreated,
     authorDisplayName: (name?.visibility === "public" ? name.value : "") || owner?.displayName || owner?.username || book.ownerUsername || "",
     coverImageUrl: book.coverImageUrl,
     title: book.title,
@@ -68,7 +70,7 @@ export async function discoverBooks({ q, genre: genreParam, age, page }: Filters
         localField: "ownerUsername",
         foreignField: "username",
         as: "_owner",
-        pipeline: [{ $project: { status: 1, username: 1, displayName: 1, "profile.name": 1, "profile.deaktiviert": 1, isUnclaimed: 1 } }],
+        pipeline: [{ $project: { status: 1, username: 1, displayName: 1, "profile.name": 1, "profile.deaktiviert": 1, isUnclaimed: 1, source: 1 } }],
       },
     },
     { $unwind: { path: "$_owner", preserveNullAndEmptyArrays: true } },
@@ -122,12 +124,28 @@ export async function discoverBooks({ q, genre: genreParam, age, page }: Filters
     pipeline.push({ $match: matchConditions.length === 1 ? matchConditions[0] : { $and: matchConditions } });
   }
 
-  const sort = { $sort: { createdAt: -1, _id: -1 } };
+  // Ältere selbst angelegte Einträge haben kein source-Feld. Ein Import bleibt
+  // auch nach einer Profilübernahme ein Import; Bücher ohne Autor haben keinen Vorrang.
+  pipeline.push({
+    $set: {
+      isSelfCreated: {
+        $and: [
+          { $ne: [{ $ifNull: ["$_owner.username", null] }, null] },
+          { $ne: ["$_owner.source", "imported"] },
+          { $ne: ["$_owner.isUnclaimed", true] },
+          { $ne: ["$source", "imported"] },
+          { $ne: ["$isUnclaimed", true] },
+        ],
+      },
+    },
+  });
+
+  const sort = { $sort: { isSelfCreated: -1, createdAt: -1, _id: -1 } };
   if (page !== undefined) {
     const [result] = await books.aggregate<{ items: DiscoverBookRow[]; count: { total: number }[] }>([
       ...pipeline,
       { $project: {
-        _id: 1, title: 1, subtitle: 1, ownerUsername: 1, _owner: 1,
+        _id: 1, title: 1, subtitle: 1, ownerUsername: 1, _owner: 1, isSelfCreated: 1,
         coverImageUrl: 1, publicationYear: 1, genre: 1, ageFrom: 1, ageTo: 1, publisher: 1, createdAt: 1,
       } },
       { $facet: {
@@ -144,6 +162,7 @@ export async function discoverBooks({ q, genre: genreParam, age, page }: Filters
       $project: {
         _id: 1,
         ownerUsername: 1,
+        isSelfCreated: 1,
         isUnclaimed: 1,
         coverImageUrl: 1,
         title: 1,

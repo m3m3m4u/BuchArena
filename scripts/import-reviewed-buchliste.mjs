@@ -1,10 +1,11 @@
 // Usage: node --import tsx scripts/import-reviewed-buchliste.mjs <editions.json>
 // Default: read-only live comparison. --apply saves; --verify <browser-checks.json>
 // finishes only after all rendered detail pages, covers and links were checked.
+import { catalogKey as normalize, isCatalogPlaceholder, matchingAuthors, selectAuthor } from "./catalog-quality.mjs";
 import dotenv from "dotenv";
 import { MongoClient } from "mongodb";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { buildAmazonAffiliateUrl } from "../lib/book-fetcher.ts";
+import { buildAmazonAffiliateUrl, isbn13ToIsbn10 } from "../lib/book-fetcher.ts";
 import { createDefaultProfile } from "../lib/profile.ts";
 import { GENRE_OPTIONS } from "../lib/genres.ts";
 
@@ -16,9 +17,11 @@ const apply = args.includes("--apply");
 const verifyIndex = args.indexOf("--verify");
 if (apply && verifyIndex !== -1) throw Error("Speichern und Abschlussprüfung getrennt ausführen.");
 const checks = verifyIndex === -1 ? null : JSON.parse(readFileSync(args[verifyIndex + 1], "utf8"));
+if ((apply || checks) && !/^[a-z0-9][a-z0-9-]*-\d{2}$/i.test(process.env.AMAZON_PARTNER_TAG || "")) {
+  throw Error("Für den Katalogimport muss AMAZON_PARTNER_TAG ausdrücklich und gültig konfiguriert sein.");
+}
 const editions = JSON.parse(readFileSync(editionsPath, "utf8"));
 const date = new Intl.DateTimeFormat("de-AT", { timeZone: "Europe/Vienna", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date());
-const normalize = (v = "") => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[^\p{L}\p{N}]/gu, "");
 function isbn13(value = "") {
   const clean = value.replace(/[^0-9X]/gi, "").toUpperCase();
   if (clean.length !== 10) return clean;
@@ -50,7 +53,8 @@ for (const e of editions) {
   if (ids.has(e.id) || isbns.has(e.isbn)) throw Error(`Doppelter Eintrag ${e.id}`);
   ids.add(e.id); isbns.add(e.isbn);
   if (!/^978\d{10}$/.test(e.isbn) || [...e.isbn].reduce((s, n, i) => s + Number(n) * (i % 2 ? 3 : 1), 0) % 10) throw Error(`${e.id}: ISBN-Prüfziffer ungültig`);
-  if (e.language !== "Deutsch" || !e.author?.trim() || !e.title?.trim() || !e.publisher?.trim() || !GENRE_OPTIONS.includes(e.genre) || !Number.isInteger(e.pageCount) || e.pageCount <= 0 || !Number.isInteger(e.publicationYear) || e.publicationYear < 1000 || e.publicationYear > new Date().getFullYear() || !Number.isInteger(e.ageFrom) || e.ageFrom < 0 || e.ageTo < e.ageFrom || !e.description?.includes("\n\n")) throw Error(`${e.id}: geprüfte Pflichtdaten fehlen`);
+  if (e.publisherAsin && e.publisherAsin !== isbn13ToIsbn10(e.isbn)) throw Error(`${e.id}: Produkt-ID des Verlags passt nicht zur ISBN`);
+  if (e.language !== "Deutsch" || !e.author?.trim() || !e.title?.trim() || !e.publisher?.trim() || !GENRE_OPTIONS.includes(e.genre) || !Number.isInteger(e.pageCount) || e.pageCount <= 0 || !Number.isInteger(e.publicationYear) || e.publicationYear < 1000 || e.publicationYear > new Date().getFullYear() || !Number.isInteger(e.ageFrom) || e.ageFrom < 0 || e.ageTo < e.ageFrom || (isCatalogPlaceholder(e.description) || !e.description?.includes("\n\n"))) throw Error(`${e.id}: geprüfte Pflichtdaten fehlen`);
   for (const url of [e.sourceUrl, e.coverImageUrl]) if (new URL(url).protocol !== "https:") throw Error(`${e.id}: HTTPS-Quelle fehlt`);
 }
 
@@ -70,21 +74,22 @@ try {
   const users = db.collection("users");
   const before = await books.countDocuments();
   const liveBooks = await books.find({}, { projection: { title: 1, isbn: 1, ownerUsername: 1, coAuthors: 1 } }).toArray();
-  const liveUsers = await users.find({}, { projection: { username: 1, name: 1, displayName: 1, profile: 1, status: 1, createdAt: 1, isUnclaimed: 1, source: 1 } }).toArray();
+  const loadAuthors = () => users.find({}, { projection: { username: 1, name: 1, displayName: 1, "profile.name": 1, "profile.deaktiviert": 1, status: 1, isUnclaimed: 1, source: 1, mergedInto: 1 } }).toArray();
+  let liveUsers = await loadAuthors();
   function authorsFor(name) {
-    return liveUsers.filter(u => [u.displayName, u.profile?.name?.value, u.isUnclaimed && u.source === "imported" ? u.name : ""].some(v => normalize(v || "") === normalize(name)));
+    return matchingAuthors(liveUsers, name);
   }
-  async function ensureAuthor(name) {
-    const matches = authorsFor(name);
+  async function ensureAuthor(name, usernameHint) {
+    const existing = selectAuthor(liveUsers, name, usernameHint);
     const preferred = `autor-${normalize(name).replace(/[^a-z0-9]/g, "")}`;
-    const existing = matches.sort((a, b) => Number(new Date(a.createdAt)) - Number(new Date(b.createdAt)))[0];
     if (existing) {
       if (existing.status === "deactivated" || existing.profile?.deaktiviert) throw Error(`Autorenprofil deaktiviert: ${name}`);
       // Older imported profiles stored only a top-level name. Reuse them and
       // make that bibliographic name visible through the current profile API.
       if (existing.isUnclaimed && existing.source === "imported" && !existing.profile?.name?.value) {
         const profile = { ...createDefaultProfile(), ...existing.profile, name: { value: name, visibility: "public" } };
-        await users.updateOne({ _id: existing._id, isUnclaimed: true, source: "imported" }, { $set: { profile, displayName: name } });
+        const updated = await users.updateOne({ _id: existing._id, isUnclaimed: true, source: "imported", status: { $ne: "deactivated" } }, { $set: { "profile.name": profile.name, displayName: name } });
+        if (!updated.matchedCount) throw Error(`Profil wurde inzwischen geändert: ${name}`);
         Object.assign(existing, { profile, displayName: name });
       }
       return existing.username;
@@ -93,20 +98,34 @@ try {
     profile.name = { value: name, visibility: "public" };
     const username = `autor-${name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
     if (liveUsers.some(u => u.username === username || u.username === preferred)) throw Error(`Benutzername bereits vergeben: ${name}`);
-    const user = { username, displayName: name, email: `${username}@bucharena.local`, passwordHash: "!UNCLAIMED_PROFILE!", role: "USER", profile, source: "imported", isUnclaimed: true, createdAt: new Date() };
+    const user = { username, catalogAuthorKey: normalize(name), displayName: name, email: `${username}@bucharena.local`, passwordHash: "!UNCLAIMED_PROFILE!", role: "USER", profile, source: "imported", isUnclaimed: true, createdAt: new Date() };
     await users.insertOne(user);
     liveUsers.push(user);
     return username;
   }
   // Validate every cover before making the first database change.
-  if (apply) for (const e of editions) await validateCover(e);
+  if (apply) {
+    for (const e of editions) await validateCover(e);
+    // Two simultaneous imports can spell the same name with different punctuation
+    // and produce different usernames. Only newly generated identities get a key.
+    await users.createIndex({ catalogAuthorKey: 1 }, { unique: true, partialFilterExpression: { catalogAuthorKey: { $type: "string" } } });
+  }
   for (const e of editions) {
     const names = [e.author, ...(e.coAuthors || [])];
-    const authorUsernames = names.flatMap(n => authorsFor(n).map(u => u.username));
+    const authorUsernames = names.flatMap(name => {
+      const hint = e.authorUsernames?.[name];
+      return hint ? [selectAuthor(liveUsers, name, hint).username] : authorsFor(name).map(u => u.username);
+    });
     const originalTitle = rowFor(e.id).cells[2];
     const titles = new Set([e.title, originalTitle, ...(e.titleAliases || [])].map(normalize));
     // Same work under any matching author profile also blocks another edition.
-    let existing = liveBooks.find(b => isbn13(b.isbn) === e.isbn || (authorUsernames.includes(b.ownerUsername) && titles.has(normalize(b.title))));
+    let existing = liveBooks.find(b => isbn13(b.isbn) === e.isbn) ?? liveBooks.find(b => authorUsernames.includes(b.ownerUsername) && titles.has(normalize(b.title)));
+    if (!existing || e.authorUsernames) {
+      for (const name of names) selectAuthor(liveUsers, name, e.authorUsernames?.[name]);
+    } else if (!liveBooks.some(b => isbn13(b.isbn) === e.isbn)) {
+      // A shared name and title cannot establish which person wrote this work.
+      for (const name of names) selectAuthor(liveUsers, name);
+    }
     if (checks) {
       if (!existing) throw Error(`${e.id}: gespeichertes Buch fehlt`);
       const c = checks.find(c => c.id === e.id && c.bookId === existing._id.toString());
@@ -123,9 +142,10 @@ try {
     } else if (existing) {
       results.push({ id: e.id, title: e.title, bookId: existing._id.toString(), status: "already-present" });
     } else {
-      const ownerUsername = await ensureAuthor(e.author);
+      liveUsers = await loadAuthors();
+      const ownerUsername = await ensureAuthor(e.author, e.authorUsernames?.[e.author]);
       const coAuthors = [];
-      for (const name of e.coAuthors || []) coAuthors.push({ username: await ensureAuthor(name), status: "confirmed", invitedAt: new Date(), confirmedAt: new Date() });
+      for (const name of e.coAuthors || []) coAuthors.push({ username: await ensureAuthor(name, e.authorUsernames?.[name]), status: "confirmed", invitedAt: new Date(), confirmedAt: new Date() });
       const amazonAffiliateUrl = buildAmazonAffiliateUrl(e.isbn);
       // Repeat the live ISBN/title comparison immediately before inserting.
       const fresh = await books.find({}, { projection: { isbn: 1, title: 1, ownerUsername: 1 } }).toArray();

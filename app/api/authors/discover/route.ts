@@ -11,6 +11,7 @@ type AuthorDiscoverItem = {
   profileImageCrop?: { x: number; y: number; zoom: number };
   lastOnline: string | null;
   lesezeichenTotal: number;
+  isSelfCreated: boolean;
   isUnclaimed?: boolean;
   books: Array<{
     title: string;
@@ -51,7 +52,7 @@ export async function GET() {
     const users = await usersCollection
       .find(
         usersFilter,
-        { projection: { username: 1, displayName: 1, profile: 1, lastOnline: 1, speakerProfile: 1, profileSlug: 1, isUnclaimed: 1 } }
+        { projection: { username: 1, displayName: 1, profile: 1, lastOnline: 1, speakerProfile: 1, profileSlug: 1, isUnclaimed: 1, source: 1 } }
       )
       .toArray();
 
@@ -90,6 +91,7 @@ export async function GET() {
         profileImageCrop: imgData?.crop,
         lastOnline: user.isUnclaimed ? null : (lastOnlineByUser.get(user.username) ?? null),
         lesezeichenTotal: 0,
+        isSelfCreated: user.source !== "imported" && user.isUnclaimed !== true,
         isUnclaimed: Boolean(user.isUnclaimed),
         books: [],
       });
@@ -115,6 +117,7 @@ export async function GET() {
       .toArray();
     const lzMap = new Map(lzDocs.map((l) => [l.username, l.total ?? 0]));
     const authors = authorsRaw.map((a) => ({ ...a, lesezeichenTotal: lzMap.get(a.username) ?? 0 }));
+    authors.sort((a, b) => Number(b.isSelfCreated) - Number(a.isSelfCreated));
 
     return NextResponse.json({ authors });
   } catch {

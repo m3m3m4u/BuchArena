@@ -1,0 +1,247 @@
+[
+  {
+    "name": "Sebastian Fitzek",
+    "from": "autor-sebastian-fitzek",
+    "fromId": "6af95143c5f69bc256af2d51",
+    "to": "sebastian-fitzek",
+    "toId": "6af83be07c019ef71314b94e"
+  },
+  {
+    "name": "Cornelia Funke",
+    "from": "autor-cornelia-funke",
+    "fromId": "6af936344a0fd7a99057a8ce",
+    "to": "cornelia-funke",
+    "toId": "6af83be07c019ef71314b952"
+  },
+  {
+    "name": "Mona Kasten",
+    "from": "autor-mona-kasten",
+    "fromId": "6af954867398fa23d866d6f2",
+    "to": "mona-kasten",
+    "toId": "6af83be07c019ef71314b956"
+  },
+  {
+    "name": "Walter Moers",
+    "from": "autor-walter-moers",
+    "fromId": "6af93dcf3aceb72ff4600adf",
+    "to": "walter-moers",
+    "toId": "6af83be17c019ef71314b958"
+  },
+  {
+    "name": "Charlotte Link",
+    "from": "autor-charlotte-link",
+    "fromId": "6af952b97380057be4c62e44",
+    "to": "charlotte-link",
+    "toId": "6af83ef7079d87bcbcc78456"
+  },
+  {
+    "name": "Kerstin Gier",
+    "from": "autor-kerstin-gier",
+    "fromId": "6af936334a0fd7a99057a8cb",
+    "to": "kerstin-gier",
+    "toId": "6af83ef8079d87bcbcc7845c"
+  },
+  {
+    "name": "Nele Neuhaus",
+    "from": "autor-nele-neuhaus",
+    "fromId": "6af95140c5f69bc256af2d4d",
+    "to": "nele-neuhaus",
+    "toId": "6af83ef8079d87bcbcc78464"
+  },
+  {
+    "name": "Michael Ende",
+    "from": "autor-michael-ende",
+    "fromId": "6af936354a0fd7a99057a8cf",
+    "to": "michael-ende",
+    "toId": "6af84785132b2ba33bac47f2"
+  },
+  {
+    "name": "Ken Follett",
+    "from": "autor-ken-follett",
+    "fromId": "6af94e993991c2ce748d3e2e",
+    "to": "ken-follett",
+    "toId": "6af84785132b2ba33bac47f4"
+  },
+  {
+    "name": "Stephen King",
+    "from": "autor-stephen-king",
+    "fromId": "6af93a69d5752debde69f01a",
+    "to": "stephen-king",
+    "toId": "6af84785132b2ba33bac47f8"
+  },
+  {
+    "name": "J.K. Rowling",
+    "from": "autor-j-k-rowling",
+    "fromId": "6af936314a0fd7a99057a8c5",
+    "to": "jk-rowling",
+    "toId": "6af84785132b2ba33bac47fa"
+  },
+  {
+    "name": "Ursula Poznanski",
+    "from": "autor-ursula-poznanski",
+    "fromId": "6af9505aafd9ea997c090e95",
+    "to": "ursula-poznanski",
+    "toId": "6af84786132b2ba33bac47fc"
+  },
+  {
+    "name": "Yuval Noah Harari",
+    "from": "autor-yuval-noah-harari",
+    "fromId": "6af95512c0344e9908bc64e1",
+    "to": "yuval-noah-harari",
+    "toId": "6af84786132b2ba33bac4804"
+  },
+  {
+    "name": "Robert Seethaler",
+    "from": "autor-robert-seethaler",
+    "fromId": "6b0850756fdbc42356c416b5",
+    "to": "robert-seethaler",
+    "toId": "6af84787132b2ba33bac4806"
+  },
+  {
+    "name": "Carlos Ruiz Zafón",
+    "from": "autor-carlos-ruiz-zafon",
+    "fromId": "6af94e923991c2ce748d3e24",
+    "to": "carlos-ruiz-zafon",
+    "toId": "6af84787132b2ba33bac480c"
+  },
+  {
+    "name": "Suzanne Collins",
+    "from": "autor-suzanne-collins",
+    "fromId": "6b084e9087389a2bfc7e3002",
+    "to": "suzanne-collins",
+    "toId": "6af84787132b2ba33bac480e"
+  },
+  {
+    "name": "Astrid Lindgren",
+    "from": "autor-astrid-lindgren",
+    "fromId": "6af95139c5f69bc256af2d40",
+    "to": "astrid-lindgren",
+    "toId": "6af85f2d40b2c2a505c89699"
+  },
+  {
+    "name": "J.R.R. Tolkien",
+    "from": "autor-j-r-r-tolkien",
+    "fromId": "6af93845a4054338f874a6c9",
+    "to": "jrr-tolkien",
+    "toId": "6af85f2d40b2c2a505c8969b"
+  },
+  {
+    "name": "Dan Brown",
+    "from": "autor-dan-brown",
+    "fromId": "6af95148c5f69bc256af2d5c",
+    "to": "dan-brown",
+    "toId": "6af85f2e40b2c2a505c8969d"
+  },
+  {
+    "name": "Colleen Hoover",
+    "from": "autor-colleen-hoover",
+    "fromId": "6af9547d7398fa23d866d6e3",
+    "to": "colleen-hoover",
+    "toId": "6af85f2e40b2c2a505c8969f"
+  },
+  {
+    "name": "Agatha Christie",
+    "from": "autor-agatha-christie",
+    "fromId": "6af9513dc5f69bc256af2d48",
+    "to": "agatha-christie",
+    "toId": "6af85f2e40b2c2a505c896a1"
+  },
+  {
+    "name": "Dörte Hansen",
+    "from": "autor-dorte-hansen",
+    "fromId": "6af9547f7398fa23d866d6e7",
+    "to": "doerte-hansen",
+    "toId": "6af85f2f40b2c2a505c896a5"
+  },
+  {
+    "name": "Erich Kästner",
+    "from": "autor-erich-kastner",
+    "fromId": "6af9513ac5f69bc256af2d42",
+    "to": "erich-kaestner",
+    "toId": "6af85f2f40b2c2a505c896a9"
+  },
+  {
+    "name": "John Green",
+    "from": "autor-john-green",
+    "fromId": "6af95059afd9ea997c090e93",
+    "to": "john-green",
+    "toId": "6af85f2f40b2c2a505c896ab"
+  },
+  {
+    "name": "Harlan Coben",
+    "from": "autor-harlan-coben",
+    "fromId": "6af952ae7380057be4c62e36",
+    "to": "harlan-coben",
+    "toId": "6af85f3040b2c2a505c896b1"
+  },
+  {
+    "name": "Hanya Yanagihara",
+    "from": "autor-hanya-yanagihara",
+    "fromId": "6af95509c0344e9908bc64d1",
+    "to": "hanya-yanagihara",
+    "toId": "6af85f3040b2c2a505c896b3"
+  },
+  {
+    "name": "Arthur Conan Doyle",
+    "from": "autor-arthur-conan-doyle",
+    "fromId": "6af95147c5f69bc256af2d5a",
+    "to": "arthur-conan-doyle",
+    "toId": "6af85f3040b2c2a505c896b5"
+  },
+  {
+    "name": "Stieg Larsson",
+    "from": "autor-stieg-larsson",
+    "fromId": "6b0850746fdbc42356c416a8",
+    "to": "stieg-larsson",
+    "toId": "6af8696d2e1a37276e286fbc"
+  },
+  {
+    "name": "Rita Falk",
+    "from": "autor-rita-falk",
+    "fromId": "6af952bf7380057be4c62e4a",
+    "to": "rita-falk",
+    "toId": "6af8696e2e1a37276e286fc0"
+  },
+  {
+    "name": "Maja Lunde",
+    "from": "autor-maja-lunde",
+    "fromId": "6b0843d7d0764666b9d1dd53",
+    "to": "maja-lunde",
+    "toId": "6af8696e2e1a37276e286fc2"
+  },
+  {
+    "name": "Patrick Rothfuss",
+    "from": "autor-patrick-rothfuss",
+    "fromId": "6af93b9ba66aa8f964b2e241",
+    "to": "patrick-rothfuss",
+    "toId": "6af8696f2e1a37276e286fca"
+  },
+  {
+    "name": "Karin Slaughter",
+    "from": "autor-karin-slaughter",
+    "fromId": "6b084e9287389a2bfc7e301d",
+    "to": "karin-slaughter",
+    "toId": "6af870e0aae3f02121aa67ef"
+  },
+  {
+    "name": "Oscar Wilde",
+    "from": "autor-oscar-wilde",
+    "fromId": "6af94f7f73580b2616f639a7",
+    "to": "oscar-wilde",
+    "toId": "6af870e0aae3f02121aa67f5"
+  },
+  {
+    "name": "Andy Weir",
+    "from": "autor-andy-weir",
+    "fromId": "6af94e8e3991c2ce748d3e1c",
+    "to": "andy-weir",
+    "toId": "6af88ac0a826f2553e54b0c1"
+  },
+  {
+    "name": "Khaled Hosseini",
+    "from": "autor-khaled-hosseini",
+    "fromId": "6af93a69d5752debde69f01c",
+    "to": "khaled-hosseini",
+    "toId": "6af88e7722e0e4cb2949ee90"
+  }
+]

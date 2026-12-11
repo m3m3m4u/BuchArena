@@ -1,0 +1,2236 @@
+[
+  {
+    "bookId": "6b08507b6fdbc42356c41701",
+    "isbn": "9783596299683",
+    "title": "Liebe Ijeawele",
+    "description": "Auf die Frage einer Freundin, wie sie ihre Tochter feministisch erziehen kann, antwortet Chimamanda Ngozi Adichie mit fünfzehn Vorschlägen. An Beispielen aus Familie, Sprache und Alltag zeigt sie, wo schon kleine Kinder lernen, was sie angeblich dürfen oder sollen."
+  },
+  {
+    "bookId": "6b08507b6fdbc42356c41700",
+    "isbn": "9783608983838",
+    "title": "Kurze Antworten auf große Fragen",
+    "description": "Stephen Hawking nimmt Fragen auf, die ihm auch außerhalb der Physik immer wieder gestellt wurden: Wie begann das Universum, sind Zeitreisen möglich und welche Zukunft hat die Menschheit? Dabei unterscheidet er zwischen dem, was Beobachtungen belegen, und dem, was offenbleibt."
+  },
+  {
+    "bookId": "6b08507b6fdbc42356c416ff",
+    "isbn": "9783426260586",
+    "title": "Kosmos",
+    "description": "Carl Sagan folgt den Spuren, die Menschen vom Blick in den Nachthimmel bis zu den ersten Raumsonden geführt haben. Er verbindet die Geschichte astronomischer Entdeckungen mit der Frage, wie auf einem kleinen Planeten Leben entstehen konnte."
+  },
+  {
+    "bookId": "6b08507b6fdbc42356c416fe",
+    "isbn": "9783864149351",
+    "title": "Konzentriert arbeiten",
+    "description": "Cal Newport untersucht, warum geistig anspruchsvolle Arbeit unter ständigen Unterbrechungen leidet. Er stellt unterschiedliche Wege vor, konzentrierte Arbeitszeiten zu organisieren, und fragt, welche scheinbar dringenden Aufgaben dafür entfallen können."
+  },
+  {
+    "bookId": "6b08507b6fdbc42356c416fd",
+    "isbn": "9783426277676",
+    "title": "Komisch, alles chemisch!",
+    "description": "Mai Thi Nguyen-Kim verfolgt die Chemie eines gewöhnlichen Tages, vom Aufwachen bis zum Zähneputzen. Hormone, Moleküle und Reaktionen werden dort sichtbar, wo man sonst nur einen Kaffee oder eine Tube Zahnpasta sieht."
+  },
+  {
+    "bookId": "6b08507b6fdbc42356c416fc",
+    "isbn": "9783499004162",
+    "title": "Im Grunde gut",
+    "description": "Rutger Bregman prüft die verbreitete Vorstellung, Menschen handelten unter Druck vor allem egoistisch. Historische Fälle und sozialpsychologische Experimente liest er noch einmal mit der Frage, welche Rolle Vertrauen und Zusammenarbeit spielen."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416fa",
+    "isbn": "9783442756964",
+    "title": "Ich bin hier, und alles ist jetzt",
+    "description": "Edith Eger erzählt von ihrer Deportation nach Auschwitz, ihrem Überleben und ihrem späteren Leben als Psychologin. Erinnerungen an die eigene Familie stehen neben Begegnungen mit Menschen, die einen Weg aus den Folgen traumatischer Erfahrungen suchen."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416f8",
+    "isbn": "9783406727863",
+    "title": "Homo Deus",
+    "description": "Yuval Noah Harari fragt, welche Ziele sich Gesellschaften setzen, wenn sie Hunger, Krankheiten und Krieg nicht länger als unabwendbares Schicksal begreifen. Biotechnologie und Algorithmen führen ihn zur Frage, wer künftig Entscheidungen trifft."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416f7",
+    "isbn": "9783548060415",
+    "title": "Factfulness",
+    "description": "Hans Rosling zeigt mit Statistiken und Schätzfragen, wo unser Bild von der Welt von den Daten abweicht. Gemeinsam mit Ola Rosling und Anna Rosling Rönnlund untersucht er Denkgewohnheiten, die solche Fehleinschätzungen begünstigen."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416f5",
+    "isbn": "9783442310029",
+    "title": "Eine kurze Geschichte von fast allem",
+    "description": "Bill Bryson beginnt beim Ursprung des Universums und landet bei der Frage, wie auf der Erde Menschen entstehen konnten. Unterwegs erzählt er auch von den Irrtümern und Zufällen hinter großen naturwissenschaftlichen Entdeckungen."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416f4",
+    "isbn": "9783442313983",
+    "title": "Eine kurze Geschichte des menschlichen Körpers",
+    "description": "Bill Bryson unternimmt eine Reise durch den menschlichen Körper. Von der Haut bis zum Immunsystem fragt er, wie Organe zusammenarbeiten und warum selbst scheinbar einfache Vorgänge der Medizin noch Rätsel aufgeben."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416f2",
+    "isbn": "9783499188503",
+    "title": "Eine kurze Geschichte der Zeit",
+    "description": "Stephen Hawking erklärt, wie Raum, Zeit und Gravitation zusammenhängen. An Schwarzen Löchern und dem Ursprung des Universums zeigt er, wo Relativitätstheorie und Quantenphysik an die Grenzen ihrer Erklärungen stoßen."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416f1",
+    "isbn": "9783328600626",
+    "title": "Ein verheißenes Land",
+    "description": "Barack Obama schildert seinen politischen Aufstieg und die ersten Jahre im Weißen Haus. An der Finanzkrise und dem Streit um die Gesundheitsreform zeigt er, wie weit Wahlversprechen und Entscheidungen im Amt auseinanderliegen können."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416ef",
+    "isbn": "9783868817256",
+    "title": "Digitaler Minimalismus",
+    "description": "Cal Newport fragt, welche digitalen Werkzeuge tatsächlich zu den eigenen Zielen passen. Sein Ansatz beginnt mit einer zeitweiligen Pause und führt zu einer bewussten Entscheidung darüber, welche Dienste zurückkehren sollen."
+  },
+  {
+    "bookId": "6b08507a6fdbc42356c416ed",
+    "isbn": "9783593513904",
+    "title": "Die Selbstgerechten",
+    "description": "Sahra Wagenknecht kritisiert die politischen Prioritäten eines Teils der Linken. Sie stellt Fragen sozialer Sicherheit und wirtschaftlicher Ungleichheit in den Mittelpunkt und begründet, weshalb sie eine andere Ausrichtung für nötig hält."
+  },
+  {
+    "bookId": "6b0850796fdbc42356c416eb",
+    "isbn": "9783498053994",
+    "title": "Die Ordnung der Zeit",
+    "description": "Carlo Rovelli zerlegt die vertraute Vorstellung einer überall gleichmäßig verstreichenden Zeit. Von der Relativitätstheorie bis zur Wärmelehre verfolgt er, was physikalische Uhren messen und warum Menschen dennoch eine Richtung der Zeit erleben."
+  },
+  {
+    "bookId": "6b0850796fdbc42356c416e9",
+    "isbn": "9783492304078",
+    "title": "Die Macht der Gewohnheit",
+    "description": "Charles Duhigg untersucht, wie Gewohnheiten entstehen und wie sie sich verändern lassen. An persönlichen Routinen, Firmen und gesellschaftlichen Bewegungen verfolgt er das Zusammenspiel von Auslöser, Verhalten und Belohnung."
+  },
+  {
+    "bookId": "6b0850796fdbc42356c416e7",
+    "isbn": "9783426278222",
+    "title": "Die kleinste gemeinsame Wirklichkeit",
+    "description": "Mai Thi Nguyen-Kim geht kontroversen öffentlichen Debatten auf den Grund. Sie zeigt an konkreten Streitfragen, wie Studien zu lesen sind und an welcher Stelle aus einer wissenschaftlichen Erkenntnis eine Wertentscheidung wird."
+  },
+  {
+    "bookId": "6b0850796fdbc42356c416e5",
+    "isbn": "9783442178582",
+    "title": "Die 1%-Methode",
+    "description": "James Clear erklärt, warum eine kleine Veränderung der täglichen Umgebung oft mehr bewirkt als ein großer Vorsatz. Er zeigt, wie sich erwünschte Gewohnheiten leichter beginnen und unerwünschte schwerer ausführen lassen."
+  },
+  {
+    "bookId": "6b0850796fdbc42356c416e3",
+    "isbn": "9783596138043",
+    "title": "Der lange Weg zur Freiheit",
+    "description": "Nelson Mandela erzählt von seiner Kindheit, dem Weg in den ANC und seinem Kampf gegen die Apartheid. Die Jahrzehnte im Gefängnis stehen neben den Verhandlungen, die den Übergang zu demokratischen Wahlen ermöglichten."
+  },
+  {
+    "bookId": "6b0850796fdbc42356c416e1",
+    "isbn": "9783426269121",
+    "title": "Der Drache in meiner Garage",
+    "description": "Carl Sagan nimmt Behauptungen über Wunder, Außerirdische und verborgene Kräfte zum Anlass, über Beweise zu sprechen. Sein unsichtbarer Drache wirft eine einfache Frage auf: Woran ließe sich erkennen, dass eine Behauptung falsch ist?"
+  },
+  {
+    "bookId": "6b0850796fdbc42356c416df",
+    "isbn": "9783423340892",
+    "title": "Das Universum in der Nussschale",
+    "description": "Stephen Hawking führt durch Modelle des Universums, in denen Raum und Zeit anders beschaffen sind, als unsere Alltagserfahrung vermuten lässt. Schwarze Löcher, zusätzliche Dimensionen und Zeitreisen dienen ihm als Gedankenexperimente."
+  },
+  {
+    "bookId": "6b0850796fdbc42356c416dd",
+    "isbn": "9783453280823",
+    "title": "Das Seelenleben der Tiere",
+    "description": "Peter Wohlleben erzählt von Beobachtungen an Haus- und Wildtieren und fragt, wie sich Angst, Zuneigung oder Trauer bei ihnen erkennen lassen. Er verbindet Erlebnisse aus dem Wald mit Befunden aus der Verhaltensforschung."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416dc",
+    "isbn": "9783442317134",
+    "title": "Das Licht in uns",
+    "description": "Michelle Obama schildert, wie sie in Zeiten der Verunsicherung Halt sucht. Erfahrungen aus ihrer Familie und dem öffentlichen Leben werden zum Ausgangspunkt für Überlegungen zu Freundschaft, Selbstzweifeln und dem Umgang mit Unterschieden."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416db",
+    "isbn": "9783453281608",
+    "title": "Das geheime Leben der Bäume",
+    "description": "Peter Wohlleben beschreibt den Wald als Lebensgemeinschaft. An Wurzeln, Pilzen, jungen Schösslingen und alten Bäumen erklärt er seine Sicht darauf, wie Bäume miteinander konkurrieren und voneinander abhängen."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416d9",
+    "isbn": "9783550080418",
+    "title": "Darm mit Charme",
+    "description": "Giulia Enders folgt dem Weg der Nahrung durch den Verdauungstrakt. Sie erklärt, was Darmbakterien und Nervensystem damit zu tun haben und warum ein Organ, über das selten gesprochen wird, den ganzen Körper beschäftigt."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416d7",
+    "isbn": "9783608982459",
+    "title": "Bullshit Jobs",
+    "description": "David Graeber untersucht Erwerbsarbeit, die selbst die Beschäftigten für sinnlos halten. Aus ihren Berichten entwickelt er eine Typologie solcher Stellen und fragt, weshalb sie trotz des Effizienzversprechens moderner Unternehmen fortbestehen."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416d5",
+    "isbn": "9783462050127",
+    "title": "Befreit",
+    "description": "Tara Westover wächst in Idaho in einer Familie auf, die staatlichen Schulen und Ärzten misstraut. Als sie sich selbst auf eine Aufnahmeprüfung vorbereitet, eröffnet ihr die Universität ein anderes Leben – und verschärft den Konflikt mit ihrer Familie."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416d3",
+    "isbn": "9783423301428",
+    "title": "… trotzdem Ja zum Leben sagen",
+    "description": "Viktor Frankl berichtet von seiner Gefangenschaft in Konzentrationslagern. Aus den Beobachtungen über Hoffnung, Verantwortung und innere Freiheit entwickelt der Psychiater die Frage, was einem Menschen unter äußerstem Zwang noch bleiben kann."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416d1",
+    "isbn": "9783455001785",
+    "title": "Die Mutter aller Fragen",
+    "description": "Rebecca Solnit untersucht in Essays, wer öffentlich sprechen darf und wessen Erfahrungen überhört werden. Fragen nach Mutterschaft, Gewalt und dem Recht auf die eigene Geschichte ziehen sich durch den Band."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416cf",
+    "isbn": "9783518425282",
+    "title": "Outline",
+    "description": "Eine Schriftstellerin reist nach Athen, um einen Schreibkurs zu unterrichten. Während andere ihr von Ehen, Familien und gescheiterten Plänen erzählen, zeichnet sich die Geschichte der Zuhörerin vor allem in dem ab, was sie nicht sagt."
+  },
+  {
+    "bookId": "6b0850786fdbc42356c416cd",
+    "isbn": "9783036959122",
+    "title": "Die vierzig Geheimnisse der Liebe",
+    "description": "Ella liest ein Manuskript über den Dichter Rumi und dessen Begegnung mit dem wandernden Derwisch Schams. Während sie mit dem Verfasser in Kontakt tritt, verändert die Geschichte aus dem dreizehnten Jahrhundert ihren Blick auf die eigene Ehe."
+  },
+  {
+    "bookId": "6b0850776fdbc42356c416cb",
+    "isbn": "9783832165994",
+    "title": "Brüste und Eier",
+    "description": "In Tokio treffen drei Frauen einer Familie aufeinander, die sehr unterschiedlich über ihren Körper sprechen oder schweigen. Jahre später stellt sich Natsuko die Frage, ob und wie sie ohne Partner Mutter werden möchte."
+  },
+  {
+    "bookId": "6b0850776fdbc42356c416c9",
+    "isbn": "9783446233911",
+    "title": "Atemschaukel",
+    "description": "Der siebzehnjährige Leopold Auberg wird aus Rumänien in ein sowjetisches Arbeitslager deportiert. Während die Jahre vergehen, bestimmen Kohle, Zement und vor allem der Hunger seine Wahrnehmung und seine Sprache."
+  },
+  {
+    "bookId": "6b0850776fdbc42356c416c7",
+    "isbn": "9783328602224",
+    "title": "Zur See",
+    "description": "Auf einer Nordseeinsel lebt die Familie Sander seit Generationen vom Tourismus. Als Ferienwohnungen den Ort verändern und das Wohnen immer teurer wird, müssen die Familienmitglieder entscheiden, was Bleiben für sie bedeutet."
+  },
+  {
+    "bookId": "6b0850776fdbc42356c416c6",
+    "isbn": "9783423715843",
+    "title": "Weil ich Will liebe",
+    "description": "Will und Layken versuchen nach schweren Verlusten, ein gemeinsames Leben aufzubauen und Verantwortung für ihre jüngeren Brüder zu tragen. Aus Wills Sicht erzählt, zeigt die Fortsetzung, wie eine Begegnung mit seiner Vergangenheit ihr Vertrauen erschüttert."
+  },
+  {
+    "bookId": "6b0850776fdbc42356c416c5",
+    "isbn": "9783423715621",
+    "title": "Weil ich Layken liebe",
+    "description": "Nach dem Tod ihres Vaters zieht Layken mit ihrer Familie nach Michigan. Im Nachbarn Will findet sie über Poetry-Slams einen Vertrauten, bis eine Entdeckung am ersten Schultag ihre beginnende Beziehung infrage stellt."
+  },
+  {
+    "bookId": "6b0850776fdbc42356c416c4",
+    "isbn": "9783736319943",
+    "title": "Verliere mich. Nicht.",
+    "description": "Sage hat Luca verlassen, obwohl er ihr nähergekommen ist als irgendjemand zuvor. Zurück in Melview muss sie entscheiden, ob sie ihm von der Angst erzählen kann, die ihre Beziehung bestimmt."
+  },
+  {
+    "bookId": "6b0850776fdbc42356c416c3",
+    "isbn": "9783423230124",
+    "title": "Verity",
+    "description": "Lowen soll die erfolgreiche Romanreihe der verunglückten Schriftstellerin Verity Crawford fortsetzen. Im Arbeitszimmer der Autorin entdeckt sie ein privates Manuskript, dessen Darstellung der Familie mit dem Bild kollidiert, das Veritys Mann ihr vermittelt."
+  },
+  {
+    "bookId": "6b0850776fdbc42356c416c2",
+    "isbn": "9783446269217",
+    "title": "Identitti",
+    "description": "Die Studentin Nivedita hat in ihrer Professorin Saraswati ein Vorbild gefunden. Als öffentlich wird, dass deren Herkunft eine andere ist als behauptet, geraten Niveditas Vorstellungen von Zugehörigkeit ebenso ins Wanken wie ihr Vertrauen in die Lehrerin."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416c0",
+    "isbn": "9783423716062",
+    "title": "Hope Forever",
+    "description": "Sky besucht zum ersten Mal eine reguläre Highschool und lernt Dean Holder kennen. Seine Vertrautheit irritiert sie; je näher die beiden einander kommen, desto drängender werden Fragen nach Erinnerungen, die Sky lange verdrängt hat."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416bf",
+    "isbn": "9783736308343",
+    "title": "Hope Again",
+    "description": "An der Universität in Woodshill nimmt Everly an einem Schreibkurs teil. Was sie ihrem Dozenten Nolan allenfalls in einem Text anvertrauen würde, steht plötzlich zwischen ihnen, als ihre Beziehung über den Seminarraum hinauswächst."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416be",
+    "isbn": "9783736304451",
+    "title": "Feel Again",
+    "description": "Sawyer und Isaac treffen eine Abmachung: Sie hilft ihm, sein schüchternes Auftreten zu verändern, er wird zum Motiv für ihr Fotoprojekt. Vor der Kamera fällt es beiden zunehmend schwer, zwischen gespielter und echter Nähe zu unterscheiden."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416bd",
+    "isbn": "9783810504807",
+    "title": "Ein Mann namens Ove",
+    "description": "Ove achtet penibel auf die Regeln in seiner Siedlung und möchte nach dem Tod seiner Frau eigentlich allein gelassen werden. Eine neu eingezogene Familie bringt ihn durch kleine Bitten und hartnäckige Freundlichkeit wieder unter Menschen."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416bc",
+    "isbn": "9783499267031",
+    "title": "Ein ganzes halbes Jahr",
+    "description": "Louisa Clark nimmt eine Stelle als Begleiterin von Will Traynor an, der nach einem Unfall querschnittgelähmt ist. Als sie von seiner Entscheidung über die eigene Zukunft erfährt, verändert sich für beide die Bedeutung ihrer gemeinsamen Zeit."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416bb",
+    "isbn": "9783805250948",
+    "title": "Ein ganz neues Leben",
+    "description": "Nach Wills Tod versucht Louisa in London, wieder Fuß zu fassen. Ein Unfall und der Besuch einer jungen Frau, die nach Antworten über Will sucht, holen sie aus ihrem provisorischen Alltag heraus."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416ba",
+    "isbn": "9783736311879",
+    "title": "Dream Again",
+    "description": "Nach einem Rückschlag in Los Angeles zieht Jude zu ihrem Bruder nach Woodshill. Dort begegnet sie Blake wieder, dessen Basketballkarriere auf der Kippe steht und der ihr das Ende ihrer früheren Beziehung nicht verziehen hat."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416b9",
+    "isbn": "9783630872476",
+    "title": "Die Hälfte der Sonne",
+    "description": "Im Nigeria der sechziger Jahre erleben zwei Schwestern, ein Hausangestellter und ein britischer Schriftsteller den Weg in den Biafra-Krieg. Was zunächst wie private Entscheidungen erscheint, wird durch Flucht, Hunger und politische Gewalt neu bestimmt."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416b8",
+    "isbn": "9783036956459",
+    "title": "Der Trafikant",
+    "description": "Franz Huchel kommt aus dem Salzkammergut nach Wien, um in einer Trafik zu arbeiten. Zwischen seiner ersten Liebe und den Gesprächen mit dem Kunden Sigmund Freud erlebt er 1938, wie die Nationalsozialisten das Leben in seiner Straße verändern."
+  },
+  {
+    "bookId": "6b0850766fdbc42356c416b7",
+    "isbn": "9783446260382",
+    "title": "Das Feld",
+    "description": "Auf dem Friedhof von Paulstadt kommen die Toten zu Wort. Ihre Erinnerungen an Ehen, Geschäfte, verpasste Gelegenheiten und kleine Gemeinheiten ergeben zusammen die Geschichte einer Stadt, in der jeder nur einen Ausschnitt kannte."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416b6",
+    "isbn": "9783546100328",
+    "title": "Das Café ohne Namen",
+    "description": "Im Wien der sechziger Jahre übernimmt der Gelegenheitsarbeiter Robert Simon ein kleines Lokal am Markt. Während die Stadt sich verändert, wird das Café für die Menschen aus der Nachbarschaft zu einem Ort, an dem ihre Lebenswege einander kreuzen."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416b4",
+    "isbn": "9783596033317",
+    "title": "Britt-Marie war hier",
+    "description": "Britt-Marie verlässt ihren Mann und nimmt in einem heruntergekommenen Ort eine befristete Arbeit an. Ausgerechnet die Kinder einer Fußballmannschaft holen die Frau, die sich bisher lieber an Listen hielt, aus ihrer Ordnung heraus."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416b3",
+    "isbn": "9783596032440",
+    "title": "Blauer Hibiskus",
+    "description": "Kambili wächst in Nigeria unter der strengen Aufsicht ihres religiösen Vaters auf. Ein Aufenthalt bei ihrer Tante zeigt ihr eine Familie, in der gegessen, gelacht und widersprochen werden darf – und macht die Rückkehr umso schwieriger."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416b2",
+    "isbn": "9783736319936",
+    "title": "Berühre mich. Nicht.",
+    "description": "Sage kommt mit wenig Geld und einem selbst ausgebauten Wagen nach Nevada, um zu studieren. Luca weckt ihr Interesse, doch die Nähe eines anderen Menschen bedeutet für sie nach ihren früheren Erfahrungen keineswegs automatisch Sicherheit."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416b1",
+    "isbn": "9783736302471",
+    "title": "Begin Again",
+    "description": "Allie will in Woodshill neu anfangen und zieht bei Kaden ein. Seine Regeln für die gemeinsame Wohnung sollen jede persönliche Verwicklung verhindern; im Alltag erweisen sie sich als deutlich schwerer einzuhalten als auf dem Papier."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416b0",
+    "isbn": "9783596185986",
+    "title": "Americanah",
+    "description": "Ifemelu verlässt Nigeria für ein Studium in den USA, während Obinze einen anderen Weg nach Europa sucht. Jahre später stellt ihre Rückkehr beide vor die Frage, was aus ihrer Jugendliebe und ihren Vorstellungen vom Ausland geworden ist."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416ae",
+    "isbn": "9783608980165",
+    "title": "Wir sehen uns dort oben",
+    "description": "Zwei französische Soldaten überleben die letzten Tage des Ersten Weltkriegs und finden im Frieden kaum einen Platz. Mit einem Betrug rund um Gefallenendenkmäler wollen sie von einer Gesellschaft profitieren, die lieber ihrer Toten gedenkt als ihren Heimkehrern hilft."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416ac",
+    "isbn": "9783423405546",
+    "title": "Winterkartoffelknödel",
+    "description": "In Niederkaltenkirchen häufen sich die Todesfälle in einer einzigen Familie. Während das Dorf an Unglück glaubt, beginnt Polizist Franz Eberhofer zu ermitteln – begleitet von Familienkrach und dem Essen seiner Oma."
+  },
+  {
+    "bookId": "6b0850756fdbc42356c416ab",
+    "isbn": "9783548284675",
+    "title": "Wer Wind sät",
+    "description": "Pia Kirchhoff und Oliver von Bodenstein ermitteln nach einem Todesfall bei einem Windenergieunternehmen. In der Auseinandersetzung um einen geplanten Windpark stoßen sie auf persönliche Feindschaften, die weit über den Streit um das Bauvorhaben hinausgehen."
+  },
+  {
+    "bookId": "6b0850746fdbc42356c416aa",
+    "isbn": "9783453013803",
+    "title": "Vergebung",
+    "description": "Lisbeth Salander liegt schwer verletzt im Krankenhaus und muss sich auf einen Prozess vorbereiten. Während sie von der Außenwelt abgeschnitten ist, sucht Mikael Blomkvist nach Beweisen für die staatlichen Verstrickungen hinter ihrer Geschichte."
+  },
+  {
+    "bookId": "6b0850746fdbc42356c416a9",
+    "isbn": "9783453433175",
+    "title": "Verdammnis",
+    "description": "Zwei Journalisten recherchieren zu Menschenhandel und werden ermordet. Als Spuren auf Lisbeth Salander deuten, versucht Mikael Blomkvist, die Hintergründe zu klären, während Lisbeth selbst in ihrer Vergangenheit nach Antworten sucht."
+  },
+  {
+    "bookId": "6b0850746fdbc42356c416a7",
+    "isbn": "9783423280020",
+    "title": "Verachtung",
+    "description": "Ein eingemauerter Tatort und das Verschwinden mehrerer Menschen führen Carl Mørck und das Sonderdezernat Q zurück zu einer dänischen Inselanstalt. Der alte Fall legt offen, wie lange Zwang und Misshandlung hinter amtlichen Entscheidungen verborgen blieben."
+  },
+  {
+    "bookId": "6b084e9487389a2bfc7e302d",
+    "isbn": "9783453177741",
+    "title": "Hannibal",
+    "description": "Jahre nach ihrer ersten Begegnung geraten Clarice Starling und Hannibal Lecter wieder in den Blick desselben Mannes. Ein früheres Opfer Lecters plant seine Rache und hat dafür sowohl den flüchtigen Psychiater als auch die FBI-Ermittlerin im Visier."
+  },
+  {
+    "bookId": "6b084e9487389a2bfc7e302c",
+    "isbn": "9783423214988",
+    "title": "Grießnockerlaffäre",
+    "description": "Franz Eberhofers Vorgesetzter wird ermordet, kurz nachdem die beiden aneinandergeraten sind. Weil das Tatwerkzeug ausgerechnet auf Franz weist, braucht er seinen Freund Rudi, um trotz des Verdachts weiterzuermitteln."
+  },
+  {
+    "bookId": "6b084e9487389a2bfc7e302b",
+    "isbn": "9783502101918",
+    "title": "Grabesgrün",
+    "description": "Ein ermordetes Mädchen wird an einem Ausgrabungsort bei Dublin gefunden. Für Ermittler Rob Ryan führt der Fall in den Wald zurück, aus dem er als Kind allein und ohne Erinnerung an das Schicksal seiner beiden Freunde zurückkehrte."
+  },
+  {
+    "bookId": "6b084e9487389a2bfc7e302a",
+    "isbn": "9783764506018",
+    "title": "Girl on the Train – Du kennst sie nicht, aber sie kennt dich",
+    "description": "Rachel beobachtet vom Pendlerzug aus ein Paar und erfindet für die beiden ein glückliches Leben. Als die Frau verschwindet, meldet sich Rachel bei der Polizei – obwohl sie ihren eigenen Erinnerungen an die entscheidende Nacht nicht trauen kann."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e3028",
+    "isbn": "9783423280204",
+    "title": "Erwartung",
+    "description": "Der junge Marco flieht aus einer Gruppe, die ihn zu Diebstählen zwingt, und stößt auf Hinweise zu einem verschwundenen Mann. Während er sich in Kopenhagen versteckt, arbeitet sich Carl Mørcks Team an denselben Fall heran."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e3027",
+    "isbn": "9783423248525",
+    "title": "Erlösung",
+    "description": "Eine Flaschenpost mit einem in Blut geschriebenen Hilferuf landet beim Sonderdezernat Q. Carl Mørck und Assad versuchen herauszufinden, wer die Nachricht als Kind geschrieben hat und weshalb damals niemand sein Verschwinden meldete."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e3026",
+    "isbn": "9783423212625",
+    "title": "Erbarmen",
+    "description": "Die Politikerin Merete Lynggaard verschwindet auf einer Fähre. Jahre später nimmt Carl Mørck im neu gegründeten Sonderdezernat Q die alte Akte zur Hand und bemerkt, wie viele Annahmen der ersten Ermittler nie geprüft wurden."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e3025",
+    "isbn": "9783548608877",
+    "title": "Eine unbeliebte Frau",
+    "description": "Eine Frau wird im Taunus tot unterhalb eines Aussichtsturms gefunden. Pia Kirchhoff und Oliver von Bodenstein rekonstruieren ihr Leben und stoßen im Umfeld eines Reiterhofs auf Menschen, die mehr über sie wissen, als sie zunächst erzählen."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e3024",
+    "isbn": "9783959672146",
+    "title": "Ein Teil von ihr",
+    "description": "Bei einem gewalttätigen Zwischenfall erlebt Andrea ihre Mutter von einer völlig unbekannten Seite. Auf der Suche nach einer Erklärung muss sie herausfinden, welchen Teil ihres Lebens die scheinbar unauffällige Frau vor ihr verborgen hat."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e3023",
+    "isbn": "9783502511823",
+    "title": "Ein Mord wird angekündigt",
+    "description": "Eine Zeitungsanzeige kündigt Ort und Stunde eines Mordes an. Als neugierige Nachbarn der Einladung folgen und tatsächlich ein Mensch stirbt, muss Miss Marple zwischen den Aussagen der Gäste und ihren Erwartungen an das vermeintliche Spiel unterscheiden."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e3022",
+    "isbn": "9783404144037",
+    "title": "Die purpurnen Flüsse",
+    "description": "Zwei französische Polizisten untersuchen zunächst getrennt einen verstümmelten Toten und einen geschändeten Friedhof. Ihre Ermittlungen führen sie in eine abgeschlossene Universitätsstadt in den Alpen, in der Herkunft und Zugehörigkeit streng bewacht werden."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e3020",
+    "isbn": "9783502516170",
+    "title": "Die Morde des Herrn ABC",
+    "description": "Hercule Poirot erhält Briefe, die Morde in alphabetischer Reihenfolge ankündigen. Während die Polizei nach einem Täter sucht, der seine Opfer nach dem Anfangsbuchstaben auswählt, prüft Poirot, wem gerade dieses Muster nützt."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e301f",
+    "isbn": "9783550080548",
+    "title": "Die Lebenden und die Toten",
+    "description": "Kurz vor Weihnachten erschüttern Schüsse auf scheinbar unverbundene Opfer den Taunus. Pia Kirchhoff und Oliver von Bodenstein müssen nicht nur eine Tatwaffe, sondern einen Zusammenhang zwischen den Familien der Getroffenen finden."
+  },
+  {
+    "bookId": "6b084e9387389a2bfc7e301e",
+    "isbn": "9783959671897",
+    "title": "Die gute Tochter",
+    "description": "Zwei Schwestern haben als Kinder einen Überfall auf ihre Familie überlebt. Als eine von ihnen viele Jahre später an einem neuen Tatort steht, werden ihre unterschiedlichen Erinnerungen an die damalige Nacht entscheidend."
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e301c",
+    "isbn": "9783734104091",
+    "title": "Die Ernte des Bösen",
+    "description": "Robin Ellacott erhält im Büro von Privatdetektiv Cormoran Strike ein Paket mit einem abgetrennten Bein. Während die Polizei eigene Spuren verfolgt, suchen beide in Strikes Vergangenheit nach Menschen, die Robin aus Rache an ihm bedrohen könnten."
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e301b",
+    "isbn": "9783764504410",
+    "title": "Die Entscheidung",
+    "description": "Simon will eigentlich nur über Weihnachten in Südfrankreich sein, als er einer jungen Frau in Not begegnet. Die Entscheidung, ihr zu helfen, zieht ihn in eine Geschichte hinein, deren Vorgeschichte er nicht kennt."
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e301a",
+    "isbn": "9783426281581",
+    "title": "Die Einladung",
+    "description": "Marla folgt einer Einladung zu einem Klassentreffen in die Alpen. Im abgelegenen Berghotel deuten Spuren darauf hin, dass die anderen bereits angekommen waren – nur ist von ihren ehemaligen Mitschülern nichts zu sehen."
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e3019",
+    "isbn": "9783442461653",
+    "title": "Die dunklen Wasser von Aberdeen",
+    "description": "Logan McRae kehrt nach langer Verletzungspause zur Polizei in Aberdeen zurück. Im winterlichen Regen ermittelt er im Fall eines getöteten Kindes, während weitere Vermisstenmeldungen den Druck auf das Team erhöhen."
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e3017",
+    "isbn": "9783789118524",
+    "title": "Pippi geht an Bord",
+    "description": "Pippis Vater taucht mit seinem Schiff wieder auf und möchte seine Tochter mit auf See nehmen. Für Tommy und Annika bekommt der lustige Alltag in der Villa Kunterbunt damit eine ernste Frage: Müssen sie sich von Pippi verabschieden?"
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e3016",
+    "isbn": "9783789142048",
+    "title": "Neue Punkte für das Sams",
+    "description": "Herr Taschenbier kennt die Folgen ungenau formulierter Wünsche inzwischen gut. Als das Sams mit neuen blauen Punkten auftaucht, zeigt sich, dass auch ein Erwachsener mit etwas Übung noch gründlich falsch wünschen kann."
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e3015",
+    "isbn": "9783499217616",
+    "title": "Matilda",
+    "description": "Matilda bringt sich selbst das Lesen bei, doch ihre Eltern halten Bücher für Zeitverschwendung. In der Schule findet sie in Fräulein Honig eine Verbündete gegen die Direktorin Knüppelkuh und entdeckt eine ungewöhnliche Fähigkeit."
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e3014",
+    "isbn": "9783596802890",
+    "title": "Kleiner Werwolf",
+    "description": "Nach einem Biss verändert sich Motte: Er bekommt Fell und kann plötzlich Dinge, die ein gewöhnlicher Junge nicht kann. Gemeinsam mit seiner Freundin Lina versucht er herauszufinden, wie er das Werwolfsein wieder loswird."
+  },
+  {
+    "bookId": "6b084e9287389a2bfc7e3013",
+    "isbn": "9783328301615",
+    "title": "James und der Riesenpfirsich",
+    "description": "James wohnt nach dem Tod seiner Eltern bei zwei grausamen Tanten. Als in ihrem Garten ein Pfirsich auf gewaltige Größe anwächst, findet er darin nicht nur einen Fluchtweg, sondern eine Reisegesellschaft aus sprechenden Insekten."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e3012",
+    "isbn": "9783789129452",
+    "title": "Immer lustig in Bullerbü",
+    "description": "Lisa erzählt vom Leben der sechs Kinder auf den drei Höfen von Bullerbü. Zwischen Schulweg, Festtagen und Besuchen im Stall genügen oft ein Einfall und ein paar Nachbarn, damit aus einem gewöhnlichen Tag ein Abenteuer wird."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e3011",
+    "isbn": "9783791504711",
+    "title": "Igraine Ohnefurcht",
+    "description": "Igraine möchte lieber Ritterin werden als zaubern wie ihre Eltern. Als ausgerechnet an ihrem Geburtstag ein Zauber misslingt und die Burg bedroht wird, muss sie hinausreiten und selbst für die Rettung ihrer Familie sorgen."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e3010",
+    "isbn": "9783522119801",
+    "title": "Hotzenplotz 3",
+    "description": "Räuber Hotzenplotz hat seine Strafe abgesessen und möchte ein ehrliches Leben beginnen. Doch als wieder etwas verschwindet, steht für die Erwachsenen der Täter schon fest. Kasperl und Seppel wollen es genauer wissen."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e300f",
+    "isbn": "9783150090800",
+    "title": "Hexen hexen",
+    "description": "Ein Junge und seine Großmutter geraten in einem Hotel mitten in die Versammlung der Hexen. Der Junge erfährt von ihrem Plan, Kinder in Mäuse zu verwandeln, und muss eingreifen, obwohl er selbst schon in der Falle sitzt."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e300e",
+    "isbn": "9783789119521",
+    "title": "Eine Woche voller Samstage",
+    "description": "An einem Samstag tritt ein kleines Wesen mit Rüsselnase und blauen Punkten in Herrn Taschenbiers Leben. Das Sams nennt ihn Papa und bringt ihn mit seinen Reimen und seinem unerschrockenen Auftreten in Schwierigkeiten, die er allein nie gewagt hätte."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e300c",
+    "isbn": "9783499214110",
+    "title": "Der fantastische Mr. Fox",
+    "description": "Drei Bauern wollen den Fuchs fangen, der sich bei ihren Vorräten bedient. Als sie seinen Bau belagern und aufgraben, muss Mr. Fox unter der Erde einen Ausweg für seine Familie und die anderen hungernden Tiere finden."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e300a",
+    "isbn": "9783791530154",
+    "title": "Das fliegende Klassenzimmer",
+    "description": "Kurz vor Weihnachten proben die Jungen eines Internats ein Theaterstück. Ein Streit mit den Realschülern, eine Mutprobe und das Wiedersehen zweier Erwachsener stellen ihre Vorstellungen von Tapferkeit und Freundschaft auf die Probe."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e3009",
+    "isbn": "9783791530345",
+    "title": "Das doppelte Lottchen",
+    "description": "Im Ferienheim begegnen sich Luise und Lotte, die einander zum Verwechseln ähnlich sehen. Als sie herausfinden, dass sie getrennt aufgewachsene Zwillinge sind, tauschen sie die Plätze, um den jeweils anderen Elternteil kennenzulernen."
+  },
+  {
+    "bookId": "6b084e9187389a2bfc7e3008",
+    "isbn": "9783473584437",
+    "title": "Wolfszeit",
+    "description": "Im französischen Gévaudan des achtzehnten Jahrhunderts werden Menschen getötet, und die Bevölkerung fürchtet eine Bestie. Ein junger Zeichner begleitet die Jagd und beginnt an der Erklärung zu zweifeln, die für die Angriffe längst festzustehen scheint."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e3007",
+    "isbn": "9783789103957",
+    "title": "Thabo – Detektiv und Gentleman",
+    "description": "Thabo lebt in der Nähe eines afrikanischen Wildreservats und wäre gern ein Gentleman und Detektiv. In der Krokodil-Spur muss er mit seinen Freunden einen Fall lösen, bei dem ein vermeintlicher Tierangriff längst nicht alles erklärt."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e3006",
+    "isbn": "9783791500959",
+    "title": "Reckless – Steinernes Fleisch",
+    "description": "Jacob Reckless hat die Welt hinter einem Spiegel jahrelang vor seinem Bruder verborgen. Als Will ihm folgt und seine Haut zu Stein wird, beginnt für Jacob und die Gestaltwandlerin Fuchs eine Suche nach einem Gegenmittel."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e3005",
+    "isbn": "9783789120022",
+    "title": "Die Tribute von Panem X – Das Lied von Vogel und Schlange",
+    "description": "Lange vor Katniss begleitet der junge Coriolanus Snow die zehnten Hungerspiele als Mentor. Ausgerechnet mit der Sängerin Lucy Gray aus Distrikt zwölf muss er einen Erfolg erzielen, von dem die Zukunft seiner verarmten Familie abhängt."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e3004",
+    "isbn": "9783789132193",
+    "title": "Die Tribute von Panem – Gefährliche Liebe",
+    "description": "Nach ihrem Sieg sollen Katniss und Peeta auf einer Rundreise Einigkeit mit dem Kapitol demonstrieren. Doch für viele Menschen ist Katniss bereits ein Zeichen des Widerstands, und die Regeln für die nächsten Hungerspiele verändern ihre Lage erneut."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e3003",
+    "isbn": "9783841501363",
+    "title": "Die Tribute von Panem – Flammender Zorn",
+    "description": "Die Rebellen wollen Katniss zum Gesicht ihres Aufstands gegen das Kapitol machen. Zwischen Propagandabildern und den Nachrichten über Peeta muss sie entscheiden, wem sie vertrauen und wofür sie selbst sprechen will."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e3001",
+    "isbn": "9783570161562",
+    "title": "Die Bestimmung – Tödliche Wahrheit",
+    "description": "Nach dem Angriff auf ihre alte Fraktion suchen Tris und Four Zuflucht bei anderen Gruppen. Während der Konflikt um die Stadt eskaliert, stößt Tris auf Informationen, deren Veröffentlichung selbst ihre Verbündeten verhindern wollen."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e3000",
+    "isbn": "9783570311240",
+    "title": "Die Bestimmung – Letzte Entscheidung",
+    "description": "Tris und Tobias verlassen das abgeschlossene Chicago, um die Wahrheit über das Fraktionssystem zu erfahren. Jenseits des Zauns begegnen sie einer Gesellschaft, die Menschen nach anderen Kriterien sortiert – und damit neue Abhängigkeiten schafft."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e2fff",
+    "isbn": "9783570161319",
+    "title": "Die Bestimmung",
+    "description": "Mit sechzehn muss Beatrice eine von fünf Fraktionen wählen und damit über ihr weiteres Leben entscheiden. Ihr Eignungstest liefert kein eindeutiges Ergebnis; während der harten Aufnahmeprüfungen lernt sie, warum sie das verbergen soll."
+  },
+  {
+    "bookId": "6b084e9087389a2bfc7e2ffd",
+    "isbn": "9783551312822",
+    "title": "Die Auserwählten – In der Brandwüste",
+    "description": "Thomas und die übrigen Überlebenden haben das Labyrinth hinter sich, sind ihren Beobachtern aber nicht entkommen. Ihr Weg führt durch ein verwüstetes, von Hitze und Krankheit gezeichnetes Land, während ihre Gruppe immer stärker auseinanderbricht."
+  },
+  {
+    "bookId": "6b084e8f87389a2bfc7e2ffc",
+    "isbn": "9783551313485",
+    "title": "Die Auserwählten – Im Labyrinth",
+    "description": "Thomas erwacht ohne Erinnerungen auf einer Lichtung, umgeben von hohen Mauern. Die dort lebenden Jungen suchen seit Jahren einen Weg durch das Labyrinth. Nach Thomas kommt ein Mädchen auf die Lichtung, und die Regeln für die Suche verändern sich."
+  },
+  {
+    "bookId": "6b084ba43cc7bfae2d6484dc",
+    "isbn": "9783453137448",
+    "title": "Der Goldene Kompass",
+    "description": "Lyra wächst mit ihrem Dæmon in einem College in Oxford auf. Als Kinder verschwinden und ihr Freund Roger entführt wird, führt ihre Suche in den Norden, wo Erwachsene gefährliche Experimente mit der Bindung zwischen Mensch und Dæmon durchführen."
+  },
+  {
+    "bookId": "6b084ba43cc7bfae2d6484db",
+    "isbn": "9783551580375",
+    "title": "Das Bernstein-Teleskop",
+    "description": "Will sucht die entführte Lyra, während sich über mehrere Welten hinweg ein Krieg zusammenzieht. Ihr gemeinsamer Weg führt bis zu den Toten; zugleich untersucht die Physikerin Mary Malone eine Welt, deren Bewohner etwas über den rätselhaften Staub wissen."
+  },
+  {
+    "bookId": "6b084ba43cc7bfae2d6484d9",
+    "isbn": "9783746614007",
+    "title": "Die Päpstin",
+    "description": "Johanna wächst im neunten Jahrhundert auf und möchte lernen, obwohl ihr als Mädchen der Zugang zur Schule verwehrt ist. Als Mann verkleidet gelangt sie ins Kloster und schließlich nach Rom, wo ihr Wissen ihr einen gefährlichen Aufstieg ermöglicht."
+  },
+  {
+    "bookId": "6b084b6387682bf05dac14bc",
+    "isbn": "9783743200500",
+    "title": "Cryptos",
+    "description": "Jana gestaltet virtuelle Welten, in die sich Menschen vor einer durch die Klimakrise kaum noch bewohnbaren Wirklichkeit flüchten. Als jemand in ihrer eigenen Schöpfung verschwindet, beginnt sie nach den Regeln hinter diesen Zufluchtsorten zu fragen."
+  },
+  {
+    "bookId": "6b084b6387682bf05dac14bb",
+    "isbn": "9783551581617",
+    "title": "Bis(s) zur Mittagsstunde",
+    "description": "Nach Edwards Abschied bleibt Bella in Forks zurück und findet Halt bei Jacob Black. Doch auch Jacob verbirgt eine Veränderung vor ihr, und ein Missverständnis über Bellas Schicksal setzt Ereignisse weit entfernt von Forks in Gang."
+  },
+  {
+    "bookId": "6b084b6387682bf05dac14ba",
+    "isbn": "9783551581495",
+    "title": "Bis(s) zum Morgengrauen",
+    "description": "Bella zieht zu ihrem Vater in die verregnete Kleinstadt Forks. Ihr Mitschüler Edward Cullen verhält sich ihr gegenüber abwechselnd abweisend und beschützend; als er ihr das Leben rettet, lässt sich sein Geheimnis kaum länger verbergen."
+  },
+  {
+    "bookId": "6b084b6387682bf05dac14b9",
+    "isbn": "9783551581990",
+    "title": "Bis(s) zum Ende der Nacht",
+    "description": "Bella und Edward heiraten, doch ihre gemeinsame Zukunft nimmt eine unerwartete Wendung. Eine Schwangerschaft stellt die Cullens ebenso wie Jacobs Rudel vor eine Entscheidung, deren Folgen schließlich auch die Volturi auf den Plan rufen."
+  },
+  {
+    "bookId": "6b084b6387682bf05dac14b8",
+    "isbn": "9783551581662",
+    "title": "Bis(s) zum Abendrot",
+    "description": "In Seattle häufen sich gewaltsame Todesfälle. Während Bella zwischen Jacob und Edward steht, zwingt die Bedrohung durch eine Armee junger Vampire zwei verfeindete Gruppen dazu, über ein Bündnis nachzudenken."
+  },
+  {
+    "bookId": "6b084b6387682bf05dac14b6",
+    "isbn": "9783785586136",
+    "title": "Aquila",
+    "description": "Nika wacht in Siena auf und kann sich an die vergangenen Tage nicht erinnern. Die Wohnung ist von innen verriegelt, ihre Mitbewohnerin fehlt, und rätselhafte Notizen sind zunächst die einzigen Hinweise darauf, was Nika selbst getan haben könnte."
+  },
+  {
+    "bookId": "6b084b6387682bf05dac14b5",
+    "isbn": "9783453274334",
+    "title": "Holly",
+    "description": "Holly Gibney nimmt den Auftrag einer Mutter an, deren Tochter verschwunden ist. In einer von der Pandemie geprägten Stadt folgt sie der Spur weiterer Vermisster bis in die Nähe eines scheinbar unauffälligen älteren Ehepaars."
+  },
+  {
+    "bookId": "6b084b6387682bf05dac14b4",
+    "isbn": "9783518392607",
+    "title": "Berge des Wahnsinns",
+    "description": "Ein Geologe berichtet von einer Antarktisexpedition, deren Entdeckungen ihn gegen jede weitere Reise dorthin sprechen lassen. Jenseits eines Gebirges findet das Team die Spuren einer Zivilisation, die lange vor dem Menschen auf der Erde existierte."
+  },
+  {
+    "bookId": "6b0844085752d09a9bc88773",
+    "isbn": "9783453315693",
+    "title": "Elfenkönigin",
+    "description": "Emerelle muss als Königin die Zukunft der Albenmark sichern. Die Auseinandersetzung mit den Trollen und die Wege ihrer Verbündeten zeigen, welchen Preis auch jene für ihre Entscheidungen zahlen, die nicht an ihrem Hof leben."
+  },
+  {
+    "bookId": "6b0843d7d0764666b9d1dd5b",
+    "isbn": "9783841421654",
+    "title": "Die Seiten der Welt",
+    "description": "Furia kann die Magie von Büchern spüren und sucht in der Bibliothek ihrer Familie nach ihrem Seelenbuch. Als die Familie angegriffen wird, gelangt sie nach Libropolis, wo um die Macht darüber gekämpft wird, welche Bücher überleben dürfen."
+  },
+  {
+    "bookId": "6b0843d7d0764666b9d1dd5a",
+    "isbn": "9783453534926",
+    "title": "Die Parabel vom Sämann",
+    "description": "Lauren Olamina lebt in einem Kalifornien, in dem Wasser knapp ist und ummauerte Nachbarschaften kaum noch Schutz bieten. Auf der Flucht nach Norden beginnt sie, aus ihren Gedanken über Veränderung eine neue Gemeinschaft zu formen."
+  },
+  {
+    "bookId": "6b0843d7d0764666b9d1dd58",
+    "isbn": "9783453316362",
+    "title": "Die Maschinen",
+    "description": "Breq war einst das Bewusstsein eines Kriegsschiffs und verfügte über zahlreiche menschliche Körper. Nun ist sie auf einen einzigen angewiesen und verfolgt die Person, die sie für ihre Verluste im Dienst des Radch verantwortlich macht."
+  },
+  {
+    "bookId": "6b0843d7d0764666b9d1dd56",
+    "isbn": "9783965090354",
+    "title": "Die große Stille",
+    "description": "Als eine Katastrophe die Erde aufreißt, findet Essun ihren Sohn tot und ihre Tochter verschwunden vor. Ihre Suche führt durch eine Gesellschaft, die Menschen mit Macht über das Gestein braucht und zugleich brutal kontrolliert."
+  },
+  {
+    "bookId": "6b0843d7d0764666b9d1dd54",
+    "isbn": "9783442718313",
+    "title": "Die Geschichte des Wassers",
+    "description": "Eine Frau kämpft in Norwegen um einen Gletscher, Jahrzehnte später fliehen ein Vater und seine Tochter vor der Dürre in Frankreich. Ein Boot verbindet die beiden Geschichten über Wasser als Lebensgrundlage und als Besitz."
+  },
+  {
+    "bookId": "6b0843d7d0764666b9d1dd52",
+    "isbn": "9783426521786",
+    "title": "Zerrissene Erde",
+    "description": "Essun und ihre Tochter Nassun stehen vor Entscheidungen über die Zukunft einer immer wieder von Katastrophen zerstörten Welt. Beide haben gelernt, die Erde zu beeinflussen, doch ihre Hoffnungen für das Ende der Gewalt sind kaum vereinbar."
+  },
+  {
+    "bookId": "6b0843d6d0764666b9d1dd51",
+    "isbn": "9783426525166",
+    "title": "Brennender Fels",
+    "description": "Während eine lange Katastrophenzeit beginnt, sucht Essun in einer unterirdischen Gemeinschaft Schutz. Parallel folgt der Roman ihrer Tochter Nassun, die nach der Flucht mit ihrem Vater lernen muss, was ihre Fähigkeiten für andere bedeuten."
+  },
+  {
+    "bookId": "6b0843d6d0764666b9d1dd4f",
+    "isbn": "9783813503937",
+    "title": "Das Labyrinth der Träumenden Bücher",
+    "description": "Ein rätselhafter Brief lockt den Schriftsteller Hildegunst von Mythenmetz nach Buchhaim zurück. In der wiederaufgebauten Bücherstadt trifft er auf alte Geschichten in neuer Gestalt und entdeckt eine Kunstform, die ihn tief in ihren Bann zieht: den Puppetismus."
+  },
+  {
+    "bookId": "6af95514c0344e9908bc64e7",
+    "isbn": "9783442314874",
+    "title": "Becoming",
+    "description": "Michelle Obama erzählt von ihrer Kindheit auf der South Side von Chicago und ihrem Berufsleben als Juristin bis zu den Jahren im Weißen Haus. Dabei fragt sie immer wieder, wie sich eigene Ziele mit Familie und öffentlicher Erwartung vereinbaren lassen."
+  },
+  {
+    "bookId": "6af95514c0344e9908bc64e5",
+    "isbn": "9783742508898",
+    "title": "Anfänge",
+    "description": "David Graeber und David Wengrow prüfen die Vorstellung, alle Gesellschaften hätten denselben Weg vom Jägerlager bis zum Staat durchlaufen. Archäologische Funde und historische Berichte zeigen ihnen Menschen, die sehr unterschiedliche politische Ordnungen ausprobierten."
+  },
+  {
+    "bookId": "6af95513c0344e9908bc64e3",
+    "isbn": "9783844530414",
+    "title": "21 Lektionen für das 21. Jahrhundert",
+    "description": "Yuval Noah Harari untersucht Herausforderungen der Gegenwart, vom Wandel der Arbeit durch Algorithmen bis zu Nationalismus und Desinformation. Im Zentrum steht die Frage, wie Menschen urteilen können, wenn Technik und Politik ihren Alltag schneller verändern, als sie ihm folgen können."
+  },
+  {
+    "bookId": "6af95512c0344e9908bc64e2",
+    "isbn": "9783421045959",
+    "title": "Sapiens – Eine kurze Geschichte der Menschheit",
+    "description": "Yuval Noah Harari verfolgt die Geschichte des Homo sapiens von frühen Jägergruppen bis zur globalisierten Gesellschaft. Sprache, gemeinsam geglaubte Geschichten, Landwirtschaft und Wissenschaft dienen ihm als Schlüssel für die ungewöhnliche Macht unserer Art."
+  },
+  {
+    "bookId": "6af95510c0344e9908bc64e0",
+    "isbn": "9783351037314",
+    "title": "Mythos",
+    "description": "Stephen Fry erzählt die griechischen Mythen von den ersten Göttern und den Machtkämpfen auf dem Olymp neu. Aus Verwandtschaft, Begehren und Rache entstehen dabei nicht nur Göttergeschichten, sondern auch Erklärungen für die Welt der Menschen."
+  },
+  {
+    "bookId": "6af9550fc0344e9908bc64de",
+    "isbn": "9783100139047",
+    "title": "Kollaps",
+    "description": "Jared Diamond vergleicht Gesellschaften, die unter ökologischen und politischen Belastungen zerfielen, mit anderen, die überdauerten. Ihn interessiert nicht nur, welche Ressourcen knapp wurden, sondern wann Menschen auf Warnzeichen reagierten."
+  },
+  {
+    "bookId": "6af9550ec0344e9908bc64dc",
+    "isbn": "9783423342346",
+    "title": "Haben oder Sein",
+    "description": "Erich Fromm unterscheidet zwei Arten, zur Welt in Beziehung zu treten: über Besitz oder über tätige Erfahrung. An Lernen, Glauben und Liebe untersucht er, was sich verändert, wenn Menschen Fähigkeiten und Beziehungen vor allem als Eigentum begreifen."
+  },
+  {
+    "bookId": "6af9550dc0344e9908bc64da",
+    "isbn": "9783492264785",
+    "title": "Eichmann in Jerusalem",
+    "description": "Hannah Arendt berichtet vom Prozess gegen Adolf Eichmann in Jerusalem. Ihre Analyse seiner Aussagen und der bürokratischen Organisation der Verbrechen führt zur umstrittenen Frage nach persönlicher Verantwortung im nationalsozialistischen Vernichtungsapparat."
+  },
+  {
+    "bookId": "6af9550cc0344e9908bc64d8",
+    "isbn": "9783446254589",
+    "title": "Die Welt aus den Angeln",
+    "description": "Philipp Blom untersucht, wie die sogenannte Kleine Eiszeit Europa veränderte. Missernten und Hunger stehen neben Umbrüchen in Handel, Wissenschaft und Politik; gemeinsam zeigen sie, wie tief ein Klimawandel in die Geschichte eingreifen kann."
+  },
+  {
+    "bookId": "6af9550bc0344e9908bc64d6",
+    "isbn": "9783423349178",
+    "title": "Die Macht der Geographie",
+    "description": "Tim Marshall liest die Weltkarte als Teil politischer Geschichte. An Gebirgen, Ebenen, Flüssen und Seewegen erklärt er, welche Möglichkeiten und Grenzen Regierungen bei Sicherheit, Handel und territorialen Konflikten vorfinden."
+  },
+  {
+    "bookId": "6af9550ac0344e9908bc64d4",
+    "isbn": "9783877630129",
+    "title": "Der Mann, der seine Frau mit einem Hut verwechselte",
+    "description": "Der Neurologe Oliver Sacks erzählt von Patienten, deren Erkrankungen Wahrnehmung, Erinnerung oder Bewegung verändern. Der titelgebende Mann kann sehen, aber selbst vertraute Gesichter und Gegenstände nicht mehr als Ganzes erkennen."
+  },
+  {
+    "bookId": "6af95509c0344e9908bc64d2",
+    "isbn": "9783546100519",
+    "title": "Zum Paradies",
+    "description": "Drei Geschichten entwerfen unterschiedliche Versionen von Amerika, jeweils ein Jahrhundert voneinander entfernt. In Häusern am Washington Square begegnen sich Figuren, die zwischen Fürsorge und Kontrolle nach einem selbstbestimmten Leben suchen."
+  },
+  {
+    "bookId": "6af95508c0344e9908bc64d0",
+    "isbn": "9783832198398",
+    "title": "Was man von hier aus sehen kann",
+    "description": "Immer wenn Selma von einem Okapi träumt, rechnet ihr Dorf im Westerwald mit einem Todesfall. Ihre Enkelin Luise erzählt, was die Angst mit den Nachbarn macht und was sie in der knappen Zeit endlich aussprechen möchten."
+  },
+  {
+    "bookId": "6af95507c0344e9908bc64cf",
+    "isbn": "9783499233135",
+    "title": "Morgen und Abend",
+    "description": "Am Anfang steht die Geburt des Fischers Johannes, am Ende ein zunächst ganz gewöhnlicher Morgen seines Alters. Jon Fosse stellt diese beiden Übergänge nebeneinander und folgt den kleinen Verschiebungen, durch die das Vertraute fremd wird."
+  },
+  {
+    "bookId": "6af95505c0344e9908bc64cd",
+    "isbn": "9783832182168",
+    "title": "Kummer aller Art",
+    "description": "In kurzen Geschichten begegnet Mariana Leky Menschen, die nicht schlafen, nicht loslassen oder sich um andere sorgen können. Oft genügen eine Begegnung im Treppenhaus oder ein Gespräch unter Nachbarn, damit ein privater Kummer eine unerwartete Richtung nimmt."
+  },
+  {
+    "bookId": "6af95504c0344e9908bc64cb",
+    "isbn": "9783841211545",
+    "title": "Die Vegetarierin",
+    "description": "Nach einem verstörenden Traum beschließt Yeong-Hye, kein Fleisch mehr zu essen. Was für sie eine persönliche Entscheidung ist, löst in ihrer Familie Versuche aus, über ihren Körper zu bestimmen; erzählt wird aus der Perspektive dreier Angehöriger."
+  },
+  {
+    "bookId": "6af95503c0344e9908bc64c9",
+    "isbn": "9783518469682",
+    "title": "Die Jahre",
+    "description": "Annie Ernaux erzählt ein Leben anhand von Fotografien, Redewendungen, Waren und öffentlichen Ereignissen. Aus Erinnerungen vom Frankreich der Nachkriegszeit bis ins neue Jahrhundert entsteht eine Geschichte, in der das Private kaum vom kollektiven Gedächtnis zu trennen ist."
+  },
+  {
+    "bookId": "6af95502c0344e9908bc64c7",
+    "isbn": "9783442715145",
+    "title": "Die Gestirne",
+    "description": "Im neuseeländischen Goldgräberort Hokitika trifft ein Neuankömmling auf zwölf Männer, die mehrere rätselhafte Ereignisse rekonstruieren. Jede Aussage verändert das Bild eines Todesfalls, eines verschwundenen Mannes und eines unverhofften Vermögens."
+  },
+  {
+    "bookId": "6af9548c7398fa23d866d6f9",
+    "isbn": "9783736302495",
+    "title": "Trust Again",
+    "description": "Dawn schreibt heimlich Liebesgeschichten, will nach einer enttäuschenden Beziehung aber selbst nichts mehr von der Liebe wissen. Spencers beharrliche Annäherung bringt sie dazu, den Unterschied zwischen Misstrauen und Selbstschutz neu zu bedenken."
+  },
+  {
+    "bookId": "6af9548b7398fa23d866d6f8",
+    "isbn": "9783736314528",
+    "title": "Someone to Stay",
+    "description": "Aliza teilt ihre Zeit zwischen Jurastudium, Kochen und einem wachsenden Onlinepublikum. Als sie Lucien näherkommt, treffen zwei Menschen aufeinander, deren Verantwortung für andere wenig Raum für eine Beziehung zu lassen scheint."
+  },
+  {
+    "bookId": "6af9548a7398fa23d866d6f7",
+    "isbn": "9783785757147",
+    "title": "Someone New",
+    "description": "Micah zieht zum Studium aus dem Elternhaus aus und trifft ihren neuen Nachbarn Julian wieder, dessen Arbeitsplatz sie unabsichtlich gefährdet hat. Der Versuch einer Wiedergutmachung führt sie näher an einen Menschen, der gute Gründe hat, seine Geschichte nicht jedem zu erzählen."
+  },
+  {
+    "bookId": "6af954887398fa23d866d6f6",
+    "isbn": "9783736312012",
+    "title": "Someone Else",
+    "description": "Cassie und Auri teilen eine Wohnung, Interessen und eine Freundschaft, die beiden viel bedeutet. Als sie mehr füreinander empfinden, fürchtet Cassie nicht nur eine Zurückweisung, sondern auch um das Zuhause, das sie miteinander geschaffen haben."
+  },
+  {
+    "bookId": "6af954877398fa23d866d6f4",
+    "isbn": "9783736306240",
+    "title": "Save You",
+    "description": "Nach einem Vertrauensbruch zieht sich Ruby von James zurück und konzentriert sich wieder auf Oxford. Für James reicht es diesmal nicht, sich auf die Freiheit und das Geld seiner Familie zu verlassen, wenn er sie zurückgewinnen will."
+  },
+  {
+    "bookId": "6af954877398fa23d866d6f3",
+    "isbn": "9783736306714",
+    "title": "Save Us",
+    "description": "Ruby droht kurz vor dem Abschluss der Verlust ihres Platzes an der Maxton Hall. Während James sich gegen die Pläne seiner Familie stellen muss, versuchen beide herauszufinden, wer über ihre Zukunft überhaupt entscheiden darf."
+  },
+  {
+    "bookId": "6af954857398fa23d866d6f1",
+    "isbn": "9783596197811",
+    "title": "Oma lässt grüßen und sagt, es tut ihr leid",
+    "description": "Elsa verliert ihre Großmutter, mit der sie eine Welt aus Märchen geteilt hat. Eine Reihe von Briefen schickt sie zu den Menschen im Haus, bei denen sich die Großmutter entschuldigen wollte – und die in Elsas Märchen längst vorkamen."
+  },
+  {
+    "bookId": "6af954847398fa23d866d6ef",
+    "isbn": "9783423283113",
+    "title": "Nur noch einmal und für immer",
+    "description": "Lily begegnet ihrer Jugendliebe Atlas wieder und möchte herausfinden, ob sie gemeinsam neu anfangen können. Als Mutter muss sie zugleich den Kontakt mit ihrem früheren Mann Ryle so gestalten, dass sie und ihre Tochter sicher bleiben."
+  },
+  {
+    "bookId": "6af954837398fa23d866d6ee",
+    "isbn": "9783423740258",
+    "title": "November 9",
+    "description": "Fallon und Ben treffen sich am Tag vor ihrem Umzug und verabreden sich für denselben Tag des nächsten Jahres. Aus den jährlichen Begegnungen entsteht eine Beziehung, in der zunehmend unklar wird, wie viel Ben zu seiner eigenen Geschichte hinzuerfindet."
+  },
+  {
+    "bookId": "6af954827398fa23d866d6ed",
+    "isbn": "9783442771509",
+    "title": "Normale Menschen",
+    "description": "Connell und Marianne wachsen in derselben irischen Kleinstadt in sehr unterschiedlichen Verhältnissen auf. In der Schule und später am College verschieben sich ihre Rollen; was sie einander verschweigen, prägt ihre Beziehung ebenso wie ihre Nähe."
+  },
+  {
+    "bookId": "6af954817398fa23d866d6eb",
+    "isbn": "9783426524558",
+    "title": "New Promises",
+    "description": "Izzy ist Skilehrerin in Green Valley und seit Langem in ihren besten Freund Will verliebt. Als ein Schauspieler für seine nächste Rolle Skifahren lernen soll, bringt sein Interesse die eingespielte Freundschaft aus dem Gleichgewicht."
+  },
+  {
+    "bookId": "6af954807398fa23d866d6ea",
+    "isbn": "9783426524473",
+    "title": "New Beginnings",
+    "description": "Lena zieht als Au-pair aus Berlin in die Rocky Mountains. In ihrer Gastfamilie begegnet sie Ryan, dessen Karriere als Skifahrer nach einem Unfall zerbrochen ist und der von einem Neuanfang zunächst nichts wissen will."
+  },
+  {
+    "bookId": "6af9547f7398fa23d866d6e8",
+    "isbn": "9783328600039",
+    "title": "Mittagsstunde",
+    "description": "Ingwer Feddersen kehrt in das nordfriesische Dorf seiner Kindheit zurück, um sich um die Alten im Dorfkrug zu kümmern. Während er sich erinnert, wird sichtbar, wie Flurbereinigung, Straßenbau und neue Gewohnheiten einen ganzen Ort umgebaut haben."
+  },
+  {
+    "bookId": "6af9547e7398fa23d866d6e6",
+    "isbn": "9783805251068",
+    "title": "Mein Herz in zwei Welten",
+    "description": "Louisa Clark nimmt eine Stelle in einem wohlhabenden New Yorker Haushalt an. Zwischen der Arbeit für ihre neue Arbeitgeberin und der Fernbeziehung zu Sam versucht sie, in einer Stadt voller Möglichkeiten ihre eigenen Wünsche nicht zu verlieren."
+  },
+  {
+    "bookId": "6af9547d7398fa23d866d6e4",
+    "isbn": "9783423740180",
+    "title": "Maybe Someday",
+    "description": "Sydney verliert nach einem Verrat ihre Wohnung und findet bei ihrem Nachbarn Ridge Unterschlupf. Sie schreiben gemeinsam Songs; was sich in der Musik ausdrücken lässt, bringt Ridge jedoch in einen Konflikt mit seiner langjährigen Beziehung."
+  },
+  {
+    "bookId": "6af952c97380057be4c62e59",
+    "isbn": "9783596175437",
+    "title": "Totengleich",
+    "description": "Eine ermordete junge Frau sieht der Ermittlerin Cassie Maddox zum Verwechseln ähnlich und lebte unter einem Namen, den Cassie früher selbst bei verdeckten Ermittlungen benutzte. Cassie nimmt ihren Platz in einer eng verbundenen Wohngemeinschaft ein."
+  },
+  {
+    "bookId": "6af952c87380057be4c62e57",
+    "isbn": "9783442352265",
+    "title": "Tote lügen nicht",
+    "description": "In Montréal untersucht die forensische Anthropologin Temperance Brennan menschliche Überreste. Als ihr an verschiedenen Fällen Gemeinsamkeiten auffallen, muss sie erst ihre Kollegen überzeugen, bevor sich die Spur eines möglichen Serienmörders verfolgen lässt."
+  },
+  {
+    "bookId": "6af952c67380057be4c62e55",
+    "isbn": "9783442480258",
+    "title": "Todesurteil",
+    "description": "Die zehnjährige Clara verschwindet in Wien und taucht ein Jahr später mit rätselhaften Tätowierungen wieder auf. Während die Polizei ihre Geschichte zu rekonstruieren versucht, entdeckt Sabine Nemez in den Fallakten ihres Ausbilders Maarten S. Sneijder eine Verbindung zu ungelösten Morden."
+  },
+  {
+    "bookId": "6af952c57380057be4c62e54",
+    "isbn": "9783442478668",
+    "title": "Todesfrist",
+    "description": "Ein Anrufer setzt Angehörigen eine Frist: Nur wenn sie das Motiv der Entführung erraten, soll sein Opfer überleben. Sabine Nemez und der Profiler Maarten S. Sneijder verfolgen die Spur mehrerer Taten, deren Inszenierung an ein Kinderbuch erinnert."
+  },
+  {
+    "bookId": "6af952c47380057be4c62e52",
+    "isbn": "9783551805829",
+    "title": "Tod auf dem Nil",
+    "description": "Auf einer Nilreise fällt Hercule Poirot ein junges Ehepaar auf, das von einer früheren Freundin verfolgt wird. Als die junge Frau erschossen wird, spricht ausgerechnet für die naheliegendste Verdächtige ein überzeugendes Alibi."
+  },
+  {
+    "bookId": "6af952c37380057be4c62e51",
+    "isbn": "9783548609027",
+    "title": "Tiefe Wunden",
+    "description": "Der Tod eines betagten Holocaustüberlebenden gibt Pia Kirchhoff und Oliver von Bodenstein Rätsel auf. Hinweise auf seine tatsächliche Identität und weitere Tote führen sie zur gemeinsamen Vergangenheit mehrerer Familien in Ostpreußen."
+  },
+  {
+    "bookId": "6af952c37380057be4c62e50",
+    "isbn": "9783518463406",
+    "title": "Tage der Toten",
+    "description": "Art Keller verfolgt als amerikanischer Drogenfahnder den Aufstieg einer mexikanischen Kartellfamilie. Über Jahrzehnte hinweg kreuzen sich die Wege von Ermittlern, Auftragsmördern und Menschen, die zwischen die Interessen beider Seiten geraten."
+  },
+  {
+    "bookId": "6af952c27380057be4c62e4f",
+    "isbn": "9783257243352",
+    "title": "Shutter Island",
+    "description": "US-Marshal Teddy Daniels kommt mit seinem Partner auf eine Insel, um das Verschwinden einer Patientin aus einer psychiatrischen Klinik zu untersuchen. Als ein Sturm die Rückfahrt verhindert, werden die Widersprüche im Verhalten des Personals immer schwerer zu erklären."
+  },
+  {
+    "bookId": "6af952c17380057be4c62e4e",
+    "isbn": "9783423248921",
+    "title": "Schweinskopf al dente",
+    "description": "Im Bett von Richter Moratschek liegt ein abgetrennter Schweinskopf. Franz Eberhofer soll klären, was ein entflohener Häftling mit der Drohung zu tun hat, und bekommt den verängstigten Richter gleich noch als Mitbewohner."
+  },
+  {
+    "bookId": "6af952c07380057be4c62e4d",
+    "isbn": "9783423247870",
+    "title": "Schändung",
+    "description": "Ein alter Doppelmord landet auf Carl Mørcks Schreibtisch, obwohl der Täter längst verurteilt ist. Die neue Spur führt zu einer Gruppe ehemaliger Internatsschüler, von denen einige heute einflussreich sind und eine frühere Freundin aus den Augen verloren haben."
+  },
+  {
+    "bookId": "6af952bf7380057be4c62e4b",
+    "isbn": "9783423215619",
+    "title": "Sauerkrautkoma",
+    "description": "Franz Eberhofer muss seinen Dienst in München antreten, während in Niederkaltenkirchen der Wagen seines Vaters verschwindet. Als das Auto wieder auftaucht, liegt im Kofferraum eine Tote, und die Dorfangelegenheit ist plötzlich ein Mordfall."
+  },
+  {
+    "bookId": "6af952be7380057be4c62e49",
+    "isbn": "9783404285020",
+    "title": "Sakrileg",
+    "description": "Ein ermordeter Kurator hinterlässt im Louvre eine Reihe verschlüsselter Hinweise. Der Symbolforscher Robert Langdon und die Kryptologin Sophie Neveu folgen ihnen durch Paris auf der Suche nach einem Geheimnis, um das verschiedene Gruppen seit Jahrhunderten streiten."
+  },
+  {
+    "bookId": "6af952bd7380057be4c62e48",
+    "isbn": "9783548255446",
+    "title": "Rotkehlchen",
+    "description": "Harry Hole verfolgt die Spur einer seltenen Waffe nach Oslo. Die Ermittlungen führen zurück zu norwegischen Freiwilligen an der Ostfront und zu einer Geschichte, deren Beteiligte nach dem Krieg sehr unterschiedliche Leben begonnen haben."
+  },
+  {
+    "bookId": "6af952bb7380057be4c62e47",
+    "isbn": "9783453437425",
+    "title": "Roter Drache",
+    "description": "Ein Täter überfällt ganze Familien in ihren Häusern. Um das Muster der Taten zu verstehen, kehrt der frühere Ermittler Will Graham in den Dienst zurück und sucht das Gespräch mit Hannibal Lecter, dessen Festnahme ihn beinahe das Leben kostete."
+  },
+  {
+    "bookId": "6af952ba7380057be4c62e46",
+    "isbn": "9783785756003",
+    "title": "Origin",
+    "description": "Ein Zukunftsforscher will im Guggenheim-Museum in Bilbao eine Entdeckung vorstellen, die zwei alte Menschheitsfragen beantworten soll. Als die Präsentation gewaltsam endet, suchen Robert Langdon und die Museumsdirektorin nach dem Zugang zu seinem Vortrag."
+  },
+  {
+    "bookId": "6af952b97380057be4c62e45",
+    "isbn": "9783764507381",
+    "title": "Ohne Schuld",
+    "description": "Ein Angriff in einem Zug und ein Anschlag auf eine Radfahrerin scheinen zunächst nichts miteinander zu tun zu haben. Kate Linville stößt bei ihren Ermittlungen auf ein lange gehütetes Geheimnis, das die Opfer nicht freiwillig preisgeben können."
+  },
+  {
+    "bookId": "6af952b87380057be4c62e43",
+    "isbn": "9783550083624",
+    "title": "Mystic River",
+    "description": "Drei Jungen aus einem Arbeiterviertel bei Boston verlieren einander nach der Entführung eines von ihnen aus den Augen. Als Jahrzehnte später die Tochter eines der Freunde ermordet wird, treffen sie als Vater, Ermittler und Verdächtiger wieder aufeinander."
+  },
+  {
+    "bookId": "6af952b67380057be4c62e41",
+    "isbn": "9783957131461",
+    "title": "Muttertag",
+    "description": "Nach dem Tod eines alten Mannes werden auf seinem Grundstück menschliche Überreste entdeckt. Pia Sander und Oliver von Bodenstein untersuchen das frühere Pflegeheim der Familie und einen Täter, für den der Muttertag eine besondere Bedeutung hat."
+  },
+  {
+    "bookId": "6af952b67380057be4c62e40",
+    "isbn": "9783548287423",
+    "title": "Mordsfreunde",
+    "description": "In einem Zoo werden menschliche Überreste gefunden. Pia Kirchhoff und Oliver von Bodenstein versuchen herauszufinden, wie die vielen Feindschaften eines Lehrers mit seinen früheren Freundschaften und dem Alltag seiner Schüler zusammenhängen."
+  },
+  {
+    "bookId": "6af952b57380057be4c62e3f",
+    "isbn": "9783423202329",
+    "title": "Mörder ohne Gesicht",
+    "description": "Ein älteres Bauernpaar wird in Schonen überfallen. Kommissar Wallander versucht, den letzten Worten der sterbenden Frau nachzugehen, während ein durchgesickertes Detail öffentlich als Vorwand für fremdenfeindliche Gewalt benutzt wird."
+  },
+  {
+    "bookId": "6af952b47380057be4c62e3e",
+    "isbn": "9783502517887",
+    "title": "Mord im Pfarrhaus",
+    "description": "Colonel Protheroe wird ausgerechnet im Arbeitszimmer des Pfarrers von St. Mary Mead erschossen. Zwischen Geständnissen, falschen Fährten und Nachbarschaftsklatsch fällt Miss Marple auf, was die Dorfbewohner voneinander zu wissen glauben."
+  },
+  {
+    "bookId": "6af952b37380057be4c62e3d",
+    "isbn": "9783423212182",
+    "title": "Mittsommermord",
+    "description": "Drei junge Leute verschwinden nach einer Mittsommerfeier in historischen Kostümen. Als ein Kollege Wallanders erschossen wird, muss der Kommissar herausfinden, wie dessen private Nachforschungen mit den Vermissten zusammenhängen."
+  },
+  {
+    "bookId": "6af952b27380057be4c62e3b",
+    "isbn": "9783404175048",
+    "title": "Meteor",
+    "description": "Während eines US-Wahlkampfs meldet die NASA einen aufsehenerregenden Fund im Eis der Arktis. Rachel Sexton soll ihn unabhängig überprüfen, doch Unstimmigkeiten an der Fundstelle machen die wissenschaftliche Untersuchung lebensgefährlich."
+  },
+  {
+    "bookId": "6af952b17380057be4c62e3a",
+    "isbn": "9783548283210",
+    "title": "Leopard",
+    "description": "Nach mehreren rätselhaften Morden wird Harry Hole aus Hongkong nach Norwegen zurückgeholt. Eine gemeinsame Nacht in einer Berghütte könnte erklären, was die Opfer miteinander verbindet und weshalb jemand sie der Reihe nach aufsucht."
+  },
+  {
+    "bookId": "6af952b07380057be4c62e39",
+    "isbn": "9783548266466",
+    "title": "Kakerlaken",
+    "description": "Der norwegische Botschafter in Thailand wird in Bangkok ermordet aufgefunden. Harry Hole soll möglichst diskret ermitteln, entdeckt aber, dass gerade das Interesse an einem geräuschlosen Abschluss den Blick auf die Tat verstellt."
+  },
+  {
+    "bookId": "6af952af7380057be4c62e38",
+    "isbn": "9783404174317",
+    "title": "Inferno",
+    "description": "Robert Langdon wacht mit Gedächtnislücken in einem Krankenhaus in Florenz auf. Bilder aus Dantes Hölle und die Spur eines Wissenschaftlers führen ihn durch die Stadt, während er erst herausfinden muss, was er selbst vor seiner Verletzung getan hat."
+  },
+  {
+    "bookId": "6af952ae7380057be4c62e37",
+    "isbn": "9783442475063",
+    "title": "In seinen Händen",
+    "description": "Die Reporterin Wendy Tynes stellt in ihrer Fernsehsendung einen Sozialarbeiter als mutmaßlichen Täter bloß. Als er auch mit dem Verschwinden einer Schülerin in Verbindung gebracht wird, beginnt Wendy die Geschichte hinter ihrem vermeintlich eindeutigen Beweis zu untersuchen."
+  },
+  {
+    "bookId": "6af952ad7380057be4c62e35",
+    "isbn": "9783550081040",
+    "title": "In ewiger Freundschaft",
+    "description": "Eine frühere Programmleiterin eines Frankfurter Verlags verschwindet und lässt ihren pflegebedürftigen Vater zurück. Pia Sander und Oliver von Bodenstein verfolgen die Spuren aus dem Haus der Vermissten in einen Kreis langjähriger Freunde aus dem Literaturbetrieb."
+  },
+  {
+    "bookId": "6af952ab7380057be4c62e34",
+    "isbn": "9783550080555",
+    "title": "Im Wald",
+    "description": "Auf einem Campingplatz im Wald brennt ein Wohnwagen, in dem eine Leiche liegt. Für Oliver von Bodenstein führen die Ermittlungen in das Dorf seiner Kindheit und zu einem ungelösten Verschwinden, das ihn bis heute beschäftigt."
+  },
+  {
+    "bookId": "6af95151c5f69bc256af2d69",
+    "isbn": "9783458350170",
+    "title": "Die Abenteuer des Sherlock Holmes",
+    "description": "Dr. Watson erzählt von Fällen, bei denen Sherlock Holmes scheinbar nebensächliche Beobachtungen wichtiger nimmt als den ersten Verdacht. Die zwölf Geschichten führen von einem kompromittierenden Foto bis zu einem rätselhaften Bund für Rothaarige."
+  },
+  {
+    "bookId": "6af95150c5f69bc256af2d68",
+    "isbn": "9783785721940",
+    "title": "Diabolus",
+    "description": "Ein angeblich unknackbarer Code bringt den geheimen Entschlüsselungsrechner der NSA an seine Grenzen. Während Kryptologin Susan Fletcher im Hauptquartier nach der Ursache sucht, wird in Spanien nach einem entscheidenden Schlüssel gesucht."
+  },
+  {
+    "bookId": "6af9514fc5f69bc256af2d67",
+    "isbn": "9783442383214",
+    "title": "Der Ruf des Kuckucks",
+    "description": "Der Tod des Models Lula Landry gilt als Suizid, doch ihr Bruder beauftragt den verschuldeten Privatdetektiv Cormoran Strike. Mit seiner neuen Aushilfe Robin rekonstruiert er die letzten Stunden der jungen Frau hinter den längst veröffentlichten Schlagzeilen."
+  },
+  {
+    "bookId": "6af9514ec5f69bc256af2d65",
+    "isbn": "9783548068039",
+    "title": "Der Mann, der zweimal starb",
+    "description": "Ein alter Bekannter aus Elizabeths Geheimdienstzeit bittet im Seniorendorf um Schutz. Die Mitglieder des Donnerstagsmordclubs geraten zwischen gestohlene Diamanten, organisierte Kriminalität und einen Mann, dessen Geschichte mit jedem Treffen unglaubwürdiger wird."
+  },
+  {
+    "bookId": "6af9514cc5f69bc256af2d64",
+    "isbn": "9783442456505",
+    "title": "Der Knochenjäger",
+    "description": "Der gelähmte Spurenspezialist Lincoln Rhyme untersucht eine Reihe sorgfältig inszenierter Entführungen. Die Polizistin Amelia Sachs übernimmt für ihn die Arbeit an den Tatorten und muss entscheiden, wann sie seinen Anweisungen vertraut und wann den eigenen Beobachtungen."
+  },
+  {
+    "bookId": "6af9514bc5f69bc256af2d62",
+    "isbn": "9783548253640",
+    "title": "Der Fledermausmann",
+    "description": "Harry Hole reist nach Australien, um die Polizei bei der Aufklärung des Mordes an einer Norwegerin zu unterstützen. Mit seinem Kollegen Andrew Kensington folgt er der Spur durch Sydney und stößt auf Verbindungen zu weiteren Fällen."
+  },
+  {
+    "bookId": "6af9514ac5f69bc256af2d60",
+    "isbn": "9783548066530",
+    "title": "Der Donnerstagsmordclub",
+    "description": "Vier Bewohner einer englischen Seniorenanlage treffen sich donnerstags, um alte Mordfälle zu besprechen. Als in ihrer unmittelbaren Umgebung ein Mensch getötet wird, setzen sie ihre sehr unterschiedlichen Berufserfahrungen zum ersten Mal an einem aktuellen Fall ein."
+  },
+  {
+    "bookId": "6af95149c5f69bc256af2d5e",
+    "isbn": "9783426503737",
+    "title": "Der Augenjäger",
+    "description": "Ein angesehener Augenchirurg steht im Verdacht, Frauen zu misshandeln, doch die Ermittler können die entscheidenden Zeuginnen nicht mehr befragen. Die blinde Physiotherapeutin Alina Gregoriev gerät ins Visier, als sie bei der Suche helfen soll."
+  },
+  {
+    "bookId": "6af95148c5f69bc256af2d5d",
+    "isbn": "9783785723883",
+    "title": "Das verlorene Symbol",
+    "description": "Robert Langdon wird unter falschem Vorwand nach Washington gelockt. Eine verstörende Botschaft im Kapitol führt ihn zu den Freimaurern, zur Familie seines Freundes Peter Solomon und zu einem Täter, der es auf deren Wissen abgesehen hat."
+  },
+  {
+    "bookId": "6af95147c5f69bc256af2d5b",
+    "isbn": "9783596035670",
+    "title": "Das Tal der Angst",
+    "description": "Sherlock Holmes erhält eine verschlüsselte Warnung vor einem Mord auf einem englischen Landsitz. Die Aufklärung führt weit über den scheinbar abgeschlossenen Tatort hinaus zu einer gewalttätigen Geheimgesellschaft in einem amerikanischen Bergbaurevier."
+  },
+  {
+    "bookId": "6af95147c5f69bc256af2d59",
+    "isbn": "9783453432086",
+    "title": "Das Schweigen der Lämmer",
+    "description": "Die angehende FBI-Ermittlerin Clarice Starling soll den inhaftierten Psychiater Hannibal Lecter befragen. Während ein Frauenmörder weiter nach Opfern sucht, bietet Lecter Hinweise an – im Tausch gegen Erinnerungen aus Clarices eigener Kindheit."
+  },
+  {
+    "bookId": "6af95146c5f69bc256af2d57",
+    "isbn": "9783426619643",
+    "title": "Das Lied der Sirenen",
+    "description": "In Bradfield werden junge Männer ermordet. Der Psychologe Tony Hill soll mit einem Täterprofil helfen, während die Ermittlerin Carol Jordan gegen die Zeit arbeitet und sich gegen Vorurteile innerhalb des Polizeiapparats behaupten muss."
+  },
+  {
+    "bookId": "6af95145c5f69bc256af2d55",
+    "isbn": "9783502511779",
+    "title": "Das krumme Haus",
+    "description": "Nach dem Tod des wohlhabenden Aristide Leonides geraten die Bewohner seines weitläufigen Familienhauses unter Verdacht. Charles Hayward möchte seine Enkelin heiraten und lernt bei seinen Nachforschungen die eigentümlichen Loyalitäten der Familie kennen."
+  },
+  {
+    "bookId": "6af95144c5f69bc256af2d54",
+    "isbn": "9783426304297",
+    "title": "Das Kartell",
+    "description": "Als ein mächtiger Drogenhändler wieder in den Kampf um die mexikanischen Schmuggelrouten eingreift, kehrt auch Art Keller an die Front des Drogenkriegs zurück. Journalisten, Polizisten und Familien vor Ort tragen die Folgen dieses persönlichen und politischen Konflikts."
+  },
+  {
+    "bookId": "6af95143c5f69bc256af2d52",
+    "isbn": "9783426281741",
+    "title": "Das Kalendermädchen",
+    "description": "Olivia Rauch sucht für ihre schwer kranke Adoptivtochter Alma einen Knochenmarkspender. Der Weg zu den leiblichen Eltern führt in eine Vergangenheit, die bei der Adoption ausdrücklich vor jeder Nachforschung geschützt werden sollte."
+  },
+  {
+    "bookId": "6af95142c5f69bc256af2d50",
+    "isbn": "9783502518341",
+    "title": "Das Böse unter der Sonne",
+    "description": "Im Urlaub auf einer Insel beobachtet Hercule Poirot, wie sich die Gäste eines Hotels um eine Schauspielerin gruppieren. Nach ihrem Tod scheinen Eifersucht und Gelegenheit den Täter bereits zu verraten, doch der Zeitplan des Vormittags passt nicht dazu."
+  },
+  {
+    "bookId": "6af95141c5f69bc256af2d4f",
+    "isbn": "9783596173945",
+    "title": "Cry Baby – Scharfe Schnitte",
+    "description": "Die Journalistin Camille Preaker kehrt für einen Bericht über den Tod zweier Mädchen in ihre Heimatstadt zurück. Während sie recherchiert, muss sie wieder im Haus ihrer Mutter wohnen, in dem sich ihre Sicht auf die Fälle zunehmend verändert."
+  },
+  {
+    "bookId": "6af95140c5f69bc256af2d4e",
+    "isbn": "9783945386781",
+    "title": "Böser Wolf",
+    "description": "Die Leiche eines Mädchens wird aus dem Main geborgen, aber niemand meldet es als vermisst. Pia Kirchhoff und Oliver von Bodenstein verfolgen die Spuren aus dem Fluss in ein Umfeld, das nach außen respektabel und nach innen von Angst geprägt ist."
+  },
+  {
+    "bookId": "6af9513fc5f69bc256af2d4c",
+    "isbn": "9783502551935",
+    "title": "Alibi",
+    "description": "Ein wohlhabender Mann wird in seinem Arbeitszimmer erstochen. Der pensionierte Hercule Poirot lässt sich vom Dorfarzt über die Familie und ihre Gäste berichten und achtet besonders darauf, welche Lücken zwischen den einzelnen Aussagen bleiben."
+  },
+  {
+    "bookId": "6af9513ec5f69bc256af2d4b",
+    "isbn": "9783426522813",
+    "title": "Abgeschnitten",
+    "description": "Ein Rechtsmediziner findet bei einer Obduktion einen Hinweis darauf, dass seine Tochter entführt worden ist. Die nächsten Spuren liegen auf Helgoland, wo ein Sturm die Insel abschneidet und er auf die Hilfe einer Frau ohne medizinische Ausbildung angewiesen ist."
+  },
+  {
+    "bookId": "6af9513dc5f69bc256af2d49",
+    "isbn": "9783502111214",
+    "title": "16 Uhr 50 ab Paddington",
+    "description": "Aus dem Fenster eines fahrenden Zuges beobachtet Mrs. McGillicuddy in einem Nachbarzug eine Strangulierung. Weil keine Leiche gefunden wird, schickt Miss Marple eine Verbündete auf ein Anwesen, an dem die Bahnstrecke vorbeiführt."
+  },
+  {
+    "bookId": "6af9513cc5f69bc256af2d47",
+    "isbn": "9783491225343",
+    "title": "Urmel aus dem Eis",
+    "description": "Auf der Insel Titiwu schlüpft aus einem im Eis konservierten Ei ein Urmel. Professor Habakuk Tibatong und die sprechenden Tiere wollen das seltene Wesen vor einem König schützen, der es am liebsten seiner Jagdsammlung hinzufügen würde."
+  },
+  {
+    "bookId": "6af9513bc5f69bc256af2d45",
+    "isbn": "9783789122422",
+    "title": "Timm Thaler oder Das verkaufte Lachen",
+    "description": "Timm hat ein Lachen, mit dem er andere anstecken kann, aber wenig Geld. Ein Baron bietet ihm dafür die Fähigkeit an, jede Wette zu gewinnen; erst nach dem Handel merkt Timm, dass ihm ausgerechnet das Gewinnen nicht zurückgibt, was er vermisst."
+  },
+  {
+    "bookId": "6af9513ac5f69bc256af2d43",
+    "isbn": "9783423707312",
+    "title": "Pünktchen und Anton",
+    "description": "Pünktchen wächst in einem wohlhabenden Berliner Haushalt auf, Anton kümmert sich um seine kranke Mutter. Ihre Freundschaft bringt Pünktchen nachts auf die Straße und lässt Anton einen Plan entdecken, der Pünktchens Familie in Gefahr bringt."
+  },
+  {
+    "bookId": "6af95139c5f69bc256af2d41",
+    "isbn": "9783789118531",
+    "title": "Pippi in Taka-Tuka-Land",
+    "description": "Pippi nimmt Tommy und Annika mit auf die Reise zu ihrem Vater nach Taka-Tuka-Land. Auf der Insel gehen die Kinder auf Entdeckungstour und bekommen es mit zwei Gaunern zu tun, die es auf wertvolle Perlen abgesehen haben."
+  },
+  {
+    "bookId": "6af95073afd9ea997c090eb5",
+    "isbn": "9783791504896",
+    "title": "Reckless – Lebendige Schatten",
+    "description": "Jacob hat seinem Bruder das Leben gerettet, doch nun breitet sich das tödliche Zeichen eines Feenfluchs auf seiner eigenen Haut aus. Er und Fuchs suchen in der Spiegelwelt nach einem Gegenstand, der das Urteil noch aufhalten könnte."
+  },
+  {
+    "bookId": "6af95072afd9ea997c090eb4",
+    "isbn": "9783423709507",
+    "title": "Paule ist ein Glücksgriff",
+    "description": "Paule ist adoptiert und wächst bei Eltern auf, die offen mit ihm darüber sprechen. In Episoden aus Schule, Freundschaft und Familienalltag erzählt er selbst, was für ihn ganz gewöhnlich ist und warum manche Fragen der anderen trotzdem wehtun."
+  },
+  {
+    "bookId": "6af95071afd9ea997c090eb2",
+    "isbn": "9783551550798",
+    "title": "Kannst du pfeifen, Johanna?",
+    "description": "Berra hätte so gern einen Großvater wie sein Freund Ulf. In einem Altersheim lernen die beiden Nils kennen; aus dem Entschluss, ihn einfach zum Großvater zu wählen, entsteht eine Freundschaft mit eigenen Ausflügen, Liedern und Abschieden."
+  },
+  {
+    "bookId": "6af95070afd9ea997c090eb0",
+    "isbn": "9783551559180",
+    "title": "Harry Potter und das verwunschene Kind",
+    "description": "Albus Potter beginnt in Hogwarts und freundet sich mit Scorpius Malfoy an. Im Schatten der berühmten Eltern versuchen die Jungen, einen Fehler der Vergangenheit zu korrigieren, und verändern mehr, als sie voraussehen konnten. Die Geschichte ist als Theaterstück erzählt."
+  },
+  {
+    "bookId": "6af9506fafd9ea997c090eaf",
+    "isbn": "9783833936326",
+    "title": "Gregs Tagebuch – Von Idioten umzingelt!",
+    "description": "Greg Heffley hält sein erstes Jahr an der Middle School in Texten und Zeichnungen fest. Seine Pläne, endlich beliebter zu werden, gehen auffallend oft auf Kosten seines besten Freundes Rupert – jedenfalls solange Greg selbst die Geschichte erzählt."
+  },
+  {
+    "bookId": "6af9506eafd9ea997c090ead",
+    "isbn": "9783570307083",
+    "title": "Faunblut",
+    "description": "Jade lebt im Hotel ihres Vaters in einer Stadt, in der die Herrscherin die geheimnisvollen Echos verfolgen lässt. Als ein Fremder im Hotel auftaucht, reichen die Fragen nach seiner Herkunft plötzlich bis in Jades eigene Familie."
+  },
+  {
+    "bookId": "6af9506cafd9ea997c090eab",
+    "isbn": "9783947188550",
+    "title": "Dog Man",
+    "description": "Nach einem Unfall setzt eine Operation den Kopf eines Polizeihundes auf den Körper eines Polizisten. Der neue Ermittler Dog Man jagt Verbrecher mit der Nase eines Hundes, inklusive aller Ablenkungen, die das bei der Polizeiarbeit mit sich bringt."
+  },
+  {
+    "bookId": "6af9506bafd9ea997c090ea9",
+    "isbn": "9783407792303",
+    "title": "Der Grüffelo",
+    "description": "Eine Maus erfindet ein schreckliches Tier, um hungrige Begegnungen im Wald zu überstehen. Gerade als Fuchs, Eule und Schlange ihr die Geschichte glauben, steht das erfundene Ungeheuer leibhaftig vor ihr – und hat Hunger auf Maus."
+  },
+  {
+    "bookId": "6af9506aafd9ea997c090ea7",
+    "isbn": "9783789131868",
+    "title": "Coolman und ich",
+    "description": "Kai hat einen Begleiter, den nur er sehen kann: Coolman. Dessen angeblich geniale Ratschläge bringen Kai regelmäßig in Schwierigkeiten, die er gegenüber Mitschülern, Eltern und Lehrern ganz allein erklären muss."
+  },
+  {
+    "bookId": "6af9506aafd9ea997c090ea5",
+    "isbn": "9783841440211",
+    "title": "Wolkenschloss",
+    "description": "Fanny arbeitet in einem alten Grandhotel in den Schweizer Bergen. In den Tagen vor dem Silvesterball belauscht sie Gäste, lernt den geheimnisvollen Tristan kennen und bemerkt, dass nicht jede Seltsamkeit im Hotel zur festlichen Inszenierung gehört."
+  },
+  {
+    "bookId": "6af95069afd9ea997c090ea4",
+    "isbn": "9783949465000",
+    "title": "Vergissmeinnicht – Was man bei Licht nicht sehen kann",
+    "description": "Nach einem Unfall nimmt Quinn Wesen wahr, die für andere unsichtbar sind. Ausgerechnet die Nachbarstochter Matilda, deren Familie er sonst meidet, hört ihm zu und macht sich mit ihm auf die Suche nach der Herkunft dieser Erscheinungen."
+  },
+  {
+    "bookId": "6af95067afd9ea997c090ea3",
+    "isbn": "9783949465192",
+    "title": "Vergissmeinnicht – Was die Welt zusammenhält",
+    "description": "Im Abschlussband versuchen Quinn und Matilda zu verhindern, dass die Auseinandersetzungen im Saum auf ihre Welt übergreifen. Eine Prophezeiung zwingt sie, genauer hinzusehen, welche Rolle ihnen andere zuschreiben und welche sie selbst übernehmen wollen."
+  },
+  {
+    "bookId": "6af95066afd9ea997c090ea2",
+    "isbn": "9783949465093",
+    "title": "Vergissmeinnicht – Was bisher verloren war",
+    "description": "Quinn möchte Matilda aus den Gefahren des Saums heraushalten. Sie stellt jedoch eigene Nachforschungen an, und beide geraten tiefer in die Konflikte jener Wesen, die sich direkt neben der sichtbaren Welt eingerichtet haben."
+  },
+  {
+    "bookId": "6af95065afd9ea997c090ea1",
+    "isbn": "9783641200145",
+    "title": "The Hate U Give",
+    "description": "Starr sitzt neben ihrem Jugendfreund Khalil, als er bei einer Polizeikontrolle erschossen wird. Als einzige Zeugin muss sie zwischen Familie, Nachbarschaft und Privatschule entscheiden, wann sie spricht und wer ihre Geschichte öffentlich erzählen darf."
+  },
+  {
+    "bookId": "6af95064afd9ea997c090e9f",
+    "isbn": "9783785586143",
+    "title": "Thalamus",
+    "description": "Nach einem Motorradunfall erwacht Timo in einer Rehaklinik und kann seinen Körper kaum steuern. In seinem Zimmer und auf den Gängen geschehen Dinge, die nicht zu seinem Zustand passen; vorerst hat er keine Möglichkeit, jemanden davon zu überzeugen."
+  },
+  {
+    "bookId": "6af95063afd9ea997c090e9e",
+    "isbn": "9783841421678",
+    "title": "Silber – Das zweite Buch der Träume",
+    "description": "Liv Silber kann durch Türen in die Träume anderer gelangen. Als ihre kleine Schwester nachts in Gefahr gerät, muss Liv herausfinden, wer diese Wege ebenfalls benutzt und was sich aus der Traumwelt in den Alltag übertragen lässt."
+  },
+  {
+    "bookId": "6af95062afd9ea997c090e9d",
+    "isbn": "9783596522897",
+    "title": "Silber – Das erste Buch der Träume",
+    "description": "Nach dem Umzug nach London begegnet Liv im Traum vier Jungen, die sie aus der Schule kennt. Dass die anderen sich am nächsten Tag ebenfalls daran erinnern, macht aus einem merkwürdigen Traum den ersten Hinweis auf ein gemeinsames Geheimnis."
+  },
+  {
+    "bookId": "6af95060afd9ea997c090e9c",
+    "isbn": "9783596522910",
+    "title": "Silber – Das dritte Buch der Träume",
+    "description": "Liv und ihre Freunde müssen verhindern, dass jemand die Korridore der Träume benutzt, um Menschen im wachen Leben zu beherrschen. Gleichzeitig lässt sich das, was Liv vor ihrer Familie geheim hält, immer schwerer aus deren Alltag heraushalten."
+  },
+  {
+    "bookId": "6af9505fafd9ea997c090e9b",
+    "isbn": "9783785570289",
+    "title": "Saeculum",
+    "description": "Bastian schließt sich einer Gruppe an, die in einem Wald ein Wochenende wie im Mittelalter verbringen will. Als Teilnehmer verschwinden, wird aus der verabredeten Abgeschiedenheit eine Gefahr, und die Geschichte eines Fluchs gewinnt Macht über die Gruppe."
+  },
+  {
+    "bookId": "6af9505eafd9ea997c090e9a",
+    "isbn": "9783423086448",
+    "title": "Margos Spuren",
+    "description": "Nach einem nächtlichen Streifzug mit Quentin verschwindet seine Nachbarin Margo. Quentin folgt vermeintlich für ihn bestimmten Hinweisen und muss sich fragen, ob er nach Margo sucht oder nach dem Bild, das er sich von ihr gemacht hat."
+  },
+  {
+    "bookId": "6af9505dafd9ea997c090e99",
+    "isbn": "9783743212190",
+    "title": "Loveless",
+    "description": "Georgia zieht fürs Studium nach Durham und wartet weiter darauf, sich endlich zu verlieben. Zwischen Theaterproben und missglückten Verabredungen findet sie Worte für ihre Asexualität und Aromantik und entdeckt, welchen Platz Freundschaft in ihrem Leben haben kann."
+  },
+  {
+    "bookId": "6af9505cafd9ea997c090e97",
+    "isbn": "9783743200494",
+    "title": "Erebos 2",
+    "description": "Zehn Jahre nach den ersten Ereignissen taucht das Spiel Erebos wieder auf. Es nutzt nun auch Smartphones und persönliche Daten, um neue Spieler und frühere Beteiligte mit Aufgaben zu lenken, denen sie selbst außerhalb des Bildschirms kaum ausweichen können."
+  },
+  {
+    "bookId": "6af9505aafd9ea997c090e96",
+    "isbn": "9783785582312",
+    "title": "Elanus",
+    "description": "Der junge Student Jona lässt eine selbst gebaute Drohne über seine Universitätsstadt fliegen. Was als heimliche Beobachtung anderer beginnt, liefert ihm Bilder, die jemanden gefährden – und macht den Beobachter selbst zum Ziel."
+  },
+  {
+    "bookId": "6af95059afd9ea997c090e94",
+    "isbn": "9783446208537",
+    "title": "Eine wie Alaska",
+    "description": "Miles wechselt auf ein Internat in Alabama, wo er Alaska Young kennenlernt. Ein einschneidendes Ereignis teilt sein Schuljahr in ein Davor und Danach und lässt die Freunde mit der Frage zurück, was sie von Alaska tatsächlich wussten."
+  },
+  {
+    "bookId": "6af94f8e73580b2616f639ba",
+    "isbn": "9783865527097",
+    "title": "Wir haben schon immer im Schloss gelebt",
+    "description": "Merricat und ihre Schwester Constance leben mit ihrem Onkel abgeschieden in einem großen Haus. Seit ein Teil ihrer Familie bei einer Mahlzeit vergiftet wurde, meidet das Dorf sie; der Besuch eines Cousins bedroht die Ordnung, die Merricat aufgebaut hat."
+  },
+  {
+    "bookId": "6af94f8d73580b2616f639b9",
+    "isbn": "9783453438187",
+    "title": "The Stand – Das letzte Gefecht",
+    "description": "Nach dem Ausbruch einer verheerenden Grippe bleiben in den USA nur wenige Menschen am Leben. Träume führen die Überlebenden an unterschiedliche Orte, an denen sie nicht nur Nahrung und Schutz, sondern auch eine neue Ordnung suchen."
+  },
+  {
+    "bookId": "6af94f8c73580b2616f639b8",
+    "isbn": "9783404143436",
+    "title": "The Green Mile",
+    "description": "Im Todestrakt eines Gefängnisses begegnet Aufseher Paul Edgecombe dem verurteilten John Coffey. Dessen ungewöhnliche Gabe bringt Paul in einen Konflikt zwischen seinem Amt und seinem wachsenden Zweifel an Coffeys Schuld."
+  },
+  {
+    "bookId": "6af94f8b73580b2616f639b7",
+    "isbn": "9783257226058",
+    "title": "Spuk in Hill House",
+    "description": "Eleanor wird eingeladen, an einer Untersuchung übernatürlicher Phänomene in Hill House teilzunehmen. Zum ersten Mal fühlt sie sich einer Gruppe zugehörig, doch die nächtlichen Vorkommnisse scheinen sich gerade an sie persönlich zu richten."
+  },
+  {
+    "bookId": "6af94f8a73580b2616f639b5",
+    "isbn": "9783453437951",
+    "title": "Joyland",
+    "description": "Student Devin Jones nimmt einen Ferienjob in einem Vergnügungspark an der Küste an. Zwischen Fahrgeschäften und Kostümen erfährt er vom ungeklärten Mord an einer Besucherin, deren Geist noch in der Geisterbahn gesehen werden soll."
+  },
+  {
+    "bookId": "6af94f8973580b2616f639b4",
+    "isbn": "9783453273993",
+    "title": "Fairy Tale",
+    "description": "Charlie Reade hilft einem verletzten alten Nachbarn und kümmert sich um dessen Hund Radar. Ein verschlossener Schuppen auf dem Grundstück führt ihn in eine andere Welt, in der die vertrauten Regeln aus Märchen eine sehr reale Bedrohung bedeuten."
+  },
+  {
+    "bookId": "6af94f8873580b2616f639b3",
+    "isbn": "9783453870833",
+    "title": "Dolores",
+    "description": "Dolores Claiborne wird nach dem Tod ihrer Arbeitgeberin befragt. Um zu erklären, was an diesem Tag geschah, erzählt sie von ihrer Ehe, ihrer Tochter und einer Sonnenfinsternis, über die sie jahrzehntelang geschwiegen hat."
+  },
+  {
+    "bookId": "6af94f8873580b2616f639b2",
+    "isbn": "9783453866782",
+    "title": "Der Talisman",
+    "description": "Um seine kranke Mutter zu retten, sucht der zwölfjährige Jack Sawyer nach einem Talisman. Er reist quer durch die USA und wechselt dabei in die Territorien, eine zweite Welt, in der manche Menschen ein anderes Gegenstück haben."
+  },
+  {
+    "bookId": "6af94f8773580b2616f639b0",
+    "isbn": "9783717540090",
+    "title": "Der seltsame Fall des Dr. Jekyll und Mr. Hyde",
+    "description": "Der Londoner Anwalt Utterson beunruhigt sich über das Testament seines Freundes Dr. Jekyll. Dessen Begünstigter Edward Hyde ist für seine Grausamkeit bekannt; weshalb Jekyll ihn schützt, lässt sich mit einer gewöhnlichen Erpressung nicht erklären."
+  },
+  {
+    "bookId": "6af94f8573580b2616f639ae",
+    "isbn": "9783453096448",
+    "title": "Der dunkle Turm – tot.",
+    "description": "Roland, Eddie, Susannah und Jake setzen ihren Weg zum Dunklen Turm fort. In einer verfallenen Stadt und an Bord eines eigenwilligen Zuges entdecken sie Überreste einer Technik, die in Rolands Welt längst wie Magie erscheint."
+  },
+  {
+    "bookId": "6af94f8473580b2616f639ad",
+    "isbn": "9783453123847",
+    "title": "Der dunkle Turm – Schwarz",
+    "description": "Der Revolvermann Roland folgt einem Mann in Schwarz durch eine ausgedörrte Welt. Auf seiner Suche nach dem Dunklen Turm begegnet er dem Jungen Jake, dessen Vertrauen mit Rolands Bereitschaft kollidiert, für sein Ziel jeden Preis zu zahlen."
+  },
+  {
+    "bookId": "6af94f8373580b2616f639ac",
+    "isbn": "9783453032712",
+    "title": "Der dunkle Turm – Drei",
+    "description": "Nach einem Angriff am Meer ist Roland verwundet und auf Hilfe angewiesen. Drei Türen am Strand führen in verschiedene Zeiten New Yorks und bringen ihn mit Menschen zusammen, die nicht freiwillig zu Gefährten seiner Suche werden."
+  },
+  {
+    "bookId": "6af94f8273580b2616f639ab",
+    "isbn": "9783453267541",
+    "title": "Der Anschlag",
+    "description": "Der Lehrer Jake Epping gelangt durch einen Durchgang in die amerikanische Vergangenheit. Er will das Attentat auf John F. Kennedy verhindern, muss dafür jedoch Jahre in einem anderen Leben verbringen, in dem seine Eingriffe eigene Folgen haben."
+  },
+  {
+    "bookId": "6af94f8173580b2616f639aa",
+    "isbn": "9783453272378",
+    "title": "Das Institut",
+    "description": "Luke Ellis wird entführt und erwacht in einem Zimmer, das seinem eigenen bis auf ein fehlendes Fenster gleicht. Mit anderen Kindern wird er wegen ungewöhnlicher Fähigkeiten untersucht; gemeinsam suchen sie nach einem Weg aus dem Institut."
+  },
+  {
+    "bookId": "6af94f8073580b2616f639a9",
+    "isbn": "9783847905943",
+    "title": "Das Graveyard-Buch",
+    "description": "Ein Kleinkind entkommt dem Mörder seiner Familie auf einen Friedhof. Dort wächst es als Nobody Owens unter dem Schutz der Toten auf – bis es alt genug ist, um nach den Lebenden und nach dem Mann zu fragen, der noch immer nach ihm sucht."
+  },
+  {
+    "bookId": "6af94f7f73580b2616f639a8",
+    "isbn": "9783122621704",
+    "title": "Das Gespenst von Canterville",
+    "description": "Eine amerikanische Familie zieht in ein englisches Schloss und begegnet dem Hausgespenst mit Fleckenentferner und praktischen Ratschlägen. Erst die Tochter Virginia interessiert sich dafür, weshalb der Geist seit Jahrhunderten keine Ruhe findet."
+  },
+  {
+    "bookId": "6af94f7e73580b2616f639a6",
+    "isbn": "9783404260799",
+    "title": "Cujo",
+    "description": "Ein Bernhardiner erkrankt nach einem Fledermausbiss an Tollwut. Als Donna mit ihrem kleinen Sohn wegen einer Autopanne auf einen abgelegenen Hof kommt, wird der früher gutmütige Hund zur Gefahr zwischen ihnen und jeder Hilfe."
+  },
+  {
+    "bookId": "6af94f7d73580b2616f639a5",
+    "isbn": "9783401055541",
+    "title": "Coraline",
+    "description": "Coraline entdeckt hinter einer Tür in der neuen Wohnung eine zweite, fast identische Welt. Die andere Mutter bietet ihr alles an, was sie zu Hause vermisst, verlangt dafür aber eine Entscheidung, die Coraline nicht rückgängig machen könnte."
+  },
+  {
+    "bookId": "6af94f7c73580b2616f639a4",
+    "isbn": "9783608504880",
+    "title": "Neuromancer",
+    "description": "Der Hacker Case hat den Zugang zum Cyberspace verloren. Ein Auftraggeber bietet ihm seine frühere Fähigkeit zurück, wenn er mit der Kämpferin Molly in ein gesichertes System eindringt, hinter dem eine künstliche Intelligenz eigene Pläne verfolgt."
+  },
+  {
+    "bookId": "6af94ead3991c2ce748d3e49",
+    "isbn": "9783404130542",
+    "title": "Christine",
+    "description": "Arnie kauft einen heruntergekommenen Plymouth und widmet seiner Restaurierung jede freie Minute. Sein Freund Dennis bemerkt nicht nur Veränderungen an Arnie: Der Wagen scheint sich zu erneuern und gegen Menschen vorzugehen, die ihm in die Quere kommen."
+  },
+  {
+    "bookId": "6af94eac3991c2ce748d3e48",
+    "isbn": "9783404169580",
+    "title": "Carrie",
+    "description": "Carrie White wird von Mitschülern gedemütigt und zu Hause von ihrer religiösen Mutter überwacht. Als sie entdeckt, dass sie Gegenstände durch Willenskraft bewegen kann, erhält ein grausamer Streich beim Schulball unabsehbare Folgen."
+  },
+  {
+    "bookId": "6af94eab3991c2ce748d3e47",
+    "isbn": "9783453020535",
+    "title": "Brennen muss Salem",
+    "description": "Der Schriftsteller Ben Mears kehrt nach Jerusalem’s Lot zurück, wo ihn seit seiner Kindheit ein altes Haus beschäftigt. Mit dem Einzug eines neuen Besitzers häufen sich im Ort Vermisstenfälle und Todesfälle, die niemand miteinander verbinden will."
+  },
+  {
+    "bookId": "6af94eaa3991c2ce748d3e46",
+    "isbn": "9783832195939",
+    "title": "Wölfe",
+    "description": "Thomas Cromwell stammt aus einer Handwerkerfamilie und steigt im Dienst Heinrichs VIII. auf. Der Wunsch des Königs, seine Ehe mit Katharina von Aragón zu lösen, macht Cromwells diplomatisches Geschick zu einer Frage von Kirche und Staatsmacht."
+  },
+  {
+    "bookId": "6af94ea93991c2ce748d3e45",
+    "isbn": "9783785724651",
+    "title": "Winter der Welt",
+    "description": "Die Kinder der Familien aus dem ersten Jahrhundert-Roman erleben den Aufstieg des Nationalsozialismus und den Zweiten Weltkrieg. Zwischen Berlin, London, Moskau und den USA führen persönliche Entscheidungen mitten in politische Konflikte."
+  },
+  {
+    "bookId": "6af94ea83991c2ce748d3e44",
+    "isbn": "9783785726600",
+    "title": "Teufelskrone",
+    "description": "Im England des frühen dreizehnten Jahrhunderts bringt der Thronstreit zwischen Richard Löwenherz und seinem Bruder Johann die Waringhams in Bedrängnis. Loyalität zum König und die Forderung nach Grenzen seiner Macht lassen sich immer schwerer vereinbaren."
+  },
+  {
+    "bookId": "6af94ea73991c2ce748d3e43",
+    "isbn": "9783868009491",
+    "title": "Sturz der Titanen",
+    "description": "Fünf Familien aus Wales, England, Deutschland, Russland und Amerika erleben den Ersten Weltkrieg aus unterschiedlichen Positionen. Ein Grubenunglück und eine verbotene Beziehung stehen am Anfang einer Geschichte, die bis zur Revolution und an die Front führt."
+  },
+  {
+    "bookId": "6af94ea63991c2ce748d3e42",
+    "isbn": "9783404173204",
+    "title": "Kinder der Freiheit",
+    "description": "Die Enkelgeneration aus Ken Folletts Jahrhundert-Trilogie erlebt den Kalten Krieg zwischen Mauerbau und Mauerfall. Bürgerrechtsbewegung, Musik, Geheimdienste und politische Proteste verbinden Lebenswege auf beiden Seiten des Eisernen Vorhangs."
+  },
+  {
+    "bookId": "6af94ea53991c2ce748d3e41",
+    "isbn": "9783832164607",
+    "title": "Heimkehren",
+    "description": "Zwei Halbschwestern aus dem heutigen Ghana haben sehr verschiedene Schicksale: Eine heiratet einen britischen Offizier, die andere wird versklavt und verschleppt. Der Roman folgt ihren Nachkommen über mehrere Generationen auf beiden Seiten des Atlantiks."
+  },
+  {
+    "bookId": "6af94ea43991c2ce748d3e3f",
+    "isbn": "9783426518021",
+    "title": "Feuer und Stein",
+    "description": "Die ehemalige Kriegskrankenschwester Claire tritt in Schottland durch einen Steinkreis und gelangt ins achtzehnte Jahrhundert. Zwischen den Clans begegnet sie Jamie Fraser und muss sich in einer Zeit behaupten, in der ihr Wissen ebenso gefährlich wie hilfreich ist."
+  },
+  {
+    "bookId": "6af94ea33991c2ce748d3e3e",
+    "isbn": "9783764507275",
+    "title": "Ferne Ufer",
+    "description": "Nach zwanzig Jahren Trennung findet Claire Hinweise darauf, dass Jamie die Schlacht von Culloden überlebt hat. Sie wagt den Weg durch die Steine ein zweites Mal; das Wiedersehen führt beide schließlich weit über Schottland hinaus."
+  },
+  {
+    "bookId": "6af94ea23991c2ce748d3e3d",
+    "isbn": "9783899644869",
+    "title": "Falken",
+    "description": "Thomas Cromwell hat Anne Boleyn beim Aufstieg zur Königin geholfen. Als Heinrich VIII. sich Jane Seymour zuwendet, wird ausgerechnet Cromwell damit betraut, den Fall jener Frau vorzubereiten, auf deren Erfolg seine eigene Stellung beruhte."
+  },
+  {
+    "bookId": "6af94ea13991c2ce748d3e3b",
+    "isbn": "9783404100262",
+    "title": "Die Nadel",
+    "description": "Ein deutscher Spion in Großbritannien entdeckt Hinweise auf die Täuschungsmanöver vor der alliierten Landung in der Normandie. Auf der Flucht mit seinem Wissen gerät er auf eine abgelegene Insel, wo eine Frau seinen Plänen im Weg steht."
+  },
+  {
+    "bookId": "6af94ea13991c2ce748d3e3a",
+    "isbn": "9783746633671",
+    "title": "Die Nachtigall",
+    "description": "Zwei Schwestern reagieren im besetzten Frankreich unterschiedlich auf die deutsche Herrschaft. Während Vianne in ihrem Haus Soldaten einquartieren muss, schließt sich Isabelle dem Widerstand an und hilft gefährdeten Menschen über die Pyrenäen."
+  },
+  {
+    "bookId": "6af94ea03991c2ce748d3e38",
+    "isbn": "9783502100973",
+    "title": "Die Kathedrale des Meeres",
+    "description": "Im mittelalterlichen Barcelona wächst Arnau als Sohn eines geflohenen Leibeigenen auf. Der Bau der Kirche Santa Maria del Mar begleitet seinen Weg vom Lastenträger zum wohlhabenden Bürger und in die Auseinandersetzung mit der Inquisition."
+  },
+  {
+    "bookId": "6af94e9f3991c2ce748d3e36",
+    "isbn": "9783431036350",
+    "title": "Die Hüter der Rose",
+    "description": "John of Waringham verlässt als Junge sein Elternhaus und tritt in den Dienst des englischen Königs. Auf den Feldzügen in Frankreich und im Umfeld des Hofes muss er lernen, was seine Treue zur Krone ihn persönlich kosten kann."
+  },
+  {
+    "bookId": "6af94e9e3991c2ce748d3e35",
+    "isbn": "9783764501679",
+    "title": "Die geliehene Zeit",
+    "description": "Claire und Jamie wollen den Aufstand verhindern, der mit der schottischen Niederlage bei Culloden enden wird. In Paris suchen sie Zugang zu den Unterstützern des Stuart-Prinzen, doch Claires Wissen über die Zukunft macht ihre Eingriffe keineswegs einfach."
+  },
+  {
+    "bookId": "6af94e9d3991c2ce748d3e34",
+    "isbn": "9783426193310",
+    "title": "Die Erben des Medicus",
+    "description": "Die amerikanische Ärztin Roberta Cole gibt ihre Arbeit in der Großstadt auf, um auf dem Land zu praktizieren. Dabei muss sie ihre medizinischen Überzeugungen gegen Widerstand verteidigen und ihren Platz in einer langen Familientradition neu bestimmen."
+  },
+  {
+    "bookId": "6af94e9c3991c2ce748d3e33",
+    "isbn": "9783426619537",
+    "title": "Der Schamane",
+    "description": "Ein schottischer Arzt lässt sich im neunzehnten Jahrhundert in Illinois nieder. Sein gehörloser Sohn möchte ebenfalls Arzt werden, während Siedler, indigene Gemeinschaften und der heraufziehende Bürgerkrieg das Leben der Familie prägen."
+  },
+  {
+    "bookId": "6af94e9b3991c2ce748d3e32",
+    "isbn": "9783442358434",
+    "title": "Der Ruf der Trommel",
+    "description": "Claire und Jamie versuchen im kolonialen North Carolina, ein Zuhause aufzubauen. In einer anderen Zeit stößt ihre Tochter Brianna auf eine Nachricht, die sie zu einer eigenen Reise durch die Steine bewegt."
+  },
+  {
+    "bookId": "6af94e9a3991c2ce748d3e30",
+    "isbn": "9783404174225",
+    "title": "Der Palast der Meere",
+    "description": "Unter Elisabeth I. führen die Wege der Waringhams an den Hof und über das Meer. Zwischen englischen Seefahrern, spanischen Gegnern und den politischen Gefahren einer weiblichen Thronfolge müssen Mitglieder der Familie eigene Bündnisse wählen."
+  },
+  {
+    "bookId": "6af94e993991c2ce748d3e2f",
+    "isbn": "9783404184002",
+    "title": "Der Morgen einer neuen Zeit",
+    "description": "Nach einem Wikingerüberfall verliert der junge Bootsbauer Edgar sein bisheriges Leben. Sein Weg kreuzt sich mit dem einer normannischen Adligen und eines Mönchs in jener englischen Siedlung, aus der später Kingsbridge werden soll."
+  },
+  {
+    "bookId": "6af94e983991c2ce748d3e2d",
+    "isbn": "9783453503946",
+    "title": "Der Medicus",
+    "description": "Im mittelalterlichen England lernt der Waisenjunge Rob Cole bei einem fahrenden Bader. Sein Wunsch, mehr über Krankheiten zu erfahren, führt ihn unter einer angenommenen Identität bis nach Persien, wo er bei Ibn Sina Medizin studieren will."
+  },
+  {
+    "bookId": "6af94e973991c2ce748d3e2b",
+    "isbn": "9783100954022",
+    "title": "Der Gefangene des Himmels",
+    "description": "Ein Fremder betritt die Buchhandlung Sempere in Barcelona und hinterlässt eine Nachricht für Fermín. Was zunächst wie eine Drohung aussieht, bringt Daniel dazu, nach Fermíns Gefangenschaft in der Zeit nach dem Spanischen Bürgerkrieg zu fragen."
+  },
+  {
+    "bookId": "6af94e963991c2ce748d3e2a",
+    "isbn": "9783431038408",
+    "title": "Der dunkle Thron",
+    "description": "Im England der Tudors gerät der junge Nick of Waringham in die Kämpfe um Heinrichs Nachfolge. Sein Dienst für die Königstochter Mary wird gefährlich, als der Bruch mit Rom auch innerhalb von Familien neue Grenzen zieht."
+  },
+  {
+    "bookId": "6af94e953991c2ce748d3e29",
+    "isbn": "9783100954008",
+    "title": "Das Spiel des Engels",
+    "description": "Im Barcelona der zwanziger Jahre erhält der Schriftsteller David Martín von einem rätselhaften Verleger ein ungewöhnliches Angebot. Bei der Arbeit am bestellten Buch entdeckt er Parallelen zum Schicksal eines früheren Bewohners seines Hauses."
+  },
+  {
+    "bookId": "6af94e943991c2ce748d3e28",
+    "isbn": "9783431037210",
+    "title": "Das Spiel der Könige",
+    "description": "Julian of Waringham sympathisiert mit dem Haus York, während seine Familie Lancaster die Treue hält. Als die englischen Rosenkriege ausbrechen, wird die Frage nach dem rechtmäßigen König zu einem Konflikt innerhalb der eigenen Familie."
+  },
+  {
+    "bookId": "6af94e933991c2ce748d3e27",
+    "isbn": "9783431036107",
+    "title": "Das Lächeln der Fortuna",
+    "description": "Nach dem Sturz seines Vaters muss Robin of Waringham als Stallbursche auf dem früheren Familienbesitz leben. Sein Geschick mit Pferden eröffnet ihm einen Weg zurück in die Nähe der Mächtigen im England des Hundertjährigen Kriegs."
+  },
+  {
+    "bookId": "6af94e923991c2ce748d3e25",
+    "isbn": "9783100022837",
+    "title": "Das Labyrinth der Lichter",
+    "description": "Die Ermittlerin Alicia Gris sucht im Spanien der Franco-Diktatur nach einem verschwundenen Minister. Über ein seltenes Buch gelangt sie nach Barcelona und in die Nähe der Familie Sempere, deren Vergangenheit mit ihrem Auftrag verbunden ist."
+  },
+  {
+    "bookId": "6af94e913991c2ce748d3e23",
+    "isbn": "9783442749850",
+    "title": "Alles Licht, das wir nicht sehen",
+    "description": "Die blinde Marie-Laure flieht mit ihrem Vater aus Paris nach Saint-Malo. Der deutsche Waisenjunge Werner wird wegen seiner Begabung für Funktechnik zum Soldaten ausgebildet; kurz vor der Zerstörung der Stadt kommen sich ihre Wege nahe."
+  },
+  {
+    "bookId": "6af94e903991c2ce748d3e21",
+    "isbn": "9783596296323",
+    "title": "Vier Farben der Magie",
+    "description": "Der Magier Kell kann zwischen verschiedenen Versionen Londons wechseln, die sich vor allem durch ihr Verhältnis zur Magie unterscheiden. Ein verbotener Gegenstand und die Diebin Lila Bard machen aus seiner nächsten Reise eine Gefahr für mehrere Welten."
+  },
+  {
+    "bookId": "6af94e8f3991c2ce748d3e1f",
+    "isbn": "9783442236862",
+    "title": "Snow Crash",
+    "description": "Hiro Protagonist arbeitet als Pizzabote und bewegt sich als Hacker im Metaversum. Eine neuartige Droge scheint sowohl Computer als auch Menschen anzugreifen und führt ihn auf die Spur einer Verbindung zwischen Sprache, Religion und Programmcode."
+  },
+  {
+    "bookId": "6af94e8e3991c2ce748d3e1d",
+    "isbn": "9783453322837",
+    "title": "Projekt Hail Mary",
+    "description": "Ein Mann erwacht allein an Bord eines Raumschiffs und weiß weder seinen Namen noch den Zweck der Reise. Während seine Erinnerungen zurückkehren, rekonstruiert er das Problem, das die Erde bedroht, und trifft unerwartet auf einen möglichen Partner."
+  },
+  {
+    "bookId": "6af94d6ad8ff9763ee5e2959",
+    "isbn": "9783453532519",
+    "title": "Kriegsklingen",
+    "description": "Der nordische Kämpfer Logen, der eitle Fechter Jezal und der Inquisitor Glokta geraten in die Konflikte der Union. Während im Norden Krieg droht, verfolgt der Magier Bayaz eigene Pläne mit Menschen, die einander kaum vertrauen."
+  },
+  {
+    "bookId": "6af94d6ad8ff9763ee5e2957",
+    "isbn": "9783570304884",
+    "title": "Frostfeuer",
+    "description": "In einem verschneiten Hotel in Sankt Petersburg begegnet die junge Maus der Magierin Tamsin. Deren Diebstahl im Reich der Schneekönigin trägt einen alten Streit bis ins Hotel, und Maus muss ihren eigenen Platz darin finden."
+  },
+  {
+    "bookId": "6af94750f0a03d31941c572c",
+    "isbn": "9783104911854",
+    "title": "Krieg der Klone",
+    "description": "John Perry meldet sich an seinem fünfundsiebzigsten Geburtstag zum Militärdienst im All. Für die Aussicht auf einen neuen Körper verlässt er die Erde und erfährt erst während der Ausbildung, welche Kriege die menschlichen Kolonien führen."
+  },
+  {
+    "bookId": "6af94750f0a03d31941c572a",
+    "isbn": "9783492281010",
+    "title": "Die Zwerge",
+    "description": "Tungdil wächst als einziger Zwerg unter Menschen auf und kennt sein Volk nur aus Büchern. Ein Botengang führt ihn zu anderen Zwergen und mitten in den Streit darüber, wer das Geborgene Land gegen eindringende Feinde verteidigen kann."
+  },
+  {
+    "bookId": "6af94750f0a03d31941c5728",
+    "isbn": "9783458177920",
+    "title": "Die Verlobten des Winters",
+    "description": "Ophelia kann durch Spiegel reisen und die Vergangenheit von Gegenständen lesen. Eine arrangierte Verlobung führt sie an den eisigen Pol, wo sie in der Familie ihres zukünftigen Mannes erst verstehen muss, welche Höflichkeit eine Drohung verbirgt."
+  },
+  {
+    "bookId": "6af946f360236e96e8b5ab47",
+    "isbn": "9783423765312",
+    "title": "Throne of Glass – Kriegerin im Schatten",
+    "description": "Nach dem Wettkampf am gläsernen Schloss dient Celaena dem König als seine Kämpferin. Während sie seine Aufträge ausführen soll, führen Geheimnisse um ihre Freunde und eine verbotene Macht zu Entscheidungen, die ihren neuen Status gefährden."
+  },
+  {
+    "bookId": "6af946f360236e96e8b5ab46",
+    "isbn": "9783423765336",
+    "title": "Throne of Glass – Königin der Finsternis",
+    "description": "Aelin kehrt nach Rifthold zurück, um alte Rechnungen zu begleichen und Menschen zu befreien, die dem König ausgeliefert sind. Dazu muss sie Verbündete gewinnen, die sich vor ihrer Rückkehr auf verschiedenen Seiten wiedergefunden haben."
+  },
+  {
+    "bookId": "6af946f360236e96e8b5ab45",
+    "isbn": "9783423765367",
+    "title": "Throne of Glass – Herrscherin über Asche und Zorn",
+    "description": "Während Aelin gefangen gehalten wird, versuchen ihre Gefährten, getrennte Heere gegen die Bedrohung ihres Landes zu vereinen. Im Abschluss der Reihe hängt das Schicksal von Terrasen nicht mehr von einer einzelnen Königin allein ab."
+  },
+  {
+    "bookId": "6af946f360236e96e8b5ab44",
+    "isbn": "9783423765329",
+    "title": "Throne of Glass – Erbin des Feuers",
+    "description": "Celaena reist über das Meer nach Wendlyn, wo sie unter der Anleitung des Fae-Kriegers Rowan ihre Kräfte kennenlernen muss. Währenddessen bereiten sich in Adarlan neue Gegner auf einen Krieg vor, dessen Ausmaß kaum jemand kennt."
+  },
+  {
+    "bookId": "6af946f260236e96e8b5ab43",
+    "isbn": "9783423765343",
+    "title": "Throne of Glass – Die Sturmbezwingerin",
+    "description": "Aelin sucht nach Verbündeten für Terrasen, doch ihr Anspruch auf den Thron sichert ihr weder eine Armee noch Vertrauen. Auf See und an der Küste laufen die Wege ihrer Gefährten mit denen neuer und alter Feinde zusammen."
+  },
+  {
+    "bookId": "6af946f260236e96e8b5ab42",
+    "isbn": "9783423765305",
+    "title": "Throne of Glass – Die Erwählte",
+    "description": "Die gefangene Assassinin Celaena erhält die Chance, in einem Wettkampf die Freiheit zu gewinnen. Am Hof des Königs von Adarlan verschwinden jedoch Teilnehmer, und die Gefahr im Schloss hält sich nicht an die Regeln des Turniers."
+  },
+  {
+    "bookId": "6af946f260236e96e8b5ab41",
+    "isbn": "9783423765350",
+    "title": "Throne of Glass – Der verwundete Krieger",
+    "description": "Chaol und Nesryn reisen auf den südlichen Kontinent, um den Khagan für ein Bündnis zu gewinnen. In der Stadt Antica hofft Chaol zugleich auf Heilung; die Heilerin Yrene entdeckt, dass seine Verletzung mit einer größeren Gefahr verbunden ist."
+  },
+  {
+    "bookId": "6af946f260236e96e8b5ab40",
+    "isbn": "9783570304570",
+    "title": "Elfenkönigin",
+    "description": "Kaye steht zwischen Menschenwelt und Elfenhöfen. Als sie sich zu Roiben bekennt, stellt er ihr eine scheinbar unlösbare Aufgabe; auf der Suche nach einem Ausweg gerät sie in den Machtkampf zwischen seinem Hof und seinen Gegnern."
+  },
+  {
+    "bookId": "6af94355f9c7c8ddec107497",
+    "isbn": "9783328107507",
+    "title": "Der Schrecksenmeister",
+    "description": "Der hungernde Kraterich Echo schließt mit dem Alchemisten Eißpin einen Vertrag: einen Monat lang erlesenes Essen, am Ende sein Leben. Während Echo die Küche seines Gastgebers genießt, sucht er in der Stadt Sledwaya nach einem Ausweg."
+  },
+  {
+    "bookId": "6af94355f9c7c8ddec107496",
+    "isbn": "9783423718882",
+    "title": "Das Reich der sieben Höfe – Sterne und Schwerter",
+    "description": "Feyre kehrt an den Frühlingshof zurück, um Informationen über die Pläne des Königs von Hybern zu sammeln. Als der Krieg näher rückt, hängt die Zukunft Prythians davon ab, ob verfeindete Höfe einander rechtzeitig vertrauen können."
+  },
+  {
+    "bookId": "6af94355f9c7c8ddec107495",
+    "isbn": "9783426227176",
+    "title": "Das neunte Haus",
+    "description": "Alex Stern erhält einen Studienplatz in Yale, weil sie Geister sehen kann. Für das Haus Lethe soll sie die magischen Rituale der Studentenverbindungen überwachen; ein Mord in New Haven bringt sie auf die Spur von Geschäften, die über den Campus hinausreichen."
+  },
+  {
+    "bookId": "6af94302ab35cc6d854829ed",
+    "isbn": "9783423719223",
+    "title": "Das Reich der sieben Höfe – Silbernes Feuer",
+    "description": "Nesta hat den Krieg überlebt, findet aber keinen Platz im Leben ihrer Schwestern. Das Training mit Cassian und ihre Begegnung mit zwei anderen Frauen zwingen sie, sich mit ihrer neuen Macht und den Verlusten der Vergangenheit auseinanderzusetzen."
+  },
+  {
+    "bookId": "6af94302ab35cc6d854829ec",
+    "isbn": "9783423718967",
+    "title": "Das Reich der sieben Höfe – Frost und Mondlicht",
+    "description": "Nach dem Krieg bereiten sich Feyre und ihre Freunde in Velaris auf die Wintersonnenwende vor. Das erste gemeinsame Fest zeigt, wie verschieden die Überlebenden mit ihren Verletzungen und der Aufgabe des Wiederaufbaus umgehen."
+  },
+  {
+    "bookId": "6af94302ab35cc6d854829eb",
+    "isbn": "9783423718790",
+    "title": "Das Reich der sieben Höfe – Flammen und Finsternis",
+    "description": "Nach ihrer Rückkehr vom Hof unter dem Berg leidet Feyre unter dem Erlebten. Eine Vereinbarung bindet sie zeitweise an Rhysand und lässt sie hinter den Ruf des Nachthofs blicken, während eine neue Bedrohung näher rückt."
+  },
+  {
+    "bookId": "6af94302ab35cc6d854829ea",
+    "isbn": "9783423718493",
+    "title": "Das Reich der sieben Höfe – Dornen und Rosen",
+    "description": "Als die Jägerin Feyre im Wald einen Wolf tötet, fordert ein Fae Vergeltung und bringt sie ins Reich Prythian. Am Frühlingshof erfährt sie, dass die Feindschaft zwischen Menschen und Fae nur ein Teil der Gefahr ist, in der der Hof lebt."
+  },
+  {
+    "bookId": "6af940c5a29671a6ed60f2ee",
+    "isbn": "9783426654439",
+    "title": "Das Lied der Krähen",
+    "description": "Kaz Brekker stellt in Ketterdam eine Gruppe für einen Einbruch in das schwer bewachte Eistribunal zusammen. Damit die sechs mit ihrer Beute zurückkehren können, müssen sie nicht nur die Festung überwinden, sondern einander mehr verraten, als ihnen lieb ist."
+  },
+  {
+    "bookId": "6af940c5a29671a6ed60f2ed",
+    "isbn": "9783570165492",
+    "title": "Das kalte Reich des Silbers",
+    "description": "Miryem übernimmt das Eintreiben der Schulden ihres Vaters. Ihr Ruf, Silber in Gold verwandeln zu können, lockt den König der winterlichen Staryk an und verbindet ihr Schicksal mit dem einer Magd und einer jungen Adligen."
+  },
+  {
+    "bookId": "6af940c5a29671a6ed60f2ec",
+    "isbn": "9783426654491",
+    "title": "Das Gold der Krähen",
+    "description": "Nach dem Coup im Eistribunal ist Inej in der Gewalt eines Kaufmanns, der Kaz und seine Gefährten betrogen hat. Zurück in Ketterdam müssen sie um ihren Anteil, ihren Ruf und die Freiheit der Gruppe zugleich kämpfen."
+  },
+  {
+    "bookId": "6af940c5a29671a6ed60f2ea",
+    "isbn": "9783570312445",
+    "title": "Das dunkle Herz des Waldes",
+    "description": "Alle zehn Jahre holt ein Zauberer ein Mädchen aus Agnieszkas Tal in seinen Turm. Als die Wahl unerwartet auf sie fällt, entdeckt sie eine eigene Form der Magie und beginnt zu verstehen, welche Gefahr von dem benachbarten Wald ausgeht."
+  },
+  {
+    "bookId": "6af93dcf3aceb72ff4600ae4",
+    "isbn": "9783596035359",
+    "title": "Freie Geister",
+    "description": "Der Physiker Shevek verlässt die anarchistische Gesellschaft des kargen Mondes Anarres und reist auf den reichen Mutterplaneten Urras. Seine Arbeit über Zeit bringt ihn dort in Konflikt mit politischen Interessen – und mit Grenzen, die schon zu Hause galten.",
+    "sourceUrl": "https://www.fischerverlage.de/buch/ursula_k_le_guin_freie_geister/9783596035359"
+  },
+  {
+    "bookId": "6af93dcf3aceb72ff4600ae3",
+    "isbn": "9783453050266",
+    "title": "Die linke Hand der Dunkelheit",
+    "description": "Genly Ai versucht, den Planeten Gethen für einen Verbund anderer Welten zu gewinnen. Die Menschen dort sind nicht dauerhaft einem Geschlecht zugeordnet; auf einer Reise über das Eis muss er seine Vorstellungen von Nähe, Loyalität und Fremdheit überprüfen."
+  },
+  {
+    "bookId": "6af93dcf3aceb72ff4600ae2",
+    "isbn": "9783453042650",
+    "title": "Die Foundation-Trilogie",
+    "description": "Der Mathematiker Hari Seldon erwartet den Zerfall des galaktischen Reiches. Zwei Stiftungen sollen die kommende Zeit des Niedergangs verkürzen, doch über Generationen geraten seine statistischen Vorhersagen mit einzelnen unberechenbaren Menschen in Konflikt."
+  },
+  {
+    "bookId": "6af93dcf3aceb72ff4600ae0",
+    "isbn": "9783492267106",
+    "title": "Rumo & Die Wunder im Dunkeln",
+    "description": "Rumo, ein junger Wolpertinger, folgt einer geheimnisvollen Duftspur durch Zamonien. Sie führt ihn zu anderen seiner Art und schließlich in eine Unterwelt, in der seine Kraft allein nicht ausreicht, um die Vermissten zurückzubringen."
+  },
+  {
+    "bookId": "6af93dcf3aceb72ff4600ade",
+    "isbn": "9783570166093",
+    "title": "Scholomance – Tödliche Lektion",
+    "description": "El besucht eine Schule für Magie, in der hungrige Wesen Jagd auf die Schüler machen und der Abschluss ein Kampf ums Überleben ist. Ihr Talent für zerstörerische Zauber hilft wenig bei der schwierigeren Aufgabe, verlässliche Verbündete zu finden."
+  },
+  {
+    "bookId": "6af93dce3aceb72ff4600adc",
+    "isbn": "9783570313992",
+    "title": "Elfenkönig",
+    "description": "Jude hat Cardan auf den Thron gebracht und versucht nun, hinter den Kulissen seine Herrschaft zu sichern. Am Hof der Elfen ist ihre Macht als Mensch prekär, zumal ein äußerer Gegner das Reich und ihre Abmachung mit Cardan bedroht."
+  },
+  {
+    "bookId": "6af93dce3aceb72ff4600adb",
+    "isbn": "9783570313589",
+    "title": "Elfenkrone",
+    "description": "Jude wächst als Mensch am Hof der Elfen auf, nachdem der Mörder ihrer Eltern sie und ihre Schwestern dorthin gebracht hat. Um sich einen Platz zu erkämpfen, lässt sie sich auf Intrigen um die Nachfolge des Hochkönigs ein."
+  },
+  {
+    "bookId": "6af93ca451017ecb1df97bc2",
+    "isbn": "9783423284493",
+    "title": "Onyx Storm – Flammengeküsst",
+    "description": "Nach der Schlacht von Basgiath sucht Violet jenseits der vertrauten Grenzen nach Verbündeten. Die Reise verlangt ihr und ihren Drachen mehr ab als militärisches Können, denn nicht jede Wahrheit über ihre Welt darf am Kriegskolleg ausgesprochen werden."
+  },
+  {
+    "bookId": "6af93ca451017ecb1df97bc1",
+    "isbn": "9783423221948",
+    "title": "Iron Flame – Flammengeküsst",
+    "description": "Violet geht nach ihrem ersten Jahr in Basgiath mit Wissen in die weitere Ausbildung, das dem offiziellen Bild des Krieges widerspricht. Unter verschärfter Aufsicht muss sie Verbündete finden, ohne ihre Drachen und die Menschen ihres Vertrauens zu verraten."
+  },
+  {
+    "bookId": "6af93ca451017ecb1df97bc0",
+    "isbn": "9783423220996",
+    "title": "Fourth Wing – Flammengeküsst",
+    "description": "Violet Sorrengail hat sich auf ein Leben als Schriftgelehrte vorbereitet, wird aber ins tödliche Auswahlverfahren der Drachenreiter geschickt. Zwischen rivalisierenden Kadetten muss sie sich behaupten, ehe sie überhaupt hoffen darf, von einem Drachen gewählt zu werden."
+  },
+  {
+    "bookId": "6af93ca451017ecb1df97bbe",
+    "isbn": "9783453424746",
+    "title": "Jonathan Strange & Mr Norrell",
+    "description": "Zu Beginn des neunzehnten Jahrhunderts führt Mr Norrell praktische Magie nach England zurück und bietet der Regierung seine Dienste an. Sein jüngerer Kollege Jonathan Strange will andere Wege gehen; ihr Streit öffnet einer älteren, gefährlicheren Magie den Weg."
+  },
+  {
+    "bookId": "6af93ca451017ecb1df97bbd",
+    "isbn": "9783453321984",
+    "title": "Piranesi",
+    "description": "Piranesi lebt in einem scheinbar endlosen Haus aus Sälen, Statuen und Gezeiten. Er führt sorgfältig Tagebuch über seine Welt und die Besuche eines zweiten Mannes, bis er Hinweise auf jemanden findet, der in der Geschichte des Hauses bisher fehlt."
+  },
+  {
+    "bookId": "6af93ca351017ecb1df97bbb",
+    "isbn": "9783847901037",
+    "title": "Sternwanderer",
+    "description": "Tristran Thorn verspricht seiner Angebeteten, ihr einen gefallenen Stern zu bringen. Jenseits der Mauer seines Dorfs stellt sich der Stern als eigenwillige junge Frau heraus, nach der auch eine Hexe und die Erben eines Königreichs suchen."
+  },
+  {
+    "bookId": "6af93ca351017ecb1df97bba",
+    "isbn": "9783847905875",
+    "title": "American Gods",
+    "description": "Nach seiner Entlassung aus dem Gefängnis wird Shadow von einem Fremden namens Wednesday als Begleiter angeheuert. Auf den Straßen Amerikas trifft er alte Götter, deren mitgebrachte Kulte verblassen, und neue Mächte, die ihren Platz einnehmen wollen."
+  },
+  {
+    "bookId": "6af93ca351017ecb1df97bb9",
+    "isbn": "9783847906155",
+    "title": "Niemalsland",
+    "description": "Richard Mayhew hilft einer verletzten jungen Frau auf einer Londoner Straße und verschwindet daraufhin aus dem Leben der Menschen, die ihn kennen. In einem zweiten London unter der Stadt sucht er mit Door nach den Mördern ihrer Familie."
+  },
+  {
+    "bookId": "6af93ca351017ecb1df97bb7",
+    "isbn": "9783492282819",
+    "title": "Kleine freie Männer",
+    "description": "Als ihr kleiner Bruder verschwindet, zieht Tiffany Weh mit einer Bratpfanne und den streitlustigen kleinen Nac Mac Feegle los. Auf dem Weg ins Feenland lernt sie, was es in ihrer Heimat tatsächlich heißt, eine Hexe zu sein."
+  },
+  {
+    "bookId": "6af93ca251017ecb1df97bb5",
+    "isbn": "9783492280686",
+    "title": "Wachen! Wachen!",
+    "description": "Die Nachtwache von Ankh-Morpork ist kaum mehr als ein Spottobjekt, als ein Drache über der Stadt erscheint. Hauptmann Mumm und seine kleine Truppe verfolgen die Spur zu Menschen, die sich von einem Monster die Rückkehr eines Königs erhoffen."
+  },
+  {
+    "bookId": "6af93ca251017ecb1df97bb4",
+    "isbn": "9783492280648",
+    "title": "Gevatter Tod",
+    "description": "Mort wird Lehrling beim Tod und begleitet ihn bei seiner Arbeit auf der Scheibenwelt. Als er eine junge Frau verschont, die hätte sterben sollen, entsteht ein Riss zwischen dem Lauf der Geschichte und dem, was tatsächlich geschehen ist."
+  },
+  {
+    "bookId": "6af93ca251017ecb1df97bb3",
+    "isbn": "9783492280167",
+    "title": "Das Licht der Phantasie",
+    "description": "Die Scheibenwelt treibt auf einen roten Stern zu. Während Magier nach dem fehlenden Zauberspruch suchen, hat ausgerechnet der unbegabte Rincewind ihn im Kopf und versucht mit dem Touristen Zweiblum zunächst einmal selbst zu überleben."
+  },
+  {
+    "bookId": "6af93ca251017ecb1df97bb2",
+    "isbn": "9783492280624",
+    "title": "Die Farben der Magie",
+    "description": "Zweiblum reist als Tourist nach Ankh-Morpork, ausgerüstet mit einer Truhe auf Beinen und unerschütterlichem Vertrauen in die Welt. Zauberer Rincewind wird sein widerwilliger Führer über eine Scheibe, deren Rand keine bloße Redensart ist."
+  },
+  {
+    "bookId": "6af93ca151017ecb1df97bb0",
+    "isbn": "9783551580917",
+    "title": "Das ferne Ufer",
+    "description": "In Erdsee verlieren Zauberer ihre Fähigkeiten und Sänger ihre Lieder. Erzmagier Ged und der junge Prinz Arren segeln los, um den Ursprung der Stille zu finden, und gelangen an die Grenze zwischen dem Land der Lebenden und dem der Toten."
+  },
+  {
+    "bookId": "6af93ca151017ecb1df97baf",
+    "isbn": "9783551580894",
+    "title": "Die Gräber von Atuan",
+    "description": "Tenar wächst als Priesterin in den Gräbern von Atuan auf und gilt nicht mehr als Person mit eigenem Namen. Als sie im verbotenen Labyrinth den fremden Magier Ged entdeckt, muss sie sich zwischen ihrer Aufgabe und einem selbstgewählten Leben entscheiden."
+  },
+  {
+    "bookId": "6af93ca151017ecb1df97bae",
+    "isbn": "9783551580900",
+    "title": "Der Magier der Erdsee",
+    "description": "Der junge Ged kommt auf die Zauberschule von Rok und beschwört aus Stolz eine Macht herauf, die er nicht kontrollieren kann. Auf der Flucht über die Inseln von Erdsee muss er lernen, warum sein Verfolger gerade ihn kennt."
+  },
+  {
+    "bookId": "6af93ca151017ecb1df97bac",
+    "isbn": "9783423262668",
+    "title": "Zeit des Sturms",
+    "description": "Geralt verliert nach einer Festnahme seine beiden Schwerter. Während er versucht, sie wiederzubekommen, gerät er in der Hafenstadt Kerack zwischen höfische Intrigen, Magier und Ungeheuer, die sich nicht alle als solche erkennen lassen."
+  },
+  {
+    "bookId": "6af93ca151017ecb1df97bab",
+    "isbn": "9783423262477",
+    "title": "Die Dame vom See",
+    "description": "Ciri sucht einen Ausweg aus der Welt der Elfen, während Geralt mit seinen Gefährten nach ihr sucht. Krieg, Prophezeiungen und die Pläne verschiedener Herrscher machen das Wiedersehen der kleinen Wahlfamilie zur entscheidenden Frage."
+  },
+  {
+    "bookId": "6af93ca151017ecb1df97baa",
+    "isbn": "9783423262460",
+    "title": "Der Schwalbenturm",
+    "description": "Schwer verletzt findet Ciri Zuflucht bei einem Einsiedler und erzählt ihm, wie sie in die Hände ihrer Verfolger geriet. Geralt setzt unterdessen seine Suche fort, ohne zu wissen, wie weit ihn seine Informationen von ihr wegführen."
+  },
+  {
+    "bookId": "6af93b9da66aa8f964b2e254",
+    "isbn": "9783423262484",
+    "title": "Feuertaufe",
+    "description": "Nach dem Angriff auf Thanedd ist Geralt verwundet und Ciri verschwunden. Auf seinem Weg durch das Kriegsgebiet schließen sich ihm Menschen und Nichtmenschen an, die seine Vorstellung erschüttern, diese Suche allein bewältigen zu müssen."
+  },
+  {
+    "bookId": "6af93b9da66aa8f964b2e253",
+    "isbn": "9783423262453",
+    "title": "Die Zeit der Verachtung",
+    "description": "Auf der Insel Thanedd treffen sich die Zauberer, während zwischen Nilfgaard und den nördlichen Reichen Krieg droht. Geralt und Yennefer wollen Ciri schützen, doch die politischen Lager haben längst eigene Pläne mit ihr."
+  },
+  {
+    "bookId": "6af93b9da66aa8f964b2e252",
+    "isbn": "9783423262446",
+    "title": "Das Erbe der Elfen",
+    "description": "Geralt bringt Ciri nach Kaer Morhen, wo die Hexer sie ausbilden. Während Königreiche und Geheimdienste nach der Überlebenden von Cintra suchen, braucht das Mädchen für ihre magischen Fähigkeiten andere Hilfe, als die Hexer ihr geben können."
+  },
+  {
+    "bookId": "6af93b9da66aa8f964b2e251",
+    "isbn": "9783423262651",
+    "title": "Das Schwert der Vorsehung",
+    "description": "In diesen Erzählungen begegnet Geralt unter anderem einer Drachenjagd und den Bewohnerinnen des Waldes Brokilon. Seine Begegnungen mit Yennefer und dem Mädchen Ciri stellen seine Überzeugung auf die Probe, sich dem Schicksal entziehen zu können."
+  },
+  {
+    "bookId": "6af93b9da66aa8f964b2e250",
+    "isbn": "9783423262644",
+    "title": "Der letzte Wunsch",
+    "description": "Der verwundete Hexer Geralt erholt sich in einem Tempel und erinnert sich an frühere Aufträge. In den Erzählungen erweisen sich Ungeheuer, vermeintliche Märchenprinzen und ihre Auftraggeber selten als das, was die Dörfer in ihnen sehen."
+  },
+  {
+    "bookId": "6af93b9da66aa8f964b2e24e",
+    "isbn": "9783453321649",
+    "title": "Sturmklänge",
+    "description": "Zwei Schwestern geraten in die Politik von Hallandren, wo als Götter verehrte Wiedergekehrte leben und Farbe magische Kraft nutzbar macht. Eine soll den Gottkönig heiraten, die andere reist ihr nach, um sie zu retten."
+  },
+  {
+    "bookId": "6af93b9ca66aa8f964b2e24d",
+    "isbn": "9783453521674",
+    "title": "Elantris",
+    "description": "Die Stadt Elantris war für ihre verwandelten, fast göttlichen Bewohner berühmt, bis ihre Magie versagte. Als auch Prinz Raoden von der Verwandlung getroffen wird, erlebt er hinter ihren Mauern, was die Außenwelt für einen abgeschlossenen Untergang hält."
+  },
+  {
+    "bookId": "6af93b9ca66aa8f964b2e24c",
+    "isbn": "9783453318649",
+    "title": "Die Stürme des Zorns",
+    "description": "Auf Roschar nähern sich die Kämpfe um die Zerschmetterten Ebenen einem Wendepunkt. Kaladin, Shallan und Dalinar müssen mit den wiederkehrenden Kräften der alten Orden umgehen, während ihre Gegner einen Sturm von ungekanntem Ausmaß vorbereiten."
+  },
+  {
+    "bookId": "6af93b9ca66aa8f964b2e24b",
+    "isbn": "9783453267473",
+    "title": "Die Worte des Lichts",
+    "description": "Kaladin ist zum Beschützer des Hochprinzen Dalinar aufgestiegen, während Shallan sich auf den Weg zu den Zerschmetterten Ebenen macht. Beide lernen neue Seiten ihrer Fähigkeiten kennen, ohne zu wissen, wie eng ihre Aufgaben zusammenhängen."
+  },
+  {
+    "bookId": "6af93b9ca66aa8f964b2e24a",
+    "isbn": "9783453317680",
+    "title": "Der Pfad der Winde",
+    "description": "Kaladin kämpft darum, seine Brückenmannschaft am Leben zu halten, während Dalinar seine rätselhaften Visionen ernst nimmt. Der Feldzug auf den Zerschmetterten Ebenen zwingt beide zu einer Entscheidung über den Wert eines gegebenen Wortes."
+  },
+  {
+    "bookId": "6af93b9ca66aa8f964b2e249",
+    "isbn": "9783453317109",
+    "title": "Der Weg der Könige",
+    "description": "Auf Roschar prägen gewaltige Stürme Landschaft und Gesellschaft. Ein versklavter Soldat, eine angehende Gelehrte und ein von Visionen heimgesuchter Fürst nähern sich aus unterschiedlichen Richtungen den vergessenen Kräften ihrer Welt."
+  },
+  {
+    "bookId": "6af93b9ca66aa8f964b2e248",
+    "isbn": "9783453523388",
+    "title": "Herrscher des Lichts",
+    "description": "Vin und Elant stehen einem Reich gegenüber, in dem Aschefall und Nebel das Überleben ganzer Städte bedrohen. Um die Folgen ihrer früheren Entscheidungen zu verstehen, müssen sie hinter die überlieferten Worte des vermeintlichen Retters blicken."
+  },
+  {
+    "bookId": "6af93b9ba66aa8f964b2e247",
+    "isbn": "9783492705042",
+    "title": "Krieger des Feuers",
+    "description": "Nach dem Sturz des Obersten Herrschers soll Elant eine gerechtere Ordnung errichten, während mehrere Heere vor der Hauptstadt lagern. Vin sucht nach der Quelle einer Macht, deren Befreiung Rettung oder Untergang bedeuten könnte."
+  },
+  {
+    "bookId": "6af93b9ba66aa8f964b2e246",
+    "isbn": "9783492704793",
+    "title": "Kinder des Nebels",
+    "description": "Die Straßendiebin Vin schließt sich dem Rebellen Kelsier an und lernt, aus Metallen außergewöhnliche Kräfte zu gewinnen. Mit einer Gruppe von Außenseitern plant er, die Herrschaft eines vermeintlich unsterblichen Kaisers anzugreifen."
+  },
+  {
+    "bookId": "6af93b9ba66aa8f964b2e244",
+    "isbn": "9783608960204",
+    "title": "Die Musik der Stille",
+    "description": "Auri lebt in den verlassenen Räumen und Gängen unter der Universität. In den Tagen vor einem erwarteten Besuch sucht sie für jedes Ding den richtigen Platz; ihr stiller Alltag eröffnet einen anderen Blick auf die Welt von Kvothe."
+  },
+  {
+    "bookId": "6af93b9ba66aa8f964b2e243",
+    "isbn": "9783608939262",
+    "title": "Die Furcht des Weisen 2",
+    "description": "Kvothe setzt seine Erzählung über die Zeit fern der Universität fort. Begegnungen mit Felurian und den Adem fordern von ihm Fertigkeiten, für die seine bisherigen Geschichten und seine musikalische Ausbildung kaum eine Vorbereitung waren.",
+    "sourceUrl": "https://www.klett-cotta.de/produkt/patrick-rothfuss-die-furcht-des-weisen-2-9783608939262-t-3775"
+  },
+  {
+    "bookId": "6af93b9ba66aa8f964b2e242",
+    "isbn": "9783608938166",
+    "title": "Die Furcht des Weisen 1",
+    "description": "Kvothe berichtet dem Chronisten weiter von seiner Jugend. Geldnot, Rivalitäten und die Suche nach Wissen über die Chandrian treiben ihn dazu, die Universität zeitweilig zu verlassen und sein Glück bei einem mächtigen Förderer zu versuchen."
+  },
+  {
+    "bookId": "6af93b9aa66aa8f964b2e240",
+    "isbn": "9783608960419",
+    "title": "Die Kinder Húrins",
+    "description": "Morgoth belegt die Familie des gefangenen Húrin mit einem Fluch. Sein Sohn Túrin wächst fern der Mutter auf und versucht unter wechselnden Namen, sein Schicksal selbst zu bestimmen, während der Drache Glaurung seine Wege kreuzt."
+  },
+  {
+    "bookId": "6af93b9aa66aa8f964b2e23f",
+    "isbn": "9783608984583",
+    "title": "Nachrichten aus Mittelerde",
+    "description": "Christopher Tolkien versammelt unvollendete Erzählungen seines Vaters und erläutert ihre unterschiedlichen Fassungen. Die Texte ergänzen unter anderem die Geschichten von Númenor, Galadriel und Ereignissen im Umfeld des Ringkriegs."
+  },
+  {
+    "bookId": "6af93b9aa66aa8f964b2e23e",
+    "isbn": "9783608938296",
+    "title": "Das Silmarillion",
+    "description": "Von der Schöpfung durch Musik bis zu den Kriegen um die drei Silmaril erzählt der Band die frühe Geschichte von Tolkiens Welt. Im Mittelpunkt stehen die Elben, ihre Bündnisse mit Menschen und die Folgen von Fëanors Eid."
+  },
+  {
+    "bookId": "6af93a6ad5752debde69f021",
+    "isbn": "9783423143554",
+    "title": "Sturmhöhe",
+    "description": "Auf zwei benachbarten Gütern im englischen Moor verbindet Catherine und Heathcliff eine Kindheitsliebe, die an gesellschaftlichen Grenzen zerbricht. Heathcliffs spätere Rache trifft auch die Kinder beider Familien; erzählt wird ihre Geschichte von Beobachtern im Haus."
+  },
+  {
+    "bookId": "6af93a69d5752debde69f01f",
+    "isbn": "9783150189207",
+    "title": "Jane Eyre",
+    "description": "Die verwaiste Jane wächst bei Verwandten und in einem strengen Internat auf. Als Gouvernante auf Thornfield Hall findet sie Arbeit und fühlt sich zu Edward Rochester hingezogen, bis ein Geheimnis im Haus ihre Unabhängigkeit auf die Probe stellt."
+  },
+  {
+    "bookId": "6af93a69d5752debde69f01d",
+    "isbn": "9783833301490",
+    "title": "Der Drachenläufer",
+    "description": "Amir und Hassan wachsen im Kabul ihrer Kindheit unter demselben Dach, aber mit sehr unterschiedlichem gesellschaftlichem Status auf. Nach Verrat, Flucht und Jahren in Amerika kehrt Amir nach Afghanistan zurück, um sich den Folgen seines Schweigens zu stellen."
+  },
+  {
+    "bookId": "6af93a69d5752debde69f01b",
+    "isbn": "9783548263106",
+    "title": "Friedhof der Kuscheltiere",
+    "description": "Hinter dem neuen Haus der Familie Creed liegt ein Tierfriedhof. Als der Nachbar Louis zu einer älteren Begräbnisstätte dahinter führt, scheint der Tod plötzlich umkehrbar – doch das, was zurückkehrt, ist nicht einfach das verlorene Leben."
+  },
+  {
+    "bookId": "6af93846a4054338f874a6ce",
+    "isbn": "9783596188789",
+    "title": "Gone Girl – Das perfekte Opfer",
+    "description": "Am fünften Hochzeitstag verschwindet Amy Dunne, und der Verdacht fällt auf ihren Mann Nick. Seine Schilderung und Amys Tagebuch entwerfen zunächst zwei Bilder einer Ehe, deren Widersprüche auch die öffentliche Suche nach der Vermissten bestimmen."
+  },
+  {
+    "bookId": "6af93846a4054338f874a6cc",
+    "isbn": "9783608989434",
+    "title": "Der Herr der Ringe: Die Rückkehr des Königs",
+    "description": "Während Minas Tirith belagert wird, versuchen Aragorn und seine Gefährten, die Streitkräfte des Westens zu sammeln. Frodo und Sam gehen ihren letzten Weg durch Mordor, auf dem die übrigen Gefährten ihnen nicht mehr unmittelbar helfen können."
+  },
+  {
+    "bookId": "6af93845a4054338f874a6cb",
+    "isbn": "9783608989427",
+    "title": "Der Herr der Ringe: Die zwei Türme",
+    "description": "Nach der Trennung der Gemeinschaft verfolgen Aragorn, Legolas und Gimli die entführten Hobbits bis nach Rohan. Frodo und Sam müssen sich unterdessen auf Gollum als Führer verlassen, um überhaupt einen Weg nach Mordor zu finden."
+  },
+  {
+    "bookId": "6af93845a4054338f874a6ca",
+    "isbn": "9783608989410",
+    "title": "Der Herr der Ringe: Die Gefährten",
+    "description": "Frodo erbt von Bilbo einen Ring, den sein ursprünglicher Herr zurückgewinnen will. Auf der Flucht aus dem Auenland findet er Gefährten für die Reise an den einzigen Ort, an dem sich der Ring vernichten lässt."
+  },
+  {
+    "bookId": "6af936344a0fd7a99057a8cd",
+    "isbn": "9783401063485",
+    "title": "Smaragdgrün",
+    "description": "Gwendolyn sucht nach dem eigentlichen Ziel des Grafen von Saint Germain. Während ihre Gefühle für Gideon zwischen Vertrauen und Enttäuschung schwanken, muss sie die Regeln des Zeitreisens gegen diejenigen wenden, die sie ihr beigebracht haben."
+  },
+  {
+    "bookId": "6af936334a0fd7a99057a8cc",
+    "isbn": "9783401063478",
+    "title": "Saphirblau",
+    "description": "Gwendolyn soll sich in vergangenen Jahrhunderten bewegen können, ohne aufzufallen, und bekommt dafür Unterricht. Weit schwieriger als Tänze und Umgangsformen sind Gideons widersprüchliches Verhalten und die Geheimnisse der Loge."
+  },
+  {
+    "bookId": "6af936334a0fd7a99057a8ca",
+    "isbn": "9783551354075",
+    "title": "Harry Potter und die Heiligtümer des Todes",
+    "description": "Harry, Ron und Hermine kehren nicht nach Hogwarts zurück, sondern suchen nach den Horkruxen, die Voldemorts Leben sichern. Im Verborgenen müssen sie entscheiden, welche Spur Dumbledores ihnen wirklich weiterhilft und wem sie noch vertrauen können."
+  },
+  {
+    "bookId": "6af936324a0fd7a99057a8c9",
+    "isbn": "9783551354068",
+    "title": "Harry Potter und der Halbblutprinz",
+    "description": "Dumbledore zeigt Harry Erinnerungen aus Voldemorts Vergangenheit, um dessen Schutz vor dem Tod zu verstehen. Gleichzeitig helfen Harry die handschriftlichen Notizen eines unbekannten Halbblutprinzen im Unterricht – nicht immer mit harmlosen Folgen."
+  },
+  {
+    "bookId": "6af936324a0fd7a99057a8c8",
+    "isbn": "9783551354051",
+    "title": "Harry Potter und der Orden des Phönix",
+    "description": "Das Zaubereiministerium bestreitet Voldemorts Rückkehr und setzt in Hogwarts Dolores Umbridge ein. Harry und seine Freunde üben im Geheimen Verteidigung, während rätselhafte Träume ihn immer enger mit seinem Gegner verbinden."
+  },
+  {
+    "bookId": "6af936314a0fd7a99057a8c7",
+    "isbn": "9783551354044",
+    "title": "Harry Potter und der Feuerkelch",
+    "description": "Obwohl Harry zu jung ist, wählt der Feuerkelch ihn als zusätzlichen Teilnehmer des Trimagischen Turniers. Zwischen den drei gefährlichen Aufgaben sucht er nach demjenigen, der seinen Namen eingeworfen hat und damit mehr bezweckt als einen Regelverstoß."
+  },
+  {
+    "bookId": "6af936314a0fd7a99057a8c6",
+    "isbn": "9783551354037",
+    "title": "Harry Potter und der Gefangene von Askaban",
+    "description": "Ein Gefangener namens Sirius Black ist aus Askaban entkommen und soll es auf Harry abgesehen haben. Im dritten Schuljahr erfährt Harry nach und nach, wie Blacks Geschichte mit dem Verrat an seinen Eltern zusammenhängt."
+  }
+]
