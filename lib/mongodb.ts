@@ -26,6 +26,7 @@ export type MessageConversationDocument = {
   unreadForA: number;
   /** Anzahl ungelesener Nachrichten für userB */
   unreadForB: number;
+  buchvideoNoticeIds?: ObjectId[];
 };
 import type { KalenderEvent } from "@/lib/kalender";
 import type { KooperationDocument } from "@/lib/kooperationen";

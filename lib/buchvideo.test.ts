@@ -5,6 +5,11 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
+import JSZip from "jszip";
+import { PDFDocument } from "pdf-lib";
+import { readBuchvideoBatch, readBuchvideoUploadForm } from "./buchvideo-audio";
+import { createBuchvideoSpeakerPdf } from "./buchvideo-pdf";
 import {
   buildBuchvideoCaptionPrompt,
   generateBuchvideoCaption,
@@ -21,9 +26,23 @@ import {
 } from "./buchvideo-storage";
 import {
   buildCustomVariantSpec,
+  BUCHVIDEO_TEXT_LIMITS as limits,
+  createEmptySlideData,
+  getMissingBuchvideoAudioSlides,
+  hasReviewableBuchvideo,
   STANDARD_VIDEO_VARIANTS,
   type BuchvideoSlideData,
 } from "./buchvideo-types";
+import { drawBuchvideoSlide, getSlideDimensions, type CanvasContextLike } from "./buchvideo-slide-renderer";
+import {
+  BUCHVIDEO_SLIDE_TEXT_LIMIT,
+  findOverlongSlide,
+  findOverlongSpeakerText,
+  getSlideTextLengths,
+  sanitizeSlideData,
+  sanitizeSpeakerTexts,
+  validateProjectForSpeakerRelease,
+} from "./buchvideo-validation";
 
 const execFileAsync = promisify(execFile);
 
@@ -106,6 +125,8 @@ test("Caption prompt and generator produce complete German draft", async () => {
   assert.match(prompt, /Hüter in Ausbildung/);
   assert.match(prompt, /@martina\.autorin/);
   assert.match(prompt, /Folie 1:/);
+  assert.doesNotMatch(prompt, /Folie 5:|Mein Fazit:/);
+  assert.match(prompt, /Zusammenfassung: Packender Einstieg/);
 
   const caption = await generateBuchvideoCaption({
     slides: SAMPLE_SLIDES,
@@ -135,46 +156,328 @@ test("renderSlidePngBuffer renders valid PNGs for slides 1..5 in 16:9 and 9:16",
   }
 });
 
-test("renderBuchvideoVariant produces valid H.264/AAC MP4 via FFmpeg", async () => {
+test("text limits match new drafts without cutting existing saved copy", () => {
+  const inhalt = "A".repeat(limits.inhalt + 50);
+  const legacy = { ...SAMPLE_SLIDES, inhalt };
+  assert.equal(sanitizeSlideData({ inhalt }).inhalt.length, limits.inhalt);
+  assert.equal(sanitizeSlideData({ buchtitel: "Neuer Titel" }, legacy).inhalt, inhalt);
+  assert.equal(sanitizeSlideData({ inhalt: inhalt.slice(0, -2) }, legacy).inhalt.length, inhalt.length - 2);
+});
+
+test("visible text shares a 600-character budget per slide, separate from speaker text", () => {
+  const slides = {
+    ...SAMPLE_SLIDES,
+    hauptfigur: "A".repeat(100),
+    thema: "B".repeat(100),
+    inhalt: "C".repeat(300),
+    schwerpunkt: "D".repeat(100),
+    autorDisplayName: "",
+  };
+  const lengths = getSlideTextLengths(slides);
+  assert.equal(lengths[3], BUCHVIDEO_SLIDE_TEXT_LIMIT);
+  assert.equal(lengths[4] - getSlideTextLengths({ ...slides, autorName: "" })[4], slides.autorName.length);
+  assert.equal(findOverlongSlide(slides), undefined);
+  const speakerTexts: typeof SAMPLE_TEXTS = [...SAMPLE_TEXTS];
+  speakerTexts[2] = "E".repeat(600);
+  assert.equal(validateProjectForSpeakerRelease(slides, speakerTexts), null);
+
+  const overlong = sanitizeSlideData({ ...slides, inhalt: slides.inhalt + "C" });
+  assert.equal(getSlideTextLengths(overlong)[3], BUCHVIDEO_SLIDE_TEXT_LIMIT + 1);
+  assert.equal(findOverlongSlide(overlong), 3);
+  assert.match(validateProjectForSpeakerRelease(overlong, SAMPLE_TEXTS) ?? "", /Folie 3.*600/);
+});
+
+test("narration allows 300 characters on slide 1, 600 on slides 2–4 and none on slide 5", () => {
+  const intro = "A".repeat(300);
+  const atLimit = "B".repeat(600);
+  const speakerTexts = sanitizeSpeakerTexts([intro, atLimit, atLimit, atLimit, "Ignored legacy text"]);
+  assert.equal(speakerTexts[4], "");
+  assert.equal(findOverlongSpeakerText(speakerTexts), undefined);
+  assert.equal(validateProjectForSpeakerRelease(SAMPLE_SLIDES, speakerTexts), null);
+
+  const oldIntro = sanitizeSpeakerTexts([], [intro + "B", atLimit, atLimit, atLimit, atLimit]);
+  assert.equal(oldIntro[0], intro + "B");
+  assert.equal(findOverlongSpeakerText(oldIntro), 1);
+  assert.match(validateProjectForSpeakerRelease(SAMPLE_SLIDES, oldIntro) ?? "", /Sprechertext auf Folie 1.*300/);
+  const longSlide4 = sanitizeSpeakerTexts([intro, atLimit, atLimit, atLimit + "B"]);
+  assert.equal(findOverlongSpeakerText(longSlide4), 4);
+  assert.match(validateProjectForSpeakerRelease(SAMPLE_SLIDES, longSlide4) ?? "", /Sprechertext auf Folie 4.*600/);
+  assert.equal(validateProjectForSpeakerRelease(SAMPLE_SLIDES, [intro, atLimit, atLimit, "", "old"]), "Bitte fülle den Sprechertext für Folie 4 aus.");
+});
+
+test("standard and custom variants only require audio for the selected spoken slides", () => {
+  const audio = { storageKey: "recording" };
+  const audios = [audio, audio, null, audio, null];
+  assert.deepEqual(getMissingBuchvideoAudioSlides(STANDARD_VIDEO_VARIANTS[0].slides, audios), [3]);
+  assert.deepEqual(getMissingBuchvideoAudioSlides([1, 4, 5], audios), []);
+  assert.deepEqual(getMissingBuchvideoAudioSlides([5], []), []);
+});
+
+test("batch uploads preserve explicit slide assignments and ZIP entries are matched by number", async () => {
+  const form = new FormData();
+  [4, 2, 1, 3].forEach((slide) => form.set(`slide-${slide}`, new File([`recording-${slide}`], `file ${slide}.wav`)));
+  const parsed = await readBuchvideoUploadForm(new Request("https://example.test/recordings", { method: "POST", body: form }));
+  assert.deepEqual((await readBuchvideoBatch(parsed)).map(({ slide, file }) => [slide, file.name]),
+    [1, 2, 3, 4].map((slide) => [slide, `file ${slide}.wav`]));
+  parsed.delete("slide-3");
+  await assert.rejects(readBuchvideoBatch(parsed), /Folie 3/);
+
+  const zip = new JSZip();
+  [4, 1, 3, 2].forEach((slide) => zip.file(`Aufnahmen/${slide}.mp3`, `${slide}`));
+  const zipped = new FormData();
+  const putZip = async () => zipped.set("zip", new File([await zip.generateAsync({ type: "arraybuffer", compression: "DEFLATE" })], "Aufnahmen.zip"));
+  await putZip();
+  const recordings = await readBuchvideoBatch(zipped);
+  assert.deepEqual(await Promise.all(recordings.map(({ file }) => file.text())), ["1", "2", "3", "4"]);
+  zip.file("Kopie/1.mp3", "duplicate");
+  await putZip();
+  await assert.rejects(readBuchvideoBatch(zipped), /genau die Dateien/);
+});
+
+test("PDF contains four spoken slides and approval requires a finished MP4", async () => {
+  const pdf = await PDFDocument.load(await createBuchvideoSpeakerPdf({ slides: SAMPLE_SLIDES, speakerTexts: SAMPLE_TEXTS }));
+  assert.equal(pdf.getPageCount(), 4);
+  assert.match(pdf.getTitle() ?? "", /Hüter in Ausbildung/);
+  const ready = { status: "ready" as const, storageKey: "video.mp4" };
+  assert.equal(hasReviewableBuchvideo({ status: "render_error", renderedVideos: [ready] }), true);
+  assert.equal(hasReviewableBuchvideo({ status: "rendering", renderedVideos: [ready] }), false);
+  assert.equal(hasReviewableBuchvideo({ status: "rendered", renderedVideos: [{ status: "ready" }] }), false);
+});
+
+test("short and dense slide text fit both formats without collisions or undersized type", async () => {
+  await renderSlidePngBuffer(SAMPLE_SLIDES, 1, "16:9"); // Register the export fonts.
+  const sentence = "In einer geheimnisvollen Bibliothek entdecken drei Geschwister die Geschichte ihrer Familie und lernen, einander zu vertrauen. ";
+  const dense = createEmptySlideData();
+  for (const key of Object.keys(dense) as (keyof BuchvideoSlideData)[]) {
+    if (key in limits && key !== "zusammenfassung" && key !== "erscheinungsjahr") {
+      const field = key as Exclude<keyof BuchvideoSlideData, "coverImg" | "autorImg" | "zusammenfassung">;
+      dense[field] = sentence.repeat(3).slice(0, limits[field]).trimEnd();
+    }
+  }
+  const point = sentence.repeat(2).slice(0, limits.zusammenfassung).trimEnd();
+  dense.zusammenfassung = [point, point, point, point];
+  // The text fits under the per-slide cap even when individual field caps add up to more.
+  dense.genre = dense.genre.slice(0, 120);
+  dense.verlag = dense.verlag.slice(0, 100);
+  dense.coverInfo = dense.coverInfo.slice(0, 130);
+  dense.hauptfigur = dense.hauptfigur.slice(0, 120);
+  dense.thema = dense.thema.slice(0, 100);
+  dense.inhalt = dense.inhalt.slice(0, 260);
+  dense.schwerpunkt = dense.schwerpunkt.slice(0, 120);
+  const short = {
+    ...createEmptySlideData(),
+    buchtitel: "Hinter den Sternen",
+    autorName: "Johann Winter",
+    genre: "Mystery",
+    verlag: "BuchArena",
+    coverInfo: "Aquarell",
+    besonderheit: "Leise Spannung",
+    hauptfigur: "Marta",
+    thema: "Freundschaft",
+    inhalt: "Eine Nacht am See",
+    schwerpunkt: "Neubeginn",
+    autorHerkunft: "Österreich",
+    autorBeruf: "Autor",
+    autorStil: "Bildhaft",
+    autorMotivation: "Neugier",
+    zusammenfassung: ["Atmosphärisch", "Überraschend", "Vielschichtig", "Geheimnisvoll"],
+  } satisfies BuchvideoSlideData;
+  const empty = { ...createEmptySlideData(), erscheinungsjahr: "" };
+  const sparse = {
+    ...empty,
+    genre: "Mystery",
+    verlag: "  ",
+    hauptfigur: "Marta",
+    inhalt: "\n\t",
+    autorHerkunft: " ",
+    autorStil: "Bildhaft",
+  };
+  const expectedSparseTexts = {
+    2: ["Auf einen Blick", "Genre:", "Mystery"],
+    3: ["Worum geht’s?", "Hauptfigur:", "Marta"],
+    4: ["Die Autorin", "Schreibstil:", "Bildhaft"],
+  };
+  const photo = createCanvas(120, 160);
+  const illustration = createCanvas(112, 140);
+
+  for (const aspect of ["16:9", "9:16"] as const) {
+    const { width, height } = getSlideDimensions(aspect);
+    for (const slide of [1, 2, 3, 4, 5] as const) {
+      const context = createCanvas(width, height).getContext("2d");
+      const bounds: { left: number; right: number; top: number; bottom: number; text: string }[] = [];
+      let chairBounds: { centerX: number; bottom: number } | undefined;
+      const canvas = new Proxy(context, {
+        get(_, key) {
+          if (key === "drawImage") {
+            return (image: unknown, ...coords: number[]) => {
+              if (image === illustration) {
+                const [x, y, w, h] = coords.slice(4);
+                chairBounds = { centerX: x + w / 2, bottom: y + h };
+              }
+            };
+          }
+          if (key === "fillText") {
+            return (text: string, x: number, y: number, maxWidth?: number) => {
+              const { width: advance, actualBoundingBoxAscent, actualBoundingBoxDescent } = context.measureText(text);
+              const textWidth = Math.min(advance, maxWidth ?? advance);
+              const left = context.textAlign === "center" ? x - textWidth / 2 : x;
+              bounds.push({ left, right: left + textWidth, top: y - actualBoundingBoxAscent, bottom: y + actualBoundingBoxDescent, text });
+              assert.ok(Number(context.font.match(/(\d+)px/)?.[1]) >= 32, text);
+              assert.match(context.font, /px "Century Gothic", "?BuchvideoJost"?, sans-serif$/, text);
+            };
+          }
+          const value = Reflect.get(context, key);
+          return typeof value === "function" ? value.bind(context) : value;
+        },
+        set(_, key, value) {
+          return Reflect.set(context, key, value);
+        },
+      }) as unknown as CanvasContextLike;
+
+      const tooLong = { ...dense, inhalt: "W".repeat(900), autorMotivation: "W".repeat(900) };
+      const dataSets = [short, dense, tooLong];
+      if (slide === 2 || slide === 3 || slide === 4) dataSets.push(sparse, empty);
+      for (const data of dataSets) {
+        bounds.length = 0;
+        const shortened = drawBuchvideoSlide(canvas, data, slide, aspect, {
+          bgContent: illustration, coverImg: photo, autorImg: photo,
+        });
+        const scenario = `${aspect}, slide ${slide}`;
+        if (data !== tooLong) {
+          assert.equal(shortened, false, `${scenario}: ${bounds.filter(({ text }) => text.endsWith("…")).map(({ text }) => text).join(", ")}`);
+        }
+        else if (slide === 3 || slide === 4) assert.equal(shortened, true, scenario);
+        if (data === short && slide !== 1) {
+          assert.ok(Math.max(...bounds.map(({ bottom }) => bottom)) >= height * 0.6, scenario);
+        }
+        if (slide === 2 || slide === 3 || slide === 4) {
+          if (data === sparse) assert.deepEqual(bounds.map(({ text }) => text), expectedSparseTexts[slide], scenario);
+          if (data === empty) assert.deepEqual(bounds.map(({ text }) => text), expectedSparseTexts[slide].slice(0, 1), scenario);
+        }
+        if (slide === 4 && data === short) {
+          assert.ok(bounds.some(({ text }) => text === "Johann Winter"), "The name from slide 1 should still appear");
+        }
+        if (slide === 5) {
+          const footer = bounds.find(({ text }) => text === "mehr auf BuchArena.org");
+          assert.ok(footer && chairBounds, scenario);
+          assert.equal((footer.left + footer.right) / 2, chairBounds.centerX, scenario);
+          assert.ok(footer.top > chairBounds.bottom && footer.top - chairBounds.bottom < 40, scenario);
+        }
+        if (slide === 3 && aspect === "16:9" && data !== sparse && data !== empty) {
+          const labels = ["Hauptfigur:", "Thema:", "Inhalt:", "Schwerpunkt:"];
+          const headings = bounds.filter(({ text }) => labels.includes(text));
+          assert.deepEqual(headings.map(({ text }) => text), labels);
+          assert.ok(headings.every(({ left }) => left === headings[0].left));
+          assert.ok(headings.every(({ top }, index) => index === 0 || top > headings[index - 1].bottom));
+          if (data === short) {
+            const lastLineBottom = Math.max(...bounds.map(({ bottom }) => bottom));
+            assert.ok(lastLineBottom >= height * 0.78 && lastLineBottom <= height * 0.85, scenario);
+          }
+        }
+        bounds.forEach((rect, index) => {
+          assert.ok(rect.left >= 0 && rect.top >= 0 && rect.right <= width && rect.bottom <= height, `${scenario}: ${rect.text}`);
+          assert.ok(!bounds.slice(index + 1).some((other) =>
+            rect.left < other.right && other.left < rect.right &&
+            rect.top < other.bottom && other.top < rect.bottom
+          ), `${scenario}: overlapping text near ${rect.text}`);
+        });
+      }
+    }
+  }
+});
+
+test("the slides share a chair inset per format and slide 4 replaces it with the author photo", () => {
+  const illustration = createCanvas(120, 150);
+  const illustrationContext = illustration.getContext("2d");
+  illustrationContext.fillStyle = "#ff00ff";
+  illustrationContext.fillRect(0, 0, illustration.width, illustration.height);
+
+  const { width, height } = getSlideDimensions("16:9");
+  const context = createCanvas(width, height).getContext("2d");
+  const canvas = context as unknown as CanvasContextLike;
+  for (const slide of [2, 3, 4, 5] as const) {
+    drawBuchvideoSlide(canvas, SAMPLE_SLIDES, slide, "16:9", { bgContent: illustration });
+    assert.deepEqual([...context.getImageData(1200, 735, 1, 1).data], [255, 0, 255, 255], `slide ${slide}`);
+    assert.deepEqual([...context.getImageData(1859, 735, 1, 1).data], [255, 0, 255, 255]);
+    assert.deepEqual([...context.getImageData(1910, 735, 1, 1).data], [255, 255, 255, 255]);
+    assert.deepEqual([...context.getImageData(1650, 1060, 1, 1).data], [255, 255, 255, 255]);
+  }
+
+  drawBuchvideoSlide(canvas, SAMPLE_SLIDES, 4, "16:9", {
+    bgContent: illustration,
+    autorImg: createCanvas(120, 160),
+  });
+  assert.notDeepEqual([...context.getImageData(1430, 735, 1, 1).data], [255, 0, 255, 255]);
+
+  const portrait = createCanvas(height, width).getContext("2d");
+  const portraitCanvas = portrait as unknown as CanvasContextLike;
+  drawBuchvideoSlide(portraitCanvas, SAMPLE_SLIDES, 2, "9:16", { bgContent: illustration });
+  assert.deepEqual([...portrait.getImageData(540, 1730, 1, 1).data], [255, 0, 255, 255]);
+  const chair = portrait.getImageData(250, 1334, 580, 510).data;
+  for (const slide of [3, 4, 5] as const) {
+    drawBuchvideoSlide(portraitCanvas, SAMPLE_SLIDES, slide, "9:16", { bgContent: illustration });
+    assert.deepEqual(portrait.getImageData(250, 1334, 580, 510).data, chair, `portrait slide ${slide}`);
+  }
+  drawBuchvideoSlide(portraitCanvas, SAMPLE_SLIDES, 4, "9:16", {
+    bgContent: illustration,
+    autorImg: createCanvas(120, 160),
+  });
+  assert.deepEqual([...portrait.getImageData(540, 1730, 1, 1).data], [255, 255, 255, 255]);
+});
+
+test("the author photo can be added, retained on partial edits and removed", async () => {
+  const photo = createCanvas(120, 160);
+  const photoContext = photo.getContext("2d");
+  photoContext.fillStyle = "#ff00ff";
+  photoContext.fillRect(0, 0, photo.width, photo.height);
+
+  const autorImg = photo.toDataURL("image/png");
+  const withPhoto = sanitizeSlideData({ autorImg }, SAMPLE_SLIDES);
+  assert.equal(sanitizeSlideData({}, withPhoto).autorImg, autorImg);
+  const withoutPhoto = sanitizeSlideData({ autorImg: null }, withPhoto);
+  assert.equal(withoutPhoto.autorImg, undefined);
+  assert.equal(validateProjectForSpeakerRelease(withoutPhoto, SAMPLE_TEXTS), null);
+
+  const previews = [
+    { aspect: "16:9", x: 1600, y: 450 },
+    { aspect: "9:16", x: 540, y: 480 },
+  ] as const;
+  for (const { aspect, x, y } of previews) {
+    const rendered = await loadImage(await renderSlidePngBuffer(withPhoto, 4, aspect));
+    const canvas = createCanvas(1, 1);
+    const context = canvas.getContext("2d");
+    context.drawImage(rendered, -x, -y);
+    assert.deepEqual([...context.getImageData(0, 0, 1, 1).data], [255, 0, 255, 255]);
+
+    const renderedWithoutPhoto = await renderSlidePngBuffer(withoutPhoto, 4, aspect);
+    assert.deepEqual(renderedWithoutPhoto, await renderSlidePngBuffer(SAMPLE_SLIDES, 4, aspect));
+  }
+});
+
+test("MP4 export trims trailing MP3 silence, holds the slide, crossfades and shows a silent ending", async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "buchvideo-test-"));
   const testId = `test-proj-${Date.now()}`;
-  const key1 = `${BUCHVIDEO_STORAGE_PREFIX}${testId}/audio/slide1.mp3`;
-  const key5 = `${BUCHVIDEO_STORAGE_PREFIX}${testId}/audio/slide5.mp3`;
+  const audioKey = `${BUCHVIDEO_STORAGE_PREFIX}${testId}/audio/slide1.mp3`;
 
   try {
-    const mp3_1 = path.join(tmpDir, "s1.mp3");
-    const mp3_5 = path.join(tmpDir, "s5.mp3");
+    const mp3 = path.join(tmpDir, "slide1.mp3");
 
-    // Generate two short synthetic MP3 audio files using local ffmpeg
+    // Two audible phrases with a pause between them and 2.4 s of silence at the end.
     await execFileAsync("ffmpeg", [
       "-y",
       "-f",
       "lavfi",
       "-i",
-      "sine=frequency=440:duration=0.8",
+      "sine=frequency=440:duration=1.35,volume=volume=0:enable='between(t,0.45,0.99)':eval=frame,apad=pad_dur=2.4",
       "-c:a",
       "libmp3lame",
       "-q:a",
       "6",
-      mp3_1,
-    ]);
-    await execFileAsync("ffmpeg", [
-      "-y",
-      "-f",
-      "lavfi",
-      "-i",
-      "sine=frequency=523:duration=0.8",
-      "-c:a",
-      "libmp3lame",
-      "-q:a",
-      "6",
-      mp3_5,
+      mp3,
     ]);
 
-    const buf1 = await fs.readFile(mp3_1);
-    const buf5 = await fs.readFile(mp3_5);
-    await putBuchvideoAsset(key1, buf1, "audio/mpeg");
-    await putBuchvideoAsset(key5, buf5, "audio/mpeg");
+    const recording = await fs.readFile(mp3);
+    await putBuchvideoAsset(audioKey, recording, "audio/mpeg");
 
     const { buffer, durationSec } = await renderBuchvideoVariant(
       {
@@ -183,11 +486,11 @@ test("renderBuchvideoVariant produces valid H.264/AAC MP4 via FFmpeg", async () 
         slideAudios: [
           {
             slideNumber: 1,
-            storageKey: key1,
+            storageKey: audioKey,
             fileName: "s1.mp3",
             mimeType: "audio/mpeg",
-            sizeBytes: buf1.byteLength,
-            durationSec: 0.8,
+            sizeBytes: recording.byteLength,
+            durationSec: 3.75,
             uploadedBy: "test",
             uploadedAt: new Date().toISOString(),
           },
@@ -196,11 +499,11 @@ test("renderBuchvideoVariant produces valid H.264/AAC MP4 via FFmpeg", async () 
           null,
           {
             slideNumber: 5,
-            storageKey: key5,
+            storageKey: `${BUCHVIDEO_STORAGE_PREFIX}${testId}/audio/legacy-slide5.mp3`,
             fileName: "s5.mp3",
             mimeType: "audio/mpeg",
-            sizeBytes: buf5.byteLength,
-            durationSec: 0.8,
+            sizeBytes: 100,
+            durationSec: 22,
             uploadedBy: "test",
             uploadedAt: new Date().toISOString(),
           },
@@ -215,7 +518,7 @@ test("renderBuchvideoVariant produces valid H.264/AAC MP4 via FFmpeg", async () 
     );
 
     assert.ok(buffer.byteLength > 10_000);
-    assert.ok(durationSec >= 3.5);
+    assert.ok(Math.abs(durationSec - 8.55) < 0.06, `Unexpected video duration: ${durationSec}`);
 
     const outMp4 = path.join(tmpDir, "verify.mp4");
     await fs.writeFile(outMp4, buffer);
@@ -246,9 +549,51 @@ test("renderBuchvideoVariant produces valid H.264/AAC MP4 via FFmpeg", async () 
     assert.equal(videoStream.width, 1080);
     assert.equal(videoStream.height, 1920);
     assert.equal(audioStream.codec_name, "aac");
+
+    const { stdout: pcm } = await execFileAsync("ffmpeg", [
+      "-v", "error", "-i", outMp4, "-map", "0:a:0", "-ac", "1", "-ar", "8000", "-f", "s16le", "pipe:1",
+    ], { encoding: "buffer" });
+    function peakBetween(fromSec: number, toSec: number) {
+      let peak = 0;
+      for (let offset = Math.round(fromSec * 8000) * 2; offset < Math.round(toSec * 8000) * 2; offset += 2) {
+        peak = Math.max(peak, Math.abs(pcm.readInt16LE(offset)));
+      }
+      return peak;
+    }
+    assert.ok(peakBetween(0.3, 0.5) > 500, "Expected the first phrase");
+    assert.ok(peakBetween(0.8, 1.05) < 50, "Expected the pause between phrases");
+    assert.ok(peakBetween(1.3, 1.49) > 500, "Expected the second phrase after the pause");
+    assert.ok(peakBetween(1.6, 8.5) < 50, "The hold, transition and summary must be silent");
+
+    async function frameAt(timeSec: number) {
+      const { stdout: pixels } = await execFileAsync("ffmpeg", [
+        "-v", "error", "-ss", String(timeSec), "-i", outMp4, "-frames:v", "1",
+        "-vf", "scale=48:84", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1",
+      ], { encoding: "buffer" });
+      assert.equal(pixels.length, 48 * 84 * 3);
+      return pixels;
+    }
+    const [opening, held, blending, summary, finalFrame] = await Promise.all(
+      [0.4, 2.5, 3.05, 3.65, 8.5].map(frameAt),
+    );
+    function averageDifference(first: Uint8Array, second: Uint8Array) {
+      return first.reduce((sum, pixel, i) => sum + Math.abs(pixel - second[i]), 0) / first.length;
+    }
+    const halfway = opening.map((pixel, i) => Math.round((pixel + summary[i]) / 2));
+    assert.ok(averageDifference(opening, held) < 1, "Opening remains fully visible for a second after narration");
+    assert.ok(averageDifference(opening, summary) > 10, "Opening and summary must be distinct");
+    assert.ok(averageDifference(blending, halfway) < 3, "Mid-transition frame should blend the two slides");
+    assert.ok(averageDifference(summary, finalFrame) < 1, "Summary remains visible through the last frame");
   } finally {
-    await deleteBuchvideoAsset(key1);
-    await deleteBuchvideoAsset(key5);
+    await deleteBuchvideoAsset(audioKey);
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   }
+});
+
+test("a landscape export of slide 5 alone lasts five seconds with no recording", async () => {
+  const { durationSec } = await renderBuchvideoVariant(
+    { id: "silent-summary", slides: SAMPLE_SLIDES, slideAudios: [] },
+    buildCustomVariantSpec("16:9", [5]),
+  );
+  assert.ok(Math.abs(durationSec - 5) <= 0.04, `Unexpected duration: ${durationSec}`);
 });

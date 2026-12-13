@@ -6,6 +6,7 @@ import {
 } from "@/lib/buchvideo-db";
 import {
   buildCustomVariantSpec,
+  getMissingBuchvideoAudioSlides,
   STANDARD_VIDEO_VARIANTS,
   type BuchvideoAspect,
   type BuchvideoVariantSpec,
@@ -47,6 +48,9 @@ export async function POST(request: Request, context: RouteContext) {
         { status: 404 },
       );
     }
+    if (doc.status === "audio_ready" || doc.status === "rendering" || doc.status === "published") {
+      return NextResponse.json({ success: false, error: "Das Projekt wird bereits gerendert oder ist veröffentlicht." }, { status: 409 });
+    }
 
     const body = await request.json().catch(() => ({}));
     let variants: BuchvideoVariantSpec[] = STANDARD_VIDEO_VARIANTS;
@@ -80,15 +84,10 @@ export async function POST(request: Request, context: RouteContext) {
       }
     }
 
-    // Verify required audios are present
-    const missingSlides = new Set<number>();
-    for (const v of variants) {
-      for (const s of v.slides) {
-        if (!doc.slideAudios?.[s - 1]?.storageKey) {
-          missingSlides.add(s);
-        }
-      }
-    }
+    const missingSlides = new Set(getMissingBuchvideoAudioSlides(
+      variants.flatMap((variant) => variant.slides),
+      doc.slideAudios,
+    ));
 
     if (missingSlides.size > 0) {
       const list = Array.from(missingSlides)
@@ -104,6 +103,7 @@ export async function POST(request: Request, context: RouteContext) {
     }
 
     const jobId = await enqueueBuchvideoRenderJob(oid, variants, admin.username);
+    if (!jobId) return NextResponse.json({ success: false, error: "Das Projekt wurde inzwischen geändert. Bitte versuche es erneut." }, { status: 409 });
     const updated = await col.findOne({ _id: oid });
 
     return NextResponse.json({

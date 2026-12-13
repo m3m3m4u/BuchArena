@@ -5,7 +5,9 @@ import {
   parseBuchvideoObjectId,
   serializeBuchvideoProject,
 } from "@/lib/buchvideo-db";
-import { requireAdmin } from "@/lib/server-auth";
+import { isBuchvideoAdmin } from "@/lib/buchvideo-access";
+import { BUCHVIDEO_AI_CAPTIONS_ENABLED } from "@/lib/buchvideo-types";
+import { getServerAccount } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 
@@ -15,13 +17,19 @@ interface RouteContext {
 
 /** POST /api/buchvideo/projects/[id]/caption — Caption per KI-Service generieren */
 export async function POST(_request: Request, context: RouteContext) {
+  if (!BUCHVIDEO_AI_CAPTIONS_ENABLED) {
+    return NextResponse.json({ success: false, error: "Die Funktion ist derzeit nicht verfügbar." }, { status: 404 });
+  }
   try {
-    const account = await requireAdmin();
+    const account = await getServerAccount();
     if (!account) {
       return NextResponse.json(
-        { success: false, error: "Nur für Administratoren." },
-        { status: 403 },
+        { success: false, error: "Bitte melde dich an." },
+        { status: 401 },
       );
+    }
+    if (!isBuchvideoAdmin(account)) {
+      return NextResponse.json({ success: false, error: "Nur für Administratoren." }, { status: 403 });
     }
 
     const { id } = await context.params;
@@ -86,13 +94,19 @@ export async function POST(_request: Request, context: RouteContext) {
 
 /** PATCH /api/buchvideo/projects/[id]/caption — manuell bearbeitete Caption speichern */
 export async function PATCH(request: Request, context: RouteContext) {
+  if (!BUCHVIDEO_AI_CAPTIONS_ENABLED) {
+    return NextResponse.json({ success: false, error: "Die Funktion ist derzeit nicht verfügbar." }, { status: 404 });
+  }
   try {
-    const account = await requireAdmin();
+    const account = await getServerAccount();
     if (!account) {
       return NextResponse.json(
-        { success: false, error: "Nur für Administratoren." },
-        { status: 403 },
+        { success: false, error: "Bitte melde dich an." },
+        { status: 401 },
       );
+    }
+    if (!isBuchvideoAdmin(account)) {
+      return NextResponse.json({ success: false, error: "Nur für Administratoren." }, { status: 403 });
     }
 
     const { id } = await context.params;

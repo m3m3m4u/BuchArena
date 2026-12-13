@@ -1,6 +1,7 @@
-import type {
-  BuchvideoCaption,
-  BuchvideoProjectDTO,
+import {
+  BUCHVIDEO_SPOKEN_SLIDES,
+  type BuchvideoCaption,
+  type BuchvideoProjectDTO,
 } from "@/lib/buchvideo-types";
 
 export interface BuchvideoCaptionProvider {
@@ -59,7 +60,7 @@ export function buildBuchvideoCaptionPrompt(
     bullets ? `Zusammenfassung: ${bullets}` : "",
     "",
     "Sprechertexte aus dem Video:",
-    ...speakerTexts.map((t, idx) => `Folie ${idx + 1}: ${t || "-"}`),
+    ...BUCHVIDEO_SPOKEN_SLIDES.map((slide) => `Folie ${slide}: ${speakerTexts[slide - 1] || "-"}`),
     "",
     "Anforderungen:",
     "- Starker Hook in den ersten 2 Zeilen (ohne Spoiler).",

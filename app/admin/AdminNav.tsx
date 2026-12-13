@@ -197,7 +197,7 @@ export const ADMIN_TOOLS: AdminTool[] = [
   {
     id: "buchvideos",
     title: "Buchvideos Studio (Neu)",
-    shortDesc: "5-Folien-Buchvideos (16:9 & 9:16), Sprecher-Audios & KI-Captions",
+    shortDesc: "5-Folien-Buchvideos (16:9 & 9:16) und Sprecheraufnahmen",
     category: "social",
     type: "link",
     href: "/admin/buchvideos",

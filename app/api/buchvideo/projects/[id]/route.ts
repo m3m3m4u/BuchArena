@@ -4,13 +4,19 @@ import {
   parseBuchvideoObjectId,
   serializeBuchvideoProject,
 } from "@/lib/buchvideo-db";
+import { BUCHVIDEO_TEXT_LIMITS as limits, hasReviewableBuchvideo } from "@/lib/buchvideo-types";
 import { deleteBuchvideoAsset } from "@/lib/buchvideo-storage";
 import {
+  findOverlongSlide,
+  findOverlongSpeakerText,
   sanitizeSlideData,
   sanitizeSpeakerTexts,
+  slideTextLimitMessage,
+  speakerTextLimitMessage,
   validateProjectForSpeakerRelease,
 } from "@/lib/buchvideo-validation";
-import { requireAdmin } from "@/lib/server-auth";
+import { canManageBuchvideo, isBuchvideoAdmin } from "@/lib/buchvideo-access";
+import { getServerAccount } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 
@@ -21,11 +27,11 @@ interface RouteContext {
 /** GET /api/buchvideo/projects/[id] */
 export async function GET(_request: Request, context: RouteContext) {
   try {
-    const account = await requireAdmin();
+    const account = await getServerAccount();
     if (!account) {
       return NextResponse.json(
-        { success: false, error: "Nur für Administratoren." },
-        { status: 403 },
+        { success: false, error: "Bitte melde dich an." },
+        { status: 401 },
       );
     }
 
@@ -40,7 +46,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
     const col = await getBuchvideoProjectsCollection();
     const doc = await col.findOne({ _id: oid });
-    if (!doc) {
+    if (!doc || !canManageBuchvideo(account, doc)) {
       return NextResponse.json(
         { success: false, error: "Projekt nicht gefunden" },
         { status: 404 },
@@ -63,11 +69,11 @@ export async function GET(_request: Request, context: RouteContext) {
 /** PATCH /api/buchvideo/projects/[id] */
 export async function PATCH(request: Request, context: RouteContext) {
   try {
-    const account = await requireAdmin();
+    const account = await getServerAccount();
     if (!account) {
       return NextResponse.json(
-        { success: false, error: "Nur für Administratoren." },
-        { status: 403 },
+        { success: false, error: "Bitte melde dich an." },
+        { status: 401 },
       );
     }
 
@@ -82,7 +88,7 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     const col = await getBuchvideoProjectsCollection();
     const doc = await col.findOne({ _id: oid });
-    if (!doc) {
+    if (!doc || !canManageBuchvideo(account, doc)) {
       return NextResponse.json(
         { success: false, error: "Projekt nicht gefunden" },
         { status: 404 },
@@ -90,6 +96,34 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
 
     const body = await request.json();
+    const unchanged = { _id: oid, status: doc.status, updatedAt: doc.updatedAt };
+    if (body.releaseForBuchArena === true) {
+      if (doc.ownerUsername !== account.username) {
+        return NextResponse.json({ success: false, error: "Nur der Projekteigentümer kann die Videos freigeben." }, { status: 403 });
+      }
+      if (doc.arenaReleasedAt) return NextResponse.json({ success: true, project: serializeBuchvideoProject(doc) });
+      if (!hasReviewableBuchvideo(doc)) {
+        return NextResponse.json({ success: false, error: "Für die Freigabe muss mindestens ein fertiges Video vorliegen. Warte gegebenenfalls, bis der Export abgeschlossen ist." }, { status: 409 });
+      }
+      const now = new Date();
+      const released = await col.findOneAndUpdate(unchanged, { $set: { arenaReleasedAt: now, updatedAt: now } }, { returnDocument: "after" });
+      if (!released) return NextResponse.json({ success: false, error: "Das Projekt wurde inzwischen geändert. Bitte lade es neu." }, { status: 409 });
+      return NextResponse.json({ success: true, project: serializeBuchvideoProject(released) });
+    }
+
+    if (typeof body.status === "string") {
+      if (!isBuchvideoAdmin(account)) return NextResponse.json({ success: false, error: "Nur das BuchArena-Team kann den Veröffentlichungsstatus ändern." }, { status: 403 });
+      if (body.status !== "published" || !doc.arenaReleasedAt || !hasReviewableBuchvideo(doc)) {
+        return NextResponse.json({ success: false, error: "Das Projekt muss fertig und für BuchArena freigegeben sein." }, { status: 409 });
+      }
+      const published = await col.findOneAndUpdate(unchanged, { $set: { status: "published", updatedAt: new Date() } }, { returnDocument: "after" });
+      if (!published) return NextResponse.json({ success: false, error: "Das Projekt wurde inzwischen geändert. Bitte lade es neu." }, { status: 409 });
+      return NextResponse.json({ success: true, project: serializeBuchvideoProject(published) });
+    }
+
+    if (doc.status !== "draft" && doc.status !== "open_for_speaker") {
+      return NextResponse.json({ success: false, error: "Dieses Projekt ist bereits in Bearbeitung und kann nicht mehr geändert werden." }, { status: 409 });
+    }
     const nextSlides = body.slides
       ? sanitizeSlideData(body.slides, doc.slides)
       : doc.slides;
@@ -97,21 +131,25 @@ export async function PATCH(request: Request, context: RouteContext) {
       ? sanitizeSpeakerTexts(body.speakerTexts, doc.speakerTexts)
       : doc.speakerTexts;
 
+    const overlongSlide = body.slides && findOverlongSlide(nextSlides);
+    if (overlongSlide) {
+      return NextResponse.json(
+        { success: false, error: slideTextLimitMessage(overlongSlide) },
+        { status: 400 },
+      );
+    }
+
+    const overlongSpeakerSlide = body.speakerTexts && findOverlongSpeakerText(nextTexts);
+    if (overlongSpeakerSlide) {
+      return NextResponse.json(
+        { success: false, error: speakerTextLimitMessage(overlongSpeakerSlide) },
+        { status: 400 },
+      );
+    }
+
     let nextStatus = doc.status;
     if (body.submit === true && doc.status === "draft") {
       nextStatus = "open_for_speaker";
-    } else if (typeof body.status === "string") {
-      const allowedStatuses = new Set([
-        "draft",
-        "open_for_speaker",
-        "speaker_claimed",
-        "audio_ready",
-        "rendered",
-        "published",
-      ]);
-      if (allowedStatuses.has(body.status)) {
-        nextStatus = body.status;
-      }
     }
 
     if (nextStatus === "open_for_speaker") {
@@ -132,14 +170,14 @@ export async function PATCH(request: Request, context: RouteContext) {
     };
 
     if (typeof body.authorInstagram === "string") {
-      update.authorInstagram = body.authorInstagram.trim().slice(0, 120) || undefined;
+      update.authorInstagram = body.authorInstagram.trim().slice(0, limits.authorInstagram) || undefined;
     }
     if (typeof body.notes === "string") {
-      update.notes = body.notes.trim().slice(0, 2000) || undefined;
+      update.notes = body.notes.trim().slice(0, limits.notes) || undefined;
     }
 
-    await col.updateOne({ _id: oid }, { $set: update });
-    const updated = await col.findOne({ _id: oid });
+    const updated = await col.findOneAndUpdate(unchanged, { $set: update }, { returnDocument: "after" });
+    if (!updated) return NextResponse.json({ success: false, error: "Das Projekt wurde inzwischen geändert. Bitte lade es neu." }, { status: 409 });
 
     return NextResponse.json({
       success: true,
@@ -157,11 +195,11 @@ export async function PATCH(request: Request, context: RouteContext) {
 /** DELETE /api/buchvideo/projects/[id] */
 export async function DELETE(_request: Request, context: RouteContext) {
   try {
-    const account = await requireAdmin();
+    const account = await getServerAccount();
     if (!account) {
       return NextResponse.json(
-        { success: false, error: "Nur für Administratoren." },
-        { status: 403 },
+        { success: false, error: "Bitte melde dich an." },
+        { status: 401 },
       );
     }
 
@@ -176,12 +214,21 @@ export async function DELETE(_request: Request, context: RouteContext) {
 
     const col = await getBuchvideoProjectsCollection();
     const doc = await col.findOne({ _id: oid });
-    if (!doc) {
+    if (!doc || !canManageBuchvideo(account, doc)) {
       return NextResponse.json(
         { success: false, error: "Projekt nicht gefunden" },
         { status: 404 },
       );
     }
+
+    if (doc.status !== "draft" && doc.status !== "open_for_speaker" && !isBuchvideoAdmin(account)) {
+      return NextResponse.json({ success: false, error: "Das Projekt ist bereits in Bearbeitung und kann nicht gelöscht werden." }, { status: 409 });
+    }
+    if (doc.status === "audio_ready" || doc.status === "rendering") {
+      return NextResponse.json({ success: false, error: "Das Video wird gerade erstellt." }, { status: 409 });
+    }
+    const deleted = await col.deleteOne({ _id: oid, status: doc.status, updatedAt: doc.updatedAt });
+    if (!deleted.deletedCount) return NextResponse.json({ success: false, error: "Das Projekt wurde inzwischen geändert. Bitte lade es neu." }, { status: 409 });
 
     // Clean up stored audio and video assets
     const keysToDelete: string[] = [];
@@ -193,7 +240,6 @@ export async function DELETE(_request: Request, context: RouteContext) {
     }
     await Promise.all(keysToDelete.map((k) => deleteBuchvideoAsset(k)));
 
-    await col.deleteOne({ _id: oid });
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("[buchvideo/projects/[id] DELETE]", err);

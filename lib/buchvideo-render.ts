@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -16,18 +17,24 @@ import {
   type SlideImageAssets,
 } from "@/lib/buchvideo-slide-renderer";
 import { getBuchvideoAsset } from "@/lib/buchvideo-storage";
-import type {
-  BuchvideoAspect,
-  BuchvideoProjectDTO,
-  BuchvideoSlideData,
-  BuchvideoSlideNumber,
-  BuchvideoVariantSpec,
+import {
+  hasBuchvideoNarration,
+  type BuchvideoAspect,
+  type BuchvideoProjectDTO,
+  type BuchvideoSlideData,
+  type BuchvideoSlideNumber,
+  type BuchvideoVariantSpec,
 } from "@/lib/buchvideo-types";
 
 const execFileAsync = promisify(execFile);
 
 const FFMPEG_BIN = process.env.FFMPEG_PATH || "ffmpeg";
 const FFPROBE_BIN = process.env.FFPROBE_PATH || "ffprobe";
+const VIDEO_FPS = 30;
+const NARRATION_LEAD_MS = 200;
+const NARRATION_HOLD_SEC = 1;
+const TRANSITION_SEC = 1;
+const SILENT_SLIDE_DURATION_SEC = 5;
 
 let fontsRegistered = false;
 let cachedBaseAssets: Promise<{
@@ -39,18 +46,24 @@ let cachedBaseAssets: Promise<{
 function ensureFontsRegistered() {
   if (fontsRegistered) return;
   const fontsDir = path.join(process.cwd(), "public", "buchvideo-v6", "fonts");
-  const cinzelPath = path.join(fontsDir, "Cinzel-Regular.ttf");
   const jostPath = path.join(fontsDir, "Jost-Regular.ttf");
 
-  try {
-    GlobalFonts.registerFromPath(cinzelPath, "BuchvideoCinzel");
-  } catch (err) {
-    console.warn("[buchvideo-render] Cinzel font registration failed:", err);
-  }
   try {
     GlobalFonts.registerFromPath(jostPath, "BuchvideoJost");
   } catch (err) {
     console.warn("[buchvideo-render] Jost font registration failed:", err);
+  }
+
+  for (const file of ["CenturyGothic-Regular.ttf", "CenturyGothic-Bold.ttf"]) {
+    const fontPath = path.join(fontsDir, file);
+    if (!existsSync(fontPath)) continue;
+    try {
+      if (!GlobalFonts.registerFromPath(fontPath, "Century Gothic")) {
+        console.warn(`[buchvideo-render] Century Gothic konnte nicht geladen werden: ${file}`);
+      }
+    } catch (err) {
+      console.warn(`[buchvideo-render] Century Gothic konnte nicht geladen werden: ${file}`, err);
+    }
   }
   fontsRegistered = true;
 }
@@ -77,19 +90,14 @@ async function getBaseAssets() {
   return cachedBaseAssets;
 }
 
-async function loadCoverImage(coverImg?: string): Promise<CanvasImage | null> {
-  if (!coverImg) return null;
+async function loadSlideImage(dataUrl?: string): Promise<CanvasImage | null> {
+  if (!dataUrl?.startsWith("data:image/")) return null;
+  const commaIndex = dataUrl.indexOf(",");
+  if (commaIndex < 0) return null;
   try {
-    if (coverImg.startsWith("data:image/")) {
-      const commaIdx = coverImg.indexOf(",");
-      if (commaIdx < 0) return null;
-      const b64 = coverImg.slice(commaIdx + 1);
-      const buf = Buffer.from(b64, "base64");
-      return await loadImage(buf);
-    }
-    return null;
+    return await loadImage(Buffer.from(dataUrl.slice(commaIndex + 1), "base64"));
   } catch (err) {
-    console.warn("[buchvideo-render] Cover konnte nicht dekodiert werden:", err);
+    console.warn("[buchvideo-render] Folienbild konnte nicht dekodiert werden:", err);
     return null;
   }
 }
@@ -101,7 +109,6 @@ export async function renderSlidePngBuffer(
 ): Promise<Buffer> {
   ensureFontsRegistered();
   const baseAssets = await getBaseAssets();
-  const coverImg = slideNumber === 1 ? await loadCoverImage(data.coverImg) : null;
 
   const { width, height } = getSlideDimensions(aspect);
   const canvas = createCanvas(width, height);
@@ -111,7 +118,8 @@ export async function renderSlidePngBuffer(
     bgSlide1: baseAssets.bgSlide1,
     bgContent: baseAssets.bgContent,
     logo: baseAssets.logo,
-    coverImg,
+    coverImg: slideNumber === 1 ? await loadSlideImage(data.coverImg) : null,
+    autorImg: slideNumber === 4 ? await loadSlideImage(data.autorImg) : null,
   };
 
   drawBuchvideoSlide(ctx, data, slideNumber, aspect, assets);
@@ -151,7 +159,15 @@ export async function probeAudioBufferDurationSec(
   const filePath = path.join(tmpDir, `audio.${ext.replace(/[^a-z0-9]/gi, "") || "mp3"}`);
   try {
     await fs.writeFile(filePath, bytes);
-    return await probeAudioDurationSec(filePath);
+    const { stdout } = await execFileAsync(FFPROBE_BIN, [
+      "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_type:format=duration", "-of", "json", filePath,
+    ], { timeout: 15_000 });
+    const result = JSON.parse(stdout) as { streams?: { codec_type?: string }[]; format?: { duration?: string } };
+    const duration = Number(result.format?.duration);
+    return result.streams?.some((stream) => stream.codec_type === "audio") && Number.isFinite(duration) && duration > 0
+      ? Math.max(0.01, Math.round(duration * 100) / 100) : 0;
+  } catch {
+    return 0;
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   }
@@ -168,6 +184,38 @@ function getAudioExt(fileName: string, mimeType?: string): string {
   return "mp3";
 }
 
+async function getNarrationEndSec(audioPath: string): Promise<number> {
+  // Appending a short silent tail also detects a pause shorter than the silence window at EOF.
+  const analysisPaddingSec = 0.2;
+  const { stdout, stderr } = await execFileAsync(
+    FFMPEG_BIN,
+    [
+      "-nostdin", "-hide_banner", "-nostats", "-progress", "pipe:1",
+      "-i", audioPath, "-map", "0:a:0", "-af",
+      `asetpts=PTS-STARTPTS,apad=pad_dur=${analysisPaddingSec},silencedetect=noise=-48dB:d=0.15`,
+      "-f", "null", "-",
+    ],
+    { timeout: 45_000 },
+  );
+
+  const endTimes = Array.from(stdout.matchAll(/^out_time_us=(\d+)\s*$/gm));
+  const decodedEnd = Number(endTimes.at(-1)?.[1]) / 1_000_000;
+  if (!Number.isFinite(decodedEnd)) {
+    throw new Error("Die Dauer der Aufnahme konnte nicht ermittelt werden.");
+  }
+
+  const silenceEvents = Array.from(stderr.matchAll(
+    /\[(?:Parsed_)?silencedetect(?:_\d+)? @ [^\]]+\] silence_(start|end): ([\d.]+)/g,
+  ));
+  const [, startEvent, startValue] = silenceEvents.at(-2) ?? [];
+  const [, endEvent, endValue] = silenceEvents.at(-1) ?? [];
+  const audioEnd = Math.max(0, decodedEnd - analysisPaddingSec);
+  // Ignore pauses during the narration; only trim a silent interval extending to EOF.
+  return startEvent === "start" && endEvent === "end" && Math.abs(Number(endValue) - decodedEnd) < 0.02
+    ? Math.min(audioEnd, Number(startValue))
+    : audioEnd;
+}
+
 export async function renderBuchvideoVariant(
   project: Pick<BuchvideoProjectDTO, "id" | "slides" | "slideAudios">,
   variant: BuchvideoVariantSpec,
@@ -180,33 +228,38 @@ export async function renderBuchvideoVariant(
   try {
     const segments: {
       pngPath: string;
-      audioPath: string;
-      segDur: number;
+      audioPath?: string;
+      narrationEndSec: number;
+      holdDuration: number;
     }[] = [];
-
-    let totalDuration = 0;
 
     for (let idx = 0; idx < variant.slides.length; idx++) {
       const slideNum = variant.slides[idx];
-      const audioMeta = project.slideAudios[slideNum - 1];
-      if (!audioMeta) {
-        throw new Error(`Audio für Folie ${slideNum} fehlt.`);
+      let audioPath: string | undefined;
+      let narrationEndSec = 0;
+      let holdDuration = SILENT_SLIDE_DURATION_SEC;
+      if (hasBuchvideoNarration(slideNum)) {
+        const audioMeta = project.slideAudios[slideNum - 1];
+        if (!audioMeta) {
+          throw new Error(`Audio für Folie ${slideNum} fehlt.`);
+        }
+
+        const audioBytes = await getBuchvideoAsset(audioMeta.storageKey);
+        if (!audioBytes || audioBytes.byteLength === 0) {
+          throw new Error(
+            `Audiodatei für Folie ${slideNum} konnte nicht geladen werden (${audioMeta.storageKey}).`,
+          );
+        }
+
+        const ext = getAudioExt(audioMeta.fileName, audioMeta.mimeType);
+        audioPath = path.join(tmpDir, `slide_${slideNum}_${idx}.${ext}`);
+        await fs.writeFile(audioPath, audioBytes);
+
+        narrationEndSec = await getNarrationEndSec(audioPath);
+        const leadSec = narrationEndSec > 0 ? NARRATION_LEAD_MS / 1000 : 0;
+        // Round up to a frame boundary so the hold is never shorter than one second.
+        holdDuration = Math.ceil((narrationEndSec + leadSec + NARRATION_HOLD_SEC) * VIDEO_FPS) / VIDEO_FPS;
       }
-
-      const audioBytes = await getBuchvideoAsset(audioMeta.storageKey);
-      if (!audioBytes || audioBytes.byteLength === 0) {
-        throw new Error(
-          `Audiodatei für Folie ${slideNum} konnte nicht geladen werden (${audioMeta.storageKey}).`,
-        );
-      }
-
-      const ext = getAudioExt(audioMeta.fileName, audioMeta.mimeType);
-      const audioPath = path.join(tmpDir, `slide_${slideNum}_${idx}.${ext}`);
-      await fs.writeFile(audioPath, audioBytes);
-
-      const probed = await probeAudioDurationSec(audioPath);
-      const audioDur = probed > 0 ? probed : Math.max(1, audioMeta.durationSec || 3);
-      const segDur = Math.max(2, audioDur + 0.6);
 
       const pngBuf = await renderSlidePngBuffer(
         project.slides,
@@ -216,8 +269,7 @@ export async function renderBuchvideoVariant(
       const pngPath = path.join(tmpDir, `slide_${slideNum}_${idx}.png`);
       await fs.writeFile(pngPath, pngBuf);
 
-      segments.push({ pngPath, audioPath, segDur });
-      totalDuration += segDur;
+      segments.push({ pngPath, audioPath, narrationEndSec, holdDuration });
     }
 
     if (segments.length === 0) {
@@ -225,56 +277,69 @@ export async function renderBuchvideoVariant(
     }
 
     const args: string[] = ["-y"];
-    for (const seg of segments) {
+    const filterParts: string[] = [];
+    const audioRefs: string[] = [];
+    let videoMap = "[v0]";
+    let totalDuration = 0;
+
+    for (let i = 0; i < segments.length; i++) {
+      const { pngPath, audioPath, narrationEndSec, holdDuration } = segments[i];
+      const fadeIn = i > 0 ? TRANSITION_SEC : 0;
+      const fadeOut = i < segments.length - 1 ? TRANSITION_SEC : 0;
+      const audioDuration = (holdDuration + fadeOut).toFixed(6);
       args.push(
         "-loop",
         "1",
         "-framerate",
-        "30",
+        String(VIDEO_FPS),
         "-t",
-        seg.segDur.toFixed(3),
+        (holdDuration + fadeIn + fadeOut).toFixed(6),
         "-i",
-        seg.pngPath,
-        "-i",
-        seg.audioPath,
+        pngPath,
       );
-    }
-
-    const filterParts: string[] = [];
-    const concatRefs: string[] = [];
-
-    for (let i = 0; i < segments.length; i++) {
-      const vIdx = i * 2;
-      const aIdx = i * 2 + 1;
-      const dur = segments[i].segDur;
-      const fadeOutStart = Math.max(0.3, dur - 0.3).toFixed(3);
+      const audioInput = `[${i * 2 + 1}:a]`;
+      let narrationFilters = "";
+      if (audioPath && narrationEndSec > 0) {
+        args.push("-i", audioPath);
+        narrationFilters = `atrim=duration=${narrationEndSec.toFixed(6)},asetpts=PTS-STARTPTS,adelay=${NARRATION_LEAD_MS}:all=1,`;
+      } else {
+        args.push("-f", "lavfi", "-i", `anullsrc=r=48000:cl=stereo:d=${audioDuration}`);
+      }
 
       filterParts.push(
-        `[${vIdx}:v]scale=${width}:${height},setsar=1,format=yuv420p,fade=t=in:st=0:d=0.3,fade=t=out:st=${fadeOutStart}:d=0.3,setpts=PTS-STARTPTS[v${i}]`,
+        `[${i * 2}:v]scale=${width}:${height},setsar=1,format=yuv444p,setpts=PTS-STARTPTS[v${i}]`,
       );
       filterParts.push(
-        `[${aIdx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay=200|200,apad=pad_dur=1,atrim=0:${dur.toFixed(3)},asetpts=PTS-STARTPTS[a${i}]`,
+        `${audioInput}${narrationFilters}aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad=whole_dur=${audioDuration},atrim=duration=${audioDuration},asetpts=PTS-STARTPTS[a${i}]`,
       );
-      concatRefs.push(`[v${i}][a${i}]`);
+      audioRefs.push(`[a${i}]`);
+
+      if (i > 0) {
+        // Audio stays silent until the preceding transition is over.
+        const offset = (totalDuration - fadeIn).toFixed(6);
+        const blended = `[blend${i}]`;
+        filterParts.push(`${videoMap}[v${i}]xfade=transition=fade:duration=${TRANSITION_SEC}:offset=${offset}${blended}`);
+        videoMap = blended;
+      }
+      totalDuration += holdDuration + fadeOut;
     }
 
     if (segments.length > 1) {
       filterParts.push(
-        `${concatRefs.join("")}concat=n=${segments.length}:v=1:a=1[vout][aout]`,
+        `${audioRefs.join("")}concat=n=${segments.length}:v=0:a=1[aout]`,
       );
     }
 
-    const vMap = segments.length > 1 ? "[vout]" : "[v0]";
-    const aMap = segments.length > 1 ? "[aout]" : "[a0]";
+    const audioMap = segments.length > 1 ? "[aout]" : "[a0]";
     const outPath = path.join(tmpDir, "output.mp4");
 
     args.push(
       "-filter_complex",
       filterParts.join(";"),
       "-map",
-      vMap,
+      videoMap,
       "-map",
-      aMap,
+      audioMap,
       "-c:v",
       "libx264",
       "-preset",

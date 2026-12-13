@@ -1,7 +1,8 @@
-import type {
-  BuchvideoAspect,
-  BuchvideoSlideData,
-  BuchvideoSlideNumber,
+import {
+  BUCHVIDEO_PLURAL_AUTHOR_HEADINGS,
+  type BuchvideoAspect,
+  type BuchvideoSlideData,
+  type BuchvideoSlideNumber,
 } from "@/lib/buchvideo-types";
 
 export interface CanvasImageLike {
@@ -28,6 +29,7 @@ export interface CanvasContextLike {
   moveTo(x: number, y: number): void;
   lineTo(x: number, y: number): void;
   quadraticCurveTo(cpx: number, cpy: number, x: number, y: number): void;
+  rect(x: number, y: number, w: number, h: number): void;
   arc(
     x: number,
     y: number,
@@ -41,9 +43,20 @@ export interface CanvasContextLike {
   fillRect(x: number, y: number, w: number, h: number): void;
   strokeRect(x: number, y: number, w: number, h: number): void;
   fillText(text: string, x: number, y: number, maxWidth?: number): void;
-  measureText(text: string): { width: number };
+  measureText(text: string): Pick<TextMetrics, "width" | "actualBoundingBoxAscent" | "actualBoundingBoxDescent">;
   drawImage(
     image: CanvasImageLike,
+    dx: number,
+    dy: number,
+    dw: number,
+    dh: number,
+  ): void;
+  drawImage(
+    image: CanvasImageLike,
+    sx: number,
+    sy: number,
+    sw: number,
+    sh: number,
     dx: number,
     dy: number,
     dw: number,
@@ -56,6 +69,7 @@ export interface SlideImageAssets {
   bgContent?: CanvasImageLike | null;
   logo?: CanvasImageLike | null;
   coverImg?: CanvasImageLike | null;
+  autorImg?: CanvasImageLike | null;
 }
 
 export const NAVY = "#002060";
@@ -65,8 +79,7 @@ export const WHITE = "#FFFFFF";
 export const INK = "#111827";
 export const MUTED_INK = "#374151";
 
-export const FONT_DISPLAY = '"BuchvideoCinzel", Georgia, serif';
-export const FONT_BODY = '"BuchvideoJost", "Century Gothic", sans-serif';
+const SLIDE_FONT = '"Century Gothic", "BuchvideoJost", sans-serif';
 
 export function getSlideDimensions(aspect: BuchvideoAspect): {
   width: number;
@@ -154,115 +167,158 @@ function drawImageContain(
   ctx.drawImage(img, drawX, drawY, drawW, drawH);
 }
 
-function wrapText(
-  ctx: CanvasContextLike,
-  text: string,
-  maxWidth: number,
-): string[] {
-  const cleaned = (text || "").replace(/\r\n/g, "\n").trim();
-  if (!cleaned) return [];
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
-  const paragraphs = cleaned.split("\n");
+function wrapText(ctx: CanvasContextLike, text: string, width: number): string[] {
   const lines: string[] = [];
+  let line = "";
 
-  for (const para of paragraphs) {
-    const trimmed = para.trim();
-    if (!trimmed) {
-      lines.push("");
+  // Slide fields are short prose. Ignore manual whitespace so pasted text
+  // doesn't waste scarce lines on empty paragraphs.
+  for (const word of text.match(/\S+/g) ?? []) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (ctx.measureText(candidate).width <= width) {
+      line = candidate;
       continue;
     }
-    const words = trimmed.split(/\s+/);
-    let current = "";
 
-    for (const word of words) {
-      const candidate = current ? `${current} ${word}` : word;
-      if (ctx.measureText(candidate).width <= maxWidth) {
-        current = candidate;
-        continue;
-      }
-
-      if (current) {
-        lines.push(current);
-        current = "";
-      }
-
-      // If a single word exceeds maxWidth, break cleanly by characters
-      if (ctx.measureText(word).width > maxWidth) {
-        let chunk = "";
-        for (const ch of word) {
-          if (chunk && ctx.measureText(chunk + ch).width > maxWidth) {
-            lines.push(chunk);
-            chunk = ch;
-          } else {
-            chunk += ch;
-          }
-        }
-        current = chunk;
-      } else {
-        current = word;
-      }
+    if (line) lines.push(line);
+    if (ctx.measureText(word).width <= width) {
+      line = word;
+      continue;
     }
-    if (current) lines.push(current);
-  }
 
+    line = "";
+    for (const { segment } of graphemes.segment(word)) {
+      if (line && ctx.measureText(line + segment).width > width) {
+        lines.push(line);
+        line = "";
+      }
+      line += segment;
+    }
+  }
+  if (line) lines.push(line);
   return lines;
 }
 
-function drawFittedText(
+interface TextFit {
+  width: number | number[];
+  height: number;
+  size: number;
+  minSize: number;
+  weight?: "400" | "600" | "700";
+}
+
+interface TextLayout {
+  font: string;
+  size: number;
+  lines: string[];
+  lineHeight: number;
+  height: number;
+  shortened: boolean;
+}
+
+function fitTextGroup(
   ctx: CanvasContextLike,
-  text: string,
-  opts: {
-    x: number;
-    y: number;
-    maxWidth: number;
-    maxLines: number;
-    fontSize: number;
-    minFontSize?: number;
-    weight?: "400" | "600" | "700";
-    fontFamily?: string;
-    color?: string;
-    align?: CanvasTextAlign;
-    lineHeightRatio?: number;
-  },
-): number {
-  const family = opts.fontFamily ?? FONT_BODY;
-  const weight = opts.weight ?? "400";
-  const minSize = opts.minFontSize ?? Math.max(18, Math.round(opts.fontSize * 0.65));
-  const lineRatio = opts.lineHeightRatio ?? 1.28;
-
-  let size = opts.fontSize;
-  let lines: string[] = [];
-
-  while (size >= minSize) {
-    ctx.font = `${weight} ${size}px ${family}`;
-    lines = wrapText(ctx, text, opts.maxWidth);
-    if (lines.length <= opts.maxLines) break;
-    size -= 2;
-  }
-
-  if (lines.length > opts.maxLines) {
-    lines = lines.slice(0, opts.maxLines);
-    const lastIdx = lines.length - 1;
-    let last = lines[lastIdx];
-    while (last.length > 3 && ctx.measureText(last + "…").width > opts.maxWidth) {
-      last = last.slice(0, -1);
-    }
-    lines[lastIdx] = last + "…";
-  }
-
+  texts: string[],
+  { width, height, size, minSize, weight = "400" }: TextFit,
+): TextLayout[] {
+  const widths = typeof width === "number" ? texts.map(() => width) : width;
   ctx.save();
-  ctx.fillStyle = opts.color ?? INK;
-  ctx.textAlign = opts.align ?? "left";
-  ctx.textBaseline = "top";
-  ctx.font = `${weight} ${size}px ${family}`;
+  let font: string;
+  let lineHeight: number;
+  let lineBudget: number;
+  let wrapped: string[][];
 
-  const lineH = size * lineRatio;
-  for (let i = 0; i < lines.length; i++) {
-    ctx.fillText(lines[i], opts.x, opts.y + i * lineH);
+  // All items in a group use the same legible size and share vertical space.
+  for (;;) {
+    font = `${weight} ${size}px ${SLIDE_FONT}`;
+    ctx.font = font;
+    lineHeight = Math.ceil(size * 1.3);
+    lineBudget = Math.floor(height / lineHeight);
+    wrapped = texts.map((text, index) => wrapText(ctx, text, widths[index] - 6));
+    const lineCount = wrapped.reduce((total, lines) => total + lines.length, 0);
+    if (lineCount <= lineBudget || size === minSize) break;
+    size = Math.max(size - 2, minSize);
+  }
+
+  // Reserve the first line for every non-empty item before allocating more.
+  const kept = wrapped.map((lines) => Math.min(1, lines.length));
+  let spare = lineBudget - kept.reduce((total, count) => total + count, 0);
+  while (spare > 0) {
+    const previousSpare = spare;
+    for (let i = 0; i < kept.length && spare > 0; i++) {
+      if (kept[i] < wrapped[i].length) {
+        kept[i]++;
+        spare--;
+      }
+    }
+    if (spare === previousSpare) break;
+  }
+
+  const result = wrapped.map((lines, index) => {
+    const visible = lines.slice(0, kept[index]);
+    const shortened = visible.length < lines.length;
+    if (shortened) {
+      const last = visible.length - 1;
+      const segments = Array.from(graphemes.segment(visible[last]), ({ segment }) => segment);
+      while (segments.length && ctx.measureText(segments.join("").trimEnd() + "…").width > widths[index] - 6) {
+        segments.pop();
+      }
+      visible[last] = segments.join("").trimEnd() + "…";
+    }
+    return { font, size, lines: visible, lineHeight, height: visible.length * lineHeight, shortened };
+  });
+  ctx.restore();
+  return result;
+}
+
+function drawTextLayout(
+  ctx: CanvasContextLike,
+  text: TextLayout,
+  x: number,
+  y: number,
+  width: number,
+  color = INK,
+  centered = false,
+) {
+  if (!text.lines.length) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, width, text.height);
+  ctx.clip();
+  ctx.fillStyle = color;
+  ctx.textAlign = centered ? "center" : "left";
+  ctx.textBaseline = "top";
+  ctx.font = text.font;
+  const textX = centered ? x + width / 2 : x + 3;
+  text.lines.forEach((line, index) => {
+    ctx.fillText(line, textX, y + index * text.lineHeight, width - 6);
+  });
+  ctx.restore();
+}
+
+function centerTextVertically(
+  ctx: CanvasContextLike,
+  y: number,
+  height: number,
+  blocks: [text: TextLayout, offset: number][],
+): number {
+  let inkTop = Infinity;
+  let inkBottom = -Infinity;
+  ctx.save();
+  ctx.textBaseline = "top";
+  for (const [text, offset] of blocks) {
+    ctx.font = text.font;
+    for (const [index, line] of text.lines.entries()) {
+      const { actualBoundingBoxAscent, actualBoundingBoxDescent } = ctx.measureText(line);
+      const baselineY = offset + index * text.lineHeight;
+      inkTop = Math.min(inkTop, Math.max(offset, baselineY - actualBoundingBoxAscent));
+      inkBottom = Math.max(inkBottom, Math.min(offset + text.height, baselineY + actualBoundingBoxDescent));
+    }
   }
   ctx.restore();
-
-  return lines.length * lineH;
+  return y + (height - inkTop - inkBottom) / 2;
 }
 
 function drawLogo(
@@ -281,6 +337,41 @@ function drawLogo(
   ctx.restore();
 }
 
+const LANDSCAPE_LOGO_TOP = 70;
+const LANDSCAPE_HEADING_TOP = 98;
+const LANDSCAPE_CHAIR_WIDTH = 660;
+const LANDSCAPE_CHAIR_INSET = LANDSCAPE_CHAIR_WIDTH + 60;
+const LANDSCAPE_CHAIR_BOX_HEIGHT = 675;
+const LANDSCAPE_CHAIR_BOTTOM_MARGIN = 95;
+const PORTRAIT_CHAIR_WIDTH = 580;
+const PORTRAIT_CHAIR_HEIGHT = 510;
+const PORTRAIT_CHAIR_BOTTOM_MARGIN = 76;
+const PORTRAIT_CHAIR_INSET = PORTRAIT_CHAIR_HEIGHT + PORTRAIT_CHAIR_BOTTOM_MARGIN;
+const SECTION_CONTENT_GAP = 60;
+
+function landscapeTextWidth(width: number, x: number): number {
+  return width - LANDSCAPE_CHAIR_INSET - x - 28;
+}
+
+function contentBottom(height: number, isWide: boolean): number {
+  return height * (isWide ? 0.83 : 0.65);
+}
+
+function distributeRows(
+  y: number,
+  preferredBottom: number,
+  heights: number[],
+  minGap: number,
+  maxGap: number,
+) {
+  const contentHeight = heights.reduce((total, height) => total + height, 0);
+  const gaps = heights.length - 1;
+  const spareHeight = preferredBottom - y - contentHeight;
+  const gap = Math.min(maxGap, Math.max(minGap, spareHeight / Math.max(1, gaps)));
+  const inset = Math.max(0, spareHeight - gap * gaps) / 2;
+  return { y: y + inset, gap };
+}
+
 function drawContentBackground(
   ctx: CanvasContextLike,
   bgContent: CanvasImageLike | null | undefined,
@@ -291,85 +382,157 @@ function drawContentBackground(
   ctx.fillStyle = WHITE;
   ctx.fillRect(0, 0, w, h);
 
-  if (bgContent && bgContent.width && bgContent.height) {
-    ctx.save();
-    if (aspect === "16:9") {
-      // Right-hand decorative armchair illustration preserving aspect ratio
-      const targetW = 700;
-      const targetH = (targetW / bgContent.width) * bgContent.height;
-      ctx.globalAlpha = 0.95;
-      ctx.drawImage(bgContent, w - targetW + 30, h - targetH + 40, targetW, targetH);
-    } else {
-      // Bottom cozy armchair illustration matching the PPTX portrait look
-      const targetW = 920;
-      const targetH = (targetW / bgContent.width) * bgContent.height;
-      ctx.globalAlpha = 0.96;
-      ctx.drawImage(bgContent, w - targetW + 40, h - targetH + 70, targetW, targetH);
-    }
-    ctx.restore();
+  const isWide = aspect === "16:9";
+  const width = isWide ? LANDSCAPE_CHAIR_WIDTH : PORTRAIT_CHAIR_WIDTH;
+  const height = isWide ? LANDSCAPE_CHAIR_BOX_HEIGHT : PORTRAIT_CHAIR_HEIGHT;
+  const x = isWide ? w - LANDSCAPE_CHAIR_INSET : (w - width) / 2;
+  const bottom = h - (isWide ? LANDSCAPE_CHAIR_BOTTOM_MARGIN : PORTRAIT_CHAIR_BOTTOM_MARGIN);
+  const centerX = x + width / 2;
+  if (!bgContent?.width || !bgContent.height) {
+    return { centerX, bottom, width };
   }
+
+  // The illustration asset has empty space above the chair that isn't needed in its own area.
+  const top = Math.floor(bgContent.height * 0.27);
+  const sourceHeight = bgContent.height - top;
+  const scale = Math.min(width / bgContent.width, height / sourceHeight);
+  const targetWidth = bgContent.width * scale;
+  const targetHeight = sourceHeight * scale;
+  const targetY = bottom - (height + targetHeight) / 2;
+  ctx.drawImage(
+    bgContent, 0, top, bgContent.width, sourceHeight,
+    centerX - targetWidth / 2, targetY, targetWidth, targetHeight,
+  );
+  return { centerX, bottom: targetY + targetHeight, width: targetWidth };
 }
 
-function drawLabeledRow(
+function drawAuthorPortrait(
   ctx: CanvasContextLike,
-  opts: {
-    label: string;
-    value: string;
-    x: number;
-    y: number;
-    maxWidth: number;
-    labelSize: number;
-    valueSize: number;
-    maxLines?: number;
+  image: CanvasImageLike,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+) {
+  const padding = 10;
+  const scale = Math.min((width - padding * 2) / image.width, (height - padding * 2) / image.height);
+  const photoWidth = image.width * scale;
+  const photoHeight = image.height * scale;
+  const photoX = x + (width - photoWidth) / 2;
+  const photoY = y + (height - photoHeight) / 2;
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 32, 96, 0.16)";
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 6;
+  ctx.fillStyle = WHITE;
+  drawRoundedRect(ctx, photoX - padding, photoY - padding, photoWidth + padding * 2, photoHeight + padding * 2, 12);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 4;
+  drawRoundedRect(ctx, photoX - padding, photoY - padding, photoWidth + padding * 2, photoHeight + padding * 2, 12);
+  ctx.stroke();
+  ctx.drawImage(image, photoX, photoY, photoWidth, photoHeight);
+  ctx.restore();
+}
+
+function drawLabeledRows(
+  ctx: CanvasContextLike,
+  rows: [label: string, value: string][],
+  { x, y, width, bottom, preferredBottom, size, gap, maxGap, stacked = false }: {
+    x: number; y: number; width: number; bottom: number; preferredBottom: number;
+    size: number; gap: number; maxGap: number; stacked?: boolean;
   },
-): number {
-  const { label, value, x, y, maxWidth, labelSize, valueSize, maxLines = 2 } = opts;
-  const cleanVal = (value || "").trim() || "–";
+): boolean {
+  const visibleRows = rows
+    .map(([label, value]) => ({ label, value: value?.trim() ?? "" }))
+    .filter(({ value }) => value !== "");
+  if (visibleRows.length === 0) return false;
 
   ctx.save();
-  ctx.font = `700 ${labelSize}px ${FONT_BODY}`;
-  ctx.fillStyle = NAVY;
-  ctx.textAlign = "left";
-  ctx.textBaseline = "top";
-  const labelText = `${label} `;
-  const labelW = ctx.measureText(labelText).width;
-  ctx.fillText(labelText, x, y);
+  ctx.font = `700 ${size}px ${SLIDE_FONT}`;
+  const labelWidths = visibleRows.map(({ label }) => Math.ceil(ctx.measureText(label).width) + 8);
   ctx.restore();
 
-  // If value fits nicely beside the label, place it inline; otherwise below
-  const remainingW = maxWidth - labelW - 10;
-  ctx.save();
-  ctx.font = `400 ${valueSize}px ${FONT_BODY}`;
-  const singleLineWidth = ctx.measureText(cleanVal).width;
-  ctx.restore();
-
-  if (remainingW >= 240 && singleLineWidth <= remainingW && !cleanVal.includes("\n")) {
+  const columnGap = 18;
+  const labelHeight = stacked ? Math.ceil(size * 1.2) : 0;
+  const valueWidths = labelWidths.map((labelWidth) => stacked ? width : width - labelWidth - columnGap);
+  const values = fitTextGroup(ctx, visibleRows.map(({ value }) => value), {
+    width: valueWidths,
+    height: bottom - y - gap * (visibleRows.length - 1) - labelHeight * visibleRows.length,
+    size,
+    minSize: 34,
+  });
+  const spacing = distributeRows(y, preferredBottom, values.map((value) => value.height + labelHeight), gap, maxGap);
+  let rowY = spacing.y;
+  values.forEach((value, index) => {
+    const labelWidth = stacked ? width : labelWidths[index];
     ctx.save();
-    ctx.font = `400 ${valueSize}px ${FONT_BODY}`;
-    ctx.fillStyle = INK;
+    ctx.font = `700 ${value.size}px ${SLIDE_FONT}`;
+    ctx.fillStyle = NAVY;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
-    const yOffset = Math.max(0, (labelSize - valueSize) * 0.25);
-    ctx.fillText(cleanVal, x + labelW + 4, y + yOffset);
+    ctx.fillText(visibleRows[index].label, x, rowY, labelWidth);
     ctx.restore();
-    return Math.max(labelSize, valueSize) * 1.35;
-  }
-
-  const labelHeight = labelSize * 1.2;
-  const valueHeight = drawFittedText(ctx, cleanVal, {
-    x,
-    y: y + labelHeight + 4,
-    maxWidth,
-    maxLines,
-    fontSize: valueSize,
-    minFontSize: Math.round(valueSize * 0.72),
-    weight: "400",
-    fontFamily: FONT_BODY,
-    color: INK,
-    lineHeightRatio: 1.25,
+    const valueX = stacked ? x : x + labelWidth + columnGap;
+    drawTextLayout(ctx, value, valueX, rowY + labelHeight, valueWidths[index]);
+    rowY += value.height + labelHeight + spacing.gap;
   });
+  return values.some((value) => value.shortened);
+}
 
-  return labelHeight + 4 + valueHeight;
+function drawBookTitle(
+  ctx: CanvasContextLike,
+  data: BuchvideoSlideData,
+  { x, y, width, height }: { x: number; y: number; width: number; height: number },
+): boolean {
+  const textWidth = width - 72;
+  const [subtitle] = fitTextGroup(ctx, [data.untertitel ?? ""], {
+    width: textWidth, height: Math.floor(height * 0.4), size: 42, minSize: 32,
+  });
+  const gap = subtitle.height > 0 ? 14 : 0;
+  const [title] = fitTextGroup(ctx, [data.buchtitel?.trim() || "Buchtitel"], {
+    width: textWidth, height: height - subtitle.height - gap - 54,
+    size: 72, minSize: 44, weight: "700",
+  });
+  const subtitleOffset = title.height + gap;
+  const titleY = centerTextVertically(ctx, y, height, [[title, 0], [subtitle, subtitleOffset]]);
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0, 0, 0, 0.30)";
+  ctx.shadowBlur = 24;
+  ctx.shadowOffsetY = 8;
+  ctx.fillStyle = NAVY;
+  ctx.fillRect(x, y, width, height);
+  ctx.restore();
+  ctx.save();
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(x + 10, y + 10, width - 20, height - 20);
+  ctx.restore();
+
+  drawTextLayout(ctx, title, x + 36, titleY, textWidth, WHITE, true);
+  drawTextLayout(ctx, subtitle, x + 36, titleY + subtitleOffset, textWidth, "#F3F4F6", true);
+
+  const badgeX = x + 30;
+  const badgeY = y + height + 32;
+  const badgeWidth = width - 60;
+  const badgeHeight = 154;
+  const authorWidth = badgeWidth - 48;
+  const [author] = fitTextGroup(ctx, [data.autorName?.trim() || "Autor"], {
+    width: authorWidth, height: badgeHeight - 24, size: 46, minSize: 32, weight: "700",
+  });
+  ctx.save();
+  ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+  drawRoundedRect(ctx, badgeX, badgeY, badgeWidth, badgeHeight, 16);
+  ctx.fill();
+  ctx.restore();
+  drawTextLayout(ctx, author, badgeX + 24, centerTextVertically(ctx, badgeY, badgeHeight, [[author, 0]]), authorWidth, INK, true);
+
+  return title.shortened || subtitle.shortened || author.shortened;
 }
 
 function drawSlide1(
@@ -377,228 +540,76 @@ function drawSlide1(
   data: BuchvideoSlideData,
   aspect: BuchvideoAspect,
   assets: SlideImageAssets,
-) {
+): boolean {
   const { width: w, height: h } = getSlideDimensions(aspect);
+  const isWide = aspect === "16:9";
 
-  // Background bookshelf illustration
   ctx.fillStyle = "#efe3d0";
   ctx.fillRect(0, 0, w, h);
   if (assets.bgSlide1) {
     drawImageCover(ctx, assets.bgSlide1, 0, 0, w, h);
   }
-
-  // Subtle warm readability vignette at bottom
-  ctx.save();
   ctx.fillStyle = "rgba(255, 248, 236, 0.22)";
   ctx.fillRect(0, 0, w, h);
-  ctx.restore();
+  drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? LANDSCAPE_LOGO_TOP : 56, isWide ? 200 : 230);
 
-  if (aspect === "16:9") {
-    drawLogo(ctx, assets.logo, w - 250, 42, 200);
-
-    // Left: Cover Frame
-    const coverW = 500;
-    const coverH = 740;
-    const coverX = 120;
-    const coverY = (h - coverH) / 2;
-
-    ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-    ctx.shadowBlur = 28;
-    ctx.shadowOffsetY = 10;
-    ctx.fillStyle = WHITE;
-    ctx.fillRect(coverX, coverY, coverW, coverH);
-    ctx.restore();
-
-    if (assets.coverImg) {
-      drawImageContain(ctx, assets.coverImg, coverX + 12, coverY + 12, coverW - 24, coverH - 24);
-    } else {
-      ctx.save();
-      ctx.fillStyle = "#9ca3af";
-      ctx.font = `600 30px ${FONT_BODY}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("Buchcover", coverX + coverW / 2, coverY + coverH / 2);
-      ctx.restore();
-    }
-
-    ctx.save();
-    ctx.strokeStyle = GOLD;
-    ctx.lineWidth = 7;
-    ctx.strokeRect(coverX, coverY, coverW, coverH);
-    ctx.restore();
-
-    // Right: Navy Banner + Author pill
-    const boxX = 700;
-    const boxW = w - boxX - 90;
-    const boxY = 330;
-    const boxH = 340;
-
-    ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 8;
-    ctx.fillStyle = NAVY;
-    ctx.fillRect(boxX, boxY, boxW, boxH);
-    ctx.restore();
-
-    ctx.save();
-    ctx.strokeStyle = GOLD;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(boxX + 10, boxY + 10, boxW - 20, boxH - 20);
-    ctx.restore();
-
-    const titleH = drawFittedText(ctx, data.buchtitel || "Buchtitel", {
-      x: boxX + boxW / 2,
-      y: boxY + 48,
-      maxWidth: boxW - 80,
-      maxLines: 3,
-      fontSize: 64,
-      minFontSize: 38,
-      weight: "700",
-      fontFamily: FONT_DISPLAY,
-      color: WHITE,
-      align: "center",
-      lineHeightRatio: 1.18,
-    });
-
-    if (data.untertitel?.trim()) {
-      drawFittedText(ctx, data.untertitel, {
-        x: boxX + boxW / 2,
-        y: boxY + 48 + titleH + 18,
-        maxWidth: boxW - 90,
-        maxLines: 2,
-        fontSize: 34,
-        minFontSize: 22,
-        weight: "400",
-        fontFamily: FONT_DISPLAY,
-        color: "#F3F4F6",
-        align: "center",
-        lineHeightRatio: 1.25,
-      });
-    }
-
-    // Author card below navy box for crisp contrast
-    const authorLabel = data.autorName || "Autor";
-    ctx.save();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-    drawRoundedRect(ctx, boxX + 80, boxY + boxH + 34, boxW - 160, 82, 14);
-    ctx.fill();
-    ctx.restore();
-
-    drawFittedText(ctx, authorLabel, {
-      x: boxX + boxW / 2,
-      y: boxY + boxH + 54,
-      maxWidth: boxW - 200,
-      maxLines: 1,
-      fontSize: 40,
-      minFontSize: 26,
-      weight: "700",
-      fontFamily: FONT_BODY,
-      color: INK,
-      align: "center",
-    });
-    return;
-  }
-
-  // 9:16 Portrait layout closely matching the PPTX slide 1
-  drawLogo(ctx, assets.logo, w - 280, 56, 230);
-
-  const coverW = 540;
-  const coverH = 760;
-  const coverX = (w - coverW) / 2;
-  const coverY = 300;
+  const coverWidth = isWide ? 500 : 480;
+  const coverHeight = isWide ? 740 : 650;
+  const coverX = isWide ? 120 : (w - coverWidth) / 2;
+  const coverY = isWide ? (h - coverHeight) / 2 : 310;
 
   ctx.save();
   ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
   ctx.shadowBlur = 28;
   ctx.shadowOffsetY = 10;
   ctx.fillStyle = WHITE;
-  ctx.fillRect(coverX, coverY, coverW, coverH);
+  ctx.fillRect(coverX, coverY, coverWidth, coverHeight);
   ctx.restore();
 
   if (assets.coverImg) {
-    drawImageContain(ctx, assets.coverImg, coverX + 12, coverY + 12, coverW - 24, coverH - 24);
+    drawImageContain(ctx, assets.coverImg, coverX + 12, coverY + 12, coverWidth - 24, coverHeight - 24);
   } else {
     ctx.save();
-    ctx.fillStyle = "#9ca3af";
-    ctx.font = `600 32px ${FONT_BODY}`;
+    ctx.fillStyle = MUTED_INK;
+    ctx.font = `600 36px ${SLIDE_FONT}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("Buchcover", coverX + coverW / 2, coverY + coverH / 2);
+    ctx.fillText("Buchcover", coverX + coverWidth / 2, coverY + coverHeight / 2);
     ctx.restore();
   }
 
   ctx.save();
   ctx.strokeStyle = GOLD;
   ctx.lineWidth = 7;
-  ctx.strokeRect(coverX, coverY, coverW, coverH);
+  ctx.strokeRect(coverX, coverY, coverWidth, coverHeight);
   ctx.restore();
 
-  // Navy Banner
-  const boxX = 85;
-  const boxW = w - 170;
-  const boxY = 1110;
-  const boxH = 340;
+  const banner = isWide
+    ? { x: 700, y: 278, width: w - 790, height: 484 }
+    : { x: 66, y: 983, width: w - 132, height: 555 };
+  return drawBookTitle(ctx, data, banner);
+}
 
-  ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetY = 8;
-  ctx.fillStyle = NAVY;
-  ctx.fillRect(boxX, boxY, boxW, boxH);
-  ctx.restore();
-
-  const titleH = drawFittedText(ctx, data.buchtitel || "Buchtitel", {
-    x: w / 2,
-    y: boxY + 42,
-    maxWidth: boxW - 70,
-    maxLines: 3,
-    fontSize: 64,
-    minFontSize: 38,
-    weight: "700",
-    fontFamily: FONT_DISPLAY,
-    color: WHITE,
-    align: "center",
-    lineHeightRatio: 1.18,
+function drawSectionHeading(
+  ctx: CanvasContextLike,
+  label: string,
+  x: number,
+  y: number,
+  { width, size, height = Math.ceil(size * 1.3) }: {
+    width: number; size: number; height?: number;
+  },
+) {
+  const [heading] = fitTextGroup(ctx, [label], {
+    width, height, size, minSize: 38, weight: "700",
   });
+  drawTextLayout(ctx, heading, x, y, width, NAVY);
 
-  if (data.untertitel?.trim()) {
-    drawFittedText(ctx, data.untertitel, {
-      x: w / 2,
-      y: boxY + 42 + titleH + 16,
-      maxWidth: boxW - 80,
-      maxLines: 2,
-      fontSize: 34,
-      minFontSize: 22,
-      weight: "400",
-      fontFamily: FONT_DISPLAY,
-      color: "#F3F4F6",
-      align: "center",
-      lineHeightRatio: 1.24,
-    });
-  }
-
-  // Author badge below banner
-  const authorPillY = boxY + boxH + 34;
+  const underlineY = y + heading.height + 10;
   ctx.save();
-  ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-  drawRoundedRect(ctx, 180, authorPillY, w - 360, 86, 16);
-  ctx.fill();
+  ctx.fillStyle = GOLD;
+  ctx.fillRect(x, underlineY, 160, 6);
   ctx.restore();
-
-  drawFittedText(ctx, data.autorName || "Autor", {
-    x: w / 2,
-    y: authorPillY + 20,
-    maxWidth: w - 400,
-    maxLines: 1,
-    fontSize: 42,
-    minFontSize: 26,
-    weight: "700",
-    fontFamily: FONT_BODY,
-    color: INK,
-    align: "center",
-  });
+  return { bottom: underlineY + 6, shortened: heading.shortened };
 }
 
 function drawSlide2(
@@ -606,51 +617,30 @@ function drawSlide2(
   data: BuchvideoSlideData,
   aspect: BuchvideoAspect,
   assets: SlideImageAssets,
-) {
+): boolean {
   const { width: w, height: h } = getSlideDimensions(aspect);
-  drawContentBackground(ctx, assets.bgContent, w, h, aspect);
-
   const isWide = aspect === "16:9";
-  drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? 42 : 56, isWide ? 200 : 230);
+  drawContentBackground(ctx, assets.bgContent, w, h, aspect);
+  drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? LANDSCAPE_LOGO_TOP : 56, isWide ? 200 : 230);
 
-  const startX = isWide ? 110 : 90;
-  let curY = isWide ? 110 : 260;
-  const maxW = isWide ? 1050 : w - 180;
+  const startX = isWide ? 110 : 85;
+  const rowsBottom = isWide ? h - 46 : h - PORTRAIT_CHAIR_INSET - 24;
+  const heading = drawSectionHeading(ctx, "Auf einen Blick", startX, isWide ? LANDSCAPE_HEADING_TOP : 94, {
+    width: 680, size: isWide ? 52 : 58,
+  });
+  const startY = heading.bottom + SECTION_CONTENT_GAP;
 
-  // Section header accent
-  ctx.save();
-  ctx.fillStyle = NAVY;
-  ctx.font = `700 ${isWide ? 48 : 54}px ${FONT_DISPLAY}`;
-  ctx.textBaseline = "top";
-  ctx.fillText("Auf einen Blick", startX, curY);
-  ctx.fillStyle = GOLD;
-  ctx.fillRect(startX, curY + (isWide ? 62 : 70), 160, 6);
-  ctx.restore();
-
-  curY += isWide ? 105 : 130;
-
-  const rows: [string, string, number][] = [
-    ["Erscheinungsjahr:", data.erscheinungsjahr, 1],
-    ["Genre:", data.genre, 2],
-    ["Verlag:", data.verlag, 2],
-    ["Cover:", data.coverInfo, 2],
-    ["Besonderheit:", data.besonderheit, 4],
-  ];
-
-  const gap = isWide ? 34 : 44;
-  for (const [label, value, maxLines] of rows) {
-    const usedH = drawLabeledRow(ctx, {
-      label,
-      value,
-      x: startX,
-      y: curY,
-      maxWidth: maxW,
-      labelSize: isWide ? 34 : 38,
-      valueSize: isWide ? 32 : 36,
-      maxLines,
-    });
-    curY += usedH + gap;
-  }
+  return drawLabeledRows(ctx, [
+    ["Erscheinungsjahr:", data.erscheinungsjahr],
+    ["Genre:", data.genre],
+    ["Verlag:", data.verlag],
+    ["Cover:", data.coverInfo],
+    ["Besonderheit:", data.besonderheit],
+  ], {
+    x: startX, y: startY, width: isWide ? landscapeTextWidth(w, startX) : w - 170,
+    bottom: rowsBottom, preferredBottom: contentBottom(h, isWide),
+    size: isWide ? 42 : 44, gap: isWide ? 28 : 30, maxGap: isWide ? 136 : 174,
+  });
 }
 
 function drawSlide3(
@@ -658,80 +648,30 @@ function drawSlide3(
   data: BuchvideoSlideData,
   aspect: BuchvideoAspect,
   assets: SlideImageAssets,
-) {
+): boolean {
   const { width: w, height: h } = getSlideDimensions(aspect);
-  drawContentBackground(ctx, assets.bgContent, w, h, aspect);
-
   const isWide = aspect === "16:9";
-  drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? 42 : 56, isWide ? 200 : 230);
+  drawContentBackground(ctx, assets.bgContent, w, h, aspect);
+  drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? LANDSCAPE_LOGO_TOP : 56, isWide ? 200 : 230);
 
-  const boxes: [string, string][] = [
-    ["Hauptfigur", data.hauptfigur],
-    ["Thema", data.thema],
-    ["Inhalt", data.inhalt],
-    ["Schwerpunkt", data.schwerpunkt],
-  ];
+  const startX = isWide ? 110 : 85;
+  const rowsBottom = isWide ? h - 46 : h - PORTRAIT_CHAIR_INSET - 24;
+  const heading = drawSectionHeading(ctx, "Worum geht’s?", startX, isWide ? LANDSCAPE_HEADING_TOP : 94, {
+    width: 680, size: isWide ? 52 : 58,
+  });
+  const startY = heading.bottom + SECTION_CONTENT_GAP;
 
-  const marginX = isWide ? 90 : 70;
-  const gap = isWide ? 32 : 32;
-  const gridW = isWide ? 1140 : w - marginX * 2;
-  const boxW = (gridW - gap) / 2;
-  const boxH = isWide ? 350 : 390;
-  const startY = isWide ? 160 : 350;
-
-  // Title
-  ctx.save();
-  ctx.fillStyle = NAVY;
-  ctx.font = `700 ${isWide ? 46 : 52}px ${FONT_DISPLAY}`;
-  ctx.textBaseline = "top";
-  ctx.fillText("Worum geht’s?", marginX, isWide ? 72 : 230);
-  ctx.restore();
-
-  for (let i = 0; i < boxes.length; i++) {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const bx = marginX + col * (boxW + gap);
-    const by = startY + row * (boxH + gap);
-
-    ctx.save();
-    ctx.shadowColor = "rgba(0, 32, 96, 0.08)";
-    ctx.shadowBlur = 16;
-    ctx.shadowOffsetY = 4;
-    ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
-    drawRoundedRect(ctx, bx, by, boxW, boxH, 12);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.save();
-    ctx.strokeStyle = GOLD;
-    ctx.lineWidth = 6;
-    drawRoundedRect(ctx, bx, by, boxW, boxH, 12);
-    ctx.stroke();
-    ctx.restore();
-
-    // Box heading
-    ctx.save();
-    ctx.fillStyle = NAVY;
-    ctx.font = `700 ${isWide ? 32 : 34}px ${FONT_BODY}`;
-    ctx.textBaseline = "top";
-    ctx.fillText(boxes[i][0], bx + 28, by + 24);
-    ctx.fillStyle = GOLD;
-    ctx.fillRect(bx + 28, by + 68, 64, 4);
-    ctx.restore();
-
-    drawFittedText(ctx, boxes[i][1] || "–", {
-      x: bx + 28,
-      y: by + 88,
-      maxWidth: boxW - 56,
-      maxLines: 6,
-      fontSize: isWide ? 28 : 29,
-      minFontSize: 20,
-      weight: "400",
-      fontFamily: FONT_BODY,
-      color: INK,
-      lineHeightRatio: 1.28,
-    });
-  }
+  return drawLabeledRows(ctx, [
+    ["Hauptfigur:", data.hauptfigur],
+    ["Thema:", data.thema],
+    ["Inhalt:", data.inhalt],
+    ["Schwerpunkt:", data.schwerpunkt],
+  ], {
+    x: startX, y: startY, width: isWide ? landscapeTextWidth(w, startX) : w - 170,
+    bottom: rowsBottom, preferredBottom: contentBottom(h, isWide),
+    size: isWide ? 42 : 44, gap: isWide ? 28 : 24, maxGap: isWide ? 178 : 174,
+    stacked: !isWide,
+  });
 }
 
 function drawSlide4(
@@ -739,65 +679,53 @@ function drawSlide4(
   data: BuchvideoSlideData,
   aspect: BuchvideoAspect,
   assets: SlideImageAssets,
-) {
+): boolean {
   const { width: w, height: h } = getSlideDimensions(aspect);
-  drawContentBackground(ctx, assets.bgContent, w, h, aspect);
-
   const isWide = aspect === "16:9";
-  drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? 42 : 56, isWide ? 200 : 230);
+  const photo = assets.autorImg?.width && assets.autorImg.height ? assets.autorImg : null;
+  const portraitWithPhoto = !isWide && Boolean(photo);
+  drawContentBackground(ctx, photo ? null : assets.bgContent, w, h, aspect);
+  if (portraitWithPhoto) {
+    drawLogo(ctx, assets.logo, w - 215, 44, 130);
+  } else {
+    drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? LANDSCAPE_LOGO_TOP : 56, isWide ? 200 : 230);
+  }
 
   const startX = isWide ? 110 : 85;
-  const maxW = isWide ? 1050 : w - 170;
-
-  // Navy header block matching PPTX Slide 4
-  const headX = startX;
-  const headY = isWide ? 95 : 220;
-  const headW = isWide ? 680 : 580;
-  const headH = isWide ? 130 : 165;
-
-  ctx.save();
-  ctx.shadowColor = "rgba(0, 0, 0, 0.18)";
-  ctx.shadowBlur = 18;
-  ctx.shadowOffsetY = 6;
-  ctx.fillStyle = NAVY;
-  ctx.fillRect(headX, headY, headW, headH);
-  ctx.restore();
-
-  drawFittedText(ctx, data.autorHeading || "Der/die Autor/in", {
-    x: headX + 34,
-    y: headY + (isWide ? 36 : 48),
-    maxWidth: headW - 68,
-    maxLines: 2,
-    fontSize: isWide ? 46 : 50,
-    minFontSize: 30,
-    weight: "700",
-    fontFamily: FONT_DISPLAY,
-    color: WHITE,
+  const headY = isWide ? LANDSCAPE_HEADING_TOP : 94;
+  const authorHeading = data.autorHeading?.trim() || "Der/die Autor/in";
+  const heading = drawSectionHeading(ctx, authorHeading, startX, headY, {
+    width: isWide ? 850 : 680,
+    height: isWide ? 152 : 200,
+    size: isWide ? 52 : 58,
   });
 
-  let curY = headY + headH + (isWide ? 48 : 56);
-  const rows: [string, string, number][] = [
-    ["Name:", data.autorDisplayName || data.autorName, 1],
-    ["Herkunft:", data.autorHerkunft, 2],
-    ["Beruf:", data.autorBeruf, 2],
-    ["Schreibstil:", data.autorStil, 2],
-    ["Motivation:", data.autorMotivation, 4],
-  ];
-
-  const gap = isWide ? 28 : 38;
-  for (const [label, value, maxLines] of rows) {
-    const usedH = drawLabeledRow(ctx, {
-      label,
-      value,
-      x: startX,
-      y: curY,
-      maxWidth: maxW,
-      labelSize: isWide ? 33 : 37,
-      valueSize: isWide ? 31 : 35,
-      maxLines,
-    });
-    curY += usedH + gap;
+  let startY = heading.bottom + SECTION_CONTENT_GAP;
+  if (photo) {
+    if (isWide) {
+      drawAuthorPortrait(ctx, photo, w - 480, startY, 420, 610);
+    } else {
+      const photoTop = startY;
+      const photoBottom = 602;
+      drawAuthorPortrait(ctx, photo, (w - 520) / 2, photoTop, 520, photoBottom - photoTop);
+      startY = photoBottom + 32;
+    }
   }
+
+  const rowsBottom = isWide ? h - 46 : portraitWithPhoto ? 1810 : h - PORTRAIT_CHAIR_INSET - 24;
+  const nameLabel = BUCHVIDEO_PLURAL_AUTHOR_HEADINGS.includes(authorHeading) ? "Namen:" : "Name:";
+  const rowsShortened = drawLabeledRows(ctx, [
+    [nameLabel, data.autorDisplayName?.trim() || data.autorName],
+    ["Herkunft:", data.autorHerkunft],
+    ["Beruf:", data.autorBeruf],
+    ["Schreibstil:", data.autorStil],
+    ["Motivation:", data.autorMotivation],
+  ], {
+    x: startX, y: startY, width: isWide ? (photo ? 1280 : landscapeTextWidth(w, startX)) : w - 170,
+    bottom: rowsBottom, preferredBottom: portraitWithPhoto ? h * 0.79 : contentBottom(h, isWide),
+    size: isWide ? 42 : 44, gap: isWide ? 25 : 30, maxGap: isWide ? 136 : 174,
+  });
+  return heading.shortened || rowsShortened;
 }
 
 function drawSlide5(
@@ -805,90 +733,75 @@ function drawSlide5(
   data: BuchvideoSlideData,
   aspect: BuchvideoAspect,
   assets: SlideImageAssets,
-) {
+): boolean {
   const { width: w, height: h } = getSlideDimensions(aspect);
-  drawContentBackground(ctx, assets.bgContent, w, h, aspect);
-
   const isWide = aspect === "16:9";
-  drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? 42 : 56, isWide ? 200 : 230);
+  const chair = drawContentBackground(ctx, assets.bgContent, w, h, aspect);
+  drawLogo(ctx, assets.logo, isWide ? w - 250 : w - 280, isWide ? LANDSCAPE_LOGO_TOP : 56, isWide ? 200 : 230);
 
   const startX = isWide ? 110 : 85;
-  const maxW = isWide ? 1050 : w - 170;
-  let curY = isWide ? 100 : 250;
+  const headerY = isWide ? LANDSCAPE_HEADING_TOP : 94;
+  const bottom = isWide ? h - 70 : h - PORTRAIT_CHAIR_INSET - 24;
+  const gap = isWide ? 30 : 38;
+  const listWidth = isWide ? landscapeTextWidth(w, startX) : w - 170;
+  const textWidth = listWidth - 48;
 
-  ctx.save();
-  ctx.fillStyle = NAVY;
-  ctx.font = `700 ${isWide ? 50 : 56}px ${FONT_DISPLAY}`;
-  ctx.textBaseline = "top";
-  ctx.fillText("Zusammenfassung:", startX, curY);
-  ctx.fillStyle = GOLD;
-  ctx.fillRect(startX, curY + (isWide ? 66 : 74), 200, 6);
-  ctx.restore();
-
-  curY += isWide ? 120 : 145;
-
-  const bullets = (data.zusammenfassung || []).filter((b) => b && b.trim().length > 0);
-  const displayBullets = bullets.length > 0 ? bullets : ["Punkt 1", "Punkt 2", "Punkt 3", "Punkt 4"];
-
-  for (const point of displayBullets.slice(0, 4)) {
-    // Gold bullet dot
+  const heading = drawSectionHeading(ctx, "Zusammenfassung:", startX, headerY, {
+    width: 680, size: isWide ? 52 : 58,
+  });
+  const startY = heading.bottom + SECTION_CONTENT_GAP;
+  const footerSize = isWide ? 38 : 42;
+  const bullets = (data.zusammenfassung ?? []).slice(0, 4).filter((bullet) => bullet?.trim());
+  const points = bullets.length ? bullets : ["Punkt 1", "Punkt 2", "Punkt 3", "Punkt 4"];
+  const texts = fitTextGroup(ctx, points, {
+    width: textWidth, height: bottom - startY - gap * (points.length - 1),
+    size: isWide ? 42 : 52, minSize: 34, weight: "600",
+  });
+  const spacing = distributeRows(
+    startY, contentBottom(h, isWide) - 48, texts.map((text) => text.height),
+    gap, isWide ? 136 : 174,
+  );
+  let y = spacing.y;
+  for (const text of texts) {
     ctx.save();
     ctx.fillStyle = GOLD;
     ctx.beginPath();
-    ctx.arc(startX + 14, curY + (isWide ? 22 : 24), 10, 0, Math.PI * 2);
+    ctx.arc(startX + 15, y + text.lineHeight / 2, 10, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    const textH = drawFittedText(ctx, point, {
-      x: startX + 44,
-      y: curY,
-      maxWidth: maxW - 44,
-      maxLines: 3,
-      fontSize: isWide ? 34 : 38,
-      minFontSize: 24,
-      weight: "600",
-      fontFamily: FONT_BODY,
-      color: INK,
-      lineHeightRatio: 1.25,
-    });
-    curY += textH + (isWide ? 32 : 42);
+    drawTextLayout(ctx, text, startX + 48, y, textWidth);
+    y += text.height + spacing.gap;
   }
 
-  // Footer CTA matching PPTX Slide 5
-  const ctaY = isWide ? h - 135 : Math.min(curY + 40, 1290);
   ctx.save();
   ctx.fillStyle = NAVY;
-  drawRoundedRect(ctx, startX, ctaY, isWide ? 620 : 680, 74, 12);
-  ctx.fill();
-  ctx.fillStyle = WHITE;
-  ctx.font = `600 ${isWide ? 34 : 38}px ${FONT_BODY}`;
-  ctx.textBaseline = "middle";
-  ctx.fillText("Mehr unter Bucharena.org", startX + 30, ctaY + 37);
+  ctx.font = `600 ${footerSize}px ${SLIDE_FONT}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  ctx.fillText("mehr auf BuchArena.org", chair.centerX, chair.bottom + 8, chair.width);
   ctx.restore();
+  return texts.some((text) => text.shortened);
 }
 
+/** Draws the slide and reports whether any text needed an ellipsis. */
 export function drawBuchvideoSlide(
   ctx: CanvasContextLike,
   data: BuchvideoSlideData,
   slideNumber: BuchvideoSlideNumber,
   aspect: BuchvideoAspect,
   assets: SlideImageAssets,
-) {
+): boolean {
   switch (slideNumber) {
     case 1:
-      drawSlide1(ctx, data, aspect, assets);
-      break;
+      return drawSlide1(ctx, data, aspect, assets);
     case 2:
-      drawSlide2(ctx, data, aspect, assets);
-      break;
+      return drawSlide2(ctx, data, aspect, assets);
     case 3:
-      drawSlide3(ctx, data, aspect, assets);
-      break;
+      return drawSlide3(ctx, data, aspect, assets);
     case 4:
-      drawSlide4(ctx, data, aspect, assets);
-      break;
+      return drawSlide4(ctx, data, aspect, assets);
     case 5:
-      drawSlide5(ctx, data, aspect, assets);
-      break;
+      return drawSlide5(ctx, data, aspect, assets);
   }
 }

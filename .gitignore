@@ -68,3 +68,6 @@ next-env.d.ts
 # generated outputs
 /output/
 /data/buchvideo-storage/
+
+# Optionale, separat bereitgestellte Buchvideo-Schriften
+/public/buchvideo-v6/fonts/CenturyGothic-*.ttf

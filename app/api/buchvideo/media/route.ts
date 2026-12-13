@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
-import { getBuchvideoAsset, isSafeBuchvideoKey } from "@/lib/buchvideo-storage";
-import { requireAdmin } from "@/lib/server-auth";
+import { BUCHVIDEO_STORAGE_PREFIX, getBuchvideoAsset, isSafeBuchvideoKey } from "@/lib/buchvideo-storage";
+import { getBuchvideoProjectsCollection, parseBuchvideoObjectId } from "@/lib/buchvideo-db";
+import { canManageBuchvideo, getBuchvideoSpeaker } from "@/lib/buchvideo-access";
+import { getServerAccount } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 
@@ -20,11 +22,11 @@ function detectContentType(key: string): string {
 /** GET /api/buchvideo/media?key=...&download=1&name=... */
 export async function GET(request: Request) {
   try {
-    const account = await requireAdmin();
+    const account = await getServerAccount();
     if (!account) {
       return NextResponse.json(
-        { success: false, error: "Nur für Administratoren." },
-        { status: 403 },
+        { success: false, error: "Bitte melde dich an." },
+        { status: 401 },
       );
     }
 
@@ -41,7 +43,13 @@ export async function GET(request: Request) {
       );
     }
 
-    const bytes = await getBuchvideoAsset(key);
+    const id = parseBuchvideoObjectId(key.slice(BUCHVIDEO_STORAGE_PREFIX.length).split("/", 1)[0]);
+    const project = id ? await (await getBuchvideoProjectsCollection()).findOne({ _id: id }) : null;
+    const audio = project?.slideAudios?.slice(0, 4).some((item) => item?.storageKey === key);
+    const video = project?.renderedVideos?.some((item) => item.status === "ready" && item.storageKey === key);
+    const canRead = project && (canManageBuchvideo(account, project) ||
+      (audio && project.speakerUsername === account.username && await getBuchvideoSpeaker()));
+    const bytes = canRead && (audio || video) ? await getBuchvideoAsset(key) : null;
     if (!bytes) {
       return NextResponse.json(
         { success: false, error: "Datei nicht gefunden" },
@@ -76,7 +84,7 @@ export async function GET(request: Request) {
               "Content-Length": String(slice.byteLength),
               "Content-Range": `bytes ${start}-${end}/${totalSize}`,
               "Accept-Ranges": "bytes",
-              "Cache-Control": "private, max-age=300",
+              "Cache-Control": "private, no-store",
               "Content-Disposition": disposition,
             },
           });
@@ -90,7 +98,7 @@ export async function GET(request: Request) {
         "Content-Type": contentType,
         "Content-Length": String(totalSize),
         "Accept-Ranges": "bytes",
-        "Cache-Control": "private, max-age=300",
+        "Cache-Control": "private, no-store",
         "Content-Disposition": disposition,
       },
     });

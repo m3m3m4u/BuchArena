@@ -8,9 +8,12 @@ import {
   getBuchvideoProjectsCollection,
   getBuchvideoRenderJobsCollection,
   serializeBuchvideoProject,
+  type BuchvideoProjectDoc,
   type BuchvideoRenderedVideoDoc,
 } from "@/lib/buchvideo-db";
 import { renderBuchvideoVariant } from "@/lib/buchvideo-render";
+import { getMessageConversationsCollection, getMessagesCollection, isDuplicateKeyError } from "@/lib/mongodb";
+import { invalidateUnreadCountCache } from "@/lib/messages-unread-cache";
 import {
   BUCHVIDEO_STORAGE_PREFIX,
   deleteBuchvideoAsset,
@@ -27,6 +30,82 @@ const STALE_PROCESSING_MS = 15 * 60 * 1000;
 
 let workerStarted = false;
 let tickRunning = false;
+
+async function queuePendingRenders() {
+  const projects = await getBuchvideoProjectsCollection();
+  const jobs = await getBuchvideoRenderJobsCollection();
+  const pending = await projects.find({ pendingRender: { $exists: true } })
+    .project<{ _id: ObjectId; pendingRender: NonNullable<BuchvideoProjectDoc["pendingRender"]> }>({ pendingRender: 1 })
+    .limit(20).toArray();
+  for (const project of pending) {
+    const render = project.pendingRender;
+    const now = new Date();
+    try {
+      await jobs.updateOne({ _id: render.id }, {
+        $setOnInsert: {
+          projectId: project._id, variants: render.variants, requestedBy: render.requestedBy,
+          status: "queued", attempts: 0, createdAt: now, updatedAt: now,
+        },
+      }, { upsert: true });
+    } catch (error) {
+      if (!isDuplicateKeyError(error)) throw error;
+    }
+    await projects.updateOne({ _id: project._id, "pendingRender.id": render.id }, {
+      $unset: { pendingRender: "" },
+    });
+  }
+}
+
+async function notifyBuchvideoAuthor() {
+  const projects = await getBuchvideoProjectsCollection();
+  const now = new Date();
+  const project = await projects.findOneAndUpdate({
+    recordingsReceivedAt: { $exists: true },
+    recordingsNotifiedAt: { $exists: false },
+    $or: [{ recordingsNotifyAttemptAt: { $exists: false } }, { recordingsNotifyAttemptAt: { $lt: new Date(now.getTime() - 10 * 60_000) } }],
+  }, { $set: { recordingsNotifyAttemptAt: now } }, { sort: { recordingsReceivedAt: 1 } });
+  if (!project) return;
+
+  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || "https://bucharena.org").replace(/\/+$/, "");
+  const url = `${baseUrl}/social-media/buchvideo?projekt=${project._id.toHexString()}`;
+  const senderUsername = "BuchArena";
+  const recipientUsername = project.ownerUsername;
+  const subject = `Die Aufnahmen für „${project.slides.buchtitel}“ sind da`;
+  const body = `Alle vier Sprecheraufnahmen wurden hochgeladen. Du kannst sie anhören und später die fertigen Videos ansehen, herunterladen oder für BuchArena freigeben.\n\n${url}`;
+  const messageId = project._id;
+  const createdAt = project.recordingsReceivedAt ?? now;
+  const messages = await getMessagesCollection();
+  await messages.updateOne({ _id: messageId }, { $setOnInsert: {
+    senderUsername, recipientUsername, subject, body, createdAt, threadId: messageId,
+    read: false, deletedBySender: false, deletedByRecipient: false,
+  } }, { upsert: true });
+
+  const [userA, userB] = [senderUsername, recipientUsername].sort();
+  const pair = { userA, userB };
+  const conversations = await getMessageConversationsCollection();
+  const messageFields = {
+    latestMessageId: messageId, latestSender: senderUsername, latestRecipient: recipientUsername,
+    latestSubject: subject, latestBody: body, latestCreatedAt: createdAt, updatedAt: createdAt,
+    latestKooperationId: null, latestBookCoAuthorId: null,
+  };
+  try {
+    await conversations.updateOne(pair, { $setOnInsert: { ...pair, ...messageFields, unreadForA: 0, unreadForB: 0 } }, { upsert: true });
+  } catch (error) {
+    if (!isDuplicateKeyError(error)) throw error;
+  }
+  const unread = userA === recipientUsername ? "unreadForA" : "unreadForB";
+  const latestFields = Object.fromEntries(Object.entries(messageFields).map(([field, value]) => [
+    field, { $cond: [{ $lte: ["$latestCreatedAt", createdAt] }, { $literal: value }, `$${field}`] },
+  ]));
+  // Record delivery and the unread increment together, so a worker retry never counts twice.
+  await conversations.updateOne({ ...pair, buchvideoNoticeIds: { $ne: messageId } }, [{ $set: {
+    ...latestFields,
+    [unread]: { $add: [{ $ifNull: [`$${unread}`, 0] }, 1] },
+    buchvideoNoticeIds: { $concatArrays: [{ $ifNull: ["$buchvideoNoticeIds", []] }, [messageId]] },
+  } }]);
+  invalidateUnreadCountCache(recipientUsername);
+  await projects.updateOne({ _id: project._id }, { $set: { recordingsNotifiedAt: new Date() } });
+}
 
 async function processSingleRenderJob(jobId: ObjectId): Promise<void> {
   const jobsCol = await getBuchvideoRenderJobsCollection();
@@ -177,6 +256,7 @@ export async function processBuchvideoQueue(): Promise<void> {
   tickRunning = true;
 
   try {
+    await queuePendingRenders();
     const jobsCol = await getBuchvideoRenderJobsCollection();
     const now = new Date();
     const staleThreshold = new Date(now.getTime() - STALE_PROCESSING_MS);
@@ -222,91 +302,74 @@ export async function processBuchvideoQueue(): Promise<void> {
 }
 
 export function triggerBuchvideoWorker(): void {
-  setTimeout(() => {
-    void processBuchvideoQueue();
-  }, 50);
+  setTimeout(runBuchvideoWorkerTick, 50);
+}
+
+function runBuchvideoWorkerTick() {
+  // Notify independently of FFmpeg so an unrelated long render doesn't hold up the inbox message.
+  void notifyBuchvideoAuthor().catch((err) => console.error("[buchvideo-worker] Benachrichtigung:", err));
+  void processBuchvideoQueue();
+}
+
+export function getPendingBuchvideoVideos(
+  existing: BuchvideoRenderedVideoDoc[] | undefined,
+  variants: BuchvideoVariantSpec[],
+): BuchvideoRenderedVideoDoc[] {
+  const videos = [...(existing ?? [])];
+  for (const variant of variants) {
+    const index = videos.findIndex((video) => video.variantKey === variant.key);
+    const pending: BuchvideoRenderedVideoDoc = {
+      ...videos[index],
+      variantKey: variant.key, label: variant.label, aspect: variant.aspect, slides: variant.slides,
+      status: "pending", error: undefined,
+    };
+    if (index >= 0) videos[index] = pending;
+    else videos.push(pending);
+  }
+  return videos;
 }
 
 export async function enqueueBuchvideoRenderJob(
   projectId: string | ObjectId,
   variants: BuchvideoVariantSpec[],
   requestedBy: string,
-): Promise<string> {
+): Promise<string | null> {
   const oid =
     typeof projectId === "string" ? new ObjectId(projectId) : projectId;
   const projectsCol = await getBuchvideoProjectsCollection();
-  const jobsCol = await getBuchvideoRenderJobsCollection();
-
   const proj = await projectsCol.findOne({ _id: oid });
   if (!proj) {
     throw new Error("Projekt nicht gefunden.");
   }
+  if (proj.status === "audio_ready" || proj.status === "rendering" || proj.status === "published") return null;
 
   const now = new Date();
-  const existingVideos: BuchvideoRenderedVideoDoc[] = Array.isArray(
-    proj.renderedVideos,
-  )
-    ? [...proj.renderedVideos]
-    : [];
-
-  for (const variant of variants) {
-    const idx = existingVideos.findIndex((v) => v.variantKey === variant.key);
-    const pendingEntry: BuchvideoRenderedVideoDoc = {
-      variantKey: variant.key,
-      label: variant.label,
-      aspect: variant.aspect,
-      slides: variant.slides,
-      status: "pending",
-      storageKey: idx >= 0 ? existingVideos[idx].storageKey : undefined,
-      fileName: idx >= 0 ? existingVideos[idx].fileName : undefined,
-      sizeBytes: idx >= 0 ? existingVideos[idx].sizeBytes : undefined,
-      durationSec: idx >= 0 ? existingVideos[idx].durationSec : undefined,
-      renderedAt: idx >= 0 ? existingVideos[idx].renderedAt : undefined,
-    };
-    if (idx >= 0) {
-      existingVideos[idx] = pendingEntry;
-    } else {
-      existingVideos.push(pendingEntry);
-    }
-  }
-
-  await projectsCol.updateOne(
-    { _id: oid },
+  const jobId = new ObjectId();
+  const updated = await projectsCol.updateOne(
+    { _id: oid, status: proj.status, updatedAt: proj.updatedAt },
     {
       $set: {
-        renderedVideos: existingVideos,
+        renderedVideos: getPendingBuchvideoVideos(proj.renderedVideos, variants),
+        pendingRender: { id: jobId, variants, requestedBy },
         status: "audio_ready",
         renderError: undefined,
         updatedAt: now,
       },
     },
   );
-
-  const jobRes = await jobsCol.insertOne({
-    projectId: oid,
-    variants,
-    requestedBy,
-    status: "queued",
-    attempts: 0,
-    createdAt: now,
-    updatedAt: now,
-  });
+  if (!updated.modifiedCount) return null;
 
   triggerBuchvideoWorker();
-  return jobRes.insertedId.toHexString();
+  return jobId.toHexString();
 }
 
 export function startBuchvideoWorker(): void {
   if (workerStarted) return;
   workerStarted = true;
 
-  setTimeout(() => {
-    void processBuchvideoQueue();
-  }, INITIAL_DELAY_MS);
+  setTimeout(runBuchvideoWorkerTick, INITIAL_DELAY_MS);
 
-  const timer = setInterval(() => {
-    void processBuchvideoQueue();
-  }, CHECK_INTERVAL_MS);
+  const timer = setInterval(runBuchvideoWorkerTick, CHECK_INTERVAL_MS);
 
   if (typeof timer.unref === "function") {
     timer.unref();

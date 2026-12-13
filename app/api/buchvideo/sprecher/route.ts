@@ -3,17 +3,17 @@ import {
   getBuchvideoProjectsCollection,
   serializeBuchvideoProject,
 } from "@/lib/buchvideo-db";
-import { requireAdmin } from "@/lib/server-auth";
+import { getBuchvideoSpeaker, isBuchvideoAdmin } from "@/lib/buchvideo-access";
 
 export const runtime = "nodejs";
 
-/** GET /api/buchvideo/sprecher — Liste aller Buchvideo-Projekte für den neuen Sprecher-Bereich (nur Admin) */
+/** GET /api/buchvideo/sprecher — offene Aufträge und eigene Reservierungen */
 export async function GET(request: Request) {
   try {
-    const account = await requireAdmin();
+    const account = await getBuchvideoSpeaker();
     if (!account) {
       return NextResponse.json(
-        { success: false, error: "Nur für Administratoren." },
+        { success: false, error: "Für den Sprecher-Bereich brauchst du ein Sprecherprofil mit Namen." },
         { status: 403 },
       );
     }
@@ -31,8 +31,15 @@ export async function GET(request: Request) {
       query.speakerUsername = account.username;
     } else if (filterParam === "fertig") {
       query.status = {
-        $in: ["audio_ready", "rendering", "rendered", "published"],
+        $in: ["audio_ready", "rendering", "rendered", "render_error", "published"],
       };
+    }
+    if (!isBuchvideoAdmin(account) && filterParam !== "offen") {
+      if (filterParam === "fertig" || filterParam === "meine") {
+        query.speakerUsername = account.username;
+      } else {
+        query.$or = [{ status: "open_for_speaker" }, { speakerUsername: account.username }];
+      }
     }
 
     const col = await getBuchvideoProjectsCollection();

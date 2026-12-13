@@ -23,11 +23,29 @@ function loadHtmlImage(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
+function useSlideImage(src?: string) {
+  const [asset, setAsset] = useState<{ src: string; image: HTMLImageElement | null }>();
+
+  useEffect(() => {
+    if (!src) return;
+    let active = true;
+    loadHtmlImage(src).then((image) => {
+      if (active) setAsset({ src, image });
+    });
+    return () => {
+      active = false;
+    };
+  }, [src]);
+
+  return asset && asset.src === src ? asset.image : null;
+}
+
 interface SlideCanvasPreviewProps {
   data: BuchvideoSlideData;
   slideNumber: BuchvideoSlideNumber;
   aspect: BuchvideoAspect;
   className?: string;
+  showTextFitNote?: boolean;
 }
 
 export default function SlideCanvasPreview({
@@ -35,6 +53,7 @@ export default function SlideCanvasPreview({
   slideNumber,
   aspect,
   className = "",
+  showTextFitNote = false,
 }: SlideCanvasPreviewProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [baseAssets, setBaseAssets] = useState<{
@@ -42,10 +61,10 @@ export default function SlideCanvasPreview({
     bgContent: HTMLImageElement | null;
     logo: HTMLImageElement | null;
   } | null>(null);
-  const [coverElement, setCoverElement] = useState<HTMLImageElement | null>(
-    null,
-  );
+  const coverImage = useSlideImage(slideNumber === 1 ? data.coverImg : undefined);
+  const authorImage = useSlideImage(slideNumber === 4 ? data.autorImg : undefined);
   const [fontsReady, setFontsReady] = useState(false);
+  const [shortened, setShortened] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -57,37 +76,22 @@ export default function SlideCanvasPreview({
       if (active) setBaseAssets({ bgSlide1, bgContent, logo });
     });
 
-    if (typeof document !== "undefined" && document.fonts) {
+    if (document.fonts) {
       Promise.allSettled([
-        document.fonts.load('700 40px "BuchvideoCinzel"'),
+        document.fonts.load('400 32px "Century Gothic"'),
+        document.fonts.load('700 32px "Century Gothic"'),
         document.fonts.load('400 32px "BuchvideoJost"'),
         document.fonts.load('700 32px "BuchvideoJost"'),
         document.fonts.ready,
       ]).then(() => {
         if (active) setFontsReady(true);
       });
-    } else {
-      setFontsReady(true);
     }
 
     return () => {
       active = false;
     };
   }, []);
-
-  useEffect(() => {
-    let active = true;
-    if (!data.coverImg) {
-      setCoverElement(null);
-      return;
-    }
-    loadHtmlImage(data.coverImg).then((img) => {
-      if (active) setCoverElement(img);
-    });
-    return () => {
-      active = false;
-    };
-  }, [data.coverImg]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -103,28 +107,40 @@ export default function SlideCanvasPreview({
       bgSlide1: baseAssets?.bgSlide1 ?? null,
       bgContent: baseAssets?.bgContent ?? null,
       logo: baseAssets?.logo ?? null,
-      coverImg: coverElement,
+      coverImg: coverImage,
+      autorImg: authorImage,
     };
 
-    drawBuchvideoSlide(
-      ctx as unknown as CanvasContextLike,
-      data,
-      slideNumber,
-      aspect,
-      assets,
-    );
-  }, [data, slideNumber, aspect, baseAssets, coverElement, fontsReady]);
+    const frame = requestAnimationFrame(() => {
+      const needsShortening = drawBuchvideoSlide(
+        ctx as unknown as CanvasContextLike,
+        data,
+        slideNumber,
+        aspect,
+        assets,
+      );
+      if (showTextFitNote) setShortened(needsShortening);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [data, slideNumber, aspect, baseAssets, coverImage, authorImage, fontsReady, showTextFitNote]);
 
   const { width, height } = getSlideDimensions(aspect);
 
   return (
-    <canvas
-      ref={canvasRef}
-      width={width}
-      height={height}
-      className={`block w-full rounded-lg border border-arena-border-light bg-white shadow-sm ${
-        aspect === "16:9" ? "aspect-video" : "aspect-[9/16]"
-      } ${className}`}
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        width={width}
+        height={height}
+        className={`block w-full rounded-lg border border-arena-border-light bg-white shadow-sm ${
+          aspect === "16:9" ? "aspect-video" : "aspect-[9/16]"
+        } ${className}`}
+      />
+      {showTextFitNote && shortened && (
+        <p role="status" className="mt-2 text-sm text-arena-muted">
+          In diesem Format passt nicht der ganze Text auf die Folie. Die Vorschau zeigt ihn mit „…“.
+        </p>
+      )}
+    </>
   );
 }

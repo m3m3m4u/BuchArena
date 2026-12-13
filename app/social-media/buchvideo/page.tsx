@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useId } from "react";
 import Link from "next/link";
 import {
   ACCOUNT_CHANGED_EVENT,
@@ -8,16 +8,33 @@ import {
   type LoggedInAccount,
 } from "@/lib/client-account";
 import GenrePicker from "@/app/components/genre-picker";
+import type { BookDocument } from "@/lib/books";
 import SlideCanvasPreview from "./components/SlideCanvasPreview";
+import BuchvideoReview from "./components/BuchvideoReview";
 import {
+  BUCHVIDEO_AUTHOR_HEADINGS,
+  BUCHVIDEO_SPEAKER_TEXT_LIMITS,
+  BUCHVIDEO_SPOKEN_SLIDES,
+  BUCHVIDEO_TEXT_LIMITS as limits,
   createEmptySlideData,
+  getMissingBuchvideoAudioSlides,
+  hasBuchvideoNarration,
   PROJECT_STATUS_META,
   SLIDE_TITLES,
   type BuchvideoAspect,
   type BuchvideoProjectDTO,
   type BuchvideoSlideData,
   type BuchvideoSlideNumber,
+  type BuchvideoSpokenSlide,
 } from "@/lib/buchvideo-types";
+import {
+  BUCHVIDEO_SLIDE_TEXT_LIMIT,
+  findOverlongSlide,
+  findOverlongSpeakerText,
+  getSlideTextLengths,
+  slideTextLimitMessage,
+  speakerTextLimitMessage,
+} from "@/lib/buchvideo-validation";
 import {
   PhotoIcon,
   ChevronLeftIcon,
@@ -30,42 +47,71 @@ import {
   TrashIcon,
   FilmIcon,
   MicrophoneIcon,
-  SparklesIcon,
 } from "@heroicons/react/24/outline";
 
-function compressImage(
-  file: File,
-  maxDim = 1200,
-  quality = 0.85,
-): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      let { width, height } = img;
-      if (width > maxDim || height > maxDim) {
-        const ratio = Math.min(maxDim / width, maxDim / height);
-        width = Math.round(width * ratio);
-        height = Math.round(height * ratio);
-      }
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) {
-        reject(new Error("Canvas nicht verfügbar"));
-        return;
-      }
-      ctx.drawImage(img, 0, 0, width, height);
-      resolve(canvas.toDataURL("image/jpeg", quality));
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      reject(new Error("Bild konnte nicht geladen werden"));
-    };
-    img.src = url;
+type OwnBook = Pick<
+  BookDocument,
+  | "title"
+  | "subtitle"
+  | "ownerUsername"
+  | "publicationYear"
+  | "genre"
+  | "publisher"
+  | "description"
+  | "coverImageUrl"
+  | "coAuthors"
+> & { id: string };
+
+type BookAuthor = { name: string; username: string };
+
+async function compressImage(source: File | URL): Promise<string> {
+  const fileUrl = source instanceof File ? URL.createObjectURL(source) : null;
+  const img = new Image();
+  const timeout = setTimeout(() => img.removeAttribute("src"), 12_000);
+  try {
+    img.crossOrigin = "anonymous";
+    img.src = fileUrl ?? source.toString();
+    await img.decode();
+    const scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Canvas nicht verfügbar.");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  } finally {
+    clearTimeout(timeout);
+    if (fileUrl) URL.revokeObjectURL(fileUrl);
+  }
+}
+
+async function loadBookCover(src: string): Promise<string> {
+  const url = new URL(src, window.location.origin);
+  if (url.origin === "https://bucharena.org" && url.pathname === "/api/profile/image") {
+    return compressImage(new URL(url.pathname + url.search, window.location.origin));
+  }
+  try {
+    return await compressImage(url);
+  } catch (error) {
+    if (url.protocol !== "https:" || url.origin === window.location.origin) throw error;
+    const proxyUrl = new URL("/api/social-media/proxy-image", window.location.origin);
+    proxyUrl.searchParams.set("url", url.href);
+    return compressImage(proxyUrl);
+  }
+}
+
+async function loadBookAuthors(book: OwnBook): Promise<string> {
+  const response = await fetch(`/api/books/get?id=${encodeURIComponent(book.id)}`, {
+    signal: AbortSignal.timeout(10_000),
   });
+  if (!response.ok) throw new Error("Autorennamen konnten nicht geladen werden.");
+  const { author, coAuthors } = (await response.json()) as {
+    author: BookAuthor;
+    coAuthors: BookAuthor[];
+  };
+  const names = [author, ...coAuthors].map(({ name, username }) => name.trim() || username);
+  return [...new Set(names)].join(", ");
 }
 
 function wordCount(text: string): number {
@@ -73,7 +119,63 @@ function wordCount(text: string): number {
   return clean ? clean.split(/\s+/).length : 0;
 }
 
+function CharacterCount({ count, limit, id }: { count: number; limit: number; id?: string }) {
+  return (
+    <span id={id} className={`text-xs tabular-nums ${count > limit ? "text-amber-800" : "text-arena-muted"}`}>
+      {count}/{limit} Zeichen
+    </span>
+  );
+}
+
+function TextField({
+  label, value, onChange, limit, placeholder, rows, disabled,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  limit: number;
+  placeholder?: string;
+  rows?: number;
+  disabled: boolean;
+}) {
+  const id = useId();
+  const countId = `${id}-count`;
+  const fieldProps = {
+    id,
+    disabled,
+    placeholder,
+    value,
+    maxLength: limit,
+    className: "input-base w-full",
+    "aria-describedby": countId,
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(e.target.value),
+  };
+  return (
+    <div className="min-w-0">
+      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-3">
+        <label htmlFor={id} className="text-sm font-semibold text-arena-blue">{label}</label>
+        <CharacterCount count={value.length} limit={limit} id={countId} />
+      </div>
+      {rows ? <textarea {...fieldProps} rows={rows} /> : <input {...fieldProps} type="text" />}
+    </div>
+  );
+}
+
+function shortenCatalogText(text: string, limit: number): string {
+  if (text.length <= limit) return text;
+  const prefix = text.slice(0, limit - 1).toWellFormed();
+  const lastSpace = prefix.lastIndexOf(" ");
+  return (lastSpace >= prefix.length - 16 ? prefix.slice(0, lastSpace) : prefix).trimEnd() + "…";
+}
+
 const SLIDE_NUMBERS: BuchvideoSlideNumber[] = [1, 2, 3, 4, 5];
+
+const SPEAKER_TEXT_IDEAS: Record<BuchvideoSpokenSlide, string> = {
+  1: "Nenne Buchtitel und Autor:in. Wecke Neugier mit einer Frage oder einem Satz darüber, was das Buch besonders macht.",
+  2: "Erzähle etwa vom Genre, von der Idee hinter dem Cover oder von einer Besonderheit. Du musst nicht alle Fakten vorlesen.",
+  3: "Wer ist die Hauptfigur, was will sie, und was steht ihr im Weg? Verrate noch nicht, wie es ausgeht.",
+  4: "Erzähle, wer das Buch geschrieben hat und was die Person dazu inspiriert hat – oder was ihren Schreibstil ausmacht.",
+};
 
 export default function BuchvideoEditorPage() {
   const [account, setAccount] = useState<LoggedInAccount | null>(null);
@@ -85,26 +187,32 @@ export default function BuchvideoEditorPage() {
   const [speakerTexts, setSpeakerTexts] = useState<
     [string, string, string, string, string]
   >(["", "", "", "", ""]);
-  const [authorInstagram, setAuthorInstagram] = useState("");
   const [notes, setNotes] = useState("");
 
   const [projectId, setProjectId] = useState<string | null>(null);
   const [projectStatus, setProjectStatus] = useState<string>("draft");
   const [myProjects, setMyProjects] = useState<BuchvideoProjectDTO[]>([]);
   const [showProjects, setShowProjects] = useState(false);
+  const [bookList, setBookList] = useState<
+    { username: string; books: OwnBook[] } | { username: string; error: true } | null
+  >(null);
+  const [selectedBookId, setSelectedBookId] = useState("");
+  const [importingBook, setImportingBook] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState<"coverImg" | "autorImg" | null>(null);
+  const [bookImportMessage, setBookImportMessage] = useState("");
+  const [genreLimitReached, setGenreLimitReached] = useState(false);
 
   const [step, setStep] = useState<BuchvideoSlideNumber>(1);
   const [previewAspect, setPreviewAspect] = useState<BuchvideoAspect>("16:9");
 
   const [saving, setSaving] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [generatingCaption, setGeneratingCaption] = useState(false);
-  const [captionText, setCaptionText] = useState("");
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [submittedBanner, setSubmittedBanner] = useState(false);
 
   const coverRef = useRef<HTMLInputElement>(null);
+  const authorImageRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -130,12 +238,51 @@ export default function BuchvideoEditorPage() {
     }
   }, []);
 
-  const isAdmin =
-    account?.role === "ADMIN" || account?.role === "SUPERADMIN";
+  const username = account?.username;
 
   useEffect(() => {
-    if (isAdmin) loadProjects();
-  }, [isAdmin, loadProjects]);
+    if (username) void loadProjects();
+  }, [username, loadProjects]);
+
+  useEffect(() => {
+    if (!username) return;
+    const controller = new AbortController();
+    async function loadOwnBooks(accountUsername: string) {
+      try {
+        const response = await fetch("/api/books/list", {
+          method: "POST",
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10_000)]),
+        });
+        if (!response.ok) throw new Error("Bücher konnten nicht geladen werden.");
+        const { books } = (await response.json()) as { books: OwnBook[] };
+        if (!controller.signal.aborted) setBookList({ username: accountUsername, books });
+      } catch {
+        if (!controller.signal.aborted) setBookList({ username: accountUsername, error: true });
+      }
+    }
+    void loadOwnBooks(username);
+    return () => controller.abort();
+  }, [username]);
+
+  const currentBookList = bookList?.username === username ? bookList : null;
+  const ownBooks = currentBookList && "books" in currentBookList ? currentBookList.books : [];
+  const busy = saving || submitting || importingBook || uploadingImage !== null;
+  const activeSpokenSlide = hasBuchvideoNarration(step) ? step : null;
+  const speakerTextLimit = activeSpokenSlide ? BUCHVIDEO_SPEAKER_TEXT_LIMITS[activeSpokenSlide] : 0;
+  const activeSpeakerText = speakerTexts[step - 1];
+  const speakerWordCount = wordCount(activeSpeakerText);
+  const authorHeading = slides.autorHeading || BUCHVIDEO_AUTHOR_HEADINGS[0];
+  const slideTextLengths = getSlideTextLengths(slides);
+  const slideTextLength = slideTextLengths[step];
+  const remainingSlideText = Math.max(0, BUCHVIDEO_SLIDE_TEXT_LIMIT - slideTextLength);
+
+  function slideFieldLimit(field: keyof typeof limits, currentLength: number) {
+    let remaining = remainingSlideText;
+    if (field === "autorName" && !slides.autorDisplayName.trim()) {
+      remaining = Math.min(remaining, Math.max(0, BUCHVIDEO_SLIDE_TEXT_LIMIT - slideTextLengths[4]));
+    }
+    return Math.min(limits[field], currentLength + remaining);
+  }
 
   function setField<K extends keyof BuchvideoSlideData>(
     key: K,
@@ -161,48 +308,156 @@ export default function BuchvideoEditorPage() {
   }
 
   function handleResetNew() {
+    setSelectedBookId("");
+    setBookImportMessage("");
+    setGenreLimitReached(false);
     setProjectId(null);
     setProjectStatus("draft");
     setSlides(createEmptySlideData());
     setSpeakerTexts(["", "", "", "", ""]);
-    setAuthorInstagram("");
     setNotes("");
-    setCaptionText("");
     setSubmittedBanner(false);
     setError("");
     setSuccessMsg("");
     setStep(1);
   }
 
-  function loadProjectIntoForm(p: BuchvideoProjectDTO) {
+  const loadProjectIntoForm = useCallback((p: BuchvideoProjectDTO) => {
+    setSelectedBookId("");
+    setBookImportMessage("");
+    setGenreLimitReached(false);
     setProjectId(p.id);
     setProjectStatus(p.status);
     setSlides(p.slides);
     setSpeakerTexts(p.speakerTexts);
-    setAuthorInstagram(p.authorInstagram || "");
     setNotes(p.notes || "");
-    setCaptionText(p.caption?.text || "");
     setSubmittedBanner(p.status !== "draft");
     setShowProjects(false);
     setError("");
     setSuccessMsg(`Projekt „${p.slides.buchtitel}“ geladen.`);
+  }, []);
+
+  useEffect(() => {
+    if (!username) return;
+    const id = new URLSearchParams(window.location.search).get("projekt");
+    if (!id || !/^[a-f0-9]{24}$/.test(id)) return;
+    const controller = new AbortController();
+    void fetch(`/api/buchvideo/projects/${id}`, { signal: controller.signal }).then(async (response) => {
+      const { project } = await response.json();
+      if (!controller.signal.aborted && project) {
+        loadProjectIntoForm(project);
+        setMyProjects((current) => [project, ...current.filter((item) => item.id !== id)]);
+      }
+    }).catch(() => { /* The project list is still available. */ });
+    return () => controller.abort();
+  }, [loadProjectIntoForm, username]);
+
+  const selectedProject = myProjects.find(({ id }) => id === projectId);
+  const activeStatus = selectedProject?.status ?? projectStatus;
+
+  useEffect(() => {
+    if (!username || !projectId || !["open_for_speaker", "speaker_claimed", "audio_ready", "rendering"].includes(activeStatus)) return;
+    const controller = new AbortController();
+    const timer = window.setInterval(async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const response = await fetch(`/api/buchvideo/projects/${projectId}`, { signal: controller.signal });
+        const { project } = await response.json();
+        if (!controller.signal.aborted && project) {
+          setMyProjects((current) => [project, ...current.filter(({ id }) => id !== projectId)]);
+        }
+      } catch { /* Retry at the next interval. */ }
+    }, 8000);
+    return () => { controller.abort(); window.clearInterval(timer); };
+  }, [activeStatus, projectId, username]);
+
+  async function importOwnBook() {
+    const book = ownBooks.find(({ id }) => id === selectedBookId);
+    if (!book || busy) return;
+    setImportingBook(true);
+    setBookImportMessage("");
+    setError("");
+    setSuccessMsg("");
+    try {
+      const coverUrl = book.coverImageUrl?.trim();
+      const [authors, cover] = await Promise.allSettled([
+        loadBookAuthors(book),
+        coverUrl ? loadBookCover(coverUrl) : Promise.resolve(undefined),
+      ]);
+      const fallbackAuthors = [
+        book.ownerUsername,
+        ...(book.coAuthors ?? [])
+          .filter(({ status }) => status === "confirmed")
+          .map(({ username }) => username),
+      ].join(", ");
+      const authorName = authors.status === "fulfilled" ? authors.value : fallbackAuthors;
+      const fields = {
+        buchtitel: book.title,
+        untertitel: book.subtitle ?? "",
+        autorName: authorName,
+        autorDisplayName: authorName,
+        genre: book.genre ?? "",
+        verlag: book.publisher ?? "",
+        inhalt: book.description ?? "",
+      };
+      const importedText = { ...fields };
+      let shortened = false;
+      for (const field of Object.keys(fields) as (keyof typeof fields)[]) {
+        const value = fields[field].trim();
+        importedText[field] = shortenCatalogText(value, limits[field]);
+        shortened ||= importedText[field] !== value;
+      }
+      setGenreLimitReached(false);
+      const coverImg = cover.status === "fulfilled" ? cover.value : undefined;
+      const importedSlides = {
+        ...slides,
+        ...importedText,
+        erscheinungsjahr: book.publicationYear > 0 ? String(book.publicationYear) : "",
+        coverImg,
+      };
+      setSlides(importedSlides);
+      const textNote = shortened ? " Lange Angaben wurden für die Folien gekürzt." : "";
+      const overlongSlide = findOverlongSlide(importedSlides);
+      setStep(overlongSlide ?? 1);
+      if (overlongSlide) setError(slideTextLimitMessage(overlongSlide));
+      if (cover.status === "rejected") {
+        setBookImportMessage("Buchdaten übernommen. Das gespeicherte Cover konnte nicht geladen werden. Du kannst es manuell hochladen." + textNote);
+      } else if (!coverImg) {
+        setBookImportMessage("Buchdaten übernommen. Für dieses Buch ist kein Cover hinterlegt." + textNote);
+      } else {
+        setBookImportMessage("Buchdaten und Cover übernommen." + textNote);
+      }
+    } finally {
+      setImportingBook(false);
+    }
   }
 
-  async function handleCoverUpload(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleImageUpload(
+    e: React.ChangeEvent<HTMLInputElement>,
+    field: "coverImg" | "autorImg",
+  ) {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file || busy) return;
+    e.target.value = "";
+    setUploadingImage(field);
     try {
-      const compressed = await compressImage(file, 1200, 0.85);
-      setField("coverImg", compressed);
+      const compressed = await compressImage(file);
+      setField(field, compressed);
+      if (field === "coverImg") setBookImportMessage("");
       setError("");
-    } catch (err) {
+    } catch {
       setError(
-        err instanceof Error ? err.message : "Cover konnte nicht geladen werden.",
+        field === "coverImg"
+          ? "Cover konnte nicht geladen werden."
+          : "Autorenbild konnte nicht geladen werden.",
       );
+    } finally {
+      setUploadingImage(null);
     }
   }
 
   async function saveProject(submitForSpeaker: boolean) {
+    if (busy) return;
     setError("");
     setSuccessMsg("");
 
@@ -212,16 +467,30 @@ export default function BuchvideoEditorPage() {
       return;
     }
 
+    const overlongSlide = findOverlongSlide(slides);
+    if (overlongSlide) {
+      setError(slideTextLimitMessage(overlongSlide));
+      setStep(overlongSlide);
+      return;
+    }
+
+    const overlongSpeakerSlide = findOverlongSpeakerText(speakerTexts);
+    if (overlongSpeakerSlide) {
+      setError(speakerTextLimitMessage(overlongSpeakerSlide));
+      setStep(overlongSpeakerSlide);
+      return;
+    }
+
     if (submitForSpeaker) {
       if (!slides.autorName.trim()) {
         setError("Bitte gib den Autor auf Folie 1 an.");
         setStep(1);
         return;
       }
-      for (let i = 0; i < 5; i++) {
-        if (!speakerTexts[i]?.trim()) {
-          setError(`Bitte fülle den Sprechertext für Folie ${i + 1} aus.`);
-          setStep((i + 1) as BuchvideoSlideNumber);
+      for (const slide of BUCHVIDEO_SPOKEN_SLIDES) {
+        if (!speakerTexts[slide - 1]?.trim()) {
+          setError(`Bitte fülle den Sprechertext für Folie ${slide} aus.`);
+          setStep(slide);
           return;
         }
       }
@@ -232,9 +501,12 @@ export default function BuchvideoEditorPage() {
 
     try {
       const payload = {
-        slides,
+        slides: {
+          ...slides,
+          coverImg: slides.coverImg ?? null,
+          autorImg: slides.autorImg ?? null,
+        },
         speakerTexts,
-        authorInstagram,
         notes,
         submit: submitForSpeaker,
       };
@@ -298,36 +570,31 @@ export default function BuchvideoEditorPage() {
     }
   }
 
-  async function handleGenerateCaption() {
-    if (!projectId) {
-      setError("Bitte speichere das Projekt zuerst, um eine Caption zu erzeugen.");
-      return;
-    }
-    setGeneratingCaption(true);
+  async function releaseForBuchArena(id: string) {
     setError("");
+    setSuccessMsg("");
     try {
-      const res = await fetch(`/api/buchvideo/projects/${projectId}/caption`, {
-        method: "POST",
+      const response = await fetch(`/api/buchvideo/projects/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ releaseForBuchArena: true }),
       });
-      const data = await res.json();
-      if (!data.success) {
-        setError(data.error || "Caption konnte nicht erzeugt werden.");
+      const { project, error: detail } = await response.json();
+      if (!response.ok || !project) {
+        setError(detail || "Die Videos konnten nicht freigegeben werden.");
         return;
       }
-      setCaptionText(data.caption?.text || "");
-      setSuccessMsg("Caption-Vorschlag erstellt.");
-      await loadProjects();
+      setMyProjects((current) => current.map((item) => item.id === id ? project : item));
+      setSuccessMsg("Deine Videos sind jetzt für das BuchArena-Team freigegeben.");
     } catch {
-      setError("Netzwerkfehler bei der Caption-Erstellung.");
-    } finally {
-      setGeneratingCaption(false);
+      setError("Netzwerkfehler bei der Freigabe.");
     }
   }
 
   const canEdit =
-    projectStatus === "draft" || projectStatus === "open_for_speaker";
+    activeStatus === "draft" || activeStatus === "open_for_speaker";
   const statusMeta =
-    PROJECT_STATUS_META[projectStatus as keyof typeof PROJECT_STATUS_META] ??
+    PROJECT_STATUS_META[activeStatus as keyof typeof PROJECT_STATUS_META] ??
     PROJECT_STATUS_META.draft;
 
   if (!accountLoaded) {
@@ -354,26 +621,6 @@ export default function BuchvideoEditorPage() {
             </Link>
             <Link href="/social-media" className="btn">
               Zurück
-            </Link>
-          </div>
-        </section>
-      </main>
-    );
-  }
-
-  if (!isAdmin) {
-    return (
-      <main className="top-centered-main">
-        <section className="card-base max-w-lg text-center grid gap-3">
-          <h1 className="text-2xl font-bold text-arena-blue">
-            Buchvideo-Editor (Neu)
-          </h1>
-          <p className="text-sm text-arena-muted">
-            Diese Funktion ist aktuell nur für Administratoren verfügbar.
-          </p>
-          <div className="flex justify-center gap-3">
-            <Link href="/social-media" className="btn btn-primary">
-              Zurück zu Social Media
             </Link>
           </div>
         </section>
@@ -409,7 +656,7 @@ export default function BuchvideoEditorPage() {
               Buchvideo erstellen (5 Folien + Sprechertexte)
             </h1>
             <p className="text-sm text-arena-muted mt-0.5">
-              Fülle alle 5 Folien und die 5 Sprechertexte aus. Nach dem Einreichen
+              Gestalte 5 Folien und schreibe Sprechertexte für Folien 1–4. Die Schlussfolie bleibt stumm. Nach dem Einreichen
               erscheint dein Buch sofort im{" "}
               <Link
                 href="/sprecher-videos"
@@ -417,8 +664,7 @@ export default function BuchvideoEditorPage() {
               >
                 neuen Sprecher-Bereich
               </Link>
-              . Sobald die 5 Aufnahmen hochgeladen sind, rendert der Server
-              automatisch 1× 16:9 + 4× 9:16 Videos.
+              . Sobald alle vier Aufnahmen da sind, wirst du informiert. Die MP4-Dateien kannst du hier prüfen, herunterladen und für BuchArena freigeben.
             </p>
           </div>
 
@@ -426,7 +672,7 @@ export default function BuchvideoEditorPage() {
             <button
               type="button"
               className="btn flex items-center gap-1.5 text-sm"
-              onClick={() => setShowProjects((v) => !v)}
+              onClick={() => { if (!showProjects) void loadProjects(); setShowProjects(!showProjects); }}
             >
               <FolderOpenIcon className="size-4" />
               Meine Projekte ({myProjects.length})
@@ -434,6 +680,7 @@ export default function BuchvideoEditorPage() {
             <button
               type="button"
               className="btn flex items-center gap-1.5 text-sm"
+              disabled={busy}
               onClick={handleResetNew}
             >
               <PlusIcon className="size-4" />
@@ -466,7 +713,7 @@ export default function BuchvideoEditorPage() {
                 {myProjects.map((p) => {
                   const meta =
                     PROJECT_STATUS_META[p.status] ?? PROJECT_STATUS_META.draft;
-                  const audioCount = p.slideAudios.filter(Boolean).length;
+                  const audioCount = BUCHVIDEO_SPOKEN_SLIDES.length - getMissingBuchvideoAudioSlides(BUCHVIDEO_SPOKEN_SLIDES, p.slideAudios).length;
                   const readyVideos = p.renderedVideos.filter(
                     (v) => v.status === "ready",
                   ).length;
@@ -481,7 +728,7 @@ export default function BuchvideoEditorPage() {
                         </p>
                         <p className="text-xs text-arena-muted truncate">
                           {p.slides.autorName || "Autor unbekannt"} ·{" "}
-                          {audioCount}/5 Audios · {readyVideos} Videos
+                          {audioCount}/{BUCHVIDEO_SPOKEN_SLIDES.length} Audios · {readyVideos} Videos
                         </p>
                         <span
                           className={`inline-block mt-1 text-[11px] rounded-full px-2 py-0.5 font-semibold ${meta.badgeClass}`}
@@ -493,6 +740,7 @@ export default function BuchvideoEditorPage() {
                         <button
                           type="button"
                           className="btn text-xs py-1 px-2.5"
+                          disabled={busy}
                           onClick={() => loadProjectIntoForm(p)}
                         >
                           Öffnen
@@ -503,6 +751,7 @@ export default function BuchvideoEditorPage() {
                             type="button"
                             className="p-1.5 rounded text-red-600 hover:bg-red-50"
                             title="Löschen"
+                            disabled={busy}
                             onClick={() => handleDeleteProject(p.id)}
                           >
                             <TrashIcon className="size-4" />
@@ -529,20 +778,13 @@ export default function BuchvideoEditorPage() {
             <span>{successMsg}</span>
           </div>
         )}
-        {submittedBanner && (
+        {submittedBanner && (activeStatus === "open_for_speaker" || activeStatus === "speaker_claimed") && (
           <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
               <MicrophoneIcon className="size-5 text-arena-blue mt-0.5 shrink-0" />
               <div className="text-sm text-arena-blue">
-                <strong>Für Sprecher freigegeben!</strong> Sprecher finden die 5
-                Texte jetzt direkt unter{" "}
-                <Link
-                  href="/sprecher-videos"
-                  className="underline font-semibold"
-                >
-                  /sprecher-videos
-                </Link>
-                .
+                <strong>{activeStatus === "speaker_claimed" ? "Das Projekt wurde übernommen." : "Für Sprecher freigegeben."}</strong>{" "}
+                Die vier Sprechertexte stehen im <Link href="/sprecher-videos" className="underline font-semibold">Sprecher-Bereich</Link>.
               </div>
             </div>
             {!canEdit && (
@@ -554,15 +796,68 @@ export default function BuchvideoEditorPage() {
           </div>
         )}
 
+        {selectedProject && <BuchvideoReview key={selectedProject.id} project={selectedProject} onRelease={() => releaseForBuchArena(selectedProject.id)} />}
+
+        {canEdit && (
+          <div className="grid gap-2 rounded-lg border border-arena-border-light bg-arena-bg p-3">
+            <label htmlFor="buchvideo-own-book" className="text-sm font-semibold text-arena-blue">
+              Eigenes Buch auswählen (optional)
+            </label>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <select
+                id="buchvideo-own-book"
+                className="input-base w-full min-w-0"
+                value={selectedBookId}
+                onChange={(e) => setSelectedBookId(e.target.value)}
+                disabled={busy || ownBooks.length === 0}
+              >
+                <option value="">
+                  {!currentBookList ? "Bücher werden geladen …" : "– Buch auswählen –"}
+                </option>
+                {ownBooks.map((book) => (
+                  <option key={book.id} value={book.id}>
+                    {book.title}{book.subtitle ? ` – ${book.subtitle}` : ""}
+                    {book.publicationYear > 0 ? ` (${book.publicationYear})` : ""}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="btn shrink-0"
+                onClick={importOwnBook}
+                disabled={busy || !selectedBookId}
+              >
+                Übernehmen
+              </button>
+            </div>
+            {currentBookList && "error" in currentBookList ? (
+              <p role="status" className="text-xs text-arena-muted m-0">
+                Deine Bücher konnten nicht geladen werden. Du kannst die Daten weiterhin von Hand eingeben.
+              </p>
+            ) : currentBookList && ownBooks.length === 0 ? (
+              <p className="text-xs text-arena-muted m-0">
+                Noch kein eigenes Buch vorhanden. <Link href="/meine-buecher" className="text-arena-link underline">Zu meinen Büchern</Link>
+              </p>
+            ) : (
+              <p role="status" className="text-xs text-arena-muted m-0">
+                {importingBook
+                  ? "Buchdaten und Cover werden übernommen …"
+                  : bookImportMessage || "Übernimmt die vorhandenen Buchdaten und ersetzt das Cover dieses Entwurfs."}
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Stepper */}
         <div className="flex flex-wrap gap-2">
           {SLIDE_NUMBERS.map((num) => {
             const active = step === num;
-            const hasSpeakerText = Boolean(speakerTexts[num - 1]?.trim());
+            const hasSpeakerText = hasBuchvideoNarration(num) && Boolean(speakerTexts[num - 1]?.trim());
             return (
               <button
                 key={num}
                 type="button"
+                disabled={importingBook}
                 onClick={() => setStep(num)}
                 className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold border transition-colors cursor-pointer ${
                   active
@@ -596,72 +891,53 @@ export default function BuchvideoEditorPage() {
         {/* Main 2-column workspace: Form left, Live Preview right */}
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] items-start">
           {/* Left: Form fields + Speaker text for current slide */}
-          <section className="card-base grid gap-5">
+          <fieldset
+            className="card-base grid gap-5 min-w-0"
+            disabled={importingBook}
+            aria-labelledby="buchvideo-step-heading"
+            aria-describedby="buchvideo-slide-text-count"
+          >
             <div className="flex items-center justify-between border-b border-arena-border-light pb-3">
-              <h2 className="font-sans text-lg font-bold text-arena-blue">
+              <h2 id="buchvideo-step-heading" className="font-sans text-lg font-bold text-arena-blue">
                 Folie {step}: {SLIDE_TITLES[step]}
               </h2>
-              <span className="text-xs text-arena-muted">
-                Schritt {step} von 5
-              </span>
+              <div id="buchvideo-slide-text-count" className="text-right">
+                <span className="mr-1 text-xs text-arena-muted">Folientext:</span>
+                <CharacterCount count={slideTextLength} limit={BUCHVIDEO_SLIDE_TEXT_LIMIT} />
+              </div>
             </div>
+            {slideTextLength > BUCHVIDEO_SLIDE_TEXT_LIMIT && (
+              <p role="status" className="m-0 text-sm text-amber-800">
+                Kürze den Folientext vor dem Speichern um mindestens {slideTextLength - BUCHVIDEO_SLIDE_TEXT_LIMIT} Zeichen.
+              </p>
+            )}
 
             {step === 1 && (
               <div className="grid gap-4">
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Buchtitel *
-                  </label>
-                  <input
-                    type="text"
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="z. B. Hüter in Ausbildung"
-                    value={slides.buchtitel}
-                    onChange={(e) => setField("buchtitel", e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Untertitel (optional)
-                  </label>
-                  <input
-                    type="text"
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="z. B. Eine Episode endet. Eine neue beginnt."
-                    value={slides.untertitel}
-                    onChange={(e) => setField("untertitel", e.target.value)}
-                  />
-                </div>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
-                      Autor *
-                    </label>
-                    <input
-                      type="text"
-                      className="input-base w-full"
-                      disabled={!canEdit}
-                      placeholder="Vor- und Nachname"
-                      value={slides.autorName}
-                      onChange={(e) => setField("autorName", e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
-                      Instagram-Handle (optional, für Caption)
-                    </label>
-                    <input
-                      type="text"
-                      className="input-base w-full"
-                      disabled={!canEdit}
-                      placeholder="@autorname"
-                      value={authorInstagram}
-                      onChange={(e) => setAuthorInstagram(e.target.value)}
-                    />
-                  </div>
-                </div>
+                <TextField
+                  label="Buchtitel *"
+                  value={slides.buchtitel}
+                  limit={slideFieldLimit("buchtitel", slides.buchtitel.length)}
+                  disabled={!canEdit}
+                  placeholder="z. B. Hüter in Ausbildung"
+                  onChange={(value) => setField("buchtitel", value)}
+                />
+                <TextField
+                  label="Untertitel (optional)"
+                  value={slides.untertitel}
+                  limit={slideFieldLimit("untertitel", slides.untertitel.length)}
+                  disabled={!canEdit}
+                  placeholder="z. B. Eine Episode endet. Eine neue beginnt."
+                  onChange={(value) => setField("untertitel", value)}
+                />
+                <TextField
+                  label="Autor *"
+                  value={slides.autorName}
+                  limit={slideFieldLimit("autorName", slides.autorName.length)}
+                  disabled={!canEdit}
+                  placeholder="Vor- und Nachname"
+                  onChange={(value) => setField("autorName", value)}
+                />
 
                 <div>
                   <label className="block text-sm font-semibold text-arena-blue mb-1.5">
@@ -672,24 +948,28 @@ export default function BuchvideoEditorPage() {
                     type="file"
                     accept="image/*"
                     className="hidden"
-                    disabled={!canEdit}
-                    onChange={handleCoverUpload}
+                    disabled={!canEdit || busy}
+                    onChange={(e) => handleImageUpload(e, "coverImg")}
                   />
                   <div className="flex items-center gap-3 flex-wrap">
                     <button
                       type="button"
-                      disabled={!canEdit}
+                      disabled={!canEdit || busy}
                       className="btn flex items-center gap-1.5 text-sm"
                       onClick={() => coverRef.current?.click()}
                     >
                       <PhotoIcon className="size-4" />
-                      {slides.coverImg ? "Cover ändern" : "Cover hochladen"}
+                      {uploadingImage === "coverImg" ? "Cover wird geladen …" : slides.coverImg ? "Cover ändern" : "Cover hochladen"}
                     </button>
                     {slides.coverImg && canEdit && (
                       <button
                         type="button"
                         className="text-xs text-red-600 hover:underline"
-                        onClick={() => setField("coverImg", undefined)}
+                        disabled={busy}
+                        onClick={() => {
+                          setField("coverImg", undefined);
+                          setBookImportMessage("");
+                        }}
                       >
                         Entfernen
                       </button>
@@ -702,126 +982,102 @@ export default function BuchvideoEditorPage() {
             {step === 2 && (
               <div className="grid gap-4">
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
-                      Erscheinungsjahr
-                    </label>
-                    <input
-                      type="text"
-                      className="input-base w-full"
-                      disabled={!canEdit}
-                      value={slides.erscheinungsjahr}
-                      onChange={(e) =>
-                        setField("erscheinungsjahr", e.target.value)
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
-                      Verlag / Selfpublishing
-                    </label>
-                    <input
-                      type="text"
-                      className="input-base w-full"
-                      disabled={!canEdit}
-                      placeholder="z. B. Selfpublishing / Musterverlag"
-                      value={slides.verlag}
-                      onChange={(e) => setField("verlag", e.target.value)}
-                    />
-                  </div>
+                  <TextField
+                    label="Erscheinungsjahr"
+                    value={slides.erscheinungsjahr}
+                    limit={slideFieldLimit("erscheinungsjahr", slides.erscheinungsjahr.length)}
+                    disabled={!canEdit}
+                    onChange={(value) => setField("erscheinungsjahr", value)}
+                  />
+                  <TextField
+                    label="Verlag / Selfpublishing"
+                    value={slides.verlag}
+                    limit={slideFieldLimit("verlag", slides.verlag.length)}
+                    disabled={!canEdit}
+                    placeholder="z. B. Selfpublishing / Musterverlag"
+                    onChange={(value) => setField("verlag", value)}
+                  />
                 </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Genre
-                  </label>
+                <fieldset disabled={!canEdit} className="min-w-0">
+                  <legend className="text-sm font-semibold text-arena-blue">Genre</legend>
+                  <div className="mb-1 text-right">
+                    <CharacterCount count={slides.genre.length} limit={slideFieldLimit("genre", slides.genre.length)} />
+                  </div>
                   <GenrePicker
+                    compact
                     value={slides.genre}
-                    onChange={(val) => setField("genre", val)}
+                    onChange={(value) => {
+                      if (!canEdit) return;
+                      const tooLong = value.length > Math.max(slides.genre.length, slideFieldLimit("genre", slides.genre.length));
+                      setGenreLimitReached(tooLong);
+                      if (!tooLong) setField("genre", value);
+                    }}
                   />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Cover (Cover-Design / Besonderheit)
-                  </label>
-                  <input
-                    type="text"
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="z. B. Illustriert von …, stimmungsvolle Gestaltung"
-                    value={slides.coverInfo}
-                    onChange={(e) => setField("coverInfo", e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Besonderheit
-                  </label>
-                  <textarea
-                    rows={3}
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="Was macht das Buch besonders?"
-                    value={slides.besonderheit}
-                    onChange={(e) => setField("besonderheit", e.target.value)}
-                  />
-                </div>
+                  {genreLimitReached && (
+                    <p role="status" className="mt-1 text-xs text-arena-muted">
+                      Kürze den Folientext oder entferne ein Genre, bevor du ein weiteres hinzufügst.
+                    </p>
+                  )}
+                </fieldset>
+                <TextField
+                  label="Cover (Cover-Design / Besonderheit)"
+                  value={slides.coverInfo}
+                  limit={slideFieldLimit("coverInfo", slides.coverInfo.length)}
+                  disabled={!canEdit}
+                  rows={2}
+                  placeholder="z. B. Illustriert von …, stimmungsvolle Gestaltung"
+                  onChange={(value) => setField("coverInfo", value)}
+                />
+                <TextField
+                  label="Besonderheit"
+                  value={slides.besonderheit}
+                  limit={slideFieldLimit("besonderheit", slides.besonderheit.length)}
+                  disabled={!canEdit}
+                  rows={3}
+                  placeholder="Was macht das Buch besonders?"
+                  onChange={(value) => setField("besonderheit", value)}
+                />
               </div>
             )}
 
             {step === 3 && (
               <div className="grid gap-4">
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Hauptfigur
-                  </label>
-                  <textarea
-                    rows={2}
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="Wer steht im Mittelpunkt?"
-                    value={slides.hauptfigur}
-                    onChange={(e) => setField("hauptfigur", e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Thema
-                  </label>
-                  <textarea
-                    rows={2}
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="Worum geht es thematisch?"
-                    value={slides.thema}
-                    onChange={(e) => setField("thema", e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Inhalt
-                  </label>
-                  <textarea
-                    rows={3}
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="Kurze Beschreibung ohne Spoiler"
-                    value={slides.inhalt}
-                    onChange={(e) => setField("inhalt", e.target.value)}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Schwerpunkt
-                  </label>
-                  <textarea
-                    rows={2}
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="Worauf liegt der Fokus?"
-                    value={slides.schwerpunkt}
-                    onChange={(e) => setField("schwerpunkt", e.target.value)}
-                  />
-                </div>
+                <TextField
+                  label="Hauptfigur"
+                  value={slides.hauptfigur}
+                  limit={slideFieldLimit("hauptfigur", slides.hauptfigur.length)}
+                  disabled={!canEdit}
+                  rows={2}
+                  placeholder="Wer steht im Mittelpunkt?"
+                  onChange={(value) => setField("hauptfigur", value)}
+                />
+                <TextField
+                  label="Thema"
+                  value={slides.thema}
+                  limit={slideFieldLimit("thema", slides.thema.length)}
+                  disabled={!canEdit}
+                  rows={2}
+                  placeholder="Worum geht es thematisch?"
+                  onChange={(value) => setField("thema", value)}
+                />
+                <TextField
+                  label="Inhalt"
+                  value={slides.inhalt}
+                  limit={slideFieldLimit("inhalt", slides.inhalt.length)}
+                  disabled={!canEdit}
+                  rows={3}
+                  placeholder="Kurze Beschreibung ohne Spoiler"
+                  onChange={(value) => setField("inhalt", value)}
+                />
+                <TextField
+                  label="Schwerpunkt"
+                  value={slides.schwerpunkt}
+                  limit={slideFieldLimit("schwerpunkt", slides.schwerpunkt.length)}
+                  disabled={!canEdit}
+                  rows={2}
+                  placeholder="Worauf liegt der Fokus?"
+                  onChange={(value) => setField("schwerpunkt", value)}
+                />
               </div>
             )}
 
@@ -829,105 +1085,116 @@ export default function BuchvideoEditorPage() {
               <div className="grid gap-4">
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
+                    <label htmlFor="buchvideo-author-heading" className="block text-sm font-semibold text-arena-blue mb-1">
                       Überschrift
                     </label>
                     <select
+                      id="buchvideo-author-heading"
                       className="input-base w-full"
                       disabled={!canEdit}
-                      value={
-                        [
-                          "Die Autorin",
-                          "Der Autor",
-                          "Der/die Autor/in",
-                        ].includes(slides.autorHeading)
-                          ? slides.autorHeading
-                          : "custom"
-                      }
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        if (v !== "custom") setField("autorHeading", v);
-                      }}
+                      value={authorHeading}
+                      onChange={(e) => setField("autorHeading", e.target.value)}
                     >
-                      <option value="Die Autorin">Die Autorin</option>
-                      <option value="Der Autor">Der Autor</option>
-                      <option value="Der/die Autor/in">Der/die Autor/in</option>
+                      {BUCHVIDEO_AUTHOR_HEADINGS.map((heading) => (
+                        <option
+                          key={heading}
+                          value={heading}
+                          disabled={heading.length > authorHeading.length + remainingSlideText}
+                        >
+                          {heading}
+                        </option>
+                      ))}
+                      {!BUCHVIDEO_AUTHOR_HEADINGS.includes(authorHeading) && (
+                        <option value={authorHeading}>{authorHeading}</option>
+                      )}
                     </select>
                   </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
-                      Name (auf Folie 4)
-                    </label>
-                    <input
-                      type="text"
-                      className="input-base w-full"
-                      disabled={!canEdit}
-                      placeholder={slides.autorName || "Name des Autors"}
-                      value={slides.autorDisplayName}
-                      onChange={(e) =>
-                        setField("autorDisplayName", e.target.value)
-                      }
-                    />
+                  <TextField
+                    label="Name(n) auf Folie 4"
+                    value={slides.autorDisplayName}
+                    limit={slideFieldLimit("autorDisplayName", (slides.autorDisplayName.trim() ? slides.autorDisplayName : slides.autorName).length)}
+                    disabled={!canEdit}
+                    placeholder={slides.autorName || "Name des Autors"}
+                    onChange={(value) => setField("autorDisplayName", value)}
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <p className="m-0 text-sm font-semibold text-arena-blue">
+                    Autorenbild (optional)
+                  </p>
+                  <input
+                    ref={authorImageRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={!canEdit || busy}
+                    onChange={(e) => handleImageUpload(e, "autorImg")}
+                  />
+                  <div className="flex flex-wrap items-center gap-3">
+                    {!slides.autorImg && (
+                      <span className="text-sm text-arena-muted">Ohne Autorenbild</span>
+                    )}
+                    {canEdit && (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="btn flex items-center gap-1.5 text-sm"
+                        onClick={() => authorImageRef.current?.click()}
+                      >
+                        <PhotoIcon className="size-4" />
+                        {uploadingImage === "autorImg"
+                          ? "Autorenbild wird geladen …"
+                          : slides.autorImg ? "Autorenbild ändern" : "Autorenbild hinzufügen"}
+                      </button>
+                    )}
+                    {slides.autorImg && canEdit && (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        className="btn text-sm"
+                        onClick={() => setField("autorImg", undefined)}
+                      >
+                        Ohne Autorenbild
+                      </button>
+                    )}
                   </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
-                      Herkunft
-                    </label>
-                    <input
-                      type="text"
-                      className="input-base w-full"
-                      disabled={!canEdit}
-                      placeholder="z. B. Österreich / Hamburg"
-                      value={slides.autorHerkunft}
-                      onChange={(e) =>
-                        setField("autorHerkunft", e.target.value)
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
-                      Beruf
-                    </label>
-                    <input
-                      type="text"
-                      className="input-base w-full"
-                      disabled={!canEdit}
-                      placeholder="z. B. Lehrerin & Autorin"
-                      value={slides.autorBeruf}
-                      onChange={(e) => setField("autorBeruf", e.target.value)}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Schreibstil
-                  </label>
-                  <input
-                    type="text"
-                    className="input-base w-full"
+                  <TextField
+                    label="Herkunft"
+                    value={slides.autorHerkunft}
+                    limit={slideFieldLimit("autorHerkunft", slides.autorHerkunft.length)}
                     disabled={!canEdit}
-                    placeholder="z. B. Bildhaft, emotional und tiefgründig"
-                    value={slides.autorStil}
-                    onChange={(e) => setField("autorStil", e.target.value)}
+                    placeholder="z. B. Österreich / Hamburg"
+                    onChange={(value) => setField("autorHerkunft", value)}
+                  />
+                  <TextField
+                    label="Beruf"
+                    value={slides.autorBeruf}
+                    limit={slideFieldLimit("autorBeruf", slides.autorBeruf.length)}
+                    disabled={!canEdit}
+                    placeholder="z. B. Lehrerin & Autorin"
+                    onChange={(value) => setField("autorBeruf", value)}
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Motivation
-                  </label>
-                  <textarea
-                    rows={3}
-                    className="input-base w-full"
-                    disabled={!canEdit}
-                    placeholder="Warum hast du dieses Buch geschrieben?"
-                    value={slides.autorMotivation}
-                    onChange={(e) =>
-                      setField("autorMotivation", e.target.value)
-                    }
-                  />
-                </div>
+                <TextField
+                  label="Schreibstil"
+                  value={slides.autorStil}
+                  limit={slideFieldLimit("autorStil", slides.autorStil.length)}
+                  disabled={!canEdit}
+                  rows={2}
+                  placeholder="z. B. Bildhaft, emotional und tiefgründig"
+                  onChange={(value) => setField("autorStil", value)}
+                />
+                <TextField
+                  label="Motivation"
+                  value={slides.autorMotivation}
+                  limit={slideFieldLimit("autorMotivation", slides.autorMotivation.length)}
+                  disabled={!canEdit}
+                  rows={3}
+                  placeholder="Warum hast du dieses Buch geschrieben?"
+                  onChange={(value) => setField("autorMotivation", value)}
+                />
               </div>
             )}
 
@@ -937,61 +1204,63 @@ export default function BuchvideoEditorPage() {
                   Die 4 wichtigsten Punkte zum Mitnehmen auf der Schlussfolie:
                 </p>
                 {[0, 1, 2, 3].map((idx) => (
-                  <div key={idx}>
-                    <label className="block text-sm font-semibold text-arena-blue mb-1">
-                      Punkt {idx + 1}
-                    </label>
-                    <input
-                      type="text"
-                      className="input-base w-full"
-                      disabled={!canEdit}
-                      placeholder={`Zusammenfassung Punkt ${idx + 1}`}
-                      value={slides.zusammenfassung[idx] || ""}
-                      onChange={(e) => setBullet(idx, e.target.value)}
-                    />
-                  </div>
-                ))}
-                <div>
-                  <label className="block text-sm font-semibold text-arena-blue mb-1">
-                    Interne Notiz (optional, erscheint nicht im Video)
-                  </label>
-                  <textarea
-                    rows={2}
-                    className="input-base w-full"
+                  <TextField
+                    key={idx}
+                    label={`Punkt ${idx + 1}`}
+                    value={slides.zusammenfassung[idx] || ""}
+                    limit={slideFieldLimit("zusammenfassung", slides.zusammenfassung[idx]?.length ?? 0)}
                     disabled={!canEdit}
-                    placeholder="z. B. Hinweise zur Aussprache von Namen"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
+                    rows={2}
+                    placeholder={`Zusammenfassung Punkt ${idx + 1}`}
+                    onChange={(value) => setBullet(idx, value)}
                   />
-                </div>
+                ))}
+                <TextField
+                  label="Interne Notiz (optional, erscheint nicht im Video)"
+                  value={notes}
+                  limit={limits.notes}
+                  disabled={!canEdit}
+                  rows={2}
+                  placeholder="z. B. Hinweise zur Aussprache von Namen"
+                  onChange={setNotes}
+                />
               </div>
             )}
 
-            {/* Speaker text box for the active slide */}
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 grid gap-2">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <label className="font-sans text-sm font-bold text-arena-blue flex items-center gap-1.5">
-                  <MicrophoneIcon className="size-4 text-amber-700" />
-                  Sprechertext für Folie {step} *
-                </label>
-                <span className="text-xs text-arena-muted">
-                  {wordCount(speakerTexts[step - 1])} Wörter (~
-                  {Math.max(
-                    1,
-                    Math.round((wordCount(speakerTexts[step - 1]) / 130) * 60),
-                  )}
-                  s Sprechzeit)
-                </span>
+            {activeSpokenSlide ? (
+              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 grid gap-2">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <label htmlFor="buchvideo-speaker-text" className="font-sans text-sm font-bold text-arena-blue flex items-center gap-1.5">
+                    <MicrophoneIcon className="size-4 text-amber-700" />
+                    Sprechertext für Folie {activeSpokenSlide} *
+                  </label>
+                  <span className="text-xs text-arena-muted">
+                    {speakerWordCount} Wörter (~{Math.round((speakerWordCount / 130) * 60)} s Sprechzeit)
+                  </span>
+                </div>
+                <p id="buchvideo-speaker-text-idea" className="text-sm text-arena-text">
+                  <strong>Sprechidee:</strong> {SPEAKER_TEXT_IDEAS[activeSpokenSlide]}
+                </p>
+                <p id="buchvideo-speaker-text-tip" className="text-sm text-arena-muted">
+                  Sich kurz zu halten ist nicht immer leicht. Konzentriere dich auf das Wichtigste.
+                </p>
+                <textarea
+                  id="buchvideo-speaker-text"
+                  rows={4}
+                  className="input-base w-full bg-white"
+                  disabled={!canEdit}
+                  placeholder="Schreibe hier, was vorgelesen werden soll."
+                  value={activeSpeakerText}
+                  maxLength={speakerTextLimit}
+                  aria-invalid={activeSpeakerText.length > speakerTextLimit}
+                  aria-describedby="buchvideo-speaker-text-idea buchvideo-speaker-text-tip buchvideo-speaker-text-count"
+                  onChange={(e) => setSpeakerText(activeSpokenSlide - 1, e.target.value)}
+                />
+                <CharacterCount count={activeSpeakerText.length} limit={speakerTextLimit} id="buchvideo-speaker-text-count" />
               </div>
-              <textarea
-                rows={4}
-                className="input-base w-full bg-white"
-                disabled={!canEdit}
-                placeholder={`Was soll der Sprecher / die Sprecherin bei Folie ${step} vorlesen?`}
-                value={speakerTexts[step - 1]}
-                onChange={(e) => setSpeakerText(step - 1, e.target.value)}
-              />
-            </div>
+            ) : (
+              <p className="text-sm text-arena-muted">Die Schlussfolie bleibt stumm.</p>
+            )}
 
             {/* Step navigation & Save / Submit */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-arena-border-light">
@@ -1024,7 +1293,7 @@ export default function BuchvideoEditorPage() {
                 <div className="flex items-center gap-2 flex-wrap">
                   <button
                     type="button"
-                    disabled={saving || submitting}
+                    disabled={busy}
                     className="btn flex items-center gap-1.5 text-sm"
                     onClick={() => saveProject(false)}
                   >
@@ -1033,7 +1302,7 @@ export default function BuchvideoEditorPage() {
                   </button>
                   <button
                     type="button"
-                    disabled={saving || submitting}
+                    disabled={busy}
                     className="btn btn-primary flex items-center gap-1.5 text-sm"
                     onClick={() => saveProject(true)}
                   >
@@ -1045,9 +1314,9 @@ export default function BuchvideoEditorPage() {
                 </div>
               )}
             </div>
-          </section>
+          </fieldset>
 
-          {/* Right: Live Preview & Caption Preview */}
+          {/* Right: Live Preview */}
           <div className="grid gap-4 sticky top-4">
             <section className="card-base grid gap-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1092,47 +1361,16 @@ export default function BuchvideoEditorPage() {
                   data={slides}
                   slideNumber={step}
                   aspect={previewAspect}
+                  showTextFitNote
                 />
               </div>
 
               <p className="text-xs text-arena-muted text-center">
-                Die Video-Dateien werden exakt in diesem Design ohne PowerPoint
-                direkt auf dem Server gerendert.
+                Die Video-Dateien werden exakt in diesem Design direkt auf dem
+                Server gerendert.
               </p>
             </section>
 
-            {projectId && (
-              <section className="card-base grid gap-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-sans text-sm font-bold text-arena-blue flex items-center gap-1.5">
-                    <SparklesIcon className="size-4" />
-                    Social-Media-Caption (KI-Entwurf)
-                  </h3>
-                  <button
-                    type="button"
-                    disabled={generatingCaption}
-                    className="btn text-xs py-1 px-2.5"
-                    onClick={handleGenerateCaption}
-                  >
-                    {generatingCaption ? "Erstellt…" : "Caption generieren"}
-                  </button>
-                </div>
-                {captionText ? (
-                  <textarea
-                    rows={5}
-                    readOnly
-                    className="input-base w-full text-xs"
-                    value={captionText}
-                  />
-                ) : (
-                  <p className="text-xs text-arena-muted">
-                    Klicke auf „Caption generieren“, um einen passenden
-                    Textvorschlag aus deinen Buchdaten & Sprechertexten zu
-                    erstellen.
-                  </p>
-                )}
-              </section>
-            )}
           </div>
         </div>
       </div>

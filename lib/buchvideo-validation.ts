@@ -1,10 +1,55 @@
 import {
+  BUCHVIDEO_SPEAKER_TEXT_LIMITS,
+  BUCHVIDEO_SPOKEN_SLIDES,
+  BUCHVIDEO_TEXT_LIMITS as limits,
   createEmptySlideData,
   type BuchvideoSlideData,
+  type BuchvideoSpokenSlide,
 } from "@/lib/buchvideo-types";
 
-function str(val: unknown, max = 400): string {
-  return typeof val === "string" ? val.trim().slice(0, max) : "";
+type SlideTextKey = Exclude<Extract<keyof BuchvideoSlideData, keyof typeof limits>, "zusammenfassung">;
+
+export const BUCHVIDEO_SLIDE_TEXT_LIMIT = 600;
+
+export function getSlideTextLengths(slides: BuchvideoSlideData) {
+  const length = (...texts: (string | undefined)[]) =>
+    texts.reduce((total, text) => total + (text?.length ?? 0), 0);
+
+  return {
+    1: length(slides.buchtitel, slides.untertitel, slides.autorName),
+    2: length(slides.erscheinungsjahr, slides.genre, slides.verlag, slides.coverInfo, slides.besonderheit),
+    3: length(slides.hauptfigur, slides.thema, slides.inhalt, slides.schwerpunkt),
+    4: length(
+      slides.autorHeading || "Die Autorin",
+      slides.autorDisplayName?.trim() ? slides.autorDisplayName : slides.autorName,
+      slides.autorHerkunft, slides.autorBeruf, slides.autorStil, slides.autorMotivation,
+    ),
+    5: length(...(slides.zusammenfassung ?? [])),
+  };
+}
+
+export function findOverlongSlide(slides: BuchvideoSlideData) {
+  const lengths = getSlideTextLengths(slides);
+  return ([1, 2, 3, 4, 5] as const).find((number) => lengths[number] > BUCHVIDEO_SLIDE_TEXT_LIMIT);
+}
+
+export function slideTextLimitMessage(slide: number): string {
+  return `Auf Folie ${slide} sind höchstens ${BUCHVIDEO_SLIDE_TEXT_LIMIT} Zeichen Folientext erlaubt.`;
+}
+
+function limitedText(value: unknown, previous: string | undefined, max: number): string {
+  if (typeof value !== "string") return "";
+  const clean = value.trim();
+  // Keep older drafts intact and allow them to be shortened in stages.
+  return clean.slice(0, Math.max(max, previous?.length ?? 0)).toWellFormed();
+}
+
+function optionalImage(value: unknown, fallback?: string): string | undefined {
+  if (value === null || value === "") return undefined;
+  if (typeof value === "string" && value.startsWith("data:image/") && value.length <= 2_500_000) {
+    return value;
+  }
+  return fallback;
 }
 
 export function sanitizeSlideData(
@@ -15,48 +60,41 @@ export function sanitizeSlideData(
   if (!input || typeof input !== "object") return base;
   const obj = input as Record<string, unknown>;
 
-  const coverRaw = obj.coverImg;
-  let coverImg = base.coverImg;
-  if (coverRaw === null || coverRaw === "") {
-    coverImg = undefined;
-  } else if (
-    typeof coverRaw === "string" &&
-    coverRaw.startsWith("data:image/") &&
-    coverRaw.length <= 2_500_000
-  ) {
-    coverImg = coverRaw;
+  function slideText(key: SlideTextKey) {
+    return limitedText(obj[key] ?? base[key], base[key], limits[key]);
   }
 
   const rawBullets = Array.isArray(obj.zusammenfassung)
     ? obj.zusammenfassung
     : base.zusammenfassung;
   const zusammenfassung: [string, string, string, string] = [
-    str(rawBullets[0], 220),
-    str(rawBullets[1], 220),
-    str(rawBullets[2], 220),
-    str(rawBullets[3], 220),
+    limitedText(rawBullets[0], base.zusammenfassung[0], limits.zusammenfassung),
+    limitedText(rawBullets[1], base.zusammenfassung[1], limits.zusammenfassung),
+    limitedText(rawBullets[2], base.zusammenfassung[2], limits.zusammenfassung),
+    limitedText(rawBullets[3], base.zusammenfassung[3], limits.zusammenfassung),
   ];
 
   return {
-    buchtitel: str(obj.buchtitel ?? base.buchtitel, 160),
-    untertitel: str(obj.untertitel ?? base.untertitel, 220),
-    autorName: str(obj.autorName ?? base.autorName, 160),
-    coverImg,
-    erscheinungsjahr: str(obj.erscheinungsjahr ?? base.erscheinungsjahr, 20),
-    genre: str(obj.genre ?? base.genre, 120),
-    verlag: str(obj.verlag ?? base.verlag, 160),
-    coverInfo: str(obj.coverInfo ?? base.coverInfo, 220),
-    besonderheit: str(obj.besonderheit ?? base.besonderheit, 400),
-    hauptfigur: str(obj.hauptfigur ?? base.hauptfigur, 400),
-    thema: str(obj.thema ?? base.thema, 400),
-    inhalt: str(obj.inhalt ?? base.inhalt, 500),
-    schwerpunkt: str(obj.schwerpunkt ?? base.schwerpunkt, 400),
-    autorHeading: str(obj.autorHeading ?? base.autorHeading, 80) || "Die Autorin",
-    autorDisplayName: str(obj.autorDisplayName ?? base.autorDisplayName, 160),
-    autorHerkunft: str(obj.autorHerkunft ?? base.autorHerkunft, 180),
-    autorBeruf: str(obj.autorBeruf ?? base.autorBeruf, 220),
-    autorStil: str(obj.autorStil ?? base.autorStil, 240),
-    autorMotivation: str(obj.autorMotivation ?? base.autorMotivation, 400),
+    buchtitel: slideText("buchtitel"),
+    untertitel: slideText("untertitel"),
+    autorName: slideText("autorName"),
+    coverImg: optionalImage(obj.coverImg, base.coverImg),
+    erscheinungsjahr: slideText("erscheinungsjahr"),
+    genre: slideText("genre"),
+    verlag: slideText("verlag"),
+    coverInfo: slideText("coverInfo"),
+    besonderheit: slideText("besonderheit"),
+    hauptfigur: slideText("hauptfigur"),
+    thema: slideText("thema"),
+    inhalt: slideText("inhalt"),
+    schwerpunkt: slideText("schwerpunkt"),
+    autorHeading: slideText("autorHeading") || "Die Autorin",
+    autorDisplayName: slideText("autorDisplayName"),
+    autorImg: optionalImage(obj.autorImg, base.autorImg),
+    autorHerkunft: slideText("autorHerkunft"),
+    autorBeruf: slideText("autorBeruf"),
+    autorStil: slideText("autorStil"),
+    autorMotivation: slideText("autorMotivation"),
     zusammenfassung,
   };
 }
@@ -65,32 +103,46 @@ export function sanitizeSpeakerTexts(
   input: unknown,
   fallback?: [string, string, string, string, string],
 ): [string, string, string, string, string] {
-  const base: [string, string, string, string, string] = fallback
-    ? [...fallback]
-    : ["", "", "", "", ""];
-  if (!Array.isArray(input)) return base;
+  const texts = Array.isArray(input) ? input : [];
+  const normalize = (value: unknown) =>
+    typeof value === "string" ? value.trim().toWellFormed() : "";
   return [
-    str(input[0] ?? base[0], 2500),
-    str(input[1] ?? base[1], 2500),
-    str(input[2] ?? base[2], 2500),
-    str(input[3] ?? base[3], 2500),
-    str(input[4] ?? base[4], 2500),
+    normalize(texts[0] ?? fallback?.[0]),
+    normalize(texts[1] ?? fallback?.[1]),
+    normalize(texts[2] ?? fallback?.[2]),
+    normalize(texts[3] ?? fallback?.[3]),
+    "",
   ];
+}
+
+export function findOverlongSpeakerText(speakerTexts: readonly string[]) {
+  return BUCHVIDEO_SPOKEN_SLIDES.find(
+    (slide) => (speakerTexts[slide - 1]?.length ?? 0) > BUCHVIDEO_SPEAKER_TEXT_LIMITS[slide],
+  );
+}
+
+export function speakerTextLimitMessage(slide: BuchvideoSpokenSlide): string {
+  return `Der Sprechertext auf Folie ${slide} darf höchstens ${BUCHVIDEO_SPEAKER_TEXT_LIMITS[slide]} Zeichen lang sein.`;
 }
 
 export function validateProjectForSpeakerRelease(
   slides: BuchvideoSlideData,
   speakerTexts: [string, string, string, string, string],
 ): string | null {
+  const overlongSlide = findOverlongSlide(slides);
+  if (overlongSlide) return slideTextLimitMessage(overlongSlide);
+  const overlongSpeakerSlide = findOverlongSpeakerText(speakerTexts);
+  if (overlongSpeakerSlide) return speakerTextLimitMessage(overlongSpeakerSlide);
+
   if (!slides.buchtitel.trim()) {
     return "Bitte gib einen Buchtitel auf Folie 1 an.";
   }
   if (!slides.autorName.trim()) {
     return "Bitte gib den Autor auf Folie 1 an.";
   }
-  for (let i = 0; i < 5; i++) {
-    if (!speakerTexts[i]?.trim()) {
-      return `Bitte fülle den Sprechertext für Folie ${i + 1} aus.`;
+  for (const slide of BUCHVIDEO_SPOKEN_SLIDES) {
+    if (!speakerTexts[slide - 1]?.trim()) {
+      return `Bitte fülle den Sprechertext für Folie ${slide} aus.`;
     }
   }
   return null;

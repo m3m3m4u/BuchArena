@@ -10,6 +10,10 @@ import {
 } from "@/lib/client-account";
 import SlideCanvasPreview from "@/app/social-media/buchvideo/components/SlideCanvasPreview";
 import {
+  BUCHVIDEO_AI_CAPTIONS_ENABLED,
+  BUCHVIDEO_SPOKEN_SLIDES,
+  getMissingBuchvideoAudioSlides,
+  hasReviewableBuchvideo,
   PROJECT_STATUS_META,
   SLIDE_TITLES,
   STANDARD_VIDEO_VARIANTS,
@@ -107,20 +111,23 @@ export default function AdminBuchvideosPage() {
       if (!silent) setLoading(true);
       try {
         const params = new URLSearchParams({ scope: "all" });
-        if (filter !== "all") params.set("status", filter);
+        if (filter === "arena-released") params.set("arenaReleased", "1");
+        else if (filter !== "all") params.set("status", filter);
         const res = await fetch(`/api/buchvideo/projects?${params}`);
         const data = await res.json();
         if (data.success) {
           setProjects(data.projects);
-          setCaptionDrafts((prev) => {
-            const next = { ...prev };
-            for (const p of data.projects as BuchvideoProjectDTO[]) {
-              if (next[p.id] === undefined && p.caption?.text) {
-                next[p.id] = p.caption.text;
+          if (BUCHVIDEO_AI_CAPTIONS_ENABLED) {
+            setCaptionDrafts((prev) => {
+              const next = { ...prev };
+              for (const p of data.projects as BuchvideoProjectDTO[]) {
+                if (next[p.id] === undefined && p.caption?.text) {
+                  next[p.id] = p.caption.text;
+                }
               }
-            }
-            return next;
-          });
+              return next;
+            });
+          }
         } else if (!silent) {
           setError(data.error || "Laden fehlgeschlagen.");
         }
@@ -183,8 +190,12 @@ export default function AdminBuchvideosPage() {
     }
   }
 
-  async function handleRenderCustom(projectId: string) {
-    if (customSlides.length === 0) {
+  async function handleRenderCustom(
+    projectId: string,
+    variant?: Pick<BuchvideoRenderedVideo, "aspect" | "slides" | "label">,
+  ) {
+    const slides = variant?.slides ?? customSlides;
+    if (slides.length === 0) {
       setError("Bitte mindestens eine Folie auswählen.");
       return;
     }
@@ -197,9 +208,9 @@ export default function AdminBuchvideosPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode: "custom",
-          aspect: customAspect,
-          slides: customSlides,
-          label: customLabel,
+          aspect: variant?.aspect ?? customAspect,
+          slides,
+          label: variant?.label ?? customLabel,
         }),
       });
       const data = await res.json();
@@ -208,7 +219,7 @@ export default function AdminBuchvideosPage() {
         return;
       }
       if (data.project) replaceProject(data.project);
-      setCustomLabel("");
+      if (!variant) setCustomLabel("");
       setMessage("Eigene Video-Version wird gerendert.");
     } catch {
       setError("Netzwerkfehler.");
@@ -398,12 +409,11 @@ export default function AdminBuchvideosPage() {
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-arena-blue mt-1 flex items-center gap-2">
               <FilmIcon className="size-7 text-arena-blue" />
-              Buchvideos Studio &amp; KI-Captions
+              Buchvideos Studio
             </h1>
             <p className="text-sm text-arena-muted mt-0.5">
-              Automatisch gerenderte 16:9 &amp; 9:16 Videos, eigene
-              Folien-Kombinationen nachrendern und Social-Media-Captions
-              erstellen.
+              Automatisch erstellte Videos in 16:9 und 9:16 verwalten und eigene
+              Folien-Kombinationen rendern.
             </p>
           </div>
 
@@ -431,6 +441,7 @@ export default function AdminBuchvideosPage() {
             ["audio_ready", "Warteschlange"],
             ["rendering", "Wird gerendert"],
             ["rendered", "Videos fertig"],
+            ["arena-released", "Für BuchArena freigegeben"],
             ["render_error", "Render-Fehler"],
             ["published", "Veröffentlicht"],
           ].map(([key, label]) => (
@@ -476,7 +487,8 @@ export default function AdminBuchvideosPage() {
               const tab = activeTab[proj.id] || "videos";
               const meta =
                 PROJECT_STATUS_META[proj.status] ?? PROJECT_STATUS_META.draft;
-              const audioCount = proj.slideAudios.filter(Boolean).length;
+              const missingAudio = getMissingBuchvideoAudioSlides(BUCHVIDEO_SPOKEN_SLIDES, proj.slideAudios);
+              const audioCount = BUCHVIDEO_SPOKEN_SLIDES.length - missingAudio.length;
               const readyCount = proj.renderedVideos.filter(
                 (v) => v.status === "ready",
               ).length;
@@ -499,11 +511,16 @@ export default function AdminBuchvideosPage() {
                           {meta.label}
                         </span>
                         <span className="text-xs rounded-full bg-arena-bg text-arena-blue px-2.5 py-0.5 font-semibold">
-                          {audioCount}/5 Audios
+                          {audioCount}/{BUCHVIDEO_SPOKEN_SLIDES.length} Audios
                         </span>
                         <span className="text-xs rounded-full bg-arena-bg text-arena-blue px-2.5 py-0.5 font-semibold">
                           {readyCount} Videos bereit
                         </span>
+                        {proj.arenaReleasedAt && (
+                          <span className="text-xs rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 font-semibold">
+                            Freigabe erteilt
+                          </span>
+                        )}
                       </div>
                       <p className="text-xs text-arena-muted">
                         Autor: <strong>{proj.slides.autorName}</strong> ·
@@ -526,7 +543,7 @@ export default function AdminBuchvideosPage() {
                     </div>
 
                     <div className="flex items-center gap-2 flex-wrap">
-                      {proj.status === "rendered" && (
+                      {hasReviewableBuchvideo(proj) && proj.arenaReleasedAt && (
                         <button
                           type="button"
                           disabled={busyAction === `status-${proj.id}`}
@@ -568,7 +585,7 @@ export default function AdminBuchvideosPage() {
                             ["caption", "KI-Caption"],
                             ["details", "Folien, Sprechertexte & Audios"],
                           ] as const
-                        ).map(([tKey, tLabel]) => (
+                        ).filter(([key]) => key !== "caption" || BUCHVIDEO_AI_CAPTIONS_ENABLED).map(([tKey, tLabel]) => (
                           <button
                             key={tKey}
                             type="button"
@@ -595,13 +612,13 @@ export default function AdminBuchvideosPage() {
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <p className="text-sm text-arena-muted">
                               Standardmäßig werden automatisch 1× 16:9 und 4×
-                              9:16-Versionen gerendert, sobald alle 5 Audios
+                              9:16-Versionen gerendert, sobald alle 4 Audios
                               vorliegen.
                             </p>
                             <button
                               type="button"
                               disabled={
-                                audioCount < 5 ||
+                                missingAudio.length > 0 ||
                                 busyAction === `render-${proj.id}-all`
                               }
                               onClick={() => handleRenderStandard(proj.id)}
@@ -624,9 +641,7 @@ export default function AdminBuchvideosPage() {
                                   aspect={spec.aspect}
                                   slides={spec.slides}
                                   rendered={rendered}
-                                  canRender={spec.slides.every((s) =>
-                                    Boolean(proj.slideAudios[s - 1]),
-                                  )}
+                                  canRender={getMissingBuchvideoAudioSlides(spec.slides, proj.slideAudios).length === 0}
                                   busy={
                                     busyAction ===
                                     `render-${proj.id}-${spec.key}`
@@ -659,12 +674,10 @@ export default function AdminBuchvideosPage() {
                                   aspect={customVid.aspect}
                                   slides={customVid.slides}
                                   rendered={customVid}
-                                  canRender={customVid.slides.every((s) =>
-                                    Boolean(proj.slideAudios[s - 1]),
-                                  )}
-                                  busy={false}
+                                  canRender={getMissingBuchvideoAudioSlides(customVid.slides, proj.slideAudios).length === 0}
+                                  busy={busyAction === `custom-${proj.id}`}
                                   onRender={() =>
-                                    handleRenderCustom(proj.id)
+                                    handleRenderCustom(proj.id, customVid)
                                   }
                                   onPlay={(vid) =>
                                     setPlayingVideo({
@@ -733,7 +746,8 @@ export default function AdminBuchvideosPage() {
                                 type="button"
                                 disabled={
                                   busyAction === `custom-${proj.id}` ||
-                                  customSlides.length === 0
+                                  customSlides.length === 0 ||
+                                  getMissingBuchvideoAudioSlides(customSlides, proj.slideAudios).length > 0
                                 }
                                 onClick={() => handleRenderCustom(proj.id)}
                                 className="btn btn-primary text-xs"
@@ -748,7 +762,7 @@ export default function AdminBuchvideosPage() {
                       )}
 
                       {/* TAB 2: AI CAPTION */}
-                      {tab === "caption" && (
+                      {BUCHVIDEO_AI_CAPTIONS_ENABLED && tab === "caption" && (
                         <div className="grid gap-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2 flex-wrap">
@@ -908,7 +922,7 @@ export default function AdminBuchvideosPage() {
                           </div>
 
                           <div className="grid gap-3">
-                            {SLIDE_NUMBERS.map((n) => {
+                            {BUCHVIDEO_SPOKEN_SLIDES.map((n) => {
                               const audio = proj.slideAudios[n - 1];
                               const text = proj.speakerTexts[n - 1] || "";
                               return (
@@ -967,6 +981,7 @@ export default function AdminBuchvideosPage() {
                                 </div>
                               );
                             })}
+                            <p className="text-xs text-arena-muted">Folie 5 bleibt stumm.</p>
                           </div>
                         </div>
                       )}

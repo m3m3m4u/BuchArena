@@ -4,8 +4,7 @@ import {
   parseBuchvideoObjectId,
   serializeBuchvideoProject,
 } from "@/lib/buchvideo-db";
-import { getUsersCollection } from "@/lib/mongodb";
-import { requireAdmin } from "@/lib/server-auth";
+import { getBuchvideoSpeaker, isBuchvideoAdmin } from "@/lib/buchvideo-access";
 
 export const runtime = "nodejs";
 
@@ -13,13 +12,13 @@ interface RouteContext {
   params: Promise<{ id: string }>;
 }
 
-/** POST /api/buchvideo/sprecher/[id]/claim — Projekt für Sprecher reservieren oder freigeben (nur Admin) */
+/** POST /api/buchvideo/sprecher/[id]/claim — Projekt reservieren oder zurückgeben */
 export async function POST(request: Request, context: RouteContext) {
   try {
-    const account = await requireAdmin();
+    const account = await getBuchvideoSpeaker();
     if (!account) {
       return NextResponse.json(
-        { success: false, error: "Nur für Administratoren." },
+        { success: false, error: "Du brauchst ein Sprecherprofil mit Namen." },
         { status: 403 },
       );
     }
@@ -61,33 +60,12 @@ export async function POST(request: Request, context: RouteContext) {
         );
       }
 
-      let speakerDisplayName =
-        typeof body.speakerDisplayName === "string"
-          ? body.speakerDisplayName.trim().slice(0, 120)
-          : "";
-
-      if (!speakerDisplayName) {
-        try {
-          const users = await getUsersCollection();
-          const u = await users.findOne(
-            { username: account.username },
-            { projection: { "speakerProfile.name": 1, "profile.name": 1 } },
-          );
-          speakerDisplayName =
-            u?.speakerProfile?.name?.value?.trim() ||
-            u?.profile?.name?.value?.trim() ||
-            account.username;
-        } catch {
-          speakerDisplayName = account.username;
-        }
-      }
-
       const claimed = await col.findOneAndUpdate(
         { _id: oid, status: "open_for_speaker" },
         {
           $set: {
             speakerUsername: account.username,
-            speakerDisplayName,
+            speakerDisplayName: account.speakerName,
             claimedAt: now,
             status: "speaker_claimed",
             updatedAt: now,
@@ -112,9 +90,13 @@ export async function POST(request: Request, context: RouteContext) {
       });
     }
 
-    // release
+    if (doc.status !== "speaker_claimed" ||
+      (doc.speakerUsername !== account.username && !isBuchvideoAdmin(account)) ||
+      doc.slideAudios?.slice(0, 4).some(Boolean)) {
+      return NextResponse.json({ success: false, error: "Nur eine Reservierung ohne Aufnahmen kann zurückgegeben werden." }, { status: 409 });
+    }
     const released = await col.findOneAndUpdate(
-      { _id: oid },
+      { _id: oid, status: doc.status, speakerUsername: doc.speakerUsername, updatedAt: doc.updatedAt },
       {
         $unset: { speakerUsername: "", speakerDisplayName: "", claimedAt: "" },
         $set: { status: "open_for_speaker", updatedAt: now },
@@ -122,9 +104,10 @@ export async function POST(request: Request, context: RouteContext) {
       { returnDocument: "after" },
     );
 
+    if (!released) return NextResponse.json({ success: false, error: "Die Reservierung wurde inzwischen geändert." }, { status: 409 });
     return NextResponse.json({
       success: true,
-      project: released ? serializeBuchvideoProject(released) : null,
+      project: serializeBuchvideoProject(released),
     });
   } catch (err) {
     console.error("[buchvideo/sprecher/[id]/claim POST]", err);

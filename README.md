@@ -53,6 +53,10 @@ In `.env.local`:
 npm run dev
 ```
 
+## Schriftart für Buchvideos
+
+Buchvideos verwenden Century Gothic für alle Folientexte, einschließlich Titel und Überschriften. Damit auch Browser und Exportserver ohne lokal installiertes Century Gothic dieselbe Schrift nutzen, die für Web und Server freigegebenen Dateien vor dem Build als `CenturyGothic-Regular.ttf` und `CenturyGothic-Bold.ttf` unter `public/buchvideo-v6/fonts/` bereitstellen. Die Dateien werden nicht mit dem Repository ausgeliefert. Ist Century Gothic weder lokal installiert noch bereitgestellt, springt Jost ein.
+
 ## Build
 
 ```bash

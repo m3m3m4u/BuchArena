@@ -31,5 +31,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|logo.png).*)"],
+  // The batch audio route validates its own streamed body (up to four 30 MB recordings).
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|logo.png|api/buchvideo/sprecher/[^/]+/audio/?$).*)"],
 };

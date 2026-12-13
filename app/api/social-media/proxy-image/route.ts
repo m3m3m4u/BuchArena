@@ -5,9 +5,17 @@ const ALLOWED_HOSTS = [
   "pixabay.com",
   "cdn.pixabay.com",
   "i.ibb.co",
+  "covers.openlibrary.org",
+  "media-amazon.com",
+  "images-na.ssl-images-amazon.com",
 ];
 
-/** Proxy für externe Bild-URLs (z. B. Pixabay).
+function isAllowedImageUrl(url: URL): boolean {
+  return url.protocol === "https:" && !url.port && !url.username && !url.password &&
+    ALLOWED_HOSTS.some((host) => url.hostname === host || url.hostname.endsWith("." + host));
+}
+
+/** Proxy für externe Bild-URLs (z. B. Pixabay und Buchcover).
  *  Nur authentifizierte Nutzer dürfen diese Route nutzen.
  *  Es sind nur URLs von explizit erlaubten Hosts zulässig (kein SSRF). */
 export async function GET(req: NextRequest) {
@@ -22,40 +30,42 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ message: "Ungültige URL." }, { status: 400 });
   }
 
-  // Nur HTTPS, keine internen Adressen, nur erlaubte Hosts
-  if (parsed.protocol !== "https:") {
-    return NextResponse.json({ message: "Nur HTTPS-URLs erlaubt." }, { status: 400 });
-  }
-  const host = parsed.hostname.toLowerCase();
-  const allowed = ALLOWED_HOSTS.some((h) => host === h || host.endsWith("." + h));
-  if (!allowed) {
+  if (!isAllowedImageUrl(parsed)) {
     return NextResponse.json({ message: "Host nicht erlaubt." }, { status: 403 });
   }
 
-  const upstream = await fetch(parsed.toString(), {
-    headers: { "User-Agent": "BuchArena/1.0" },
-    // kein next-cache – wir wollen frische Daten einmalig durchleiten
-    cache: "no-store",
-  });
+  try {
+    const signal = AbortSignal.timeout(10_000);
+    for (let redirects = 0; redirects <= 3; redirects++) {
+      const upstream = await fetch(parsed, {
+        headers: { "User-Agent": "BuchArena/1.0" },
+        cache: "no-store",
+        redirect: "manual",
+        signal,
+      });
+      const location = upstream.headers.get("location");
+      if (upstream.status >= 300 && upstream.status < 400 && location) {
+        await upstream.body?.cancel();
+        parsed = new URL(location, parsed);
+        if (!isAllowedImageUrl(parsed)) break;
+        continue;
+      }
+      if (!upstream.ok) break;
 
-  if (!upstream.ok) {
-    return NextResponse.json(
-      { message: `Upstream-Fehler: ${upstream.status}` },
-      { status: 502 },
-    );
+      const contentType = upstream.headers.get("content-type") ?? "image/jpeg";
+      if (!contentType.startsWith("image/") || contentType.startsWith("image/svg+xml")) {
+        await upstream.body?.cancel();
+        return NextResponse.json({ message: "Kein unterstütztes Bild." }, { status: 400 });
+      }
+      return new NextResponse(await upstream.arrayBuffer(), {
+        headers: {
+          "Content-Type": contentType,
+          "Cache-Control": "private, max-age=31536000, immutable",
+        },
+      });
+    }
+  } catch {
+    // Ein nicht erreichbarer Bildhost wird wie eine fehlgeschlagene Weiterleitung behandelt.
   }
-
-  const contentType = upstream.headers.get("content-type") ?? "image/jpeg";
-  if (!contentType.startsWith("image/")) {
-    return NextResponse.json({ message: "Kein Bild." }, { status: 400 });
-  }
-
-  const buffer = await upstream.arrayBuffer();
-  return new NextResponse(buffer, {
-    status: 200,
-    headers: {
-      "Content-Type": contentType,
-      "Cache-Control": "private, max-age=31536000, immutable",
-    },
-  });
+  return NextResponse.json({ message: "Bild konnte nicht geladen werden." }, { status: 502 });
 }

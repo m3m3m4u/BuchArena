@@ -1,6 +1,29 @@
 export type BuchvideoAspect = "16:9" | "9:16";
 export type BuchvideoSlideNumber = 1 | 2 | 3 | 4 | 5;
 
+export const BUCHVIDEO_AI_CAPTIONS_ENABLED = false;
+
+export const BUCHVIDEO_SPOKEN_SLIDES = [1, 2, 3, 4] as const;
+export type BuchvideoSpokenSlide = (typeof BUCHVIDEO_SPOKEN_SLIDES)[number];
+
+export const BUCHVIDEO_SPEAKER_TEXT_LIMITS = {
+  1: 300,
+  2: 600,
+  3: 600,
+  4: 600,
+} as const satisfies Record<BuchvideoSpokenSlide, number>;
+
+export function hasBuchvideoNarration(slide: BuchvideoSlideNumber): slide is BuchvideoSpokenSlide {
+  return BUCHVIDEO_SPOKEN_SLIDES.some((spokenSlide) => spokenSlide === slide);
+}
+
+export function getMissingBuchvideoAudioSlides(
+  slides: readonly BuchvideoSlideNumber[],
+  audios: readonly ({ storageKey: string } | null)[] | undefined,
+): BuchvideoSpokenSlide[] {
+  return slides.filter(hasBuchvideoNarration).filter((slide) => !audios?.[slide - 1]?.storageKey);
+}
+
 export interface BuchvideoVariantSpec {
   key: string;
   label: string;
@@ -64,6 +87,7 @@ export interface BuchvideoSlideData {
   // Slide 4
   autorHeading: string;
   autorDisplayName: string;
+  autorImg?: string;
   autorHerkunft: string;
   autorBeruf: string;
   autorStil: string;
@@ -72,6 +96,30 @@ export interface BuchvideoSlideData {
   // Slide 5
   zusammenfassung: [string, string, string, string];
 }
+
+export const BUCHVIDEO_TEXT_LIMITS = {
+  buchtitel: 120,
+  untertitel: 150,
+  autorName: 120,
+  erscheinungsjahr: 20,
+  genre: 140,
+  verlag: 110,
+  coverInfo: 140,
+  besonderheit: 230,
+  hauptfigur: 160,
+  thema: 175,
+  inhalt: 320,
+  schwerpunkt: 175,
+  autorHeading: 80,
+  autorDisplayName: 120,
+  autorHerkunft: 110,
+  autorBeruf: 130,
+  autorStil: 160,
+  autorMotivation: 230,
+  zusammenfassung: 150,
+  authorInstagram: 120,
+  notes: 2000,
+} as const;
 
 export interface BuchvideoSlideAudio {
   slideNumber: BuchvideoSlideNumber;
@@ -137,11 +185,20 @@ export interface BuchvideoProjectDTO {
   claimedAt?: string;
   slideAudios: (BuchvideoSlideAudio | null)[];
   renderedVideos: BuchvideoRenderedVideo[];
+  arenaReleasedAt?: string;
   caption?: BuchvideoCaption;
   notes?: string;
   renderError?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export function hasReviewableBuchvideo(project: {
+  status: BuchvideoProjectStatus;
+  renderedVideos?: readonly { status: BuchvideoVideoStatus; storageKey?: string }[];
+}) {
+  return (project.status === "rendered" || project.status === "render_error") &&
+    Boolean(project.renderedVideos?.some((video) => video.status === "ready" && video.storageKey));
 }
 
 export const SLIDE_TITLES: Record<BuchvideoSlideNumber, string> = {
@@ -151,6 +208,19 @@ export const SLIDE_TITLES: Record<BuchvideoSlideNumber, string> = {
   4: "Der/die Autor/in",
   5: "Zusammenfassung",
 };
+
+export const BUCHVIDEO_PLURAL_AUTHOR_HEADINGS: readonly string[] = [
+  "Die Autorinnen",
+  "Die Autoren",
+  "Die Autorinnen und Autoren",
+];
+
+export const BUCHVIDEO_AUTHOR_HEADINGS: readonly string[] = [
+  "Die Autorin",
+  "Der Autor",
+  "Der/die Autor/in",
+  ...BUCHVIDEO_PLURAL_AUTHOR_HEADINGS,
+];
 
 export const PROJECT_STATUS_META: Record<
   BuchvideoProjectStatus,

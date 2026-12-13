@@ -1,5 +1,6 @@
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId, type Collection, type WithId } from "mongodb";
+import { BUCHVIDEO_SPOKEN_SLIDES } from "@/lib/buchvideo-types";
 import type {
   BuchvideoAspect,
   BuchvideoCaption,
@@ -59,6 +60,11 @@ export interface BuchvideoProjectDoc {
   claimedAt?: Date;
   slideAudios: (BuchvideoSlideAudioDoc | null)[];
   renderedVideos: BuchvideoRenderedVideoDoc[];
+  pendingRender?: { id: ObjectId; variants: BuchvideoVariantSpec[]; requestedBy: string };
+  recordingsReceivedAt?: Date;
+  recordingsNotifiedAt?: Date;
+  recordingsNotifyAttemptAt?: Date;
+  arenaReleasedAt?: Date;
   caption?: BuchvideoCaptionDoc;
   notes?: string;
   renderError?: string;
@@ -146,9 +152,10 @@ export function serializeBuchvideoProject(
   doc: WithId<BuchvideoProjectDoc>,
 ): BuchvideoProjectDTO {
   const audios = Array.isArray(doc.slideAudios) ? doc.slideAudios : [];
-  const normalizedAudios: (BuchvideoSlideAudio | null)[] = [0, 1, 2, 3, 4].map(
-    (idx) => serializeSlideAudio(audios[idx]),
-  );
+  const normalizedAudios = [
+    ...BUCHVIDEO_SPOKEN_SLIDES.map((slide) => serializeSlideAudio(audios[slide - 1])),
+    null,
+  ];
 
   const texts = Array.isArray(doc.speakerTexts) ? doc.speakerTexts : [];
   const normalizedTexts: [string, string, string, string, string] = [
@@ -156,7 +163,7 @@ export function serializeBuchvideoProject(
     String(texts[1] ?? ""),
     String(texts[2] ?? ""),
     String(texts[3] ?? ""),
-    String(texts[4] ?? ""),
+    "",
   ];
 
   return {
@@ -173,6 +180,7 @@ export function serializeBuchvideoProject(
     renderedVideos: Array.isArray(doc.renderedVideos)
       ? doc.renderedVideos.map(serializeRenderedVideo)
       : [],
+    arenaReleasedAt: doc.arenaReleasedAt?.toISOString(),
     caption: doc.caption
       ? {
           text: doc.caption.text,
