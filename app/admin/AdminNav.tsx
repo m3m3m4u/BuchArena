@@ -195,6 +195,15 @@ export const ADMIN_TOOLS: AdminTool[] = [
     icon: TrophyIcon,
   },
   {
+    id: "buchvideos",
+    title: "Buchvideos Studio (Neu)",
+    shortDesc: "5-Folien-Buchvideos (16:9 & 9:16), Sprecher-Audios & KI-Captions",
+    category: "social",
+    type: "link",
+    href: "/admin/buchvideos",
+    icon: FilmIcon,
+  },
+  {
     id: "einreichungen",
     title: "Buch-Einreichungen",
     shortDesc: "PPTX/PDF-Präsentationen von Autoren prüfen & herunterladen",

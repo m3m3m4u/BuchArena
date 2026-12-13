@@ -19,8 +19,8 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
-# curl wird für den Healthcheck benötigt (nicht in Alpine enthalten)
-RUN apk add --no-cache curl
+# curl und ffmpeg werden benötigt (nicht in Alpine enthalten)
+RUN apk add --no-cache curl ffmpeg
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs

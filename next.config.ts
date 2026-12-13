@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["@napi-rs/canvas"],
   experimental: {
     proxyClientMaxBodySize: "50mb",
     webpackBuildWorker: false,

@@ -24,6 +24,7 @@
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
     "@heroicons/react": "^2.2.0",
+    "@napi-rs/canvas": "^1.2.1",
     "@tiptap/extension-image": "^3.22.0",
     "@tiptap/extension-link": "^3.22.0",
     "@tiptap/extension-text-align": "^3.22.0",

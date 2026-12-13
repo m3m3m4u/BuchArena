@@ -610,3 +610,20 @@ select.input-base {
 .ProseMirror {
   font-family: var(--font-serif);
 }
+
+/* ── Buchvideo v6 Fonts (Cinzel & Jost) ── */
+@font-face {
+  font-family: "BuchvideoCinzel";
+  src: url("/buchvideo-v6/fonts/Cinzel-Regular.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BuchvideoJost";
+  src: url("/buchvideo-v6/fonts/Jost-Regular.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

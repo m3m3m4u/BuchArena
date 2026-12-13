@@ -23,5 +23,8 @@ export async function register() {
 
     const { startSocialPublisherWorker } = await import("@/lib/social-publisher-worker");
     startSocialPublisherWorker();
+
+    const { startBuchvideoWorker } = await import("@/lib/buchvideo-worker");
+    startBuchvideoWorker();
   }
 }

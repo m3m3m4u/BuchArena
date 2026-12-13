@@ -67,3 +67,4 @@ next-env.d.ts
 
 # generated outputs
 /output/
+/data/buchvideo-storage/

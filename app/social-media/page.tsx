@@ -293,6 +293,22 @@ export default function SocialMediaPage() {
               </Link>
 
               {/* e) Sprecher */}
+              {(account?.role === "ADMIN" || account?.role === "SUPERADMIN") && (
+                <Link
+                  href="/sprecher-videos"
+                  className={`${optionCls} no-underline text-inherit`}
+                >
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-arena-blue">
+                    <MicrophoneIcon className="size-6" />
+                  </div>
+                  <div className="grid gap-0.5 flex-1">
+                    <strong className="text-[0.95rem]">Sprecher-Bereich: Neue Buchvideos (5 Folien)</strong>
+                    <span className="text-sm text-arena-muted">Lies die 5 Folien-Texte direkt online und lade 5 Audio-Aufnahmen für die automatische Videoerstellung hoch.</span>
+                  </div>
+                  <span className="text-arena-muted self-center shrink-0">→</span>
+                </Link>
+              )}
+
               <Link
                 href="/sprecher-texte"
                 className={`${optionCls} no-underline text-inherit`}
@@ -353,6 +369,27 @@ export default function SocialMediaPage() {
               </p>
             </div>
             <div className="grid gap-3">
+              {/* Neues Buchvideo-Tool (5 Folien, ohne PowerPoint) – aktuell nur Admin */}
+              {(account?.role === "ADMIN" || account?.role === "SUPERADMIN") && (
+                <Link
+                  href="/social-media/buchvideo"
+                  className="card-base grid gap-2 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors border-arena-yellow"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-arena-blue">
+                      <SparklesIcon className="size-6" />
+                    </div>
+                    <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Neues Buchvideo-Tool – 5 Folien (automatisches Video)</strong>
+                    <span className="ml-auto text-xs rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 font-semibold">Admin</span>
+                  </div>
+                  <ul className="font-sans text-sm text-arena-muted list-disc list-inside space-y-1 mt-1 pl-1">
+                    <li><strong>5 Folien</strong> + eigene Sprechertexte pro Folie (ohne PowerPoint)</li>
+                    <li>Landet sofort im neuen Sprecher-Bereich</li>
+                    <li>Automatisch <strong>1× 16:9</strong> und <strong>4× 9:16</strong> Videos direkt vom Server</li>
+                  </ul>
+                </Link>
+              )}
+
               {/* Reel-Tool */}
               <Link
                 href="/social-media/reel-erstellen"
@@ -461,6 +498,20 @@ export default function SocialMediaPage() {
             </div>
 
             <div className="grid gap-2.5">
+              <Link
+                href="/admin/buchvideos"
+                className="card-base font-sans flex items-center gap-3 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors"
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-arena-blue">
+                  <SparklesIcon className="size-6" />
+                </div>
+                <div className="grid gap-0.5 flex-1 text-[0.95rem]">
+                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Buchvideos Studio (Neu)</strong>
+                  <span className="font-sans text-sm text-arena-muted">Neue 5-Folien-Videos (16:9 &amp; 9:16), Nachrendern und KI-Captions verwalten.</span>
+                </div>
+                <span className="text-arena-blue shrink-0">→</span>
+              </Link>
+
               <Link
                 href="/admin/einreichungen"
                 className="card-base font-sans flex items-center gap-3 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors"

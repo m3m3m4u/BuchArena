@@ -1,0 +1,644 @@
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import {
+  ACCOUNT_CHANGED_EVENT,
+  getStoredAccount,
+  type LoggedInAccount,
+} from "@/lib/client-account";
+import SlideCanvasPreview from "@/app/social-media/buchvideo/components/SlideCanvasPreview";
+import {
+  PROJECT_STATUS_META,
+  SLIDE_TITLES,
+  type BuchvideoProjectDTO,
+  type BuchvideoSlideNumber,
+} from "@/lib/buchvideo-types";
+import {
+  MicrophoneIcon,
+  CheckCircleIcon,
+  CloudArrowUpIcon,
+  TrashIcon,
+  ClipboardDocumentIcon,
+  EyeIcon,
+  FilmIcon,
+  ArrowPathIcon,
+  UserIcon,
+} from "@heroicons/react/24/outline";
+
+const SLIDE_NUMBERS: BuchvideoSlideNumber[] = [1, 2, 3, 4, 5];
+
+function formatDuration(sec?: number): string {
+  if (!sec || sec <= 0) return "–";
+  const m = Math.floor(sec / 60);
+  const s = Math.round(sec % 60);
+  return m > 0 ? `${m}:${String(s).padStart(2, "0")} min` : `${sec.toFixed(1)}s`;
+}
+
+export default function SprecherVideosPage() {
+  const [account, setAccount] = useState<LoggedInAccount | null>(null);
+  const [accountLoaded, setAccountLoaded] = useState(false);
+
+  const [projects, setProjects] = useState<BuchvideoProjectDTO[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<"offen" | "meine" | "fertig" | "alle">(
+    "offen",
+  );
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [previewSlideByProj, setPreviewSlideByProj] = useState<
+    Record<string, BuchvideoSlideNumber | null>
+  >({});
+
+  const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+  const [claimingId, setClaimingId] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const sync = () => {
+      setAccount(getStoredAccount());
+      setAccountLoaded(true);
+    };
+    sync();
+    window.addEventListener(ACCOUNT_CHANGED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(ACCOUNT_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  const isAdmin =
+    account?.role === "ADMIN" || account?.role === "SUPERADMIN";
+
+  const loadProjects = useCallback(async () => {
+    if (!isAdmin) {
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(`/api/buchvideo/sprecher?filter=${filter}`);
+      const data = await res.json();
+      if (data.success) {
+        setProjects(data.projects);
+      } else {
+        setError(data.error || "Projekte konnten nicht geladen werden.");
+      }
+    } catch {
+      setError("Netzwerkfehler beim Laden.");
+    } finally {
+      setLoading(false);
+    }
+  }, [isAdmin, filter]);
+
+  useEffect(() => {
+    if (accountLoaded && isAdmin) {
+      loadProjects();
+    } else if (accountLoaded && !isAdmin) {
+      setLoading(false);
+    }
+  }, [accountLoaded, isAdmin, loadProjects]);
+
+  function replaceProjectInState(updated: BuchvideoProjectDTO) {
+    setProjects((prev) =>
+      prev.map((p) => (p.id === updated.id ? updated : p)),
+    );
+  }
+
+  async function handleClaim(projectId: string, action: "claim" | "release") {
+    setClaimingId(projectId);
+    setError("");
+    setMessage("");
+    try {
+      const res = await fetch(`/api/buchvideo/sprecher/${projectId}/claim`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        setError(data.error || "Aktion fehlgeschlagen.");
+        return;
+      }
+      if (data.project) replaceProjectInState(data.project);
+      setMessage(
+        action === "claim"
+          ? "Projekt reserviert! Du kannst jetzt alle 5 Folien einsprechen."
+          : "Projekt wieder freigegeben.",
+      );
+      await loadProjects();
+      if (action === "claim") setExpandedId(projectId);
+    } catch {
+      setError("Netzwerkfehler.");
+    } finally {
+      setClaimingId(null);
+    }
+  }
+
+  async function handleAudioUpload(
+    projectId: string,
+    slide: BuchvideoSlideNumber,
+    file: File | undefined,
+  ) {
+    if (!file) return;
+    const key = `${projectId}-${slide}`;
+    setUploadingKey(key);
+    setError("");
+    setMessage("");
+
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch(
+        `/api/buchvideo/sprecher/${projectId}/audio/${slide}`,
+        { method: "POST", body: fd },
+      );
+      const data = await res.json();
+      if (!data.success) {
+        setError(data.error || "Audio-Upload fehlgeschlagen.");
+        return;
+      }
+      if (data.project) replaceProjectInState(data.project);
+      if (data.allFiveComplete) {
+        setMessage(
+          "Alle 5 Aufnahmen komplett! Die 5 Video-Versionen (16:9 + 4× 9:16) werden jetzt automatisch im Hintergrund gerendert.",
+        );
+      } else {
+        setMessage(`Aufnahme für Folie ${slide} hochgeladen.`);
+      }
+    } catch {
+      setError("Netzwerkfehler beim Hochladen.");
+    } finally {
+      setUploadingKey(null);
+    }
+  }
+
+  async function handleDeleteAudio(
+    projectId: string,
+    slide: BuchvideoSlideNumber,
+  ) {
+    if (!confirm(`Aufnahme für Folie ${slide} wirklich löschen?`)) return;
+    setError("");
+    setMessage("");
+    try {
+      const res = await fetch(
+        `/api/buchvideo/sprecher/${projectId}/audio/${slide}`,
+        { method: "DELETE" },
+      );
+      const data = await res.json();
+      if (!data.success) {
+        setError(data.error || "Löschen fehlgeschlagen.");
+        return;
+      }
+      if (data.project) replaceProjectInState(data.project);
+      setMessage(`Aufnahme für Folie ${slide} entfernt.`);
+    } catch {
+      setError("Netzwerkfehler beim Löschen.");
+    }
+  }
+
+  async function copyText(key: string, text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 2000);
+    } catch {
+      // ignore
+    }
+  }
+
+  if (!accountLoaded) {
+    return (
+      <main className="top-centered-main">
+        <p className="text-arena-muted">Lade…</p>
+      </main>
+    );
+  }
+
+  if (!account) {
+    return (
+      <main className="top-centered-main">
+        <section className="card-base max-w-lg text-center grid gap-3">
+          <h1 className="text-2xl font-bold text-arena-blue">
+            Sprecher-Bereich – Buchvideos (Neu)
+          </h1>
+          <p className="text-sm text-arena-muted">
+            Bitte melde dich an, um Texte zu lesen und deine 5 Folien-Aufnahmen
+            direkt für das Video hochzuladen.
+          </p>
+          <div className="flex justify-center gap-3">
+            <Link href="/auth" className="btn btn-primary">
+              Zur Anmeldung
+            </Link>
+            <Link href="/social-media" className="btn">
+              Zurück
+            </Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <main className="top-centered-main">
+        <section className="card-base max-w-lg text-center grid gap-3">
+          <h1 className="text-2xl font-bold text-arena-blue">
+            Sprecher-Bereich – Buchvideos (Neu)
+          </h1>
+          <p className="text-sm text-arena-muted">
+            Diese Funktion ist aktuell nur für Administratoren verfügbar.
+          </p>
+          <div className="flex justify-center gap-3">
+            <Link href="/social-media" className="btn btn-primary">
+              Zurück zu Social Media
+            </Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  return (
+    <main className="top-centered-main">
+      <div className="w-full max-w-[1050px] grid gap-5">
+        {/* Header */}
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <Link
+                href="/social-media"
+                className="text-sm text-arena-link hover:underline"
+              >
+                ← Social Media
+              </Link>
+              <span className="text-xs rounded-full bg-amber-100 text-amber-800 px-2.5 py-0.5 font-semibold">
+                Neues Buchvideo-System (getrennt von /sprecher-texte)
+              </span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-arena-blue mt-1 flex items-center gap-2">
+              <MicrophoneIcon className="size-7 text-arena-blue shrink-0" />
+              Sprecher-Bereich – Buchvideos (5 Folien)
+            </h1>
+            <p className="text-sm text-arena-muted mt-1">
+              Wähle ein offenes Buch, lies die 5 Sprechertexte direkt hier und
+              lade zu jeder Folie eine eigene Audio-Datei hoch. Sobald alle 5
+              Dateien da sind, entsteht das fertige Video vollautomatisch.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Link href="/sprecher-texte" className="btn text-xs">
+              Zu den bisherigen PDF-Texten →
+            </Link>
+            <button
+              type="button"
+              onClick={loadProjects}
+              className="btn flex items-center gap-1.5 text-sm"
+            >
+              <ArrowPathIcon className="size-4" />
+              Aktualisieren
+            </button>
+          </div>
+        </div>
+
+        {/* Filter Tabs */}
+        <div className="flex flex-wrap gap-2">
+          {(
+            [
+              ["offen", "Offene Bücher"],
+              ["meine", "Meine Projekte"],
+              ["fertig", "Eingesprochen / Video"],
+              ["alle", "Alle"],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setFilter(key)}
+              className={`px-3.5 py-1.5 rounded-lg text-sm font-semibold border cursor-pointer transition-colors ${
+                filter === key
+                  ? "bg-arena-blue text-white border-arena-blue"
+                  : "bg-white text-arena-blue border-arena-border hover:bg-arena-bg"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {error && (
+          <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+        {message && (
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 flex items-center gap-2">
+            <CheckCircleIcon className="size-5 shrink-0" />
+            <span>{message}</span>
+          </div>
+        )}
+
+        {loading ? (
+          <div className="card-base text-center py-8 text-arena-muted">
+            Lade Buchvideo-Projekte…
+          </div>
+        ) : projects.length === 0 ? (
+          <div className="card-base text-center py-8 text-arena-muted grid gap-2">
+            <p className="font-semibold text-arena-blue">
+              Keine Projekte in dieser Ansicht.
+            </p>
+            <p className="text-xs">
+              Sobald ein Autor ein neues 5-Folien-Buchvideo einreicht, erscheint
+              es sofort unter „Offene Bücher“.
+            </p>
+          </div>
+        ) : (
+          <div className="grid gap-4">
+            {projects.map((proj) => {
+              const isExpanded = expandedId === proj.id;
+              const audioCount = proj.slideAudios.filter(Boolean).length;
+              const meta =
+                PROJECT_STATUS_META[proj.status] ?? PROJECT_STATUS_META.open_for_speaker;
+              const isMine = proj.speakerUsername === account.username;
+              const canUpload =
+                isAdmin ||
+                isMine ||
+                (!proj.speakerUsername && proj.status === "open_for_speaker");
+              const previewSlide = previewSlideByProj[proj.id] ?? null;
+
+              return (
+                <section
+                  key={proj.id}
+                  className="card-base grid gap-4 border border-arena-border-light"
+                >
+                  {/* Card summary row */}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="min-w-0 grid gap-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h2 className="font-sans text-lg font-bold text-arena-blue">
+                          {proj.slides.buchtitel}
+                        </h2>
+                        <span
+                          className={`text-xs rounded-full px-2.5 py-0.5 font-semibold ${meta.badgeClass}`}
+                        >
+                          {meta.label}
+                        </span>
+                        <span className="text-xs rounded-full bg-arena-bg text-arena-blue px-2.5 py-0.5 font-semibold">
+                          {audioCount} / 5 Audios
+                        </span>
+                      </div>
+                      <p className="text-sm text-arena-muted">
+                        von <strong>{proj.slides.autorName}</strong>
+                        {proj.slides.genre ? ` · ${proj.slides.genre}` : ""}
+                        {proj.speakerUsername && (
+                          <span className="ml-2 inline-flex items-center gap-1 text-arena-blue font-medium">
+                            <UserIcon className="size-3.5" />
+                            Sprecher:{" "}
+                            {proj.speakerDisplayName || proj.speakerUsername}
+                          </span>
+                        )}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {proj.status === "open_for_speaker" && (
+                        <button
+                          type="button"
+                          disabled={claimingId === proj.id}
+                          onClick={() => handleClaim(proj.id, "claim")}
+                          className="btn btn-primary text-sm"
+                        >
+                          {claimingId === proj.id
+                            ? "Reserviert…"
+                            : "Projekt übernehmen"}
+                        </button>
+                      )}
+                      {(isMine || (isAdmin && proj.speakerUsername)) &&
+                        proj.status === "speaker_claimed" && (
+                          <button
+                            type="button"
+                            disabled={claimingId === proj.id}
+                            onClick={() => handleClaim(proj.id, "release")}
+                            className="btn text-xs"
+                          >
+                            Freigeben
+                          </button>
+                        )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedId(isExpanded ? null : proj.id)
+                        }
+                        className="btn text-sm"
+                      >
+                        {isExpanded
+                          ? "Zuklappen"
+                          : "Texte & Audio-Upload öffnen"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Expanded: 5 slides with speaker texts + individual audio upload */}
+                  {isExpanded && (
+                    <div className="grid gap-4 border-t border-arena-border-light pt-4">
+                      {proj.notes && (
+                        <div className="rounded-lg bg-blue-50/70 border border-blue-200 px-3.5 py-2.5 text-sm text-arena-blue">
+                          <strong>Autoren-Hinweis:</strong> {proj.notes}
+                        </div>
+                      )}
+
+                      {audioCount === 5 && (
+                        <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800 flex items-center justify-between gap-3 flex-wrap">
+                          <div className="flex items-center gap-2">
+                            <FilmIcon className="size-5 shrink-0" />
+                            <span>
+                              <strong>Alle 5 Aufnahmen komplett!</strong>{" "}
+                              {proj.status === "rendered" ||
+                              proj.status === "published"
+                                ? "Alle 5 Video-Versionen sind fertig gerendert."
+                                : "Die 5 Video-Versionen (16:9 + 4× 9:16) werden automatisch erstellt."}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      {previewSlide && (
+                        <div className="rounded-xl border border-arena-border bg-arena-bg/60 p-4 grid gap-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-bold text-arena-blue">
+                              Foliendesign-Vorschau: Folie {previewSlide} (16:9)
+                            </span>
+                            <button
+                              type="button"
+                              className="text-xs text-arena-link hover:underline"
+                              onClick={() =>
+                                setPreviewSlideByProj((prev) => ({
+                                  ...prev,
+                                  [proj.id]: null,
+                                }))
+                              }
+                            >
+                              Vorschau schließen
+                            </button>
+                          </div>
+                          <div className="max-w-[560px] w-full mx-auto">
+                            <SlideCanvasPreview
+                              data={proj.slides}
+                              slideNumber={previewSlide}
+                              aspect="16:9"
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="grid gap-3">
+                        {SLIDE_NUMBERS.map((slideNum) => {
+                          const text = proj.speakerTexts[slideNum - 1] || "";
+                          const audio = proj.slideAudios[slideNum - 1];
+                          const uploadKey = `${proj.id}-${slideNum}`;
+                          const isUploading = uploadingKey === uploadKey;
+
+                          return (
+                            <div
+                              key={slideNum}
+                              className={`rounded-xl border p-4 grid gap-3 ${
+                                audio
+                                  ? "border-emerald-200 bg-emerald-50/30"
+                                  : "border-arena-border-light bg-white"
+                              }`}
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex items-center gap-2">
+                                  <span className="inline-flex size-6 items-center justify-center rounded-full bg-arena-blue text-white text-xs font-bold">
+                                    {slideNum}
+                                  </span>
+                                  <strong className="text-sm text-arena-blue">
+                                    Folie {slideNum}: {SLIDE_TITLES[slideNum]}
+                                  </strong>
+                                  {audio && (
+                                    <span className="text-xs rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 font-semibold">
+                                      Audio hochgeladen (
+                                      {formatDuration(audio.durationSec)})
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    className="text-xs text-arena-link hover:underline flex items-center gap-1"
+                                    onClick={() =>
+                                      setPreviewSlideByProj((prev) => ({
+                                        ...prev,
+                                        [proj.id]:
+                                          prev[proj.id] === slideNum
+                                            ? null
+                                            : slideNum,
+                                      }))
+                                    }
+                                  >
+                                    <EyeIcon className="size-3.5" />
+                                    Folie ansehen
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="text-xs text-arena-blue hover:underline flex items-center gap-1"
+                                    onClick={() => copyText(uploadKey, text)}
+                                  >
+                                    <ClipboardDocumentIcon className="size-3.5" />
+                                    {copiedKey === uploadKey
+                                      ? "Kopiert!"
+                                      : "Text kopieren"}
+                                  </button>
+                                </div>
+                              </div>
+
+                              {/* Speaker text */}
+                              <div className="rounded-lg bg-amber-50/70 border border-amber-200/80 p-3.5 text-[15px] leading-relaxed text-gray-900 whitespace-pre-wrap">
+                                {text || (
+                                  <span className="text-arena-muted italic">
+                                    Kein Sprechertext hinterlegt.
+                                  </span>
+                                )}
+                              </div>
+
+                              {/* Audio controls + upload */}
+                              <div className="flex flex-wrap items-center justify-between gap-3">
+                                {audio ? (
+                                  <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
+                                    <audio
+                                      controls
+                                      preload="none"
+                                      className="h-9 max-w-full"
+                                      src={`/api/buchvideo/media?key=${encodeURIComponent(audio.storageKey)}`}
+                                    />
+                                    <span className="text-xs text-arena-muted truncate max-w-[220px]">
+                                      {audio.fileName}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  <span className="text-xs text-arena-muted">
+                                    Noch keine Aufnahme für Folie {slideNum}{" "}
+                                    hochgeladen.
+                                  </span>
+                                )}
+
+                                {canUpload && (
+                                  <div className="flex items-center gap-2">
+                                    <label className="btn text-xs py-1.5 px-3 flex items-center gap-1.5 cursor-pointer">
+                                      <CloudArrowUpIcon className="size-4" />
+                                      {isUploading
+                                        ? "Lädt hoch…"
+                                        : audio
+                                          ? "Neu hochladen"
+                                          : `Audio Folie ${slideNum} hochladen`}
+                                      <input
+                                        type="file"
+                                        accept=".mp3,.wav,.m4a,.ogg,.aac,audio/*"
+                                        className="hidden"
+                                        disabled={isUploading}
+                                        onChange={(e) => {
+                                          const f = e.target.files?.[0];
+                                          e.target.value = "";
+                                          void handleAudioUpload(
+                                            proj.id,
+                                            slideNum,
+                                            f,
+                                          );
+                                        }}
+                                      />
+                                    </label>
+                                    {audio && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          handleDeleteAudio(proj.id, slideNum)
+                                        }
+                                        className="p-1.5 rounded text-red-600 hover:bg-red-50"
+                                        title="Aufnahme löschen"
+                                      >
+                                        <TrashIcon className="size-4" />
+                                      </button>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
