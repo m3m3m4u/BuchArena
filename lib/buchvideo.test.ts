@@ -315,7 +315,8 @@ test("short and dense slide text fit both formats without collisions or undersiz
     inhalt: "\n\t",
     autorHerkunft: " ",
     autorStil: "Bildhaft",
-  };
+    zusammenfassung: ["Ein unerwarteter Neubeginn", "", "", ""],
+  } satisfies BuchvideoSlideData;
   const expectedSparseTexts = {
     2: ["Auf einen Blick", "Genre:", "Mystery"],
     3: ["Worum geht’s?", "Hauptfigur:", "Marta"],
@@ -361,6 +362,7 @@ test("short and dense slide text fit both formats without collisions or undersiz
       const tooLong = { ...dense, inhalt: "W".repeat(900), autorMotivation: "W".repeat(900) };
       const dataSets = [short, dense, tooLong];
       if (slide === 2 || slide === 3 || slide === 4) dataSets.push(sparse, empty);
+      if (slide === 5) dataSets.push(sparse);
       for (const data of dataSets) {
         bounds.length = 0;
         const shortened = drawBuchvideoSlide(canvas, data, slide, aspect, {
@@ -371,8 +373,19 @@ test("short and dense slide text fit both formats without collisions or undersiz
           assert.equal(shortened, false, `${scenario}: ${bounds.filter(({ text }) => text.endsWith("…")).map(({ text }) => text).join(", ")}`);
         }
         else if (slide === 3 || slide === 4) assert.equal(shortened, true, scenario);
-        if (data === short && slide !== 1) {
+        if (data === short && slide !== 1 && aspect === "16:9") {
           assert.ok(Math.max(...bounds.map(({ bottom }) => bottom)) >= height * 0.6, scenario);
+        }
+        if (aspect === "9:16" && slide !== 1 && (data === short || data === sparse)) {
+          const [heading, ...body] = bounds.filter(({ text }) => text !== "mehr auf BuchArena.org");
+          assert.ok(heading.top > height * 0.25, `${scenario}: short section starts further down`);
+          if (slide !== 4) {
+            assert.ok(body[0].top - heading.bottom < 100, `${scenario}: heading stays close to the text`);
+            assert.ok(body.at(-1)!.bottom < height - 586, `${scenario}: content stays above the chair`);
+          }
+          if (slide === 2 || slide === 3 || slide === 5) {
+            assert.ok(body.every(({ top }, index) => !index || top - body[index - 1].bottom < 100), `${scenario}: no excessive row gaps`);
+          }
         }
         if (slide === 2 || slide === 3 || slide === 4) {
           if (data === sparse) assert.deepEqual(bounds.map(({ text }) => text), expectedSparseTexts[slide], scenario);
@@ -418,7 +431,6 @@ test("the title slide fits the gold frame to the full cover without a white inse
   for (const aspect of ["16:9", "9:16"] as const) {
     const { width, height } = getSlideDimensions(aspect);
     const centerX = aspect === "16:9" ? 370 : 540;
-    const centerY = aspect === "16:9" ? 540 : 635;
     const innerWidth = aspect === "16:9" ? 486 : 466;
     const innerHeight = aspect === "16:9" ? 726 : 636;
     const context = createCanvas(width, height).getContext("2d");
@@ -438,8 +450,13 @@ test("the title slide fits the gold frame to the full cover without a white inse
       const scale = Math.min(innerWidth / coverWidth, innerHeight / coverHeight);
       const left = centerX - halfWidth * scale;
       const right = centerX + halfWidth * scale;
-      const top = centerY - halfHeight * scale;
-      const bottom = centerY + halfHeight * scale;
+      const coverColumn = context.getImageData(centerX, 0, 1, height).data;
+      const frameTop = coverColumn.findIndex((channel, index) => index % 4 === 0 && channel === gold[0]
+        && coverColumn[index + 1] === gold[1] && coverColumn[index + 2] === gold[2]) / 4;
+      const top = frameTop + 7;
+      const bottom = top + coverHeight * scale;
+      const centerY = (top + bottom) / 2;
+      if (aspect === "9:16") assert.ok(frameTop > height * 0.20, "The portrait cover is positioned lower");
       assert.deepEqual([
         pixel(left + 2, top + 2), pixel(right - 2, top + 2),
         pixel(left + 2, bottom - 2), pixel(right - 2, bottom - 2),
@@ -505,7 +522,7 @@ test("the author photo can be added, retained on partial edits and removed", asy
 
   const previews = [
     { aspect: "16:9", x: 1600, y: 450 },
-    { aspect: "9:16", x: 540, y: 480 },
+    { aspect: "9:16", x: 540, y: 800 },
   ] as const;
   for (const { aspect, x, y } of previews) {
     const rendered = await loadImage(await renderSlidePngBuffer(withPhoto, 4, aspect));
