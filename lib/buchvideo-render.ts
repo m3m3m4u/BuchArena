@@ -31,6 +31,8 @@ const execFileAsync = promisify(execFile);
 const FFMPEG_BIN = process.env.FFMPEG_PATH || "ffmpeg";
 const FFPROBE_BIN = process.env.FFPROBE_PATH || "ffprobe";
 const VIDEO_FPS = 30;
+const VIDEO_FILTER_THREADS = 2;
+const VIDEO_ENCODER_THREADS = 4;
 const NARRATION_LEAD_MS = 200;
 const NARRATION_HOLD_SEC = 1;
 const TRANSITION_SEC = 1;
@@ -279,7 +281,10 @@ export async function renderBuchvideoVariant(
       throw new Error("Keine Folien zum Rendern angegeben.");
     }
 
-    const args: string[] = ["-y"];
+    const args: string[] = [
+      "-y", "-nostdin", "-hide_banner", "-loglevel", "error",
+      "-filter_complex_threads", String(VIDEO_FILTER_THREADS),
+    ];
     const filterParts: string[] = [];
     const audioRefs: string[] = [];
     let videoMap = "[v0]";
@@ -290,13 +295,12 @@ export async function renderBuchvideoVariant(
       const fadeIn = i > 0 ? TRANSITION_SEC : 0;
       const fadeOut = i < segments.length - 1 ? TRANSITION_SEC : 0;
       const audioDuration = (holdDuration + fadeOut).toFixed(6);
+      const frameCount = Math.round((holdDuration + fadeIn + fadeOut) * VIDEO_FPS);
       args.push(
-        "-loop",
+        "-threads:v",
         "1",
         "-framerate",
         String(VIDEO_FPS),
-        "-t",
-        (holdDuration + fadeIn + fadeOut).toFixed(6),
         "-i",
         pngPath,
       );
@@ -309,8 +313,9 @@ export async function renderBuchvideoVariant(
         args.push("-f", "lavfi", "-i", `anullsrc=r=48000:cl=stereo:d=${audioDuration}`);
       }
 
+      // Reuse the decoded frame instead of decoding and scaling the PNG 30 times per second.
       filterParts.push(
-        `[${i * 2}:v]scale=${width}:${height},setsar=1,format=yuv444p,setpts=PTS-STARTPTS[v${i}]`,
+        `[${i * 2}:v]scale=${width}:${height},setsar=1,format=yuv444p,tpad=stop_mode=clone:stop=${frameCount - 1},setpts=PTS-STARTPTS[v${i}]`,
       );
       filterParts.push(
         `${audioInput}${narrationFilters}aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad=whole_dur=${audioDuration},atrim=duration=${audioDuration},asetpts=PTS-STARTPTS[a${i}]`,
@@ -345,6 +350,8 @@ export async function renderBuchvideoVariant(
       audioMap,
       "-c:v",
       "libx264",
+      "-threads:v",
+      String(VIDEO_ENCODER_THREADS),
       "-preset",
       "veryfast",
       "-tune",
@@ -362,10 +369,16 @@ export async function renderBuchvideoVariant(
       outPath,
     );
 
-    await execFileAsync(FFMPEG_BIN, args, {
-      timeout: 5 * 60_000,
-      maxBuffer: 10 * 1024 * 1024,
-    });
+    try {
+      await execFileAsync(FFMPEG_BIN, args, { timeout: 5 * 60_000 });
+    } catch (error) {
+      const failure = error as Error & { killed?: boolean; signal?: string; code?: string | number; stderr?: string };
+      const detail = failure.killed && failure.signal === "SIGTERM"
+        ? "Zeitlimit von 5 Minuten überschritten."
+        : failure.stderr?.trim() || `FFmpeg-Status: ${failure.signal ?? failure.code ?? "unbekannt"}.`;
+      // Node's default execFile error starts with the entire command, hiding stderr in stored errors.
+      throw new Error(`MP4-Export fehlgeschlagen: ${detail}`, { cause: error });
+    }
 
     const mp4Buf = await fs.readFile(outPath);
     const probedOut = await probeAudioDurationSec(outPath);

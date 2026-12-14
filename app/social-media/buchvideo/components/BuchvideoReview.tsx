@@ -29,7 +29,11 @@ export default function BuchvideoReview({ project, onRelease }: {
           ) : project.status === "audio_ready" || project.status === "rendering" ? (
             <p className="text-sm text-arena-muted" role="status">Alle vier Aufnahmen sind da. Die MP4-Dateien werden erstellt.</p>
           ) : project.status === "render_error" ? (
-            <p className="text-sm text-red-700" role="status">Nicht alle Videos konnten erstellt werden. Fertige Versionen sind hier verfügbar.</p>
+            <p className="text-sm text-red-700" role="status">
+              {ready.length > 0
+                ? "Nicht alle Videos konnten erstellt werden. Die fertigen Versionen findest du unten."
+                : "Es konnte kein Video erstellt werden. Die Sprecheraufnahmen bleiben gespeichert."}
+            </p>
           ) : null}
         </div>
         {canRelease && (
