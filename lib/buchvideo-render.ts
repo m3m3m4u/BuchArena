@@ -166,8 +166,11 @@ export async function probeAudioBufferDurationSec(
     const duration = Number(result.format?.duration);
     return result.streams?.some((stream) => stream.codec_type === "audio") && Number.isFinite(duration) && duration > 0
       ? Math.max(0.01, Math.round(duration * 100) / 100) : 0;
-  } catch {
-    return 0;
+  } catch (error) {
+    // ffprobe exits with code 1 for unreadable input. Startup errors and
+    // timeouts must not be reported as a problem with the uploaded file.
+    if (error instanceof Error && "code" in error && error.code === 1) return 0;
+    throw error;
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   }

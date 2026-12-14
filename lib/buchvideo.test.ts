@@ -26,6 +26,8 @@ import {
 } from "./buchvideo-storage";
 import {
   buildCustomVariantSpec,
+  BUCHVIDEO_SPEAKER_TEXT_LIMITS,
+  BUCHVIDEO_SPOKEN_SLIDES,
   BUCHVIDEO_TEXT_LIMITS as limits,
   createEmptySlideData,
   getMissingBuchvideoAudioSlides,
@@ -234,14 +236,29 @@ test("batch uploads preserve explicit slide assignments and ZIP entries are matc
   await assert.rejects(readBuchvideoBatch(zipped), /genau die Dateien/);
 });
 
-test("PDF contains four spoken slides and approval requires a finished MP4", async () => {
+test("speaker PDF fits on one A4 page and approval requires a finished MP4", async () => {
   const pdf = await PDFDocument.load(await createBuchvideoSpeakerPdf({ slides: SAMPLE_SLIDES, speakerTexts: SAMPLE_TEXTS }));
-  assert.equal(pdf.getPageCount(), 4);
+  assert.equal(pdf.getPageCount(), 1);
+  assert.deepEqual(pdf.getPage(0).getSize(), { width: 595.28, height: 841.89 });
   assert.match(pdf.getTitle() ?? "", /Hüter in Ausbildung/);
   const ready = { status: "ready" as const, storageKey: "video.mp4" };
   assert.equal(hasReviewableBuchvideo({ status: "render_error", renderedVideos: [ready] }), true);
   assert.equal(hasReviewableBuchvideo({ status: "rendering", renderedVideos: [ready] }), false);
   assert.equal(hasReviewableBuchvideo({ status: "rendered", renderedVideos: [{ status: "ready" }] }), false);
+});
+
+test("speaker PDF fits full-length prose on one page and paginates long legacy texts", async () => {
+  const prose = "In einer geheimnisvollen Bibliothek entdecken drei Geschwister die Geschichte ihrer Familie. ";
+  const speakerTexts = sanitizeSpeakerTexts(BUCHVIDEO_SPOKEN_SLIDES.map((slide) => (
+    prose.repeat(8).slice(0, BUCHVIDEO_SPEAKER_TEXT_LIMITS[slide])
+  )));
+  const slides = { ...SAMPLE_SLIDES, buchtitel: prose.slice(0, -1) };
+  const full = await PDFDocument.load(await createBuchvideoSpeakerPdf({ slides, speakerTexts }));
+  assert.equal(full.getPageCount(), 1);
+
+  speakerTexts[1] = Array.from({ length: 60 }, (_, index) => `Absatz ${index + 1}: ${prose.trimEnd()}`).join("\n");
+  const legacy = await PDFDocument.load(await createBuchvideoSpeakerPdf({ slides, speakerTexts }));
+  assert.ok(legacy.getPageCount() > 1);
 });
 
 test("short and dense slide text fit both formats without collisions or undersized type", async () => {

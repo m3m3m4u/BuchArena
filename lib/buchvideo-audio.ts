@@ -107,7 +107,10 @@ export async function saveBuchvideoRecordings(id: ObjectId, speaker: Speaker, re
     if (!Object.hasOwn(AUDIO_TYPES, ext)) throw new BuchvideoAudioError(`Folie ${slide}: Erlaubt sind MP3, WAV, M4A, OGG und AAC.`);
     if (!file.size || file.size > MAX_FILE_BYTES) throw new BuchvideoAudioError(`Folie ${slide}: Die Audiodatei muss zwischen 1 Byte und 30 MB groß sein.`);
     const bytes = new Uint8Array(await file.arrayBuffer());
-    const durationSec = await probeAudioBufferDurationSec(bytes, ext);
+    const durationSec = await probeAudioBufferDurationSec(bytes, ext).catch((error: unknown) => {
+      console.error("[buchvideo/audio] Audio-Prüfung fehlgeschlagen:", error);
+      throw new BuchvideoAudioError("Der Server konnte die Aufnahme gerade nicht prüfen. Bitte versuche es später erneut.", 503);
+    });
     if (durationSec <= 0) throw new BuchvideoAudioError(`Die Audiodatei für Folie ${slide} konnte nicht gelesen werden.`);
     const storageKey = `${BUCHVIDEO_STORAGE_PREFIX}${id.toHexString()}/audio/slide-${slide}_${randomUUID()}.${ext}`;
     prepared.push({ bytes, meta: {
