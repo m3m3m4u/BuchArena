@@ -12,8 +12,8 @@ import {
   type BuchvideoRenderedVideoDoc,
 } from "@/lib/buchvideo-db";
 import { renderBuchvideoVariant } from "@/lib/buchvideo-render";
-import { getMessageConversationsCollection, getMessagesCollection, isDuplicateKeyError } from "@/lib/mongodb";
-import { invalidateUnreadCountCache } from "@/lib/messages-unread-cache";
+import { isDuplicateKeyError } from "@/lib/mongodb";
+import { deliverBuchvideoMessage, getBuchvideoReviewUrl } from "@/lib/buchvideo-notifications";
 import {
   BUCHVIDEO_STORAGE_PREFIX,
   deleteBuchvideoAsset,
@@ -66,44 +66,15 @@ async function notifyBuchvideoAuthor() {
   }, { $set: { recordingsNotifyAttemptAt: now } }, { sort: { recordingsReceivedAt: 1 } });
   if (!project) return;
 
-  const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || "https://bucharena.org").replace(/\/+$/, "");
-  const url = `${baseUrl}/social-media/buchvideo?projekt=${project._id.toHexString()}`;
-  const senderUsername = "BuchArena";
-  const recipientUsername = project.ownerUsername;
-  const subject = `Die Aufnahmen für „${project.slides.buchtitel}“ sind da`;
-  const body = `Alle vier Sprecheraufnahmen wurden hochgeladen. Du kannst sie anhören und später die fertigen Videos ansehen, herunterladen oder für BuchArena freigeben.\n\n${url}`;
-  const messageId = project._id;
-  const createdAt = project.recordingsReceivedAt ?? now;
-  const messages = await getMessagesCollection();
-  await messages.updateOne({ _id: messageId }, { $setOnInsert: {
-    senderUsername, recipientUsername, subject, body, createdAt, threadId: messageId,
-    read: false, deletedBySender: false, deletedByRecipient: false,
-  } }, { upsert: true });
-
-  const [userA, userB] = [senderUsername, recipientUsername].sort();
-  const pair = { userA, userB };
-  const conversations = await getMessageConversationsCollection();
-  const messageFields = {
-    latestMessageId: messageId, latestSender: senderUsername, latestRecipient: recipientUsername,
-    latestSubject: subject, latestBody: body, latestCreatedAt: createdAt, updatedAt: createdAt,
-    latestKooperationId: null, latestBookCoAuthorId: null,
-  };
-  try {
-    await conversations.updateOne(pair, { $setOnInsert: { ...pair, ...messageFields, unreadForA: 0, unreadForB: 0 } }, { upsert: true });
-  } catch (error) {
-    if (!isDuplicateKeyError(error)) throw error;
-  }
-  const unread = userA === recipientUsername ? "unreadForA" : "unreadForB";
-  const latestFields = Object.fromEntries(Object.entries(messageFields).map(([field, value]) => [
-    field, { $cond: [{ $lte: ["$latestCreatedAt", createdAt] }, { $literal: value }, `$${field}`] },
-  ]));
-  // Record delivery and the unread increment together, so a worker retry never counts twice.
-  await conversations.updateOne({ ...pair, buchvideoNoticeIds: { $ne: messageId } }, [{ $set: {
-    ...latestFields,
-    [unread]: { $add: [{ $ifNull: [`$${unread}`, 0] }, 1] },
-    buchvideoNoticeIds: { $concatArrays: [{ $ifNull: ["$buchvideoNoticeIds", []] }, [messageId]] },
-  } }]);
-  invalidateUnreadCountCache(recipientUsername);
+  const url = getBuchvideoReviewUrl(project._id.toHexString());
+  await deliverBuchvideoMessage({
+    messageId: project._id,
+    createdAt: project.recordingsReceivedAt ?? now,
+    senderUsername: "BuchArena",
+    recipientUsername: project.ownerUsername,
+    subject: `Die Aufnahmen für „${project.slides.buchtitel}“ sind da`,
+    body: `Alle vier Sprecheraufnahmen wurden hochgeladen. Du kannst sie anhören und später die fertigen Videos ansehen, herunterladen oder für BuchArena freigeben.\n\n${url}`,
+  });
   await projects.updateOne({ _id: project._id }, { $set: { recordingsNotifiedAt: new Date() } });
 }
 

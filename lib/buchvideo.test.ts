@@ -29,6 +29,7 @@ import {
   BUCHVIDEO_SPEAKER_TEXT_LIMITS,
   BUCHVIDEO_SPOKEN_SLIDES,
   BUCHVIDEO_TEXT_LIMITS as limits,
+  canSendBuchvideoFeedback,
   createEmptySlideData,
   getMissingBuchvideoAudioSlides,
   hasReviewableBuchvideo,
@@ -245,6 +246,10 @@ test("speaker PDF fits on one A4 page and approval requires a finished MP4", asy
   assert.equal(hasReviewableBuchvideo({ status: "render_error", renderedVideos: [ready] }), true);
   assert.equal(hasReviewableBuchvideo({ status: "rendering", renderedVideos: [ready] }), false);
   assert.equal(hasReviewableBuchvideo({ status: "rendered", renderedVideos: [{ status: "ready" }] }), false);
+  assert.equal(canSendBuchvideoFeedback({ status: "rendered", renderedVideos: [ready] }), true);
+  assert.equal(canSendBuchvideoFeedback({ status: "published", renderedVideos: [ready] }), true);
+  assert.equal(canSendBuchvideoFeedback({ status: "rendering", renderedVideos: [ready] }), false);
+  assert.equal(canSendBuchvideoFeedback({ status: "render_error", renderedVideos: [] }), false);
 });
 
 test("speaker PDF fits full-length prose on one page and paginates long legacy texts", async () => {
@@ -399,6 +404,47 @@ test("short and dense slide text fit both formats without collisions or undersiz
           ), `${scenario}: overlapping text near ${rect.text}`);
         });
       }
+    }
+  }
+});
+
+test("the title slide fits the gold frame to the full cover without a white inset", () => {
+  const colors = ["#dd0000", "#00cc00", "#0000bb", "#a04010"];
+  const coverPixels = [[221, 0, 0, 255], [0, 204, 0, 255], [0, 0, 187, 255], [160, 64, 16, 255]];
+  const gold = [255, 192, 0, 255];
+
+  for (const aspect of ["16:9", "9:16"] as const) {
+    const { width, height } = getSlideDimensions(aspect);
+    const centerX = aspect === "16:9" ? 370 : 540;
+    const centerY = aspect === "16:9" ? 540 : 635;
+    const innerWidth = aspect === "16:9" ? 486 : 466;
+    const innerHeight = aspect === "16:9" ? 726 : 636;
+    const context = createCanvas(width, height).getContext("2d");
+    const pixel = (x: number, y: number) => [...context.getImageData(Math.floor(x), Math.floor(y), 1, 1).data];
+
+    for (const [coverWidth, coverHeight] of [[100, 200], [200, 200], [200, 100]]) {
+      const cover = createCanvas(coverWidth, coverHeight);
+      const coverContext = cover.getContext("2d");
+      const halfWidth = coverWidth / 2;
+      const halfHeight = coverHeight / 2;
+      colors.forEach((color, index) => {
+        coverContext.fillStyle = color;
+        coverContext.fillRect((index % 2) * halfWidth, Math.floor(index / 2) * halfHeight, halfWidth, halfHeight);
+      });
+      drawBuchvideoSlide(context as unknown as CanvasContextLike, SAMPLE_SLIDES, 1, aspect, { coverImg: cover });
+
+      const scale = Math.min(innerWidth / coverWidth, innerHeight / coverHeight);
+      const left = centerX - halfWidth * scale;
+      const right = centerX + halfWidth * scale;
+      const top = centerY - halfHeight * scale;
+      const bottom = centerY + halfHeight * scale;
+      assert.deepEqual([
+        pixel(left + 2, top + 2), pixel(right - 2, top + 2),
+        pixel(left + 2, bottom - 2), pixel(right - 2, bottom - 2),
+      ], coverPixels, `${aspect}: cover reaches all inner corners of the frame`);
+      assert.deepEqual([
+        pixel(left - 3, centerY), pixel(right + 3, centerY), pixel(centerX, top - 3), pixel(centerX, bottom + 3),
+      ], [gold, gold, gold, gold], `${aspect}: frame follows the cover edges`);
     }
   }
 });

@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { BUCHVIDEO_SPOKEN_SLIDES, hasReviewableBuchvideo, SLIDE_TITLES, type BuchvideoProjectDTO } from "@/lib/buchvideo-types";
+import { useRef, useState, type FormEvent } from "react";
+import {
+  BUCHVIDEO_FEEDBACK_TEXT_LIMIT, BUCHVIDEO_SPOKEN_SLIDES, canSendBuchvideoFeedback,
+  hasReviewableBuchvideo, SLIDE_TITLES, type BuchvideoProjectDTO,
+} from "@/lib/buchvideo-types";
 
 export default function BuchvideoReview({ project, onRelease }: {
   project: BuchvideoProjectDTO;
@@ -16,6 +19,42 @@ export default function BuchvideoReview({ project, onRelease }: {
   const playing = ready.find((video) => video.variantKey === playingVariant);
   const canRelease = hasReviewableBuchvideo(project) && !project.arenaReleasedAt;
   const [releasing, setReleasing] = useState(false);
+  const canSendFeedback = canSendBuchvideoFeedback(project);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackText, setFeedbackText] = useState("");
+  const [feedbackSending, setFeedbackSending] = useState(false);
+  const [feedbackResult, setFeedbackResult] = useState<{ success: boolean; message: string }>();
+  const feedbackRequestId = useRef<string>(null);
+
+  async function sendFeedback(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const text = feedbackText.trim();
+    if (!text || feedbackSending) return;
+    setFeedbackSending(true);
+    setFeedbackResult(undefined);
+    const fallback = "Das Feedback konnte nicht gesendet werden. Bitte versuche es erneut.";
+    try {
+      feedbackRequestId.current ??= crypto.randomUUID();
+      const response = await fetch(`/api/buchvideo/projects/${project.id}/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, requestId: feedbackRequestId.current }),
+      });
+      const result = (await response.json().catch(() => null)) as { success?: boolean; error?: string } | null;
+      if (!response.ok || !result?.success) {
+        setFeedbackResult({ success: false, message: result?.error || fallback });
+        return;
+      }
+      feedbackRequestId.current = null;
+      setFeedbackText("");
+      setFeedbackOpen(false);
+      setFeedbackResult({ success: true, message: "Dein Feedback wurde an Kopernikus gesendet." });
+    } catch {
+      setFeedbackResult({ success: false, message: fallback });
+    } finally {
+      setFeedbackSending(false);
+    }
+  }
 
   if (!recordings.length && !ready.length) return null;
 
@@ -36,16 +75,45 @@ export default function BuchvideoReview({ project, onRelease }: {
             </p>
           ) : null}
         </div>
-        {canRelease && (
-          <button type="button" className="btn btn-primary text-sm" disabled={releasing} onClick={async () => {
-            setReleasing(true);
-            try { await onRelease(); } finally { setReleasing(false); }
-          }}>
-            {releasing ? "Gibt frei…" : "Videos für BuchArena freigeben"}
-          </button>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {canRelease && (
+            <button type="button" className="btn btn-primary text-sm" disabled={releasing} onClick={async () => {
+              setReleasing(true);
+              try { await onRelease(); } finally { setReleasing(false); }
+            }}>
+              {releasing ? "Gibt frei…" : "Videos für BuchArena freigeben"}
+            </button>
+          )}
+          {canSendFeedback && (
+            <button type="button" className="btn text-sm" aria-expanded={feedbackOpen} disabled={feedbackSending} onClick={() => {
+              setFeedbackResult(undefined);
+              setFeedbackOpen(!feedbackOpen);
+            }}>
+              Fehler / Feedback
+            </button>
+          )}
+        </div>
       </div>
       {canRelease && <p className="text-sm text-arena-muted">Mit der Freigabe darf das BuchArena-Team die fertigen Videos verwenden. Sie werden dadurch nicht automatisch veröffentlicht.</p>}
+      {canSendFeedback && feedbackOpen && (
+        <form className="grid gap-3 rounded-lg border border-arena-border-light p-3" onSubmit={sendFeedback}>
+          <label className="grid gap-1 text-sm font-semibold text-arena-blue">
+            Feedback an Kopernikus
+            <textarea className="input-base w-full" rows={3} maxLength={BUCHVIDEO_FEEDBACK_TEXT_LIMIT} required
+              value={feedbackText} disabled={feedbackSending} onChange={(event) => setFeedbackText(event.target.value)} />
+          </label>
+          <div>
+            <button type="submit" className="btn btn-primary text-sm" disabled={feedbackSending || !feedbackText.trim()}>
+              {feedbackSending ? "Sendet…" : "Feedback senden"}
+            </button>
+          </div>
+        </form>
+      )}
+      {feedbackResult && (
+        <p role={feedbackResult.success ? "status" : "alert"} className={feedbackResult.success ? "text-sm text-emerald-800" : "text-sm text-red-700"}>
+          {feedbackResult.message}
+        </p>
+      )}
       {ready.length > 0 && (
         <div className="grid gap-3">
           {playing?.storageKey && (

@@ -193,12 +193,24 @@ export interface BuchvideoProjectDTO {
   updatedAt: string;
 }
 
-export function hasReviewableBuchvideo(project: {
+type BuchvideoReviewState = {
   status: BuchvideoProjectStatus;
   renderedVideos?: readonly { status: BuchvideoVideoStatus; storageKey?: string }[];
-}) {
+};
+
+function hasReadyBuchvideo(project: BuchvideoReviewState) {
+  return Boolean(project.renderedVideos?.some((video) => video.status === "ready" && video.storageKey));
+}
+
+export function hasReviewableBuchvideo(project: BuchvideoReviewState) {
   return (project.status === "rendered" || project.status === "render_error") &&
-    Boolean(project.renderedVideos?.some((video) => video.status === "ready" && video.storageKey));
+    hasReadyBuchvideo(project);
+}
+
+export const BUCHVIDEO_FEEDBACK_TEXT_LIMIT = 2000;
+
+export function canSendBuchvideoFeedback(project: BuchvideoReviewState) {
+  return hasReviewableBuchvideo(project) || (project.status === "published" && hasReadyBuchvideo(project));
 }
 
 export const SLIDE_TITLES: Record<BuchvideoSlideNumber, string> = {

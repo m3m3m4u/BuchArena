@@ -150,8 +150,7 @@ function drawImageCover(
   ctx.restore();
 }
 
-function drawImageContain(
-  ctx: CanvasContextLike,
+function containImageBounds(
   img: CanvasImageLike,
   x: number,
   y: number,
@@ -160,11 +159,9 @@ function drawImageContain(
 ) {
   if (!img.width || !img.height) return;
   const scale = Math.min(w / img.width, h / img.height);
-  const drawW = img.width * scale;
-  const drawH = img.height * scale;
-  const drawX = x + (w - drawW) / 2;
-  const drawY = y + (h - drawH) / 2;
-  ctx.drawImage(img, drawX, drawY, drawW, drawH);
+  const width = img.width * scale;
+  const height = img.height * scale;
+  return { x: x + (w - width) / 2, y: y + (h - height) / 2, width, height };
 }
 
 const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
@@ -333,7 +330,8 @@ function drawLogo(
   ctx.shadowColor = "rgba(0, 0, 0, 0.16)";
   ctx.shadowBlur = 14;
   ctx.shadowOffsetY = 4;
-  drawImageContain(ctx, logo, x, y, size, size);
+  const bounds = containImageBounds(logo, x, y, size, size);
+  if (bounds) ctx.drawImage(logo, bounds.x, bounds.y, bounds.width, bounds.height);
   ctx.restore();
 }
 
@@ -557,19 +555,28 @@ function drawSlide1(
   const coverHeight = isWide ? 740 : 650;
   const coverX = isWide ? 120 : (w - coverWidth) / 2;
   const coverY = isWide ? (h - coverHeight) / 2 : 310;
+  const frame = 7;
+  const cover = assets.coverImg;
+  const slot = {
+    x: coverX + frame, y: coverY + frame, width: coverWidth - 2 * frame, height: coverHeight - 2 * frame,
+  };
+  const fitted = cover && containImageBounds(cover, slot.x, slot.y, slot.width, slot.height);
+  const image = fitted || slot;
 
   ctx.save();
   ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
   ctx.shadowBlur = 28;
   ctx.shadowOffsetY = 10;
-  ctx.fillStyle = WHITE;
-  ctx.fillRect(coverX, coverY, coverWidth, coverHeight);
+  ctx.fillStyle = GOLD;
+  ctx.fillRect(image.x - frame, image.y - frame, image.width + 2 * frame, image.height + 2 * frame);
   ctx.restore();
 
-  if (assets.coverImg) {
-    drawImageContain(ctx, assets.coverImg, coverX + 12, coverY + 12, coverWidth - 24, coverHeight - 24);
+  if (cover && fitted) {
+    ctx.drawImage(cover, image.x, image.y, image.width, image.height);
   } else {
     ctx.save();
+    ctx.fillStyle = WHITE;
+    ctx.fillRect(image.x, image.y, image.width, image.height);
     ctx.fillStyle = MUTED_INK;
     ctx.font = `600 36px ${SLIDE_FONT}`;
     ctx.textAlign = "center";
@@ -577,12 +584,6 @@ function drawSlide1(
     ctx.fillText("Buchcover", coverX + coverWidth / 2, coverY + coverHeight / 2);
     ctx.restore();
   }
-
-  ctx.save();
-  ctx.strokeStyle = GOLD;
-  ctx.lineWidth = 7;
-  ctx.strokeRect(coverX, coverY, coverWidth, coverHeight);
-  ctx.restore();
 
   const banner = isWide
     ? { x: 700, y: 278, width: w - 790, height: 484 }
