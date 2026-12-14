@@ -1,8 +1,10 @@
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
+import { once } from "node:events";
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { createInterface } from "node:readline";
 import { promisify } from "node:util";
 import {
   createCanvas,
@@ -33,6 +35,7 @@ const FFPROBE_BIN = process.env.FFPROBE_PATH || "ffprobe";
 const VIDEO_FPS = 30;
 const VIDEO_FILTER_THREADS = 2;
 const VIDEO_ENCODER_THREADS = 4;
+const VIDEO_IDLE_TIMEOUT_MS = 5 * 60_000;
 const NARRATION_LEAD_MS = 200;
 const NARRATION_HOLD_SEC = 1;
 const TRANSITION_SEC = 1;
@@ -221,6 +224,52 @@ async function getNarrationEndSec(audioPath: string): Promise<number> {
     : audioEnd;
 }
 
+export async function runBuchvideoExportProcess(
+  executable: string,
+  args: string[],
+  idleTimeoutMs = VIDEO_IDLE_TIMEOUT_MS,
+): Promise<void> {
+  const startedAt = Date.now();
+  const child = spawn(executable, args, { stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+  const progress = createInterface({ input: child.stdout });
+  let lastFrame = 0;
+  let timedOut = false;
+  let stderr = "";
+
+  // Long reels may take more than five minutes. Stop only when no frames are being encoded.
+  const idleTimer = setTimeout(() => { timedOut = child.kill("SIGKILL"); }, idleTimeoutMs);
+  progress.on("line", (line) => {
+    if (!line.startsWith("frame=")) return;
+    const frame = Number(line.slice("frame=".length));
+    if (Number.isSafeInteger(frame) && frame > lastFrame) {
+      lastFrame = frame;
+      idleTimer.refresh();
+    }
+  });
+  child.stderr.setEncoding("utf8").on("data", (chunk: string) => {
+    stderr = (stderr + chunk).slice(-4096);
+  });
+
+  try {
+    const [code, signal] = await once(child, "close").catch((error: NodeJS.ErrnoException) => {
+      throw new Error(`MP4-Export fehlgeschlagen: FFmpeg konnte nicht gestartet werden (${error.code ?? "unbekannter Fehler"}).`, { cause: error });
+    }) as [number | null, NodeJS.Signals | null];
+    if (code === 0 && !timedOut) return;
+
+    const stats = `${lastFrame} Bilder in ${Math.round((Date.now() - startedAt) / 1000)} Sekunden`;
+    let detail = `FFmpeg-Status: ${signal ?? code ?? "unbekannt"} (${stats}).`;
+    if (timedOut) {
+      detail = `FFmpeg hat seit ${Math.ceil(idleTimeoutMs / 1000)} Sekunden kein neues Bild verarbeitet (${stats}).`;
+    } else if (code === 255) {
+      detail = `FFmpeg wurde unterbrochen (Status 255, ${stats}).`;
+    }
+    throw new Error(`MP4-Export fehlgeschlagen: ${detail}${stderr.trim() ? `\n${stderr.trim()}` : ""}`);
+  } finally {
+    clearTimeout(idleTimer);
+    progress.close();
+  }
+}
+
 export async function renderBuchvideoVariant(
   project: Pick<BuchvideoProjectDTO, "id" | "slides" | "slideAudios">,
   variant: BuchvideoVariantSpec,
@@ -283,6 +332,7 @@ export async function renderBuchvideoVariant(
 
     const args: string[] = [
       "-y", "-nostdin", "-hide_banner", "-loglevel", "error",
+      "-nostats", "-progress", "pipe:1",
       "-filter_complex_threads", String(VIDEO_FILTER_THREADS),
     ];
     const filterParts: string[] = [];
@@ -370,16 +420,7 @@ export async function renderBuchvideoVariant(
       outPath,
     );
 
-    try {
-      await execFileAsync(FFMPEG_BIN, args, { timeout: 5 * 60_000 });
-    } catch (error) {
-      const failure = error as Error & { killed?: boolean; signal?: string; code?: string | number; stderr?: string };
-      const detail = failure.killed && failure.signal === "SIGTERM"
-        ? "Zeitlimit von 5 Minuten überschritten."
-        : failure.stderr?.trim() || `FFmpeg-Status: ${failure.signal ?? failure.code ?? "unbekannt"}.`;
-      // Node's default execFile error starts with the entire command, hiding stderr in stored errors.
-      throw new Error(`MP4-Export fehlgeschlagen: ${detail}`, { cause: error });
-    }
+    await runBuchvideoExportProcess(FFMPEG_BIN, args);
 
     const mp4Buf = await fs.readFile(outPath);
     const probedOut = await probeAudioDurationSec(outPath);

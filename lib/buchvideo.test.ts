@@ -17,6 +17,7 @@ import {
 import {
   renderBuchvideoVariant,
   renderSlidePngBuffer,
+  runBuchvideoExportProcess,
 } from "./buchvideo-render";
 import {
   BUCHVIDEO_STORAGE_PREFIX,
@@ -48,6 +49,7 @@ import {
 } from "./buchvideo-validation";
 
 const execFileAsync = promisify(execFile);
+const TEST_EXPORT_IDLE_TIMEOUT_MS = 8_000;
 
 const SAMPLE_SLIDES: BuchvideoSlideData = {
   buchtitel: "Hüter in Ausbildung",
@@ -515,6 +517,28 @@ test("the author photo can be added, retained on partial edits and removed", asy
     const renderedWithoutPhoto = await renderSlidePngBuffer(withoutPhoto, 4, aspect);
     assert.deepEqual(renderedWithoutPhoto, await renderSlidePngBuffer(SAMPLE_SLIDES, 4, aspect));
   }
+});
+
+test("the MP4 process can exceed its idle limit while encoding new frames", async () => {
+  await runBuchvideoExportProcess(process.execPath, ["-e", `
+    let frame = 0;
+    console.log("frame=" + ++frame);
+    const timer = setInterval(() => {
+      console.log("frame=" + ++frame);
+      if (frame === 10) clearInterval(timer);
+    }, 1000);
+  `], TEST_EXPORT_IDLE_TIMEOUT_MS);
+});
+
+test("the MP4 process stops on stalled frames and distinguishes FFmpeg exit 255", async () => {
+  await assert.rejects(runBuchvideoExportProcess(process.execPath, ["-e", `
+    console.log("frame=2");
+    setInterval(() => console.log("frame=2"), 1000);
+  `], TEST_EXPORT_IDLE_TIMEOUT_MS), /kein neues Bild verarbeitet \(2 Bilder/);
+  await assert.rejects(
+    runBuchvideoExportProcess(process.execPath, ["-e", "process.exitCode = 255;"], TEST_EXPORT_IDLE_TIMEOUT_MS),
+    /FFmpeg wurde unterbrochen \(Status 255/,
+  );
 });
 
 test("MP4 export trims trailing MP3 silence, holds the slide, crossfades and shows a silent ending", async () => {

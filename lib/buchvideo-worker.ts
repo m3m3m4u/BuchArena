@@ -26,6 +26,7 @@ import {
 
 const CHECK_INTERVAL_MS = 15_000;
 const INITIAL_DELAY_MS = 10_000;
+const JOB_HEARTBEAT_MS = 60_000;
 const STALE_PROCESSING_MS = 15 * 60 * 1000;
 
 let workerStarted = false;
@@ -232,11 +233,11 @@ export async function processBuchvideoQueue(): Promise<void> {
     const now = new Date();
     const staleThreshold = new Date(now.getTime() - STALE_PROCESSING_MS);
 
-    // Recover stale jobs
+    // A long export can still be active long after it started. Recover only jobs whose lease stopped renewing.
     await jobsCol.updateMany(
       {
         status: "processing",
-        startedAt: { $lt: staleThreshold },
+        updatedAt: { $lt: staleThreshold },
       },
       {
         $set: {
@@ -256,7 +257,16 @@ export async function processBuchvideoQueue(): Promise<void> {
     );
 
     if (nextJob?._id) {
-      await processSingleRenderJob(nextJob._id);
+      const { _id, attempts } = nextJob;
+      const heartbeat = setInterval(() => {
+        void jobsCol.updateOne({ _id, attempts, status: "processing" }, { $currentDate: { updatedAt: true } })
+          .catch((err) => console.error(`[buchvideo-worker] Render-Heartbeat für ${_id}:`, err));
+      }, JOB_HEARTBEAT_MS);
+      try {
+        await processSingleRenderJob(_id);
+      } finally {
+        clearInterval(heartbeat);
+      }
       // Immediately check if more queued jobs exist
       const moreQueued = await jobsCol.countDocuments({ status: "queued" });
       if (moreQueued > 0) {
