@@ -324,6 +324,7 @@ test("short and dense slide text fit both formats without collisions or undersiz
   };
   const photo = createCanvas(120, 160);
   const illustration = createCanvas(112, 140);
+  const logo = createCanvas(180, 180);
 
   for (const aspect of ["16:9", "9:16"] as const) {
     const { width, height } = getSlideDimensions(aspect);
@@ -331,6 +332,8 @@ test("short and dense slide text fit both formats without collisions or undersiz
       const context = createCanvas(width, height).getContext("2d");
       const bounds: { left: number; right: number; top: number; bottom: number; text: string }[] = [];
       let chairBounds: { centerX: number; bottom: number } | undefined;
+      let logoBounds: { left: number; top: number; bottom: number } | undefined;
+      let shortBodyBottom = 0;
       const canvas = new Proxy(context, {
         get(_, key) {
           if (key === "drawImage") {
@@ -338,6 +341,9 @@ test("short and dense slide text fit both formats without collisions or undersiz
               if (image === illustration) {
                 const [x, y, w, h] = coords.slice(4);
                 chairBounds = { centerX: x + w / 2, bottom: y + h };
+              } else if (image === logo) {
+                const [x, y, , h] = coords;
+                logoBounds = { left: x, top: y, bottom: y + h };
               }
             };
           }
@@ -366,7 +372,7 @@ test("short and dense slide text fit both formats without collisions or undersiz
       for (const data of dataSets) {
         bounds.length = 0;
         const shortened = drawBuchvideoSlide(canvas, data, slide, aspect, {
-          bgContent: illustration, coverImg: photo, autorImg: photo,
+          bgContent: illustration, coverImg: photo, autorImg: photo, logo,
         });
         const scenario = `${aspect}, slide ${slide}`;
         if (data !== tooLong) {
@@ -376,16 +382,23 @@ test("short and dense slide text fit both formats without collisions or undersiz
         if (data === short && slide !== 1 && aspect === "16:9") {
           assert.ok(Math.max(...bounds.map(({ bottom }) => bottom)) >= height * 0.6, scenario);
         }
-        if (aspect === "9:16" && slide !== 1 && (data === short || data === sparse)) {
-          const [heading, ...body] = bounds.filter(({ text }) => text !== "mehr auf BuchArena.org");
-          assert.ok(heading.top >= height * 0.19 && heading.top < height * 0.24, `${scenario}: short section starts around a fifth of the way down`);
-          if (slide !== 4) {
-            assert.ok(body[0].top - heading.bottom < 100, `${scenario}: heading stays close to the text`);
-            assert.ok(body.at(-1)!.bottom < height - 586, `${scenario}: content stays above the chair`);
+        if (aspect === "9:16" && slide !== 1) {
+          const text = bounds.filter(({ text }) => text !== "mehr auf BuchArena.org");
+          const logoBox = logoBounds;
+          assert.ok(logoBox && text.every((line) => line.right <= logoBox.left || line.top >= logoBox.bottom), `${scenario}: text does not overlap the logo`);
+          if (data === short || data === sparse) {
+            const [heading, ...body] = text;
+            assert.ok(heading.right < logoBox.left, `${scenario}: heading is left of the logo`);
+            assert.ok(Math.abs((heading.top + heading.bottom - logoBox.top - logoBox.bottom) / 2) < 20, `${scenario}: heading aligns with the logo center`);
+            if (slide !== 4) {
+              assert.ok(body[0].top >= 526 && body[0].top < 560, `${scenario}: short text retains its position`);
+              assert.ok(body.every(({ top }, index) => !index || top - body[index - 1].bottom < 100), `${scenario}: no excessive row gaps`);
+            }
           }
-          if (slide === 2 || slide === 3 || slide === 5) {
-            assert.ok(body.every(({ top }, index) => !index || top - body[index - 1].bottom < 100), `${scenario}: no excessive row gaps`);
-          }
+          const lastLineBottom = Math.max(...text.map(({ bottom }) => bottom));
+          if (data === short) shortBodyBottom = lastLineBottom;
+          if (data === dense) assert.ok(lastLineBottom > shortBodyBottom, `${scenario}: more content extends downward`);
+          if (slide !== 4) assert.ok(lastLineBottom < height - 586, `${scenario}: content stays above the chair`);
         }
         if (slide === 2 || slide === 3 || slide === 4) {
           if (data === sparse) assert.deepEqual(bounds.map(({ text }) => text), expectedSparseTexts[slide], scenario);
