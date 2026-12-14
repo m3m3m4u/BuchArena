@@ -14,37 +14,37 @@ Recherchekorrekturen: Nr. 11 und 12 sind Ersatzvorschläge derselben Autorinnen,
 | 3 | Mittagsstunde | Dörte Hansen | [9783328600039](https://d-nb.info/1153839296); [weitere Quelle](https://www.penguin.de/buecher/doerte-hansen-mittagsstunde/9783328600039) | Druckausgabe belegt |
 | 4 | Zur See | Dörte Hansen | [9783328602224](https://d-nb.info/1254680586); [weitere Quelle](https://www.penguin.de/buecher/doerte-hansen-zur-see/9783328602224) | Schon in Hauptliste: B151 |
 | 5 | Über Menschen | Juli Zeh | [9783630876672](https://d-nb.info/122071108X); [weitere Quelle](https://www.penguin.de/buecher/juli-zeh-ueber-menschen/9783630876672) | Druckausgabe belegt |
-| 6 | Zwischen Welten | Juli Zeh / Simon Urban | [9783630877419](https://d-nb.info/1265967342); [weitere Quelle](https://www.penguin.de/buecher/juli-zeh-simon-urban-zwischen-welten/9783630877419) | Druckausgabe belegt |
-| 7 | Die Möglichkeit von Glück | Anne Rabe | [9783608984637](https://d-nb.info/1271797690); [weitere Quelle](https://www.klett-cotta.de/produkt/anne-rabe-die-moeglichkeit-von-glueck-9783608984637-t-5465) | Druckausgabe belegt |
+| 6 | Zwischen Welten | Juli Zeh / Simon Urban | [9783630877419](https://d-nb.info/1265967342); [weitere Quelle](https://www.penguin.de/buecher/juli-zeh-simon-urban-zwischen-welten/9783630877419) | Eingebaut: [B3999](https://bucharena.org/buch/6b1c4ce9c151c00b4b9b6ccd) |
+| 7 | Die Möglichkeit von Glück | Anne Rabe | [9783608984637](https://d-nb.info/1271797690); [weitere Quelle](https://www.klett-cotta.de/produkt/anne-rabe-die-moeglichkeit-von-glueck-9783608984637-t-5465) | Eingebaut: [B4000](https://bucharena.org/buch/6b1c4ce9c151c00b4b9b6ccf) |
 | 8 | Kairos | Jenny Erpenbeck | [9783328600855](https://d-nb.info/1230762469); [weitere Quelle](https://www.penguin.de/buecher/jenny-erpenbeck-kairos/9783328600855) | Druckausgabe belegt |
-| 9 | Der längste Tag im Leben des Pedro Fernández García | Moritz Rinke | [9783462004410](https://d-nb.info/1270617923); [weitere Quelle](https://www.kiwi-verlag.de/buch/moritz-rinke-der-laengste-tag-im-leben-des-pedro-fernandez-garcia-9783462004410) | Druckausgabe belegt |
+| 9 | Der längste Tag im Leben des Pedro Fernández García | Moritz Rinke | [9783462004410](https://d-nb.info/1270617923); [weitere Quelle](https://www.kiwi-verlag.de/buch/moritz-rinke-der-laengste-tag-im-leben-des-pedro-fernandez-garcia-9783462004410) | Eingebaut: [B4001](https://bucharena.org/buch/6b1c4ceac151c00b4b9b6cd1) |
 | 10 | Lichtspiel | Daniel Kehlmann | [9783499013454](https://d-nb.info/1362353957); [weitere Quelle](https://www.rowohlt.de/buch/daniel-kehlmann-lichtspiel-9783499013454) | Druckausgabe belegt |
-| 11 | Eine redliche Lüge | Husch Josten | [9783492319607](https://d-nb.info/1269616463); [weitere Quelle](https://www.piper.de/buecher/eine-redliche-luege-isbn-978-3-492-31960-7) | Druckausgabe belegt |
-| 12 | Falsche Ursula | Mercedes Rosende | [9783293209305](https://d-nb.info/1244639559); [weitere Quelle](https://www.unionsverlag.com/info/title.asp?title_id=8563) | Druckausgabe belegt |
-| 13 | Muna oder Die Hälfte des Lebens | Terézia Mora | [9783630874968](https://d-nb.info/1285422376); [weitere Quelle](https://www.luchterhand-literaturverlag.de/buch/terezia-mora-muna-oder-die-haelfte-des-lebens/9783630874968) | Druckausgabe belegt |
-| 14 | Auf immer verbunden | Domenico Starnone | [9783421048073](https://d-nb.info/1144295793) | Druckausgabe belegt |
-| 15 | Die rechtschaffenen Mörder | Ingo Schulze | [9783423148047](https://d-nb.info/1231382627); [weitere Quelle](https://www.dtv.de/buch/die-rechtschaffenen-moerder-14804) | Druckausgabe belegt |
-| 16 | Der Held vom Bahnhof Friedrichstraße | Maxim Leo | [9783462012552](https://d-nb.info/1376785862); [weitere Quelle](https://www.kiwi-verlag.de/buch/maxim-leo-der-held-vom-bahnhof-friedrichstrasse-9783462012552) | Druckausgabe belegt |
+| 11 | Eine redliche Lüge | Husch Josten | [9783492319607](https://d-nb.info/1269616463); [weitere Quelle](https://www.piper.de/buecher/eine-redliche-luege-isbn-978-3-492-31960-7) | Eingebaut: [B4002](https://bucharena.org/buch/6b1c4cebc151c00b4b9b6cd3) |
+| 12 | Falsche Ursula | Mercedes Rosende | [9783293209305](https://d-nb.info/1244639559); [weitere Quelle](https://www.unionsverlag.com/info/title.asp?title_id=8563) | Eingebaut: [B4003](https://bucharena.org/buch/6b1c4cecc151c00b4b9b6cd5) |
+| 13 | Muna oder Die Hälfte des Lebens | Terézia Mora | [9783630874968](https://d-nb.info/1285422376); [weitere Quelle](https://www.luchterhand-literaturverlag.de/buch/terezia-mora-muna-oder-die-haelfte-des-lebens/9783630874968) | Eingebaut: [B4004](https://bucharena.org/buch/6b1c4cecc151c00b4b9b6cd7) |
+| 14 | Auf immer verbunden | Domenico Starnone | [9783421048073](https://d-nb.info/1144295793) | Eingebaut: [B4005](https://bucharena.org/buch/6b1c4cedc151c00b4b9b6cd9) |
+| 15 | Die rechtschaffenen Mörder | Ingo Schulze | [9783423148047](https://d-nb.info/1231382627); [weitere Quelle](https://www.dtv.de/buch/die-rechtschaffenen-moerder-14804) | Eingebaut: [B4006](https://bucharena.org/buch/6b1c4ceec151c00b4b9b6cdb) |
+| 16 | Der Held vom Bahnhof Friedrichstraße | Maxim Leo | [9783462012552](https://d-nb.info/1376785862); [weitere Quelle](https://www.kiwi-verlag.de/buch/maxim-leo-der-held-vom-bahnhof-friedrichstrasse-9783462012552) | Eingebaut: [B4007](https://bucharena.org/buch/6b1c4ceec151c00b4b9b6cdd) |
 | 17 | Dschinns | Fatma Aydemir | [9783423148818](https://d-nb.info/1285898613); [weitere Quelle](https://www.dtv.de/buch/dschinns) | Schon in Hauptliste: B3256 |
 | 18 | Identitti | Mithu Sanyal | [9783446269217](https://d-nb.info/1219316350) | Schon in Hauptliste: B139 |
-| 19 | Streulicht | Deniz Ohde | [9783518429631](https://d-nb.info/1207488291); [weitere Quelle](https://www.suhrkamp.de/buch/deniz-ohde-streulicht-t-9783518429631) | Druckausgabe belegt |
-| 20 | Blauschmuck | Katharina Winkler | [9783518467718](https://d-nb.info/1117148270); [weitere Quelle](https://www.suhrkamp.de/buch/katharina-winkler-blauschmuck-t-9783518467718) | Druckausgabe belegt |
-| 21 | Der Russe ist einer, der Birken liebt | Olga Grjasnowa | [9783423142465](https://d-nb.info/1028318014); [weitere Quelle](https://www.dtv.de/buch/der-russe-ist-einer-der-birken-liebt-14246) | Druckausgabe belegt |
-| 22 | Adas Raum | Sharon Dodua Otoo | [9783596299386](https://d-nb.info/1255721928); [weitere Quelle](https://www.fischerverlage.de/buch/sharon-dodua-otoo-adas-raum-9783596299386) | Druckausgabe belegt |
-| 23 | Die Hauptstadt | Robert Menasse | [9783518427583](https://d-nb.info/1130163903); [weitere Quelle](https://www.suhrkamp.de/buch/robert-menasse-die-hauptstadt-t-9783518427583) | Druckausgabe belegt |
-| 24 | Die Erweiterung | Robert Menasse | [9783518430804](https://d-nb.info/1254588590); [weitere Quelle](https://www.suhrkamp.de/buch/robert-menasse-die-erweiterung-t-9783518430804) | Druckausgabe belegt |
+| 19 | Streulicht | Deniz Ohde | [9783518429631](https://d-nb.info/1207488291); [weitere Quelle](https://www.suhrkamp.de/buch/deniz-ohde-streulicht-t-9783518429631) | Eingebaut: [B4008](https://bucharena.org/buch/6b1c4cefc151c00b4b9b6cdf) |
+| 20 | Blauschmuck | Katharina Winkler | [9783518467718](https://d-nb.info/1117148270); [weitere Quelle](https://www.suhrkamp.de/buch/katharina-winkler-blauschmuck-t-9783518467718) | Eingebaut: [B4009](https://bucharena.org/buch/6b1c4cefc151c00b4b9b6ce1) |
+| 21 | Der Russe ist einer, der Birken liebt | Olga Grjasnowa | [9783423142465](https://d-nb.info/1028318014); [weitere Quelle](https://www.dtv.de/buch/der-russe-ist-einer-der-birken-liebt-14246) | Eingebaut: [B4010](https://bucharena.org/buch/6b1c4cf0c151c00b4b9b6ce2) |
+| 22 | Adas Raum | Sharon Dodua Otoo | [9783596299386](https://d-nb.info/1255721928); [weitere Quelle](https://www.fischerverlage.de/buch/sharon-dodua-otoo-adas-raum-9783596299386) | Eingebaut: [B4011](https://bucharena.org/buch/6b1c4cf1c151c00b4b9b6ce4) |
+| 23 | Die Hauptstadt | Robert Menasse | [9783518427583](https://d-nb.info/1130163903); [weitere Quelle](https://www.suhrkamp.de/buch/robert-menasse-die-hauptstadt-t-9783518427583) | Eingebaut: [B4012](https://bucharena.org/buch/6b1c4cf1c151c00b4b9b6ce5) |
+| 24 | Die Erweiterung | Robert Menasse | [9783518430804](https://d-nb.info/1254588590); [weitere Quelle](https://www.suhrkamp.de/buch/robert-menasse-die-erweiterung-t-9783518430804) | Eingebaut: [B4013](https://bucharena.org/buch/6b1c4cf2c151c00b4b9b6ce6) |
 | 25 | Das Feld | Robert Seethaler | [9783446260382](https://d-nb.info/1149964073); [weitere Quelle](https://www.michaelsbund.de/product/9783446260382-das-feld.html) | Schon in Hauptliste: B116 |
 | 26 | Der Trafikant | Robert Seethaler | [9783036956459](https://d-nb.info/102245448X) | Schon in Hauptliste: B118 |
 | 27 | Ein ganzes Leben | Robert Seethaler | [9783548073248](https://d-nb.info/1422211363); [weitere Quelle](https://www.ullstein.de/werke/ein-ganzes-leben/taschenbuch/9783548073248) | Druckausgabe belegt |
-| 28 | Der Brand | Daniela Krien | [9783257246827](https://d-nb.info/1271456788); [weitere Quelle](https://www.michaelsbund.de/product/9783257246827-der-brand.html) | Druckausgabe belegt |
-| 29 | Die Liebe im Ernstfall | Daniela Krien | [9783257245479](https://d-nb.info/120802275X); [weitere Quelle](https://www.reuffel.de/buecher/belletristik/hardcover/detail/ISBN-9783257245479/Krien-Daniela/Die-Liebe-im-Ernstfall) | Druckausgabe belegt |
-| 30 | Die Unschärfe der Welt | Iris Wolff | [9783608983265](https://d-nb.info/1207566632); [weitere Quelle](https://www.klett-cotta.de/produkt/iris-wolff-die-unschaerfe-der-welt-9783608983265-t-5046) | Druckausgabe belegt |
-| 31 | Lichtungen | Iris Wolff | [9783608987706](https://d-nb.info/1298147581); [weitere Quelle](https://www.klett-cotta.de/produkt/iris-wolff-lichtungen-9783608987706-t-8538) | Druckausgabe belegt |
-| 32 | Der ehrliche Finder | Lize Spit | [9783103975642](https://d-nb.info/1306458471); [weitere Quelle](https://www.fischerverlage.de/buch/lize-spit-der-ehrliche-finder-9783103975642) | Druckausgabe belegt |
-| 33 | Die Wut, die bleibt | Mareike Fallwickl | [9783498002961](https://d-nb.info/1245805517); [weitere Quelle](https://www.rowohlt.de/buch/mareike-fallwickl-die-wut-die-bleibt-9783498002961) | Druckausgabe belegt |
-| 34 | Und alle so still | Mareike Fallwickl | [9783498002985](https://d-nb.info/1306585821); [weitere Quelle](https://www.rowohlt.de/buch/mareike-fallwickl-und-alle-so-still-9783498002985) | Druckausgabe belegt |
+| 28 | Der Brand | Daniela Krien | [9783257246827](https://d-nb.info/1271456788); [weitere Quelle](https://www.michaelsbund.de/product/9783257246827-der-brand.html) | Eingebaut: [B4014](https://bucharena.org/buch/6b1c4cf2c151c00b4b9b6ce7) |
+| 29 | Die Liebe im Ernstfall | Daniela Krien | [9783257245479](https://d-nb.info/120802275X); [weitere Quelle](https://www.reuffel.de/buecher/belletristik/hardcover/detail/ISBN-9783257245479/Krien-Daniela/Die-Liebe-im-Ernstfall) | Eingebaut: [B4015](https://bucharena.org/buch/6b1c4cf3c151c00b4b9b6ce8) |
+| 30 | Die Unschärfe der Welt | Iris Wolff | [9783608983265](https://d-nb.info/1207566632); [weitere Quelle](https://www.klett-cotta.de/produkt/iris-wolff-die-unschaerfe-der-welt-9783608983265-t-5046) | Eingebaut: [B4016](https://bucharena.org/buch/6b1c4cf3c151c00b4b9b6cea) |
+| 31 | Lichtungen | Iris Wolff | [9783608987706](https://d-nb.info/1298147581); [weitere Quelle](https://www.klett-cotta.de/produkt/iris-wolff-lichtungen-9783608987706-t-8538) | Eingebaut: [B4017](https://bucharena.org/buch/6b1c4cf4c151c00b4b9b6ceb) |
+| 32 | Der ehrliche Finder | Lize Spit | [9783103975642](https://d-nb.info/1306458471); [weitere Quelle](https://www.fischerverlage.de/buch/lize-spit-der-ehrliche-finder-9783103975642) | Eingebaut: [B4018](https://bucharena.org/buch/6b1c4cf4c151c00b4b9b6ced) |
+| 33 | Die Wut, die bleibt | Mareike Fallwickl | [9783498002961](https://d-nb.info/1245805517); [weitere Quelle](https://www.rowohlt.de/buch/mareike-fallwickl-die-wut-die-bleibt-9783498002961) | Eingebaut: [B4033](https://bucharena.org/buch/6b1c4f04051e1066533c0123) |
+| 34 | Und alle so still | Mareike Fallwickl | [9783498002985](https://d-nb.info/1306585821); [weitere Quelle](https://www.rowohlt.de/buch/mareike-fallwickl-und-alle-so-still-9783498002985) | Eingebaut: [B4034](https://bucharena.org/buch/6b1c4f05051e1066533c0124) |
 | 35 | Die Hochhausspringerin | Julia von Lucadou | [9783446260399](https://d-nb.info/1155775813); [weitere Quelle](https://www.hanser-literaturverlage.de/buch/julia-von-lucadou-die-hochhausspringerin/9783446260399/) | Schon in Hauptliste: B2802 |
-| 36 | Der Sprung | Simone Lappert | [9783257070743](https://d-nb.info/1183598637); [weitere Quelle](https://www.simonelappert.com/) | Druckausgabe belegt |
+| 36 | Der Sprung | Simone Lappert | [9783257070743](https://d-nb.info/1183598637); [weitere Quelle](https://www.simonelappert.com/) | Eingebaut: [B4035](https://bucharena.org/buch/6b1c4f05051e1066533c0126) |
 | 37 | Was man von hier aus sehen kann | Mariana Leky | [9783832198398](https://d-nb.info/1131271165) | Druckausgabe belegt |
 | 38 | Die sieben Schwestern | Lucinda Riley | [9783442313945](https://d-nb.info/1062652908) | Druckausgabe belegt |
 | 39 | Die Mitternachtsbibliothek | Matt Haig | [9783426308257](https://d-nb.info/1271803275); [weitere Quelle](https://www.droemer-knaur.de/buch/matt-haig-die-mitternachtsbibliothek-9783426308257) | Druckausgabe belegt |
@@ -54,877 +54,1059 @@ Recherchekorrekturen: Nr. 11 und 12 sind Ersatzvorschläge derselben Autorinnen,
 
 Diese Titel ergänzen den Recherchepool und sind noch nicht für einen Import freigegeben. Vor der Übernahme werden deutschsprachige Druckausgabe, ISBN, Verlagsquelle, Cover, Inhaltsbeschreibung und der aktuelle Live-Bestand geprüft.
 
-| Nr. | Titel | Autor/in | Status |
-|---:|---|---|---|
-| 41 | Der Zauberberg | Thomas Mann | Recherche offen |
-| 42 | Buddenbrooks | Thomas Mann | Recherche offen |
-| 43 | Effi Briest | Theodor Fontane | Recherche offen |
-| 44 | Der Stechlin | Theodor Fontane | Recherche offen |
-| 45 | Die Blechtrommel | Günter Grass | Recherche offen |
-| 46 | Katz und Maus | Günter Grass | Recherche offen |
-| 47 | Homo faber | Max Frisch | Recherche offen |
-| 48 | Stiller | Max Frisch | Recherche offen |
-| 49 | Andorra | Max Frisch | Recherche offen |
-| 50 | Der Besuch der alten Dame | Friedrich Dürrenmatt | Recherche offen |
-| 51 | Die Physiker | Friedrich Dürrenmatt | Recherche offen |
-| 52 | Das Parfum | Patrick Süskind | Recherche offen |
-| 53 | Der Vorleser | Bernhard Schlink | Recherche offen |
-| 54 | Der Richter und sein Henker | Friedrich Dürrenmatt | Recherche offen |
-| 55 | Im Westen nichts Neues | Erich Maria Remarque | Recherche offen |
-| 56 | Drei Kameraden | Erich Maria Remarque | Recherche offen |
-| 57 | Jeder stirbt für sich allein | Hans Fallada | Recherche offen |
-| 58 | Kleiner Mann – was nun? | Hans Fallada | Recherche offen |
-| 59 | Transit | Anna Seghers | Recherche offen |
-| 60 | Das siebte Kreuz | Anna Seghers | Recherche offen |
-| 61 | Die neuen Leiden des jungen W. | Ulrich Plenzdorf | Recherche offen |
-| 62 | Der geteilte Himmel | Christa Wolf | Recherche offen |
-| 63 | Kassandra | Christa Wolf | Recherche offen |
-| 64 | Es geht seinen Gang | Erich Loest | Recherche offen |
-| 65 | Die Entdeckung der Langsamkeit | Sten Nadolny | Recherche offen |
-| 66 | Der Turm | Uwe Tellkamp | Recherche offen |
-| 67 | Kruso | Lutz Seiler | Recherche offen |
-| 68 | Vor dem Fest | Saša Stanišić | Recherche offen |
-| 69 | Herkunft | Saša Stanišić | Recherche offen |
-| 70 | Stern 111 | Lutz Seiler | Recherche offen |
-| 71 | Der goldene Handschuh | Heinz Strunk | Recherche offen |
-| 72 | Fleckenteppich | Clemens J. Setz | Recherche offen |
-| 73 | Die Liebe in Zeiten des Hasses | Florian Illies | Recherche offen |
-| 74 | Die Vermessung der Welt | Daniel Kehlmann | Recherche offen |
-| 75 | Die Mittagsfrau | Julia Franck | Recherche offen |
-| 76 | Katzenberge | Sabrina Janesch | Recherche offen |
-| 77 | Das achte Leben (für Brilka) | Nino Haratischwili | Recherche offen |
-| 78 | Die Katze und der General | Nino Haratischwili | Recherche offen |
-| 79 | Der letzte Satz | Robert Seethaler | Recherche offen |
-| 80 | Der Klang der Zeit | Richard Powers | Recherche offen |
-| 81 | Die Korrekturen | Jonathan Franzen | Recherche offen |
-| 82 | Freiheit | Jonathan Franzen | Recherche offen |
-| 83 | Middlesex | Jeffrey Eugenides | Recherche offen |
-| 84 | Die geheime Geschichte | Donna Tartt | Recherche offen |
-| 85 | Der Distelfink | Donna Tartt | Recherche offen |
-| 86 | Was vom Tage übrig blieb | Kazuo Ishiguro | Recherche offen |
-| 87 | Alles, was wir geben mussten | Kazuo Ishiguro | Recherche offen |
-| 88 | Klara und die Sonne | Kazuo Ishiguro | Recherche offen |
-| 89 | Die Straße | Cormac McCarthy | Recherche offen |
-| 90 | Stoner | John Williams | Recherche offen |
-| 91 | Butcher’s Crossing | John Williams | Recherche offen |
-| 92 | Die Glasglocke | Sylvia Plath | Recherche offen |
-| 93 | Mrs Dalloway | Virginia Woolf | Recherche offen |
-| 94 | Zum Leuchtturm | Virginia Woolf | Recherche offen |
-| 95 | Ein Zimmer für sich allein | Virginia Woolf | Recherche offen |
-| 96 | Die Wellen | Virginia Woolf | Recherche offen |
-| 97 | Der Meister und Margarita | Michail Bulgakow | Recherche offen |
-| 98 | Doktor Schiwago | Boris Pasternak | Recherche offen |
-| 99 | Väter und Söhne | Iwan Turgenjew | Recherche offen |
-| 100 | Anna Karenina | Lew Tolstoi | Recherche offen |
-| 101 | Die Brüder Karamasow | Fjodor Dostojewski | Recherche offen |
-| 102 | Aufzeichnungen aus dem Kellerloch | Fjodor Dostojewski | Recherche offen |
-| 103 | Der Spieler | Fjodor Dostojewski | Recherche offen |
-| 104 | Hundert Jahre Einsamkeit | Gabriel García Márquez | Recherche offen |
-| 105 | Die Liebe in den Zeiten der Cholera | Gabriel García Márquez | Recherche offen |
-| 106 | Das Geisterhaus | Isabel Allende | Recherche offen |
-| 107 | Ein wirklich erstaunliches Ding | Hank Green | Recherche offen |
-| 108 | Die Stadt der Blinden | José Saramago | Recherche offen |
-| 109 | Das steinerne Floß | José Saramago | Recherche offen |
-| 110 | Der Gott der kleinen Dinge | Arundhati Roy | Recherche offen |
-| 111 | Ein feiner Herr | Abdulrazak Gurnah | Recherche offen |
-| 112 | Heimkehr | Abdulrazak Gurnah | Recherche offen |
-| 113 | Americanah | Chimamanda Ngozi Adichie | Recherche offen |
-| 114 | Die Hälfte der Sonne | Chimamanda Ngozi Adichie | Recherche offen |
-| 115 | Das achte Mädchen | Maxime Chattam | Recherche offen |
-| 116 | Die Erfindung der Flügel | Sue Monk Kidd | Recherche offen |
-| 117 | Die Bücherdiebin | Markus Zusak | Recherche offen |
-| 118 | Der Junge im gestreiften Pyjama | John Boyne | Recherche offen |
-| 119 | Die Unbarmherzigen | Namwali Serpell | Recherche offen |
-| 120 | Die sieben oder acht Leben der Stella Fortuna | Juliet Grames | Recherche offen |
-| 121 | Der Nachtzirkus | Erin Morgenstern | Recherche offen |
-| 122 | Das sternenlose Meer | Erin Morgenstern | Recherche offen |
-| 123 | Piranesi | Susanna Clarke | Recherche offen |
-| 124 | Jonathan Strange & Mr Norrell | Susanna Clarke | Recherche offen |
-| 125 | Der Name des Windes | Patrick Rothfuss | Recherche offen |
-| 126 | Die Furcht des Weisen | Patrick Rothfuss | Recherche offen |
-| 127 | Das Lied von Eis und Feuer: Die Herren von Winterfell | George R. R. Martin | Recherche offen |
-| 128 | Der Herr der Ringe | J. R. R. Tolkien | Recherche offen |
-| 129 | Der Hobbit | J. R. R. Tolkien | Recherche offen |
-| 130 | Das Silmarillion | J. R. R. Tolkien | Recherche offen |
-| 131 | Die linke Hand der Dunkelheit | Ursula K. Le Guin | Recherche offen |
-| 132 | Erdsee | Ursula K. Le Guin | Recherche offen |
-| 133 | Der Report der Magd | Margaret Atwood | Recherche offen |
-| 134 | Oryx und Crake | Margaret Atwood | Recherche offen |
-| 135 | Die Testamente | Margaret Atwood | Recherche offen |
-| 136 | Neuromancer | William Gibson | Recherche offen |
-| 137 | Fahrenheit 451 | Ray Bradbury | Recherche offen |
-| 138 | Der Marsianer | Andy Weir | Recherche offen |
-| 139 | Die drei Sonnen | Cixin Liu | Recherche offen |
-| 140 | Die Wand | Marlen Haushofer | Recherche offen |
-| 141 | Die Arena | Stephen King | Recherche offen |
-| 142 | Es | Stephen King | Recherche offen |
-| 143 | Friedhof der Kuscheltiere | Stephen King | Recherche offen |
-| 144 | Der talentierte Mr. Ripley | Patricia Highsmith | Recherche offen |
-| 145 | Fremde im Zug | Patricia Highsmith | Recherche offen |
-| 146 | Rebecca | Daphne du Maurier | Recherche offen |
-| 147 | Die verlorene Ehre der Katharina Blum | Heinrich Böll | Recherche offen |
-| 148 | Der Name der Rose | Umberto Eco | Recherche offen |
-| 149 | Baudolino | Umberto Eco | Recherche offen |
-| 150 | Die Schatten des Windes | Carlos Ruiz Zafón | Recherche offen |
-| 151 | Das Spiel des Engels | Carlos Ruiz Zafón | Recherche offen |
-| 152 | Nachtzug nach Lissabon | Pascal Mercier | Recherche offen |
-| 153 | Die Eleganz des Igels | Muriel Barbery | Recherche offen |
-| 154 | Der Schwarm | Frank Schätzing | Recherche offen |
-| 155 | Der Fänger im Roggen | J. D. Salinger | Recherche offen |
-| 156 | Die Unendliche Geschichte | Michael Ende | Recherche offen |
-| 157 | Momo | Michael Ende | Recherche offen |
-| 158 | Tintenherz | Cornelia Funke | Recherche offen |
-| 159 | Herr der Diebe | Cornelia Funke | Recherche offen |
-| 160 | Rico, Oskar und die Tieferschatten | Andreas Steinhöfel | Recherche offen |
+### Nr. 41–80: Ausgabenrecherche abgeschlossen
+
+Für alle 40 Positionen sind deutschsprachige Druckausgaben mit ISBN in der Deutschen Nationalbibliothek belegt. Fünf Werke sind bereits als eingebaut in der Hauptliste dokumentiert. Bei den übrigen 35 stehen vor dem Import noch Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus.
+
+Nr. 64 führt den vollständigen Werktitel. Nr. 72 ist ein Ersatzvorschlag desselben Autors: Für „Fleckenteppich“ von Clemens J. Setz ließ sich kein passender Buchtitel belegen. Nr. 73 verwendet den Verlagstitel ohne vorangestellten Artikel.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 41 | Der Zauberberg | Thomas Mann | [9783690430470](https://d-nb.info/1372304673) | Druckausgabe belegt |
+| 42 | Buddenbrooks | Thomas Mann | [9783690430487](https://d-nb.info/1372304657); [Verlag](https://nikol-verlag.de/collections/klassiker-literatur/products/buddenbrooks) | Druckausgabe belegt |
+| 43 | Effi Briest | Theodor Fontane | [9783328110729](https://d-nb.info/1308678789) | Schon in Hauptliste: B259 |
+| 44 | Der Stechlin | Theodor Fontane | [9783150099100](https://d-nb.info/1189173700) | Schon in Hauptliste: B474 |
+| 45 | Die Blechtrommel | Günter Grass | [9783958294493](https://d-nb.info/1220091111) | Schon in Hauptliste: B1082 |
+| 46 | Katz und Maus | Günter Grass | [9783958294509](https://d-nb.info/1220091251) | Schon in Hauptliste: B1083 |
+| 47 | Homo faber | Max Frisch | [9783518471845](https://d-nb.info/1230566937) | Druckausgabe belegt |
+| 48 | Stiller | Max Frisch | [9783518475614](https://d-nb.info/1368737293) | Druckausgabe belegt |
+| 49 | Andorra | Max Frisch | [9783518367773](https://d-nb.info/943966663) | Druckausgabe belegt |
+| 50 | Der Besuch der alten Dame | Friedrich Dürrenmatt | [9783257230451](https://d-nb.info/1224850181) | Druckausgabe belegt |
+| 51 | Die Physiker | Friedrich Dürrenmatt | [9783257230475](https://d-nb.info/1224850882) | Druckausgabe belegt |
+| 52 | Das Parfum | Patrick Süskind | [9783257073201](https://d-nb.info/134569945X) | Druckausgabe belegt |
+| 53 | Der Vorleser | Bernhard Schlink | [9783257073690](https://d-nb.info/1362348996) | Druckausgabe belegt |
+| 54 | Der Richter und sein Henker | Friedrich Dürrenmatt | [9783499101502](https://d-nb.info/956148573); [Verlag](https://www.rowohlt.de/buch/friedrich-duerrenmatt-der-richter-und-sein-henker-9783499101502) | Druckausgabe belegt |
+| 55 | Im Westen nichts Neues | Erich Maria Remarque | [9783462046328](https://d-nb.info/1044553162); [Verlag](https://www.kiwi-verlag.de/buch/e-m-remarque-im-westen-nichts-neues-9783462046328) | Druckausgabe belegt |
+| 56 | Drei Kameraden | Erich Maria Remarque | [9783462046311](https://d-nb.info/1044553065) | Druckausgabe belegt |
+| 57 | Jeder stirbt für sich allein | Hans Fallada | [9783746628110](https://d-nb.info/1017750750); [Verlag](https://www.aufbau-verlage.de/aufbau-taschenbuch/jeder-stirbt-fur-sich-allein/978-3-7466-2811-0) | Eingebaut: [B4036](https://bucharena.org/buch/6b1c4f06051e1066533c0127) |
+| 58 | Kleiner Mann – was nun? | Hans Fallada | [9783746633442](https://d-nb.info/1130667383); [Verlag](https://www.aufbau-verlage.de/aufbau-taschenbuch/kleiner-mann-was-nun/978-3-7466-3344-2) | Eingebaut: [B4037](https://bucharena.org/buch/6b1c4f06051e1066533c0128) |
+| 59 | Transit | Anna Seghers | [9783746635019](https://d-nb.info/1156028574) | Eingebaut: [B4038](https://bucharena.org/buch/6b1c4f07051e1066533c0129) |
+| 60 | Das siebte Kreuz | Anna Seghers | [9783746634692](https://d-nb.info/1154875121) | Eingebaut: [B4039](https://bucharena.org/buch/6b1c4f07051e1066533c012a) |
+| 61 | Die neuen Leiden des jungen W. | Ulrich Plenzdorf | [9783518368008](https://d-nb.info/947162941) | Eingebaut: [B4040](https://bucharena.org/buch/6b1c4f08051e1066533c012c) |
+| 62 | Der geteilte Himmel | Christa Wolf | [9783423085649](https://d-nb.info/96279015X) | Eingebaut: [B4041](https://bucharena.org/buch/6b1c4f08051e1066533c012d) |
+| 63 | Kassandra | Christa Wolf | [9783518460528](https://d-nb.info/98876119X) | Eingebaut: [B4042](https://bucharena.org/buch/6b1c4f09051e1066533c012e) |
+| 64 | Es geht seinen Gang oder Mühen in unserer Ebene | Erich Loest | [9783423130141](https://d-nb.info/96566807X) | Eingebaut: [B4043](https://bucharena.org/buch/6b1c4f09051e1066533c0130) |
+| 65 | Die Entdeckung der Langsamkeit | Sten Nadolny | [9783492248884](https://d-nb.info/979520002) | Druckausgabe belegt |
+| 66 | Der Turm | Uwe Tellkamp | [9783518461600](https://d-nb.info/998413380) | Eingebaut: [B4044](https://bucharena.org/buch/6b1c4f0a051e1066533c0132) |
+| 67 | Kruso | Lutz Seiler | [9783518466308](https://d-nb.info/1070838632) | Eingebaut: [B4045](https://bucharena.org/buch/6b1c4f0b051e1066533c0134) |
+| 68 | Vor dem Fest | Saša Stanišić | [9783442749898](https://d-nb.info/1070340561) | Druckausgabe belegt |
+| 69 | Herkunft | Saša Stanišić | [9783442719709](https://d-nb.info/1198618256) | Druckausgabe belegt |
+| 70 | Stern 111 | Lutz Seiler | [9783518471302](https://d-nb.info/1219523429) | Eingebaut: [B4046](https://bucharena.org/buch/6b1c4f0b051e1066533c0135) |
+| 71 | Der goldene Handschuh | Heinz Strunk | [9783499271274](https://d-nb.info/1119467322) | Eingebaut: [B4047](https://bucharena.org/buch/6b1c4f0b051e1066533c0137) |
+| 72 | Die Stunde zwischen Frau und Gitarre | Clemens J. Setz | [9783518424957](https://d-nb.info/1070838438); [Verlag](https://www.suhrkamp.de/buch/clemens-j-setz-die-stunde-zwischen-frau-und-gitarre-t-9783518424957) | Eingebaut: [B4048](https://bucharena.org/buch/6b1c4f0c051e1066533c0139) |
+| 73 | Liebe in Zeiten des Hasses | Florian Illies | [9783596705764](https://d-nb.info/1270623303); [Verlag](https://www.fischerverlage.de/buch/florian-illies-liebe-in-zeiten-des-hasses-9783596705764) | Eingebaut: [B4049](https://bucharena.org/buch/6b1c4f0d051e1066533c013b) |
+| 74 | Die Vermessung der Welt | Daniel Kehlmann | [9783499013225](https://d-nb.info/1284869776) | Druckausgabe belegt |
+| 75 | Die Mittagsfrau | Julia Franck | [9783596175529](https://d-nb.info/991747488) | Druckausgabe belegt |
+| 76 | Katzenberge | Sabrina Janesch | [9783499020155](https://d-nb.info/1393082092); [Verlag](https://www.rowohlt.de/buch/sabrina-janesch-katzenberge-9783499020155) | Eingebaut: [B4050](https://bucharena.org/buch/6b1c4f0d051e1066533c013d) |
+| 77 | Das achte Leben (für Brilka) | Nino Haratischwili | [9783548289274](https://d-nb.info/1139397303) | Eingebaut: [B4051](https://bucharena.org/buch/6b1c4f0e051e1066533c013f) |
+| 78 | Die Katze und der General | Nino Haratischwili | [9783548066677](https://d-nb.info/1245634585) | Eingebaut: [B4052](https://bucharena.org/buch/6b1c4f0e051e1066533c0140) |
+| 79 | Der letzte Satz | Robert Seethaler | [9783446282957](https://d-nb.info/1336235209) | Schon in Hauptliste: B382 |
+| 80 | Der Klang der Zeit | Richard Powers | [9783596159710](https://d-nb.info/97505774X) | Eingebaut: [B4053](https://bucharena.org/buch/6b1c4f0f051e1066533c0142) |
+
+### Nr. 81–120: Ausgabenrecherche abgeschlossen
+
+Für alle 40 Positionen sind deutschsprachige Druckausgaben mit ISBN in der Deutschen Nationalbibliothek belegt. 15 Werke sind bereits als eingebaut in der Hauptliste dokumentiert. Bei den übrigen 25 stehen vor dem Import noch Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus.
+
+Für „Ein feiner Herr“ und „Heimkehr“ von Abdulrazak Gurnah sowie „Das achte Mädchen“ von Maxime Chattam ist unter der jeweiligen Kombination aus Titel und Autor keine passende Ausgabe belegt. Nr. 111, 112 und 115 enthalten deshalb belegte Ersatzvorschläge derselben Autoren. Nr. 119 behält den Titel „Die Unbarmherzigen“, korrigiert aber die Autorin zu Danielle Vega. Nr. 82 ist Franzen und nicht das gleichnamige Werk von Maggie Nelson (B3269).
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 81 | Die Korrekturen | Jonathan Franzen | [9783499235238](https://d-nb.info/1008243388) | Eingebaut: [B4054](https://bucharena.org/buch/6b1c4f0f051e1066533c0143) |
+| 82 | Freiheit | Jonathan Franzen | [9783423148726](https://d-nb.info/1271043793) | Eingebaut: [B4153](https://bucharena.org/buch/6b1c55bc28de78ad33b853a3) |
+| 83 | Middlesex | Jeffrey Eugenides | [9783423149365](https://d-nb.info/1345842066) | Eingebaut: [B4055](https://bucharena.org/buch/6b1c4f10051e1066533c0145) |
+| 84 | Die geheime Geschichte | Donna Tartt | [9783442487332](https://d-nb.info/1137174684) | Eingebaut: [B4056](https://bucharena.org/buch/6b1c4f10051e1066533c0147) |
+| 85 | Der Distelfink | Donna Tartt | [9783442473601](https://d-nb.info/1070331988) | Eingebaut: [B4057](https://bucharena.org/buch/6b1c4f11051e1066533c0148) |
+| 86 | Was vom Tage übrig blieb | Kazuo Ishiguro | [9783453421608](https://d-nb.info/1098325028) | Schon in Hauptliste: B397 |
+| 87 | Alles, was wir geben mussten | Kazuo Ishiguro | [9783453421547](https://d-nb.info/109832398X) | Schon in Hauptliste: B210 |
+| 88 | Klara und die Sonne | Kazuo Ishiguro | [9783896677396](https://d-nb.info/1254681345) | Schon in Hauptliste: B225 |
+| 89 | Die Straße | Cormac McCarthy | [9783499246005](https://d-nb.info/986804096) | Eingebaut: [B4154](https://bucharena.org/buch/6b1c55bd28de78ad33b853a5) |
+| 90 | Stoner | John Williams | [9783423143950](https://d-nb.info/1050263014) | Eingebaut: [B4058](https://bucharena.org/buch/6b1c4f11051e1066533c014a) |
+| 91 | Butcher’s Crossing | John Williams | [9783423145183](https://d-nb.info/1097223205) | Eingebaut: [B4059](https://bucharena.org/buch/6b1c4f12051e1066533c014b) |
+| 92 | Die Glasglocke | Sylvia Plath | [9783518460603](https://d-nb.info/991417615) | Eingebaut: [B4060](https://bucharena.org/buch/6b1c4f13051e1066533c014c) |
+| 93 | Mrs Dalloway | Virginia Woolf | [9783596907410](https://d-nb.info/1285998529) | Schon in Hauptliste: B280 |
+| 94 | Zum Leuchtturm | Virginia Woolf | [9783730611036](https://d-nb.info/1254679154) | Schon in Hauptliste: B293 |
+| 95 | Ein Zimmer für sich allein | Virginia Woolf | [9783690430234](https://d-nb.info/1363988654) | Schon in Hauptliste: B466 |
+| 96 | Die Wellen | Virginia Woolf | [9783596906437](https://d-nb.info/128598031X) | Schon in Hauptliste: B467 |
+| 97 | Der Meister und Margarita | Michail Bulgakow | [9783730614259](https://d-nb.info/1324942940) | Eingebaut: [B4061](https://bucharena.org/buch/6b1c4f13051e1066533c014d) |
+| 98 | Doktor Shiwago | Boris Pasternak | [9783596903290](https://d-nb.info/1002672821); [Verlag](https://www.fischerverlage.de/buch/boris-pasternak-doktor-shiwago-9783596903290) | Eingebaut: [B4062](https://bucharena.org/buch/6b1c4f14051e1066533c014f); Fischer-Ausgabe „Doktor Shiwago“ statt der früher recherchierten Ausgabe „Doktor Schiwago“ |
+| 99 | Väter und Söhne | Iwan Turgenjew | [9783423147217](https://d-nb.info/1184486115) | Schon in Hauptliste: B681 |
+| 100 | Anna Karenina | Lew Tolstoi | [9783690430319](https://d-nb.info/1363900668) | Schon in Hauptliste: B235 |
+| 101 | Die Brüder Karamasow | Fjodor Dostojewski | [9783730611623](https://d-nb.info/1254680012) | Schon in Hauptliste: B250 |
+| 102 | Aufzeichnungen aus dem Kellerloch | Fjodor Dostojewski | [9783150143858](https://d-nb.info/1289273758) | Schon in Hauptliste: B491 |
+| 103 | Der Spieler | Fjodor Dostojewski | [9783690430050](https://d-nb.info/1363990128) | Schon in Hauptliste: B492 |
+| 104 | Hundert Jahre Einsamkeit | Gabriel García Márquez | [9783596907052](https://d-nb.info/1184421269) | Druckausgabe belegt |
+| 105 | Die Liebe in den Zeiten der Cholera | Gabriel García Márquez | [9783596907083](https://d-nb.info/1186990546) | Druckausgabe belegt |
+| 106 | Das Geisterhaus | Isabel Allende | [9783518472668](https://d-nb.info/1254589511) | Druckausgabe belegt |
+| 107 | Ein wirklich erstaunliches Ding | Hank Green | [9783423790406](https://d-nb.info/1165077469) | Eingebaut: [B4063](https://bucharena.org/buch/6b1c4f14051e1066533c0151) |
+| 108 | Die Stadt der Blinden | José Saramago | [9783499224676](https://d-nb.info/1010102443) | Schon in Hauptliste: B480 |
+| 109 | Das steinerne Floß | José Saramago | [9783455650761](https://d-nb.info/1070858218) | Eingebaut: [B4064](https://bucharena.org/buch/6b1c4f15051e1066533c0152) |
+| 110 | Der Gott der kleinen Dinge | Arundhati Roy | [9783596299522](https://d-nb.info/1137386134) | Eingebaut: [B4065](https://bucharena.org/buch/6b1c4f15051e1066533c0154) |
+| 111 | Das verlorene Paradies | Abdulrazak Gurnah | [9783328602583](https://d-nb.info/124464207X) | Eingebaut: [B4066](https://bucharena.org/buch/6b1c4f16051e1066533c0156) |
+| 112 | Nachleben | Abdulrazak Gurnah | [9783328602590](https://d-nb.info/1254682619) | Eingebaut: [B4067](https://bucharena.org/buch/6b1c4f16051e1066533c0157) |
+| 113 | Americanah | Chimamanda Ngozi Adichie | [9783596185986](https://d-nb.info/1060072947) | Schon in Hauptliste: B108 |
+| 114 | Die Hälfte der Sonne | Chimamanda Ngozi Adichie | [9783630872476](https://d-nb.info/982518773) | Schon in Hauptliste: B119 |
+| 115 | Die Masken des Teufels | Maxime Chattam | [9783442473373](https://d-nb.info/1001831985) | Eingebaut: [B4068](https://bucharena.org/buch/6b1c4f17051e1066533c0159) |
+| 116 | Die Erfindung der Flügel | Sue Monk Kidd | [9783442714674](https://d-nb.info/1098330900) | Eingebaut: [B4069](https://bucharena.org/buch/6b1c4f17051e1066533c015b) |
+| 117 | Die Bücherdiebin | Markus Zusak | [9783570403235](https://d-nb.info/106500155X) | Druckausgabe belegt |
+| 118 | Der Junge im gestreiften Pyjama | John Boyne | [9783733507275](https://d-nb.info/1270624121) | Druckausgabe belegt |
+| 119 | Die Unbarmherzigen | Danielle Vega | [9783845807232](https://d-nb.info/1051048001) | Eingebaut: [B4070](https://bucharena.org/buch/6b1c4f18051e1066533c015d) |
+| 120 | Die sieben oder acht Leben der Stella Fortuna | Juliet Grames | [9783426306871](https://d-nb.info/1207781541) | Eingebaut: [B4071](https://bucharena.org/buch/6b1c4f18051e1066533c015f) |
+
+### Nr. 121–160: Ausgabenrecherche abgeschlossen
+
+Für alle 40 Positionen sind deutschsprachige Druckausgaben mit ISBN in der Deutschen Nationalbibliothek belegt. Drei Werke sind bereits als eingebaut in der Hauptliste dokumentiert. Bei den übrigen 37 stehen vor dem Import noch Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus.
+
+Nr. 126 umfasst beide Teile von „Die Furcht des Weisen“ unter einer gemeinsamen Schuber-ISBN. Nr. 127 meint Band 1 der deutschsprachigen Reihe, Nr. 128 die einbändige Gesamtausgabe. Die illustrierte „Erdsee“-Gesamtausgabe (Nr. 132) enthält auch bereits einzeln erfasste Werke (B513 und B514); vor einem Import ist diese Überschneidung zu prüfen. Nr. 135, 145 und 150 verwenden die nachgewiesenen deutschen Ausgabentitel.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 121 | Der Nachtzirkus | Erin Morgenstern | [9783453321601](https://d-nb.info/1230763546) | Eingebaut: [B4072](https://bucharena.org/buch/6b1c4f19051e1066533c0160) |
+| 122 | Das sternenlose Meer | Erin Morgenstern | [9783453320703](https://d-nb.info/1230762744) | Eingebaut: [B3992](https://bucharena.org/buch/6b1c49232936578fe74f6936); siehe Nr. 833 |
+| 123 | Piranesi | Susanna Clarke | [9783453321984](https://d-nb.info/124485817X) | Druckausgabe belegt |
+| 124 | Jonathan Strange & Mr. Norrell | Susanna Clarke | [9783453424746](https://d-nb.info/1207857580) | Druckausgabe belegt |
+| 125 | Der Name des Windes | Patrick Rothfuss | [9783608938159](https://d-nb.info/1219681830) | Druckausgabe belegt |
+| 126 | Die Furcht des Weisen, Teile 1 und 2 | Patrick Rothfuss | [9783608939286](https://d-nb.info/1260080293); [Verlag](https://www.klett-cotta.de/produkt/patrick-rothfuss-die-furcht-des-weisen-teile-1-und-2-9783608939286-t-3772) | Bereits vorhanden als [Die Furcht des Weisen 1](https://bucharena.org/buch/6af93b9ba66aa8f964b2e242) und [Die Furcht des Weisen 2](https://bucharena.org/buch/6af93b9ba66aa8f964b2e243) |
+| 127 | Das Lied von Eis und Feuer: Die Herren von Winterfell | George R. R. Martin | [9783442267743](https://d-nb.info/1009021397); [Verlag](https://georgerrmartin.de/buch/9783442267743) | Druckausgabe belegt; [Alt-Datensatz „A Game of Thrones“](https://bucharena.org/buch/6af8696f2e1a37276e286fcd) mit ungültiger, fast gleicher ISBN vor Neuimport prüfen |
+| 128 | Der Herr der Ringe | J. R. R. Tolkien | [9783608964288](https://d-nb.info/1170705804) | Druckausgabe belegt |
+| 129 | Der Hobbit oder Hin und zurück | J. R. R. Tolkien | [9783608987492](https://d-nb.info/1285981030) | Bereits vorhanden als [Der Hobbit](https://bucharena.org/buch/6af85f2d40b2c2a505c8969c) |
+| 130 | Das Silmarillion | J. R. R. Tolkien | [9783608965926](https://d-nb.info/1256450979) | Druckausgabe belegt |
+| 131 | Die linke Hand der Dunkelheit | Ursula K. Le Guin | [9783596707126](https://d-nb.info/1255719044) | Druckausgabe belegt |
+| 132 | Erdsee: Die illustrierte Gesamtausgabe | Ursula K. Le Guin | [9783596701605](https://d-nb.info/115655716X); [Verlag](https://www.fischerverlage.de/buch/ursula-k-le-guin-erdsee-9783596701605) | Druckausgabe belegt; Teilüberschneidung mit B513 und B514 |
+| 133 | Der Report der Magd | Margaret Atwood | [9783492303279](https://d-nb.info/1207331961) | Druckausgabe belegt |
+| 134 | Oryx und Crake | Margaret Atwood | [9783492311311](https://d-nb.info/113562206X) | Druckausgabe belegt |
+| 135 | Die Zeuginnen | Margaret Atwood | [9783492316651](https://d-nb.info/1207331554); [Verlag](https://www.piper.de/buecher/die-zeuginnen-isbn-978-3-492-31665-1) | Druckausgabe belegt |
+| 136 | Neuromancer | William Gibson | [9783608504880](https://d-nb.info/1219923362) | Druckausgabe belegt |
+| 137 | Fahrenheit 451 | Ray Bradbury | [9783257247329](https://d-nb.info/130597056X) | Druckausgabe belegt |
+| 138 | Der Marsianer | Andy Weir | [9783453316911](https://d-nb.info/1070332119) | Druckausgabe belegt |
+| 139 | Die drei Sonnen | Cixin Liu | [9783453322776](https://d-nb.info/1272083454) | Druckausgabe belegt |
+| 140 | Die Wand | Marlen Haushofer | [9783546100793](https://d-nb.info/1285606922) | Druckausgabe belegt |
+| 141 | Die Arena | Stephen King | [9783453435230](https://d-nb.info/1009135112) | Eingebaut: [B4073](https://bucharena.org/buch/6b1c51172f94ab3fcf7298e6) |
+| 142 | Es | Stephen King | [9783453504080](https://d-nb.info/1170483968) | Druckausgabe belegt |
+| 143 | Friedhof der Kuscheltiere | Stephen King | [9783453441606](https://d-nb.info/1244849537) | Druckausgabe belegt |
+| 144 | Der talentierte Mr. Ripley | Patricia Highsmith | [9783257247206](https://d-nb.info/1297752627) | Schon in Hauptliste: B567 |
+| 145 | Zwei Fremde im Zug | Patricia Highsmith | [9783257245769](https://d-nb.info/1220371521); [Verlag](https://www.diogenes.ch/leser/titel/patricia-highsmith/zwei-fremde-im-zug-9783257245769.html) | Schon in Hauptliste: B566 |
+| 146 | Rebecca | Daphne du Maurier | [9783458361343](https://d-nb.info/1079020187) | Eingebaut: [B4074](https://bucharena.org/buch/6b1c51172f94ab3fcf7298e8) |
+| 147 | Die verlorene Ehre der Katharina Blum oder: Wie Gewalt entstehen und wohin sie führen kann | Heinrich Böll | [9783423146050](https://d-nb.info/1126750948) | Schon in Hauptliste: B1075 |
+| 148 | Der Name der Rose | Umberto Eco | [9783446270749](https://d-nb.info/1244424447) | Druckausgabe belegt |
+| 149 | Baudolino | Umberto Eco | [9783423195256](https://d-nb.info/1008776904) | Druckausgabe belegt |
+| 150 | Der Schatten des Windes | Carlos Ruiz Zafón | [9783596196159](https://d-nb.info/1028140975); [Verlag](https://www.fischerverlage.de/buch/carlos-ruiz-zafon-der-schatten-des-windes-9783596196159) | Druckausgabe belegt |
+| 151 | Das Spiel des Engels | Carlos Ruiz Zafón | [9783596186440](https://d-nb.info/998735930) | Druckausgabe belegt |
+| 152 | Nachtzug nach Lissabon | Pascal Mercier | [9783442746248](https://d-nb.info/1028149433) | Eingebaut: [B4075](https://bucharena.org/buch/6b1c51182f94ab3fcf7298e9) |
+| 153 | Die Eleganz des Igels | Muriel Barbery | [9783423138147](https://d-nb.info/994170076) | Druckausgabe belegt |
+| 154 | Der Schwarm | Frank Schätzing | [9783462005103](https://d-nb.info/1271898152) | Druckausgabe belegt |
+| 155 | Der Fänger im Roggen | J. D. Salinger | [9783499235399](https://d-nb.info/967717035) | Druckausgabe belegt |
+| 156 | Die unendliche Geschichte | Michael Ende | [9783522203104](https://d-nb.info/1325016691) | Druckausgabe belegt |
+| 157 | Momo | Michael Ende | [9783522204026](https://d-nb.info/1361913878) | Druckausgabe belegt |
+| 158 | Tintenherz | Cornelia Funke | [9783751301367](https://d-nb.info/1343857031) | Druckausgabe belegt |
+| 159 | Herr der Diebe | Cornelia Funke | [9783751300674](https://d-nb.info/1242661190) | Druckausgabe belegt |
+| 160 | Rico, Oskar und die Tieferschatten | Andreas Steinhöfel | [9783551313386](https://d-nb.info/104485510X) | Druckausgabe belegt |
 
 ## Erweiterter Recherchepool: 100 weitere Vorschläge (11.12.2026)
 
 Weitere Titel für die spätere Recherche. Vor einem Import werden Ausgabe, ISBN, Quelle, Cover, Inhaltsbeschreibung und Live-Bestand geprüft.
 
-| Nr. | Titel | Autor/in | Status |
-|---:|---|---|---|
-| 161 | Der große Gatsby | F. Scott Fitzgerald | Recherche offen |
-| 162 | Der alte Mann und das Meer | Ernest Hemingway | Recherche offen |
-| 163 | Wem die Stunde schlägt | Ernest Hemingway | Recherche offen |
-| 164 | Früchte des Zorns | John Steinbeck | Recherche offen |
-| 165 | Jenseits von Eden | John Steinbeck | Recherche offen |
-| 166 | Die zwölf Geschworenen | Reginald Rose | Recherche offen |
-| 167 | Der Fremde | Albert Camus | Recherche offen |
-| 168 | Die Pest | Albert Camus | Recherche offen |
-| 169 | Der Fall | Albert Camus | Recherche offen |
-| 170 | 1984 | George Orwell | Recherche offen |
-| 171 | Farm der Tiere | George Orwell | Recherche offen |
-| 172 | Schöne neue Welt | Aldous Huxley | Recherche offen |
-| 173 | Wir | Jewgeni Samjatin | Recherche offen |
-| 174 | Herr der Fliegen | William Golding | Recherche offen |
-| 175 | Der Fremde im Zug | Patricia Highsmith | Recherche offen |
-| 176 | Ripley’s Game | Patricia Highsmith | Recherche offen |
-| 177 | Mord im Orientexpress | Agatha Christie | Recherche offen |
-| 178 | Und dann gab’s keines mehr | Agatha Christie | Recherche offen |
-| 179 | Das Böse unter der Sonne | Agatha Christie | Recherche offen |
-| 180 | Der Hund von Baskerville | Arthur Conan Doyle | Recherche offen |
-| 181 | Der dritte Mann | Graham Greene | Recherche offen |
-| 182 | Unser Mann in Havanna | Graham Greene | Recherche offen |
-| 183 | Die schwarze Dahlie | James Ellroy | Recherche offen |
-| 184 | Mystic River | Dennis Lehane | Recherche offen |
-| 185 | Shutter Island | Dennis Lehane | Recherche offen |
-| 186 | Der Ruf des Kuckucks | Robert Galbraith | Recherche offen |
-| 187 | Die Chemie des Todes | Simon Beckett | Recherche offen |
-| 188 | Schneemann | Jo Nesbø | Recherche offen |
-| 189 | Rotkehlchen | Jo Nesbø | Recherche offen |
-| 190 | Der Seelenbrecher | Sebastian Fitzek | Recherche offen |
-| 191 | Das Paket | Sebastian Fitzek | Recherche offen |
-| 192 | Die Therapie | Sebastian Fitzek | Recherche offen |
-| 193 | Der Insasse | Sebastian Fitzek | Recherche offen |
-| 194 | Er ist wieder da | Timur Vermes | Recherche offen |
-| 195 | Der Fall Collini | Ferdinand von Schirach | Recherche offen |
-| 196 | Verbrechen | Ferdinand von Schirach | Recherche offen |
-| 197 | Tabu | Ferdinand von Schirach | Recherche offen |
-| 198 | Der Verdacht | Friedrich Dürrenmatt | Recherche offen |
-| 199 | Billard um halb zehn | Heinrich Böll | Recherche offen |
-| 200 | Ansichten eines Clowns | Heinrich Böll | Recherche offen |
-| 201 | Gruppenbild mit Dame | Heinrich Böll | Recherche offen |
-| 202 | Die Klavierspielerin | Elfriede Jelinek | Recherche offen |
-| 203 | Das ewige Leben | Wolf Haas | Recherche offen |
-| 204 | Komm, süßer Tod | Wolf Haas | Recherche offen |
-| 205 | Der Knochenmann | Wolf Haas | Recherche offen |
-| 206 | Der Barbier von Sevilla | Pierre-Augustin Caron de Beaumarchais | Recherche offen |
-| 207 | Die unerträgliche Leichtigkeit des Seins | Milan Kundera | Recherche offen |
-| 208 | Die Mauer | John Lanchester | Recherche offen |
-| 209 | Die Kieferninseln | Marion Poschmann | Recherche offen |
-| 210 | Die Habenichtse | Katharina Hacker | Recherche offen |
-| 211 | Der weiße Tiger | Aravind Adiga | Recherche offen |
-| 212 | Die Geschichte der Bienen | Maja Lunde | Recherche offen |
-| 213 | Die Geschichte des Wassers | Maja Lunde | Recherche offen |
-| 214 | Die Letzten ihrer Art | Maja Lunde | Recherche offen |
-| 215 | Der Gesang der Flusskrebse | Delia Owens | Recherche offen |
-| 216 | Wie man die Zeit anhält | Matt Haig | Recherche offen |
-| 217 | Der Buchspazierer | Carsten Henn | Recherche offen |
-| 218 | Die Postkarte | Anne Berest | Recherche offen |
-| 219 | Die Anomalie | Hervé Le Tellier | Recherche offen |
-| 220 | Das Leben vor uns | Romain Gary | Recherche offen |
-| 221 | Die Jahre | Annie Ernaux | Recherche offen |
-| 222 | Der Platz | Annie Ernaux | Recherche offen |
-| 223 | Der Liebhaber | Marguerite Duras | Recherche offen |
-| 224 | Bonjour tristesse | Françoise Sagan | Recherche offen |
-| 225 | Zärtlich ist die Nacht | F. Scott Fitzgerald | Recherche offen |
-| 226 | Die letzten Tage der Nacht | Graham Moore | Recherche offen |
-| 227 | Der Zauberer von Oz | L. Frank Baum | Recherche offen |
-| 228 | Alice im Wunderland | Lewis Carroll | Recherche offen |
-| 229 | Peter Pan | James Matthew Barrie | Recherche offen |
-| 230 | Der Wind in den Weiden | Kenneth Grahame | Recherche offen |
-| 231 | Die Schatzinsel | Robert Louis Stevenson | Recherche offen |
-| 232 | Der geheime Garten | Frances Hodgson Burnett | Recherche offen |
-| 233 | Anne auf Green Gables | Lucy Maud Montgomery | Recherche offen |
-| 234 | Pippi Langstrumpf | Astrid Lindgren | Recherche offen |
-| 235 | Ronja Räubertochter | Astrid Lindgren | Recherche offen |
-| 236 | Die Brüder Löwenherz | Astrid Lindgren | Recherche offen |
-| 237 | Jim Knopf und Lukas der Lokomotivführer | Michael Ende | Recherche offen |
-| 238 | Krabat | Otfried Preußler | Recherche offen |
-| 239 | Die kleine Hexe | Otfried Preußler | Recherche offen |
-| 240 | Das kleine Gespenst | Otfried Preußler | Recherche offen |
-| 241 | Tintenblut | Cornelia Funke | Recherche offen |
-| 242 | Tintentod | Cornelia Funke | Recherche offen |
-| 243 | Die wilden Hühner | Cornelia Funke | Recherche offen |
-| 244 | Eine Reihe betrüblicher Ereignisse: Der böse Anfang | Lemony Snicket | Recherche offen |
-| 245 | Artemis Fowl | Eoin Colfer | Recherche offen |
-| 246 | Percy Jackson: Diebe im Olymp | Rick Riordan | Recherche offen |
-| 247 | Die Tribute von Panem | Suzanne Collins | Recherche offen |
-| 248 | Die Bestimmung | Veronica Roth | Recherche offen |
-| 249 | Der goldene Kompass | Philip Pullman | Recherche offen |
-| 250 | Das eiserne Herz | Brandon Sanderson | Recherche offen |
-| 251 | Ensel und Krete | Walter Moers | Recherche offen |
-| 252 | Rumo & Die Wunder im Dunkeln | Walter Moers | Recherche offen |
-| 253 | Der Schrecksenmeister | Walter Moers | Recherche offen |
-| 254 | Neverwhere | Neil Gaiman | Recherche offen |
-| 255 | American Gods | Neil Gaiman | Recherche offen |
-| 256 | Stardust | Neil Gaiman | Recherche offen |
-| 257 | Die Chroniken von Narnia | C. S. Lewis | Recherche offen |
-| 258 | Der dunkle Turm: Schwarz | Stephen King | Recherche offen |
-| 259 | Der Bücherdrache | Walter Moers | Recherche offen |
-| 260 | Der letzte Wunsch | Andrzej Sapkowski | Recherche offen |
+### Nr. 161–200: Ausgabenrecherche abgeschlossen
+
+Für alle 40 Positionen sind deutschsprachige Druckausgaben mit ISBN in der Deutschen Nationalbibliothek belegt. Zwölf Werke sind bereits als eingebaut in der Hauptliste dokumentiert. Bei den übrigen 28 stehen vor dem Import noch Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus.
+
+Nr. 175 ist derselbe Roman wie Nr. 145 und verweist ebenfalls auf B566. Nr. 176 und 180 führen die Titel der nachgewiesenen deutschen Ausgaben. Für Nr. 198 wurde eine Einzelausgabe gewählt, damit der bereits unter Nr. 54 geführte Roman „Der Richter und sein Henker“ nicht über einen Doppelband erneut aufgenommen wird.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 161 | Der große Gatsby | F. Scott Fitzgerald | [9783257073379](https://d-nb.info/1345699816) | Druckausgabe belegt |
+| 162 | Der alte Mann und das Meer | Ernest Hemingway | [9783499267673](https://d-nb.info/1034684590) | Druckausgabe belegt |
+| 163 | Wem die Stunde schlägt | Ernest Hemingway | [9783499003790](https://d-nb.info/1345215819) | Schon in Hauptliste: B290 |
+| 164 | Früchte des Zorns | John Steinbeck | [9783552051911](https://d-nb.info/963998927) | Schon in Hauptliste: B264 |
+| 165 | Jenseits von Eden | John Steinbeck | [9783423108102](https://d-nb.info/921060246) | Schon in Hauptliste: B271 |
+| 166 | Die zwölf Geschworenen | Reginald Rose / Horst Budjuhn | [9783150144664](https://d-nb.info/1313197963); [Verlag](https://www.reclam.de/produktdetail/die-zwoelf-geschworenen-9783150144664) | Eingebaut: [B4076](https://bucharena.org/buch/6b1c51192f94ab3fcf7298ec); deutsche Bühnenfassung von Horst Budjuhn |
+| 167 | Der Fremde | Albert Camus | [9783499221897](https://d-nb.info/987362011); [Verlag](https://www.rowohlt.de/buch/albert-camus-der-fremde-9783499221897) | Druckausgabe belegt |
+| 168 | Die Pest | Albert Camus | [9783499006166](https://d-nb.info/1221489240) | Schon in Hauptliste: B255 |
+| 169 | Der Fall | Albert Camus | [9783499001697](https://d-nb.info/1324701765) | Schon in Hauptliste: B464 |
+| 170 | 1984 | George Orwell | [9783328111368](https://d-nb.info/1308683928) | Druckausgabe belegt |
+| 171 | Farm der Tiere | George Orwell | [9783458645597](https://d-nb.info/1373235896) | Druckausgabe belegt |
+| 172 | Schöne neue Welt | Aldous Huxley | [9783103900088](https://d-nb.info/1208782630) | Druckausgabe belegt |
+| 173 | Wir | Jewgeni Samjatin | [9783963211317](https://d-nb.info/1270735683) | Eingebaut: [B4077](https://bucharena.org/buch/6b1c51192f94ab3fcf7298ee) |
+| 174 | Herr der Fliegen | William Golding | [9783596906673](https://d-nb.info/1078033676); [Verlag](https://www.fischerverlage.de/buch/william-golding-herr-der-fliegen-9783596906673) | Druckausgabe belegt |
+| 175 | Zwei Fremde im Zug | Patricia Highsmith | [9783257245769](https://d-nb.info/1220371521); [Verlag](https://www.diogenes.ch/leser/titel/patricia-highsmith/zwei-fremde-im-zug-9783257245769.html) | Schon in Hauptliste: B566 |
+| 176 | Ripley’s Game oder Der amerikanische Freund | Patricia Highsmith | [9783257247664](https://d-nb.info/1325342513) | Schon in Hauptliste: B569 |
+| 177 | Mord im Orientexpress | Agatha Christie | [9783455001914](https://d-nb.info/1131728513) | Druckausgabe belegt |
+| 178 | Und dann gab’s keines mehr | Agatha Christie | [9783455016949](https://d-nb.info/1285490045) | Druckausgabe belegt |
+| 179 | Das Böse unter der Sonne | Agatha Christie | [9783455650273](https://d-nb.info/1062991451) | Druckausgabe belegt |
+| 180 | Der Hund der Baskervilles | Arthur Conan Doyle | [9783868206265](https://d-nb.info/1244493430); [Verlag](https://nikol-verlag.de/collections/klassiker-literatur/products/der-hund-der-baskervilles) | Bereits vorhanden als [Der Hund von Baskerville](https://bucharena.org/buch/6af87103e3ca9436969ce767) |
+| 181 | Der dritte Mann | Graham Greene | [9783552057678](https://d-nb.info/1079484388) | Schon in Hauptliste: B2924 |
+| 182 | Unser Mann in Havanna | Graham Greene | [9783423120340](https://d-nb.info/94475290X) | Eingebaut: [B4078](https://bucharena.org/buch/6b1c511a2f94ab3fcf7298ef); Einzelausgabe statt der früher recherchierten Sammelausgabe |
+| 183 | Die schwarze Dahlie | James Ellroy | [9783548290003](https://d-nb.info/1144644690) | Eingebaut: [B4079](https://bucharena.org/buch/6b1c511a2f94ab3fcf7298f1) |
+| 184 | Mystic River | Dennis Lehane | [9783257243000](https://d-nb.info/1050835972) | Druckausgabe belegt |
+| 185 | Shutter Island | Dennis Lehane | [9783257243352](https://d-nb.info/1070935085) | Druckausgabe belegt |
+| 186 | Der Ruf des Kuckucks | Robert Galbraith | [9783442383214](https://d-nb.info/1050504941) | Druckausgabe belegt |
+| 187 | Die Chemie des Todes | Simon Beckett | [9783499241970](https://d-nb.info/982687966); [Verlag](https://www.rowohlt.de/buch/simon-beckett-die-chemie-des-todes-9783499241970) | Eingebaut: [B4080](https://bucharena.org/buch/6b1c511b2f94ab3fcf7298f3) |
+| 188 | Schneemann | Jo Nesbø | [9783548610467](https://d-nb.info/1008521329) | Schon in Hauptliste: B073 |
+| 189 | Rotkehlchen | Jo Nesbø | [9783548061658](https://d-nb.info/1183826052) | Druckausgabe belegt |
+| 190 | Der Seelenbrecher | Sebastian Fitzek | [9783426637920](https://d-nb.info/986630187) | Schon in Hauptliste: B372 |
+| 191 | Das Paket | Sebastian Fitzek | [9783426510186](https://d-nb.info/1154411044) | Druckausgabe belegt |
+| 192 | Die Therapie | Sebastian Fitzek | [9783426570531](https://d-nb.info/1380808316) | Druckausgabe belegt |
+| 193 | Der Insasse | Sebastian Fitzek | [9783426519448](https://d-nb.info/1182454410) | Druckausgabe belegt |
+| 194 | Er ist wieder da | Timur Vermes | [9783404171781](https://d-nb.info/1051636892) | Eingebaut: [B4081](https://bucharena.org/buch/6b1c511b2f94ab3fcf7298f5) |
+| 195 | Der Fall Collini | Ferdinand von Schirach | [9783442718665](https://d-nb.info/1170495613) | Druckausgabe belegt |
+| 196 | Verbrechen | Ferdinand von Schirach | [9783442770663](https://d-nb.info/1203761619) | Druckausgabe belegt |
+| 197 | Tabu | Ferdinand von Schirach | [9783442714988](https://d-nb.info/1112491376) | Druckausgabe belegt |
+| 198 | Der Verdacht | Friedrich Dürrenmatt | [9783499104480](https://d-nb.info/931360374) | Druckausgabe belegt |
+| 199 | Billard um halb zehn | Heinrich Böll | [9783423146074](https://d-nb.info/1126750360) | Schon in Hauptliste: B1077 |
+| 200 | Ansichten eines Clowns | Heinrich Böll | [9783423146067](https://d-nb.info/1126748358) | Schon in Hauptliste: B1076 |
+
+### Nr. 201–240: Ausgabenrecherche abgeschlossen
+
+Für alle 40 Positionen sind deutschsprachige Druckausgaben mit ISBN in der Deutschen Nationalbibliothek belegt. Vier Werke sind bereits als eingebaut in der Hauptliste dokumentiert. Bei den übrigen 36 stehen vor dem Import noch Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus.
+
+Nr. 206 verwendet die Figaro-Trilogie mit Beaumarchais’ Theaterstück „Der Barbier von Sevilla“, nicht Rossinis gleichnamiges Opernlibretto. Nr. 215 ist der Roman von Delia Owens, nicht das bei B158 geführte Kochbuch. Nr. 220 führt den Titel der Neuübersetzung von Romain Garys Roman, der ursprünglich unter dem Namen Émile Ajar erschien. Nr. 234 ist der erste Pippi-Roman; die Fortsetzung B069 ist ein eigenes Werk.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 201 | Gruppenbild mit Dame | Heinrich Böll | [9783462039092](https://d-nb.info/983246351) | Schon in Hauptliste: B1078 |
+| 202 | Die Klavierspielerin | Elfriede Jelinek | [9783499019111](https://d-nb.info/1379971152); [Verlag](https://www.rowohlt.de/buch/elfriede-jelinek-die-klavierspielerin-9783499019111) | Eingebaut: [B4082](https://bucharena.org/buch/6b1c511c2f94ab3fcf7298f7); Rowohlt-Ausgabe von 2026 mit Verlagscover |
+| 203 | Das ewige Leben | Wolf Haas | [9783455010664](https://d-nb.info/121986398X) | Eingebaut: [B4083](https://bucharena.org/buch/6b1c511c2f94ab3fcf7298f8) |
+| 204 | Komm, süßer Tod | Wolf Haas | [9783499228148](https://d-nb.info/1012127222) | Eingebaut: [B4084](https://bucharena.org/buch/6b1c511d2f94ab3fcf7298f9) |
+| 205 | Der Knochenmann | Wolf Haas | [9783499228322](https://d-nb.info/959413391) | Eingebaut: [B4085](https://bucharena.org/buch/6b1c511d2f94ab3fcf7298fa) |
+| 206 | Die Figaro-Trilogie | Pierre-Augustin Caron de Beaumarchais | [9783458319283](https://d-nb.info/94300053X) | Eingebaut: [B4086](https://bucharena.org/buch/6b1c511e2f94ab3fcf7298fc); enthält „Der Barbier von Sevilla“ |
+| 207 | Die unerträgliche Leichtigkeit des Seins | Milan Kundera | [9783311101277](https://d-nb.info/1394979320) | Druckausgabe belegt |
+| 208 | Die Mauer | John Lanchester | [9783453424081](https://d-nb.info/1198619368) | Eingebaut: [B4087](https://bucharena.org/buch/6b1c511e2f94ab3fcf7298fe) |
+| 209 | Die Kieferninseln | Marion Poschmann | [9783518469217](https://d-nb.info/1155772296) | Eingebaut: [B4088](https://bucharena.org/buch/6b1c511f2f94ab3fcf729900) |
+| 210 | Die Habenichtse | Katharina Hacker | [9783596189717](https://d-nb.info/1008656542) | Eingebaut: [B4089](https://bucharena.org/buch/6b1c511f2f94ab3fcf729901) |
+| 211 | Der weiße Tiger | Aravind Adiga | [9783406774065](https://d-nb.info/1228099251) | Eingebaut: [B4090](https://bucharena.org/buch/6b1c51202f94ab3fcf729903) |
+| 212 | Die Geschichte der Bienen | Maja Lunde | [9783442717415](https://d-nb.info/1156222028) | Druckausgabe belegt |
+| 213 | Die Geschichte des Wassers | Maja Lunde | [9783442718313](https://d-nb.info/1170484425) | Schon in Hauptliste: B006 |
+| 214 | Die Letzten ihrer Art | Maja Lunde | [9783442770403](https://d-nb.info/1207861685) | Eingebaut: [B4091](https://bucharena.org/buch/6b1c51202f94ab3fcf729904) |
+| 215 | Der Gesang der Flusskrebse | Delia Owens | [9783453424012](https://d-nb.info/1207857564) | Druckausgabe belegt |
+| 216 | Wie man die Zeit anhält | Matt Haig | [9783423218108](https://d-nb.info/1184489084) | Schon in Hauptliste: B150 |
+| 217 | Der Buchspazierer | Carsten Henn | [9783866124776](https://d-nb.info/1207330817) | Druckausgabe belegt |
+| 218 | Die Postkarte | Anne Berest | [9783492321051](https://d-nb.info/1325345466) | Eingebaut: [B4092](https://bucharena.org/buch/6b1c51212f94ab3fcf729905) |
+| 219 | Die Anomalie | Hervé Le Tellier | [9783499006975](https://d-nb.info/1255306513) | Eingebaut: [B4093](https://bucharena.org/buch/6b1c51212f94ab3fcf729906) |
+| 220 | Du hast das Leben vor dir | Romain Gary | [9783858697615](https://d-nb.info/1131890795); [Verlag](https://rotpunktverlag.ch/buecher/du-hast-das-leben-vor-dir) | Eingebaut: [B4094](https://bucharena.org/buch/6b1c51222f94ab3fcf729908) |
+| 221 | Die Jahre | Annie Ernaux | [9783518469682](https://d-nb.info/1169155146) | Druckausgabe belegt |
+| 222 | Der Platz | Annie Ernaux | [9783518471081](https://d-nb.info/1207484717) | Schon in Hauptliste: B989 |
+| 223 | Der Liebhaber | Marguerite Duras | [9783518465073](https://d-nb.info/1044987200) | Eingebaut: [B4095](https://bucharena.org/buch/6b1c51222f94ab3fcf72990a) |
+| 224 | Bonjour tristesse | Françoise Sagan | [9783548290836](https://d-nb.info/1170420044) | Eingebaut: [B4096](https://bucharena.org/buch/6b1c51232f94ab3fcf72990c) |
+| 225 | Zärtlich ist die Nacht | F. Scott Fitzgerald | [9783730613733](https://d-nb.info/1308679300) | Eingebaut: [B4097](https://bucharena.org/buch/6b1c51232f94ab3fcf72990d) |
+| 226 | Die letzten Tage der Nacht | Graham Moore | [9783847901136](https://d-nb.info/124463994X) | Eingebaut: [B4098](https://bucharena.org/buch/6b1c51242f94ab3fcf72990f) |
+| 227 | Der Zauberer von Oz | L. Frank Baum | [9783730614792](https://d-nb.info/1337332119) | Eingebaut: [B4099](https://bucharena.org/buch/6b1c51252f94ab3fcf729911) |
+| 228 | Alice im Wunderland | Lewis Carroll | [9783737410076](https://d-nb.info/1268058092) | Eingebaut: [B4100](https://bucharena.org/buch/6b1c51252f94ab3fcf729913) |
+| 229 | Peter Pan | James Matthew Barrie | [9783458360834](https://d-nb.info/1062638794) | Eingebaut: [B4101](https://bucharena.org/buch/6b1c51262f94ab3fcf729915) |
+| 230 | Der Wind in den Weiden | Kenneth Grahame | [9783314104039](https://d-nb.info/1130336700) | Eingebaut: [B4102](https://bucharena.org/buch/6b1c51262f94ab3fcf729916) |
+| 231 | Die Schatzinsel | Robert Louis Stevenson | [9783328109792](https://d-nb.info/1272075931) | Eingebaut: [B4103](https://bucharena.org/buch/6b1c51272f94ab3fcf729917) |
+| 232 | Der geheime Garten | Frances Hodgson Burnett | [9783730614174](https://d-nb.info/1324942827) | Eingebaut: [B4104](https://bucharena.org/buch/6b1c51272f94ab3fcf729918) |
+| 233 | Anne auf Green Gables | Lucy Maud Montgomery | [9783855356638](https://d-nb.info/1229934561) | Eingebaut: [B4105](https://bucharena.org/buch/6b1c51282f94ab3fcf72991a) |
+| 234 | Pippi Langstrumpf | Astrid Lindgren | [9783789114465](https://d-nb.info/1196652252) | Druckausgabe belegt |
+| 235 | Ronja Räubertochter | Astrid Lindgren | [9783751206358](https://d-nb.info/1343858984) | Druckausgabe belegt |
+| 236 | Die Brüder Löwenherz | Astrid Lindgren | [9783789129414](https://d-nb.info/979638992) | Druckausgabe belegt |
+| 237 | Jim Knopf und Lukas der Lokomotivführer | Michael Ende | [9783522183970](https://d-nb.info/1070096415) | Druckausgabe belegt |
+| 238 | Krabat | Otfried Preußler | [9783522202817](https://d-nb.info/1231937270) | Druckausgabe belegt |
+| 239 | Die kleine Hexe | Otfried Preußler | [9783522186421](https://d-nb.info/128542655X) | Druckausgabe belegt |
+| 240 | Das kleine Gespenst | Otfried Preußler | [9783522186445](https://d-nb.info/1285426800) | Druckausgabe belegt |
+
+### Nr. 241–260: Ausgabenrecherche abgeschlossen
+
+Für alle 20 Positionen sind deutschsprachige Druckausgaben mit ISBN belegt. Drei Werke stehen bereits als eingebaut in der Hauptliste; für 17 stehen Coverprüfung, Inhaltsbeschreibung und Live-Abgleich noch aus.
+
+Nr. 247 meint den ersten Panem-Band „Tödliche Spiele“, nicht die Gesamtserie. Nr. 257 ist die einbändige Narnia-Ausgabe mit allen sieben Geschichten. Bei Nr. 244, 250, 254 und 256 ist der Titel der belegten deutschen Ausgabe eingetragen; Nr. 255 ist der Roman, keine Comic-Ausgabe.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 241 | Tintenblut | Cornelia Funke | [9783751301374](https://d-nb.info/1343859786) | Druckausgabe belegt |
+| 242 | Tintentod | Cornelia Funke | [9783751301381](https://d-nb.info/1343856043) | Druckausgabe belegt |
+| 243 | Die wilden Hühner | Cornelia Funke | [9783751300636](https://d-nb.info/1240261624) | Druckausgabe belegt |
+| 244 | Eine Reihe betrüblicher Ereignisse: Der schreckliche Anfang | Lemony Snicket | [9783442545797](https://d-nb.info/971269033) | Druckausgabe belegt; [Pseudonym von Daniel Handler](https://www.danielhandler.com/). Import zurückgestellt, bis der Name auf der Buchseite ohne zweites Autorenprofil unterstützt wird. |
+| 245 | Artemis Fowl | Eoin Colfer | [9783548060637](https://d-nb.info/1170419836) | Eingebaut: [B4106](https://bucharena.org/buch/6b1c51282f94ab3fcf72991b) |
+| 246 | Percy Jackson: Diebe im Olymp | Rick Riordan | [9783551319470](https://d-nb.info/1194296815) | Druckausgabe belegt |
+| 247 | Die Tribute von Panem 1: Tödliche Spiele | Suzanne Collins | [9783789121272](https://d-nb.info/1196823677); [Verlag](https://www.oetinger.de/buch/die-tribute-von-panem-1-toedliche-spiele/9783789121272) | Druckausgabe belegt |
+| 248 | Die Bestimmung | Veronica Roth | [9783570161319](https://d-nb.info/1021119474) | Schon in Hauptliste: B034 |
+| 249 | Der goldene Kompass | Philip Pullman | [9783453137448](https://d-nb.info/971192340) | Schon in Hauptliste: B030 |
+| 250 | Steelheart | Brandon Sanderson | [9783453316959](https://d-nb.info/107033314X) | Eingebaut: [B4107](https://bucharena.org/buch/6b1c51282f94ab3fcf72991c) |
+| 251 | Ensel und Krete | Walter Moers | [9783328107644](https://d-nb.info/1217804005) | Eingebaut: [B4108](https://bucharena.org/buch/6b1c51292f94ab3fcf72991d) |
+| 252 | Rumo & die Wunder im Dunkeln | Walter Moers | [9783328107521](https://d-nb.info/1217803807) | Druckausgabe belegt |
+| 253 | Der Schrecksenmeister | Walter Moers | [9783328107507](https://d-nb.info/1217803947) | Druckausgabe belegt |
+| 254 | Niemalsland | Neil Gaiman | [9783847906155](https://d-nb.info/1098146093) | Druckausgabe belegt |
+| 255 | American Gods (Director’s Cut) | Neil Gaiman | [9783847905875](https://d-nb.info/1060743752); [Verlag](https://bastei-luebbe.de/Buecher/Science-Fiction-Fantasy/American-Gods/9783847905875) | Druckausgabe belegt |
+| 256 | Sternwanderer | Neil Gaiman | [9783847901037](https://d-nb.info/1244637769) | Druckausgabe belegt |
+| 257 | Die Chroniken von Narnia: Illustrierte Gesamtausgabe | C. S. Lewis | [9783764153427](https://d-nb.info/1395271933); [Verlag](https://www.ueberreuter.de/produkt/die-chroniken-von-narnia-illustrierte-gesamtausgabe-mit-neuem-cover-die-chroniken-von-narnia/) | Eingebaut: [B4109](https://bucharena.org/buch/6b1c51292f94ab3fcf72991f) |
+| 258 | Der dunkle Turm: Schwarz | Stephen King | [9783453504028](https://d-nb.info/1136666524) | Druckausgabe belegt |
+| 259 | Der Bücherdrache | Walter Moers | [9783328107118](https://d-nb.info/122071500X) | Schon in Hauptliste: B309 |
+| 260 | Der letzte Wunsch | Andrzej Sapkowski | [9783423262644](https://d-nb.info/1198332123) | Druckausgabe belegt |
 
 ## Erweiterter Recherchepool: 100 weitere Vorschläge (11.12.2026)
 
 Noch nicht geprüfte Titel für die spätere Recherche und einen möglichen Import.
 
-| Nr. | Titel | Autor/in | Status |
-|---:|---|---|---|
-| 261 | Der Erwählte | Thomas Mann | Recherche offen |
-| 262 | Joseph und seine Brüder | Thomas Mann | Recherche offen |
-| 263 | Die Wahlverwandtschaften | Johann Wolfgang von Goethe | Recherche offen |
-| 264 | Wilhelm Meisters Lehrjahre | Johann Wolfgang von Goethe | Recherche offen |
-| 265 | Hyperion | Friedrich Hölderlin | Recherche offen |
-| 266 | Der Sandmann | E. T. A. Hoffmann | Recherche offen |
-| 267 | Michael Kohlhaas | Heinrich von Kleist | Recherche offen |
-| 268 | Das Fräulein von Scuderi | E. T. A. Hoffmann | Recherche offen |
-| 269 | Die Judenbuche | Annette von Droste-Hülshoff | Recherche offen |
-| 270 | Der Schimmelreiter | Theodor Storm | Recherche offen |
-| 271 | Unterm Rad | Hermann Hesse | Recherche offen |
-| 272 | Narziß und Goldmund | Hermann Hesse | Recherche offen |
-| 273 | Siddhartha | Hermann Hesse | Recherche offen |
-| 274 | Demian | Hermann Hesse | Recherche offen |
-| 275 | Die Stadt ohne Eigenschaften | Robert Musil | Recherche offen |
-| 276 | Der Mann ohne Eigenschaften | Robert Musil | Recherche offen |
-| 277 | Das Schloss | Franz Kafka | Recherche offen |
-| 278 | Amerika | Franz Kafka | Recherche offen |
-| 279 | Der Prozess | Franz Kafka | Recherche offen |
-| 280 | Die Aufzeichnungen des Malte Laurids Brigge | Rainer Maria Rilke | Recherche offen |
-| 281 | Der Tod in Venedig | Thomas Mann | Recherche offen |
-| 282 | Das kunstseidene Mädchen | Irmgard Keun | Recherche offen |
-| 283 | Nach Mitternacht | Irmgard Keun | Recherche offen |
-| 284 | Fabian | Erich Kästner | Recherche offen |
-| 285 | Der 35. Mai | Erich Kästner | Recherche offen |
-| 286 | Fürsorgliche Belagerung | Heinrich Böll | Recherche offen |
-| 287 | Der Untertan | Heinrich Mann | Recherche offen |
-| 288 | Professor Unrat | Heinrich Mann | Recherche offen |
-| 289 | Die Schlafwandler | Hermann Broch | Recherche offen |
-| 290 | Die größere Hoffnung | Ilse Aichinger | Recherche offen |
-| 291 | Malina | Ingeborg Bachmann | Recherche offen |
-| 292 | Das dreißigste Jahr | Ingeborg Bachmann | Recherche offen |
-| 293 | Die Mansarde | Marlen Haushofer | Recherche offen |
-| 294 | Der Mann, der das Glück bringt | Catalin Dorian Florescu | Recherche offen |
-| 295 | Eine Hand voller Sterne | Rafik Schami | Recherche offen |
-| 296 | Die Jahre der Züge | Iris Wolff | Recherche offen |
-| 297 | Alte Sorten | Ewald Arenz | Recherche offen |
-| 298 | Der Markisenmann | Jan Weiler | Recherche offen |
-| 299 | Das Café ohne Namen | Robert Seethaler | Recherche offen |
-| 300 | Die weiteren Aussichten | Robert Seethaler | Recherche offen |
-| 301 | Die Bienen | Laline Paull | Recherche offen |
-| 302 | Der Gesang der großen Vögel | Robert Gwisdek | Recherche offen |
-| 303 | Die vierzig Tage des Musa Dagh | Franz Werfel | Recherche offen |
-| 304 | Der Tod des Vergil | Hermann Broch | Recherche offen |
-| 305 | Die Puppenspieler | Tanja Kinkel | Recherche offen |
-| 306 | Das Lächeln der Fortuna | Rebecca Gablé | Recherche offen |
-| 307 | Die Säulen der Erde | Ken Follett | Recherche offen |
-| 308 | Die Tore der Welt | Ken Follett | Recherche offen |
-| 309 | Nacht über den Wassern | Ken Follett | Recherche offen |
-| 310 | Der Medicus | Noah Gordon | Recherche offen |
-| 311 | Die Päpstin | Donna W. Cross | Recherche offen |
-| 312 | Das Foucaultsche Pendel | Umberto Eco | Recherche offen |
-| 313 | Die Kathedrale des Meeres | Ildefonso Falcones | Recherche offen |
-| 314 | Das Echo aller Furcht | Alex Kava | Recherche offen |
-| 315 | Die Landkarte der Zeit | Félix J. Palma | Recherche offen |
-| 316 | Die Landkarte des Himmels | Félix J. Palma | Recherche offen |
-| 317 | Die Landkarte der Sterne | Félix J. Palma | Recherche offen |
-| 318 | Das Lied der Krähen | Leigh Bardugo | Recherche offen |
-| 319 | Das Gold der Krähen | Leigh Bardugo | Recherche offen |
-| 320 | Ninth House | Leigh Bardugo | Recherche offen |
-| 321 | Das Reich der sieben Höfe | Sarah J. Maas | Recherche offen |
-| 322 | Throne of Glass | Sarah J. Maas | Recherche offen |
-| 323 | Crescent City | Sarah J. Maas | Recherche offen |
-| 324 | Wilde Reise durch die Nacht | Walter Moers | Recherche offen |
-| 325 | Die 13½ Leben des Käpt’n Blaubär | Walter Moers | Recherche offen |
-| 326 | Zamonien: Die Insel der tausend Leuchttürme | Walter Moers | Recherche offen |
-| 327 | Die Chroniken von Amber | Roger Zelazny | Recherche offen |
-| 328 | Das Rad der Zeit: Die Suche nach dem Auge der Welt | Robert Jordan | Recherche offen |
-| 329 | Das Lied der Dunkelheit | Peter V. Brett | Recherche offen |
-| 330 | Die Stadt der Finsternis | Ilona Andrews | Recherche offen |
-| 331 | Die Chroniken des Thomas Covenant | Stephen Donaldson | Recherche offen |
-| 332 | Das Schwert der Wahrheit | Terry Goodkind | Recherche offen |
-| 333 | Zeit des Sturms | Andrzej Sapkowski | Recherche offen |
-| 334 | Das Erbe der Elfen | Andrzej Sapkowski | Recherche offen |
-| 335 | Die Farben der Magie | Terry Pratchett | Recherche offen |
-| 336 | Wachen! Wachen! | Terry Pratchett | Recherche offen |
-| 337 | Alles Sense! | Terry Pratchett | Recherche offen |
-| 338 | Der fünfte Elefant | Terry Pratchett | Recherche offen |
-| 339 | Good Omens | Terry Pratchett / Neil Gaiman | Recherche offen |
-| 340 | Die letzte Generation | Douglas Adams | Recherche offen |
-| 341 | Das Restaurant am Ende des Universums | Douglas Adams | Recherche offen |
-| 342 | Dirk Gentlys holistische Detektei | Douglas Adams | Recherche offen |
-| 343 | Solaris | Stanisław Lem | Recherche offen |
-| 344 | Der Unbesiegbare | Stanisław Lem | Recherche offen |
-| 345 | Picknick am Wegesrand | Arkadi und Boris Strugazki | Recherche offen |
-| 346 | Die Hyperion-Gesänge | Dan Simmons | Recherche offen |
-| 347 | Der Wüstenplanet | Frank Herbert | Recherche offen |
-| 348 | Der Herr des Wüstenplaneten | Frank Herbert | Recherche offen |
-| 349 | Planet der Habenichtse | Ursula K. Le Guin | Recherche offen |
-| 350 | Die Enklaven-Trilogie | Rhiannon Frater | Recherche offen |
-| 351 | Der ewige Krieg | Joe Haldeman | Recherche offen |
-| 352 | Die Zeitmaschine | H. G. Wells | Recherche offen |
-| 353 | Der Krieg der Welten | H. G. Wells | Recherche offen |
-| 354 | Die Insel des Dr. Moreau | H. G. Wells | Recherche offen |
-| 355 | Die ersten Menschen auf dem Mond | H. G. Wells | Recherche offen |
-| 356 | Der unsichtbare Mann | H. G. Wells | Recherche offen |
-| 357 | Die Mars-Chroniken | Ray Bradbury | Recherche offen |
-| 358 | Eden | Stanisław Lem | Recherche offen |
-| 359 | Die Stadt und die Stadt | China Miéville | Recherche offen |
-| 360 | Perdido Street Station | China Miéville | Recherche offen |
+### Nr. 261–280: Ausgabenrecherche abgeschlossen
+
+Für alle 20 Positionen sind deutschsprachige Druckausgaben mit ISBN belegt. Vier Werke sind in der Hauptliste bereits als eingebaut oder vorhanden dokumentiert. Bei den übrigen 16 stehen Coverprüfung, Inhaltsbeschreibung und Live-Abgleich noch aus.
+
+Nr. 262 umfasst alle vier Joseph-Romane in einem Band. Nr. 275 ist ein belegter Ersatzvorschlag desselben Autors: „Die Stadt ohne Eigenschaften“ ließ sich nicht als eigenständiges Werk von Robert Musil belegen; „Der Mann ohne Eigenschaften“ steht bereits unter Nr. 276.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 261 | Der Erwählte | Thomas Mann | [9783596904136](https://d-nb.info/134509910X) | Schon in Hauptliste: B883 |
+| 262 | Joseph und seine Brüder | Thomas Mann | [9783100483911](https://d-nb.info/984373888); [Verlag](https://www.fischerverlage.de/buch/thomas-mann-joseph-und-seine-brueder-9783100483911) | Druckausgabe belegt |
+| 263 | Die Wahlverwandtschaften | Johann Wolfgang von Goethe | [9783150207390](https://d-nb.info/1311597352) | Eingebaut: [B4110](https://bucharena.org/buch/6b1c512a2f94ab3fcf729920) |
+| 264 | Wilhelm Meisters Lehrjahre | Johann Wolfgang von Goethe | [9783150141823](https://d-nb.info/1233130218) | Eingebaut: [B4111](https://bucharena.org/buch/6b1c512a2f94ab3fcf729921) |
+| 265 | Hyperion oder Der Eremit in Griechenland | Friedrich Hölderlin | [9783150005590](https://d-nb.info/1296629414) | Eingebaut: [B4112](https://bucharena.org/buch/6b1c512b2f94ab3fcf729923) |
+| 266 | Der Sandmann | E. T. A. Hoffmann | [9783458195641](https://d-nb.info/1394225334) | Eingebaut: [B4113](https://bucharena.org/buch/6b1c53ae56a993a45753a2fa) |
+| 267 | Michael Kohlhaas | Heinrich von Kleist | [9783730614150](https://d-nb.info/1324945788) | Eingebaut: [B4114](https://bucharena.org/buch/6b1c53ae56a993a45753a2fb) |
+| 268 | Das Fräulein von Scuderi | E. T. A. Hoffmann | [9783150161241](https://d-nb.info/1232259462) | Eingebaut: [B4115](https://bucharena.org/buch/6b1c53af56a993a45753a2fc) |
+| 269 | Die Judenbuche | Annette von Droste-Hülshoff | [9783150161180](https://d-nb.info/1233130307) | Eingebaut: [B4116](https://bucharena.org/buch/6b1c53af56a993a45753a2fe) |
+| 270 | Der Schimmelreiter | Theodor Storm | [9783150206102](https://d-nb.info/1209825422) | Eingebaut: [B4117](https://bucharena.org/buch/6b1c53b056a993a45753a300) |
+| 271 | Unterm Rad | Hermann Hesse | [9783518365526](https://d-nb.info/94740662X) | Druckausgabe belegt |
+| 272 | Narziß und Goldmund | Hermann Hesse | [9783518474723](https://d-nb.info/132559914X) | Druckausgabe belegt |
+| 273 | Siddhartha | Hermann Hesse | [9783518463543](https://d-nb.info/1017662592) | Druckausgabe belegt |
+| 274 | Demian | Hermann Hesse | [9783518367063](https://d-nb.info/947409033) | Druckausgabe belegt |
+| 275 | Nachlaß zu Lebzeiten | Robert Musil | [9783499105005](https://d-nb.info/971387133); [Verlag](https://www.rowohlt.de/buch/robert-musil-nachlass-zu-lebzeiten-9783499105005) | Eingebaut: [B4118](https://bucharena.org/buch/6b1c53b056a993a45753a301) |
+| 276 | Der Mann ohne Eigenschaften – Erstes und zweites Buch | Robert Musil | [9783868207149](https://d-nb.info/1256944254) | Schon in Hauptliste: B1071 |
+| 277 | Das Schloss | Franz Kafka | [9783835361515](https://d-nb.info/1397330554) | Druckausgabe belegt |
+| 278 | Amerika | Franz Kafka | [9783518458938](https://d-nb.info/982313373) | Schon in Hauptliste: B459 |
+| 279 | Der Prozess | Franz Kafka | [9783150207284](https://d-nb.info/1289272026) | Druckausgabe belegt |
+| 280 | Die Aufzeichnungen des Malte Laurids Brigge | Rainer Maria Rilke | [9783150207741](https://d-nb.info/1346352070) | Schon in Hauptliste: B658 |
+
+### Nr. 281–320: Ausgabenrecherche abgeschlossen
+
+Für alle 40 Positionen sind deutschsprachige Druckausgaben mit ISBN in der Deutschen Nationalbibliothek belegt. Zehn Werke sind bereits als eingebaut in der Hauptliste dokumentiert. Bei den übrigen 30 stehen vor dem Import noch Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus.
+
+Für „Die Jahre der Züge“ von Iris Wolff (Nr. 296) und „Der Gesang der großen Vögel“ von Robert Gwisdek (Nr. 302) ließ sich keine passende Ausgabe belegen; die Zeilen enthalten andere nachgewiesene Werke derselben Autoren. Nr. 314 behält den Titel „Das Echo aller Furcht“ und korrigiert den Autor von Alex Kava zu Tom Clancy. Nr. 317 führt den belegten Titel des dritten Palma-Bands, „Die Landkarte des Chaos“, und Nr. 320 den deutschen Ausgabentitel „Das neunte Haus“.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 281 | Der Tod in Venedig | Thomas Mann | [9783730615300](https://d-nb.info/1361911662) | Schon in Hauptliste: B245 |
+| 282 | Das kunstseidene Mädchen | Irmgard Keun | [9783548069791](https://d-nb.info/1325341991) | Eingebaut: [B4119](https://bucharena.org/buch/6b1c53b156a993a45753a303) |
+| 283 | Nach Mitternacht | Irmgard Keun | [9783548068978](https://d-nb.info/1285604172) | Eingebaut: [B4120](https://bucharena.org/buch/6b1c53b156a993a45753a304) |
+| 284 | Fabian | Erich Kästner | [9783038820086](https://d-nb.info/1119165822) | Eingebaut: [B4121](https://bucharena.org/buch/6b1c53b256a993a45753a305) |
+| 285 | Der 35. Mai oder Konrad reitet in die Südsee | Erich Kästner | [9783791530161](https://d-nb.info/810785048) | Schon in Hauptliste: B054 |
+| 286 | Fürsorgliche Belagerung | Heinrich Böll | [9783423100014](https://d-nb.info/94581075X) | Eingebaut: [B4122](https://bucharena.org/buch/6b1c53b256a993a45753a306) |
+| 287 | Der Untertan | Heinrich Mann | [9783868208559](https://d-nb.info/1348297492) | Eingebaut: [B4123](https://bucharena.org/buch/6b1c53b356a993a45753a307) |
+| 288 | Professor Unrat | Heinrich Mann | [9783499100352](https://d-nb.info/956780741); [Verlag](https://www.rowohlt.de/buch/heinrich-mann-professor-unrat-9783499100352) | Druckausgabe belegt |
+| 289 | Die Schlafwandler | Hermann Broch | [9783518390863](https://d-nb.info/948753358) | Schon in Hauptliste: B1093 |
+| 290 | Die größere Hoffnung | Ilse Aichinger | [9783596110414](https://d-nb.info/940582325); [Verlag](https://www.fischerverlage.de/buch/ilse-aichinger-die-groessere-hoffnung-9783596110414) | Eingebaut: [B4124](https://bucharena.org/buch/6b1c53b356a993a45753a309); Fischer-Taschenbuch, Band 1 der Werkausgabe |
+| 291 | Malina | Ingeborg Bachmann | [9783518240175](https://d-nb.info/1081729791) | Schon in Hauptliste: B1094 |
+| 292 | Das dreißigste Jahr | Ingeborg Bachmann | [9783492245500](https://d-nb.info/974833401) | Schon in Hauptliste: B1095 |
+| 293 | Die Mansarde | Marlen Haushofer | [9783548061764](https://d-nb.info/1187157090) | Schon in Hauptliste: B1097 |
+| 294 | Der Mann, der das Glück bringt | Catalin Dorian Florescu | [9783423146210](https://d-nb.info/1126751448) | Eingebaut: [B4125](https://bucharena.org/buch/6b1c53b456a993a45753a30b) |
+| 295 | Eine Hand voller Sterne | Rafik Schami | [9783423119733](https://d-nb.info/943431263); [Verlag](https://www.dtv.de/buch/eine-hand-voller-sterne) | Eingebaut: [B4126](https://bucharena.org/buch/6b1c53b556a993a45753a30c); dtv-Taschenbuch mit belegtem Cover |
+| 296 | So tun, als ob es regnet | Iris Wolff | [9783608984910](https://d-nb.info/1244528080); [Verlag](https://www.klett-cotta.de/produkt/iris-wolff-so-tun-als-ob-es-regnet-9783608984910-t-5152) | Eingebaut: [B4127](https://bucharena.org/buch/6b1c53b556a993a45753a30d) |
+| 297 | Alte Sorten | Ewald Arenz | [9783832165307](https://d-nb.info/1208779389) | Druckausgabe belegt |
+| 298 | Der Markisenmann | Jan Weiler | [9783453427495](https://d-nb.info/1272088138) | Eingebaut: [B4128](https://bucharena.org/buch/6b1c53b656a993a45753a30f) |
+| 299 | Das Café ohne Namen | Robert Seethaler | [9783546100328](https://d-nb.info/1270835084) | Schon in Hauptliste: B115 |
+| 300 | Die weiteren Aussichten | Robert Seethaler | [9783442471720](https://d-nb.info/993897681) | Schon in Hauptliste: B384 |
+| 301 | Die Bienen | Laline Paull | [9783426304785](https://d-nb.info/107052574X) | Eingebaut: [B4129](https://bucharena.org/buch/6b1c53b656a993a45753a311) |
+| 302 | Der unsichtbare Apfel | Robert Gwisdek | [9783462046410](https://d-nb.info/1044553022); [Verlag](https://www.kiwi-verlag.de/buch/robert-gwisdek-der-unsichtbare-apfel-9783462046410) | Eingebaut: [B4130](https://bucharena.org/buch/6b1c53b756a993a45753a313) |
+| 303 | Die vierzig Tage des Musa Dagh | Franz Werfel | [9783458361275](https://d-nb.info/1070838276) | Eingebaut: [B4131](https://bucharena.org/buch/6b1c53b756a993a45753a314) |
+| 304 | Der Tod des Vergil | Hermann Broch | [9783730610848](https://d-nb.info/1244841064) | Schon in Hauptliste: B1092 |
+| 305 | Die Puppenspieler | Tanja Kinkel | [9783442484683](https://d-nb.info/1079175040) | Eingebaut: [B4132](https://bucharena.org/buch/6b1c53b856a993a45753a315) |
+| 306 | Das Lächeln der Fortuna | Rebecca Gablé | [9783404189120](https://d-nb.info/1255462221) | Druckausgabe belegt |
+| 307 | Die Säulen der Erde | Ken Follett | [9783404178124](https://d-nb.info/1159521980) | Druckausgabe belegt |
+| 308 | Die Tore der Welt | Ken Follett | [9783404178117](https://d-nb.info/1159520240) | Druckausgabe belegt |
+| 309 | Nacht über den Wassern | Ken Follett | [9783404178094](https://d-nb.info/1159522057) | Eingebaut: [B4133](https://bucharena.org/buch/6b1c53b856a993a45753a316) |
+| 310 | Der Medicus | Noah Gordon | [9783453471092](https://d-nb.info/1009135643) | Druckausgabe belegt |
+| 311 | Die Päpstin | Donna W. Cross | [9783746614007](https://d-nb.info/953800571) | Schon in Hauptliste: B013 |
+| 312 | Das Foucaultsche Pendel | Umberto Eco | [9783423211109](https://d-nb.info/988765381) | Druckausgabe belegt |
+| 313 | Die Kathedrale des Meeres | Ildefonso Falcones | [9783328103134](https://d-nb.info/1144288614) | Druckausgabe belegt |
+| 314 | Das Echo aller Furcht | Tom Clancy | [9783453436763](https://d-nb.info/1021807443) | Eingebaut: [B4134](https://bucharena.org/buch/6b1c53b956a993a45753a318) |
+| 315 | Die Landkarte der Zeit | Félix J. Palma | [9783499253195](https://d-nb.info/1011962543) | Eingebaut: [B4135](https://bucharena.org/buch/6b1c53b956a993a45753a31a) |
+| 316 | Die Landkarte des Himmels | Félix J. Palma | [9783499258152](https://d-nb.info/1034684280) | Eingebaut: [B4136](https://bucharena.org/buch/6b1c53ba56a993a45753a31b) |
+| 317 | Die Landkarte des Chaos | Félix J. Palma | [9783463406589](https://d-nb.info/1060995573) | Eingebaut: [B4137](https://bucharena.org/buch/6b1c53ba56a993a45753a31c) |
+| 318 | Das Lied der Krähen | Leigh Bardugo | [9783426228012](https://d-nb.info/127179831X) | Druckausgabe belegt |
+| 319 | Das Gold der Krähen | Leigh Bardugo | [9783426228029](https://d-nb.info/1271802066) | Druckausgabe belegt |
+| 320 | Das neunte Haus | Leigh Bardugo | [9783426227176](https://d-nb.info/119824805X); [Verlag](https://www.droemer-knaur.de/buch/leigh-bardugo-das-neunte-haus-9783426227176) | Druckausgabe belegt |
+
+### Nr. 321–360: Ausgabenrecherche abgeschlossen
+
+Für alle 40 Positionen sind deutschsprachige Druckausgaben mit ISBN in der Deutschen Nationalbibliothek belegt. Sieben Werke sind in der Hauptliste bereits als eingebaut oder vorhanden dokumentiert. Bei den übrigen 33 stehen vor dem Import noch Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus.
+
+Bei den Reihenvorschlägen Nr. 321–323, 327 und 330–332 ist jeweils der erste Band ausgewiesen. Nr. 322 verwendet eine Ausgabe, deren DNB-Eintrag eindeutig „Die Erwählte“ nennt. Die Hyperion-Gesänge (Nr. 346) enthalten „Hyperion“ und „Der Sturz von Hyperion“; Nr. 360 ist die einbändige deutsche Ausgabe von „Perdido Street Station“.
+
+Nr. 340 korrigiert die Autorenzuordnung zu Arthur C. Clarke. Nr. 350 führt „Die Enklave“, den belegten Auftakt von Ann Aguirre, statt der nicht nachgewiesenen Reihenzuordnung zu Rhiannon Frater. Nr. 339 und 342 verwenden die Titel ihrer deutschen Ausgaben.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 321 | Das Reich der sieben Höfe 1: Dornen und Rosen | Sarah J. Maas | [9783423718493](https://d-nb.info/1198329971) | Druckausgabe belegt |
+| 322 | Throne of Glass 1: Die Erwählte | Sarah J. Maas | [9783423760782](https://d-nb.info/1034321943) | Bereits vorhanden als [Throne of Glass – Die Erwählte](https://bucharena.org/buch/6af946f260236e96e8b5ab42); geprüft am 11.12.2026 |
+| 323 | Crescent City 1: Wenn das Dunkel erwacht | Sarah J. Maas | [9783423719308](https://d-nb.info/1362769983) | Eingebaut: [B4138](https://bucharena.org/buch/6b1c53bb56a993a45753a31d) |
+| 324 | Wilde Reise durch die Nacht | Walter Moers | [9783328109679](https://d-nb.info/1268798088) | Eingebaut: [B3949](https://bucharena.org/buch/6b1c472e8f3d225dfb9eb39b); siehe Nr. 765 |
+| 325 | Die 13½ Leben des Käpt’n Blaubär | Walter Moers | [9783328107682](https://d-nb.info/1217803963) | Druckausgabe belegt |
+| 326 | Die Insel der Tausend Leuchttürme | Walter Moers | [9783328112167](https://d-nb.info/1324942754) | Schon in Hauptliste: B311 |
+| 327 | Die Chroniken von Amber 1: Die neun Prinzen von Amber | Roger Zelazny | [9783608981278](https://d-nb.info/113041566X) | Eingebaut: [B4139](https://bucharena.org/buch/6b1c53bb56a993a45753a31f) |
+| 328 | Das Rad der Zeit: Die Suche nach dem Auge der Welt | Robert Jordan | [9783492707114](https://d-nb.info/1207332143) | Eingebaut: [B4140](https://bucharena.org/buch/6b1c53bc56a993a45753a321) |
+| 329 | Das Lied der Dunkelheit | Peter V. Brett | [9783453524767](https://d-nb.info/991712633) | Eingebaut: [B4141](https://bucharena.org/buch/6b1c53bc56a993a45753a323) |
+| 330 | Stadt der Finsternis 1: Die Nacht der Magie | Ilona Andrews | [9783802582141](https://d-nb.info/991730259) | Eingebaut: [B4142](https://bucharena.org/buch/6b1c53bd56a993a45753a325); [gemeinsames Pseudonym](https://ilona-andrews.com/about/) |
+| 331 | Die erste Chronik von Thomas Covenant 1: Lord Fouls Fluch | Stephen R. Donaldson | [9783453306431](https://d-nb.info/820249920) | Eingebaut: [B4143](https://bucharena.org/buch/6b1c53be56a993a45753a327) |
+| 332 | Das Schwert der Wahrheit 1: Das erste Gesetz der Magie | Terry Goodkind | [9783442369676](https://d-nb.info/986585688) | Eingebaut: [B4144](https://bucharena.org/buch/6b1c53be56a993a45753a329) |
+| 333 | Zeit des Sturms | Andrzej Sapkowski | [9783423262668](https://d-nb.info/1198333375) | Druckausgabe belegt |
+| 334 | Das Erbe der Elfen | Andrzej Sapkowski | [9783423262446](https://d-nb.info/118449116X) | Druckausgabe belegt |
+| 335 | Die Farben der Magie | Terry Pratchett | [9783492280624](https://d-nb.info/106888312X) | Druckausgabe belegt |
+| 336 | Wachen! Wachen! | Terry Pratchett | [9783492280686](https://d-nb.info/1068883162) | Druckausgabe belegt |
+| 337 | Alles Sense | Terry Pratchett | [9783442483778](https://d-nb.info/1070330523) | Schon in Hauptliste: B494 |
+| 338 | Der fünfte Elefant | Terry Pratchett | [9783442416585](https://d-nb.info/965003620) | Schon in Hauptliste: B495 |
+| 339 | Ein gutes Omen | Terry Pratchett / Neil Gaiman | [9783492281669](https://d-nb.info/1142555674) | Eingebaut: [B4145](https://bucharena.org/buch/6b1c53bf56a993a45753a32a) |
+| 340 | Die letzte Generation | Arthur C. Clarke | [9783453875340](https://d-nb.info/967719550) | Schon in Hauptliste: B219 |
+| 341 | Das Restaurant am Ende des Universums | Douglas Adams | [9783036959566](https://d-nb.info/1119817838) | Eingebaut: [B4146](https://bucharena.org/buch/6b1c53bf56a993a45753a32b) |
+| 342 | Der elektrische Mönch: Dirk Gentlys holistische Detektei | Douglas Adams | [9783453199088](https://d-nb.info/963177915) | Eingebaut: [B4147](https://bucharena.org/buch/6b1c53c056a993a45753a32c) |
+| 343 | Solaris | Stanisław Lem | [9783548065298](https://d-nb.info/1232512001) | Schon in Hauptliste: B229 |
+| 344 | Der Unbesiegbare | Stanisław Lem | [9783518471487](https://d-nb.info/121952378X) | Schon in Hauptliste: B337 |
+| 345 | Picknick am Wegesrand | Arkadi Strugatzki / Boris Strugatzki | [9783763274611](https://d-nb.info/1324387300); [Büchergilde](https://www.buechergilde.de/aktuelles-2024-strugatzki-huelsmann) | Eingebaut: [B4148](https://bucharena.org/buch/6b1c53c156a993a45753a32f) |
+| 346 | Die Hyperion-Gesänge | Dan Simmons | [9783453529786](https://d-nb.info/1021128031) | Eingebaut: [B4149](https://bucharena.org/buch/6b1c53c156a993a45753a330) |
+| 347 | Dune – Der Wüstenplanet | Frank Herbert | [9783453321229](https://d-nb.info/1207859842) | Druckausgabe belegt |
+| 348 | Der Herr des Wüstenplaneten | Frank Herbert | [9783453319547](https://d-nb.info/1144298873) | Druckausgabe belegt |
+| 349 | Planet der Habenichtse | Ursula K. Le Guin | [9783886199433](https://d-nb.info/972807764) | Bereits vorhanden als [Freie Geister](https://bucharena.org/buch/6af93dcf3aceb72ff4600ae4); [Neuübersetzung desselben Romans](https://www.fischerverlage.de/buch/ursula_k_le_guin_freie_geister/9783596035359); geprüft am 11.12.2026 |
+| 350 | Die Enklave | Ann Aguirre | [9783442268122](https://d-nb.info/1009065238) | Eingebaut: [B4150](https://bucharena.org/buch/6b1c53c256a993a45753a332) |
+| 351 | Der ewige Krieg | Joe Haldeman | [9783453164147](https://d-nb.info/982802145) | Eingebaut: [B4151](https://bucharena.org/buch/6b1c53c256a993a45753a334) |
+| 352 | Die Zeitmaschine | H. G. Wells | [9783150207444](https://d-nb.info/131159597X) | Bereits vorhanden als [Die Zeitmaschine](https://bucharena.org/buch/6af88e7822e0e4cb2949ee9d); geprüft am 11.12.2026 |
+| 353 | Der Krieg der Welten | H. G. Wells | [9783423145473](https://d-nb.info/109722712X) | Bereits vorhanden als [Der Krieg der Welten](https://bucharena.org/buch/6af890bd06478737f437b7bc); geprüft am 11.12.2026 |
+| 354 | Die Insel des Dr. Moreau | H. G. Wells | [9783423145114](https://d-nb.info/1077337604) | Bereits vorhanden als [Die Insel des Dr. Moreau](https://bucharena.org/buch/6af89a39b3c61793c3f79a83); geprüft am 11.12.2026 |
+| 355 | Die ersten Menschen auf dem Mond | H. G. Wells | [9783961880638](https://d-nb.info/1152337637) | Eingebaut: [B4152](https://bucharena.org/buch/6b1c53c356a993a45753a335) |
+| 356 | Der unsichtbare Mann | H. G. Wells | [9783868203929](https://d-nb.info/1137278099) | Bereits vorhanden als [Der Unsichtbare](https://bucharena.org/buch/6af89304e252d493815da051); geprüft am 11.12.2026 |
+| 357 | Die Mars-Chroniken | Ray Bradbury | [9783257066531](https://d-nb.info/986613053) | Bereits vorhanden als [Die Mars-Chroniken](https://bucharena.org/buch/6af890bd06478737f437b7bb); geprüft am 11.12.2026 |
+| 358 | Eden | Stanisław Lem | [9783423101066](https://d-nb.info/945814232) | Schon in Hauptliste: B339 |
+| 359 | Die Stadt & die Stadt | China Miéville | [9783404243938](https://d-nb.info/998314609) | Eingebaut: [B4155](https://bucharena.org/buch/6b1c55bd28de78ad33b853a7) |
+| 360 | Perdido Street Station | China Miéville | [9783453315396](https://d-nb.info/1034165925) | Eingebaut: [B4156](https://bucharena.org/buch/6b1c55be28de78ad33b853a8) |
 
 ## Erweiterter Recherchepool: 100 weitere Vorschläge (11.12.2026)
 
 Weitere ungeprüfte Recherchevorschläge; vor einem Import werden Ausgabe, ISBN, Quelle, Cover, Inhaltsbeschreibung und Live-Bestand geprüft.
 
-| Nr. | Titel | Autor/in | Status |
-|---:|---|---|---|
-| 361 | Der fernste Ort | Daniel Kehlmann | Recherche offen |
-| 362 | Ruhm | Daniel Kehlmann | Recherche offen |
-| 363 | F | Daniel Kehlmann | Recherche offen |
-| 364 | Beerholms Vorstellung | Daniel Kehlmann | Recherche offen |
-| 365 | Der große Plan | Wolfgang Schorlau | Recherche offen |
-| 366 | Y | Esther Vilar | Recherche offen |
-| 367 | Die Biene und der Kurt | Robert Seethaler | Recherche offen |
-| 368 | Jetzt wird’s ernst | Robert Seethaler | Recherche offen |
-| 369 | Sinnliche Gewissheit | Robert Menasse | Recherche offen |
-| 370 | Don Juan de la Mancha | Robert Menasse | Recherche offen |
-| 371 | Der Klang der Verflossenen | Clemens J. Setz | Recherche offen |
-| 372 | Indigo | Clemens J. Setz | Recherche offen |
-| 373 | Die Frequenzen | Clemens J. Setz | Recherche offen |
-| 374 | Die Jungfrau | Monika Helfer | Recherche offen |
-| 375 | Vati | Monika Helfer | Recherche offen |
-| 376 | Löwenherz | Monika Helfer | Recherche offen |
-| 377 | Das Mädchen mit dem Fingerhut | Michael Köhlmeier | Recherche offen |
-| 378 | Zwei Herren am Strand | Michael Köhlmeier | Recherche offen |
-| 379 | Bruder und Schwester Lenobel | Michael Köhlmeier | Recherche offen |
-| 380 | Die Tapetentür | Anna Katharina Hahn | Recherche offen |
-| 381 | Kürzere Tage | Anna Katharina Hahn | Recherche offen |
-| 382 | Der Gott des Gemetzels | Yasmina Reza | Recherche offen |
-| 383 | Babylon | Yasmina Reza | Recherche offen |
-| 384 | Glück | Jackie Thomae | Recherche offen |
-| 385 | Brüder | Jackie Thomae | Recherche offen |
-| 386 | Das Meer in meinem Zimmer | Jasmin Ramadan | Recherche offen |
-| 387 | Die Erdbeeren von Chios | Katharina Hacker | Recherche offen |
-| 388 | Die Liebenden von San Marco | Joseph Zoderer | Recherche offen |
-| 389 | Der Schmerz | Marguerite Duras | Recherche offen |
-| 390 | Die Passion des Michelangelo | Paul Verhoeven | Recherche offen |
-| 391 | Der Klavierstimmer | Pascal Mercier | Recherche offen |
-| 392 | Lea | Pascal Mercier | Recherche offen |
-| 393 | Nacht ist der Tag | Peter Stamm | Recherche offen |
-| 394 | Agnes | Peter Stamm | Recherche offen |
-| 395 | Die sanfte Gleichgültigkeit der Welt | Peter Stamm | Recherche offen |
-| 396 | Die hellen Tage | Zsuzsa Bánk | Recherche offen |
-| 397 | Schlafen werden wir später | Zsuzsa Bánk | Recherche offen |
-| 398 | Der Schwimmer | Zsuzsa Bánk | Recherche offen |
-| 399 | So tun, als ob es regnet | Iris Wolff | Recherche offen |
-| 400 | Gerade war noch alles möglich | Maria Barbal | Recherche offen |
-| 401 | Die Geschichte des verlorenen Kindes | Elena Ferrante | Recherche offen |
-| 402 | Meine geniale Freundin | Elena Ferrante | Recherche offen |
-| 403 | Frau im Dunkeln | Elena Ferrante | Recherche offen |
-| 404 | Die verlorene Tochter | Elena Ferrante | Recherche offen |
-| 405 | Das mangelnde Licht | Nino Haratischwili | Recherche offen |
-| 406 | Juja | Nino Haratischwili | Recherche offen |
-| 407 | Mein sanfter Zwilling | Nino Haratischwili | Recherche offen |
-| 408 | Das Geräusch einer Schnecke beim Essen | Elisabeth Tova Bailey | Recherche offen |
-| 409 | Die Rückkehr der Kraniche | Romy Fölck | Recherche offen |
-| 410 | Die Liebenden | Jeannette Walls | Recherche offen |
-| 411 | Schloss aus Glas | Jeannette Walls | Recherche offen |
-| 412 | Ein wenig Leben | Hanya Yanagihara | Recherche offen |
-| 413 | Zum Paradies | Hanya Yanagihara | Recherche offen |
-| 414 | Weiß | Han Kang | Recherche offen |
-| 415 | Menschenwerk | Han Kang | Recherche offen |
-| 416 | Griechischstunden | Han Kang | Recherche offen |
-| 417 | Die Ladenhüterin | Sayaka Murata | Recherche offen |
-| 418 | Das Seidenraupenzimmer | Sayaka Murata | Recherche offen |
-| 419 | Die Tage in der Buchhandlung Morisaki | Satoshi Yagisawa | Recherche offen |
-| 420 | Ich und die Menschen | Matt Haig | Recherche offen |
-| 421 | Die Unvollkommenheit der Liebe | Francesca Kay | Recherche offen |
-| 422 | Die Regeln des Spiels | Amor Towles | Recherche offen |
-| 423 | Ein Gentleman in Moskau | Amor Towles | Recherche offen |
-| 424 | Lincoln im Bardo | George Saunders | Recherche offen |
-| 425 | Die kurze und schreckliche Herrschaft von Phil | George Saunders | Recherche offen |
-| 426 | Zehnter Dezember | George Saunders | Recherche offen |
-| 427 | Der Untergrundkrieg | Don DeLillo | Recherche offen |
-| 428 | Libra | Don DeLillo | Recherche offen |
-| 429 | Die Welt nach der Zeit | J. M. Coetzee | Recherche offen |
-| 430 | Schande | J. M. Coetzee | Recherche offen |
-| 431 | Warten auf die Barbaren | J. M. Coetzee | Recherche offen |
-| 432 | Leben und Zeit des Michael K. | J. M. Coetzee | Recherche offen |
-| 433 | Die Geburtstagsfeier | Judith Hermann | Recherche offen |
-| 434 | Nichts als Gespenster | Judith Hermann | Recherche offen |
-| 435 | Daheim | Judith Hermann | Recherche offen |
-| 436 | Sommerhaus, später | Judith Hermann | Recherche offen |
-| 437 | Die Liebe zur Zeit des Mahlstädter Kindes | Clemens J. Setz | Recherche offen |
-| 438 | Die Stunde zwischen Frau und Gitarre | Clemens J. Setz | Recherche offen |
-| 439 | Das Mädchen, das aus dem Dschungel kam | Sabine Kuegler | Recherche offen |
-| 440 | Draußen vor der Tür | Wolfgang Borchert | Recherche offen |
-| 441 | Katharina Knie | Carl Zuckmayer | Recherche offen |
-| 442 | Herr Puntila und sein Knecht Matti | Bertolt Brecht | Recherche offen |
-| 443 | Mutter Courage und ihre Kinder | Bertolt Brecht | Recherche offen |
-| 444 | Leben des Galilei | Bertolt Brecht | Recherche offen |
-| 445 | Woyzeck | Georg Büchner | Recherche offen |
-| 446 | Leonce und Lena | Georg Büchner | Recherche offen |
-| 447 | Maria Stuart | Friedrich Schiller | Recherche offen |
-| 448 | Kabale und Liebe | Friedrich Schiller | Recherche offen |
-| 449 | Nathan der Weise | Gotthold Ephraim Lessing | Recherche offen |
-| 450 | Emilia Galotti | Gotthold Ephraim Lessing | Recherche offen |
-| 451 | Der zerbrochne Krug | Heinrich von Kleist | Recherche offen |
-| 452 | Penthesilea | Heinrich von Kleist | Recherche offen |
-| 453 | Minna von Barnhelm | Gotthold Ephraim Lessing | Recherche offen |
-| 454 | Die Räuber | Friedrich Schiller | Recherche offen |
-| 455 | Der Hauptmann von Köpenick | Carl Zuckmayer | Recherche offen |
-| 456 | Die Dreigroschenoper | Bertolt Brecht | Recherche offen |
-| 457 | Der gute Mensch von Sezuan | Bertolt Brecht | Recherche offen |
-| 458 | Der kaukasische Kreidekreis | Bertolt Brecht | Recherche offen |
-| 459 | Der Sturm | William Shakespeare | Recherche offen |
-| 460 | Ein Sommernachtstraum | William Shakespeare | Recherche offen |
+### Nr. 361–400: Ausgabenrecherche bearbeitet
+
+Für 36 Positionen ist eine deutschsprachige Druckausgabe mit ISBN in der Deutschen Nationalbibliothek belegt. Acht sind in der Hauptliste als eingebaut dokumentiert; „Vati“ (B3415) ist dort als gespeichert dokumentiert, aber die Detailprüfung steht noch aus. Nr. 399 wiederholt Nr. 296. Für die übrigen 26 belegten Vorschläge stehen Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus. Bei Nr. 366, 371, 390 und 400 ließ sich die Kombination aus Titel und Autor/in nicht als Druckausgabe bestätigen; diese Vorschläge bleiben ungeklärt.
+
+Nr. 365 ist Schorlaus neunter Dengler-Krimi, nicht das gleichnamige Sachbuch von Stefan Wolle (B2700). Nr. 380 und 386 korrigieren die Autorenzuordnung. Bei Nr. 387 ist der belegte Titel von Katharina Hacker „Die Erdbeeren von Antons Mutter“, nicht „Die Erdbeeren von Chios“. Nr. 388 erschien unter [Charlotte Thomas, dem Pseudonym von Eva Völler](https://lobid.org/gnd/1058505882); beim Import beide Namen gegen vorhandene Profile prüfen.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 361 | Der fernste Ort | Daniel Kehlmann | [9783518456279](https://d-nb.info/969945361) | Eingebaut: [B4157](https://bucharena.org/buch/6b1c55be28de78ad33b853a9) |
+| 362 | Ruhm | Daniel Kehlmann | [9783499249266](https://d-nb.info/1002535115) | Bereits vorhanden als [Ruhm](https://bucharena.org/buch/6af89a39b3c61793c3f79a8a); geprüft am 11.12.2026 |
+| 363 | F | Daniel Kehlmann | [9783499249273](https://d-nb.info/1050667727) | Bereits vorhanden als [F](https://bucharena.org/buch/6af89a39b3c61793c3f79a8b); geprüft am 11.12.2026 |
+| 364 | Beerholms Vorstellung | Daniel Kehlmann | [9783499245497](https://d-nb.info/982686242) | Bereits vorhanden als [Beerholms Vorstellung](https://bucharena.org/buch/6af89f823653b709a6129c0c); geprüft am 11.12.2026 |
+| 365 | Der große Plan | Wolfgang Schorlau | [9783462046670](https://d-nb.info/1131178823) | Eingebaut: [B4158](https://bucharena.org/buch/6b1c55bf28de78ad33b853aa) |
+| 366 | Y | Esther Vilar | — | Kein verlässlicher Buchnachweis |
+| 367 | Die Biene und der Kurt | Robert Seethaler | [9783442472406](https://d-nb.info/998864773) | Schon in Hauptliste: B383 |
+| 368 | Jetzt wirds ernst | Robert Seethaler | [9783442476725](https://d-nb.info/1011321823) | Eingebaut: [B4159](https://bucharena.org/buch/6b1c55bf28de78ad33b853ab) |
+| 369 | Sinnliche Gewissheit | Robert Menasse | [9783518391884](https://d-nb.info/948750502) | Eingebaut: [B4160](https://bucharena.org/buch/6b1c55c028de78ad33b853ac) |
+| 370 | Don Juan de la Mancha oder Die Erziehung der Lust | Robert Menasse | [9783518460405](https://d-nb.info/988758369) | Eingebaut: [B4161](https://bucharena.org/buch/6b1c55c028de78ad33b853ad) |
+| 371 | Der Klang der Verflossenen | Clemens J. Setz | — | Kein verlässlicher Buchnachweis |
+| 372 | Indigo | Clemens J. Setz | [9783518464779](https://d-nb.info/1034785591) | Eingebaut: [B4162](https://bucharena.org/buch/6b1c55c128de78ad33b853ae) |
+| 373 | Die Frequenzen | Clemens J. Setz | [9783442741113](https://d-nb.info/1009111299) | Eingebaut: [B4163](https://bucharena.org/buch/6b1c55c228de78ad33b853af) |
+| 374 | Die Jungfrau | Monika Helfer | [9783446277892](https://d-nb.info/1284420175) | Schon in Hauptliste: B3247 |
+| 375 | Vati | Monika Helfer | [9783446269170](https://d-nb.info/1219317152) | B3415: gespeichert, Detailprüfung offen |
+| 376 | Löwenherz | Monika Helfer | [9783446272699](https://d-nb.info/1244424293) | Schon in Hauptliste: B3282 |
+| 377 | Das Mädchen mit dem Fingerhut | Michael Köhlmeier | [9783423146173](https://d-nb.info/1126749869) | Eingebaut: [B4164](https://bucharena.org/buch/6b1c55c228de78ad33b853b0) |
+| 378 | Zwei Herren am Strand | Michael Köhlmeier | [9783423144681](https://d-nb.info/106986739X) | Eingebaut: [B4165](https://bucharena.org/buch/6b1c55c328de78ad33b853b1) |
+| 379 | Bruder und Schwester Lenobel | Michael Köhlmeier | [9783446259928](https://d-nb.info/1155777557) | Schon in Hauptliste: B2783 |
+| 380 | Die Tapetentür | Marlen Haushofer | [9783552049581](https://d-nb.info/958772592) | Schon in Hauptliste: B1098 |
+| 381 | Kürzere Tage | Anna Katharina Hahn | [9783518467923](https://d-nb.info/1117147959) | Eingebaut: [B4166](https://bucharena.org/buch/6b1c55c328de78ad33b853b3) |
+| 382 | Der Gott des Gemetzels | Yasmina Reza | [9783446258860](https://d-nb.info/1141809559) | Schon in Hauptliste: B2794 |
+| 383 | Babylon | Yasmina Reza | [9783446256514](https://d-nb.info/1129616487) | Schon in Hauptliste: B2775 |
+| 384 | Glück | Jackie Thomae | [9783546100465](https://d-nb.info/1325341673) | Eingebaut: [B4167](https://bucharena.org/buch/6b1c55c428de78ad33b853b4) |
+| 385 | Brüder | Jackie Thomae | [9783446264151](https://d-nb.info/1182179592) | Schon in Hauptliste: B2583 |
+| 386 | Das Meer in meinem Zimmer | Jana Scheerer | [9783895613524](https://d-nb.info/1209151170); [Verlag](https://www.schoeffling.de/produkt/das-meer-in-meinem-zimmer/) | Eingebaut: [B4168](https://bucharena.org/buch/6b1c55c428de78ad33b853b6) |
+| 387 | Die Erdbeeren von Antons Mutter | Katharina Hacker | [9783596187638](https://d-nb.info/1011788403); [Verlag](https://www.fischerverlage.de/buch/katharina-hacker-die-erdbeeren-von-antons-mutter-9783596187638) | Eingebaut: [B4169](https://bucharena.org/buch/6b1c55c528de78ad33b853b7) |
+| 388 | Die Liebenden von San Marco | Charlotte Thomas (Eva Völler) | [9783431037753](https://d-nb.info/991245024) | Druckausgabe belegt |
+| 389 | Der Schmerz | Marguerite Duras | [9783803127464](https://d-nb.info/1070197548) | Eingebaut: [B4170](https://bucharena.org/buch/6b1c55c628de78ad33b853b8) |
+| 390 | Die Passion des Michelangelo | Paul Verhoeven | — | Kein verlässlicher Buchnachweis |
+| 391 | Der Klavierstimmer | Pascal Mercier | [9783442740413](https://d-nb.info/993844952) | Eingebaut: [B4171](https://bucharena.org/buch/6b1c55c628de78ad33b853b9) |
+| 392 | Lea | Pascal Mercier | [9783442743278](https://d-nb.info/1011323958) | Eingebaut: [B4172](https://bucharena.org/buch/6b1c55c728de78ad33b853ba) |
+| 393 | Nacht ist der Tag | Peter Stamm | [9783596189908](https://d-nb.info/105084789X) | Eingebaut: [B4173](https://bucharena.org/buch/6b1c55c728de78ad33b853bc) |
+| 394 | Agnes | Peter Stamm | [9783596179121](https://d-nb.info/991746066) | Eingebaut: [B4174](https://bucharena.org/buch/6b1c55c828de78ad33b853bd) |
+| 395 | Die sanfte Gleichgültigkeit der Welt | Peter Stamm | [9783596297849](https://d-nb.info/1169770002) | Eingebaut: [B4175](https://bucharena.org/buch/6b1c55c928de78ad33b853be) |
+| 396 | Die hellen Tage | Zsuzsa Bánk | [9783596184378](https://d-nb.info/1017385866) | Eingebaut: [B4176](https://bucharena.org/buch/6b1c55c928de78ad33b853c0) |
+| 397 | Schlafen werden wir später | Zsuzsa Bánk | [9783596198313](https://d-nb.info/1142127710) | Eingebaut: [B4177](https://bucharena.org/buch/6b1c55ca28de78ad33b853c1) |
+| 398 | Der Schwimmer | Zsuzsa Bánk | [9783596152483](https://d-nb.info/967887399) | Eingebaut: [B4178](https://bucharena.org/buch/6b1c55ca28de78ad33b853c2) |
+| 399 | So tun, als ob es regnet | Iris Wolff | [9783608984910](https://d-nb.info/1244528080) | Doppelter Vorschlag: Nr. 296 |
+| 400 | Gerade war noch alles möglich | Maria Barbal | — | Kein verlässlicher Buchnachweis |
+
+### Nr. 401–440: Ausgabenrecherche bearbeitet
+
+Für 38 Positionen ist eine deutschsprachige Druckausgabe mit ISBN in der Deutschen Nationalbibliothek belegt. Elf Werke stehen bereits als eingebaut in der Hauptliste, zwei Vorschläge sind Dubletten im Recherchepool. Für die übrigen 25 belegten Vorschläge stehen Coverprüfung, Inhaltsbeschreibung und Live-Abgleich aus. Nr. 410 und 429 bleiben ohne verlässlichen Buchnachweis.
+
+Nr. 404 wiederholt Nr. 403: Der als „Die verlorene Tochter“ vorgeschlagene Roman heißt auf Deutsch „Frau im Dunkeln“; [„The Lost Daughter“ ist der Originaltitel der Verfilmung](https://www.suhrkamp.de/person/elena-ferrante-p-14585). Nr. 421 und 422 korrigieren die Autorenzuordnung. Towles’ „Rules of Civility“ ist auf Deutsch [„Eine Frage der Höflichkeit“](https://www.dtv.de/buch/eine-frage-der-hoeflichkeit-14864), nicht Whiteheads „Die Regeln des Spiels“.
+
+Nr. 425 verwendet den belegten Titel „Die kurze und schreckliche Regentschaft von Phil“. Nr. 427 führt als belegten Vorschlag DeLillos [„Unterwelt“](https://www.kiwi-verlag.de/buch/don-delillo-unterwelt-9783462051735) statt des nicht nachweisbaren Titels „Der Untergrundkrieg“. Nr. 433 belegt Pinters „Die Geburtstagsfeier“ in einem Band mit vier weiteren Stücken. Nr. 439 korrigiert die Autorin zu Marina Chapman; Vanessa James und Lynne Barrett-Lee sind in der Druckausgabe als Mitwirkende genannt.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 401 | Die Geschichte des verlorenen Kindes | Elena Ferrante | [9783518469545](https://d-nb.info/1182568718) | Schon in Hauptliste: B388 |
+| 402 | Meine geniale Freundin | Elena Ferrante | [9783518473863](https://d-nb.info/1285025180) | Schon in Hauptliste: B385 |
+| 403 | Frau im Dunkeln | Elena Ferrante | [9783518470954](https://d-nb.info/1207486639); [Verlag](https://www.suhrkamp.de/buch/elena-ferrante-frau-im-dunkeln-t-9783518470954) | Eingebaut: [B4179](https://bucharena.org/buch/6b1c55cb28de78ad33b853c3) |
+| 404 | Frau im Dunkeln | Elena Ferrante | [9783518470954](https://d-nb.info/1207486639) | Doppelter Vorschlag: Nr. 403 |
+| 405 | Das mangelnde Licht | Nino Haratischwili | [9783627002930](https://d-nb.info/124677240X) | Eingebaut: [B4180](https://bucharena.org/buch/6b1c55cc28de78ad33b853c4) |
+| 406 | Juja | Nino Haratischwili | [9783548287928](https://d-nb.info/1079077804) | Eingebaut: [B4181](https://bucharena.org/buch/6b1c55cc28de78ad33b853c5) |
+| 407 | Mein sanfter Zwilling | Nino Haratischwili | [9783548066714](https://d-nb.info/1255039728) | Eingebaut: [B4182](https://bucharena.org/buch/6b1c55cd28de78ad33b853c6) |
+| 408 | Das Geräusch einer Schnecke beim Essen | Elisabeth Tova Bailey | [9783492307970](https://d-nb.info/1070852554) | Eingebaut: [B4183](https://bucharena.org/buch/6b1c55cd28de78ad33b853c8) |
+| 409 | Die Rückkehr der Kraniche | Romy Fölck | [9783499010101](https://d-nb.info/130658700X) | Eingebaut: [B4184](https://bucharena.org/buch/6b1c55ce28de78ad33b853ca) |
+| 410 | Die Liebenden | Jeannette Walls | — | Kein verlässlicher Buchnachweis |
+| 411 | Schloss aus Glas | Jeannette Walls | [9783455012446](https://d-nb.info/1231461934) | Eingebaut: [B4185](https://bucharena.org/buch/6b1c55ce28de78ad33b853cc) |
+| 412 | Ein wenig Leben | Hanya Yanagihara | [9783446254718](https://d-nb.info/1115001205) | Bereits vorhanden als [Ein wenig Leben](https://bucharena.org/buch/6af85f3040b2c2a505c896b4); geprüft am 11.12.2026 |
+| 413 | Zum Paradies | Hanya Yanagihara | [9783546100519](https://d-nb.info/123145881X) | Bereits vorhanden als [Zum Paradies](https://bucharena.org/buch/6af95509c0344e9908bc64d2); geprüft am 11.12.2026 |
+| 414 | Weiß | Han Kang | [9783351037222](https://d-nb.info/1208429272) | Schon in Hauptliste: B395 |
+| 415 | Menschenwerk | Han Kang | [9783746635187](https://d-nb.info/117192268X) | Schon in Hauptliste: B394 |
+| 416 | Griechischstunden | Han Kang | [9783351037925](https://d-nb.info/1310173397) | Schon in Hauptliste: B396 |
+| 417 | Die Ladenhüterin | Sayaka Murata | [9783746636061](https://d-nb.info/1183598068) | Eingebaut: [B4186](https://bucharena.org/buch/6b1c55cf28de78ad33b853cd) |
+| 418 | Das Seidenraupenzimmer | Sayaka Murata | [9783746638591](https://d-nb.info/123124531X) | Eingebaut: [B4187](https://bucharena.org/buch/6b1c55cf28de78ad33b853ce) |
+| 419 | Die Tage in der Buchhandlung Morisaki | Satoshi Yagisawa | [9783458643692](https://d-nb.info/126971208X) | Eingebaut: [B4188](https://bucharena.org/buch/6b1c55d028de78ad33b853d0) |
+| 420 | Ich und die Menschen | Matt Haig | [9783423216043](https://d-nb.info/1069867500) | Schon in Hauptliste: B138 |
+| 421 | Die Unvollkommenheit der Liebe | Elizabeth Strout | [9783630875095](https://d-nb.info/1098327764) | Eingebaut: [B4189](https://bucharena.org/buch/6b1c55d128de78ad33b853d2) |
+| 422 | Die Regeln des Spiels | Colson Whitehead | [9783446277540](https://d-nb.info/1284420086) | Schon in Hauptliste: B3251 |
+| 423 | Ein Gentleman in Moskau | Amor Towles | [9783446286986](https://d-nb.info/1378667050) | Schon in Hauptliste: B1384 |
+| 424 | Lincoln im Bardo | George Saunders | [9783630875521](https://d-nb.info/1144297869) | Eingebaut: [B4190](https://bucharena.org/buch/6b1c55d128de78ad33b853d4) |
+| 425 | Die kurze und schreckliche Regentschaft von Phil | George Saunders | [9783630876825](https://d-nb.info/1324947950); [Verlagsvorschau](https://content.penguinrandomhouse.de/content/share/TB-Belletristik-btb-H25-Web.pdf#page=30) | Eingebaut: [B4191](https://bucharena.org/buch/6b1c55d228de78ad33b853d5) |
+| 426 | Zehnter Dezember | George Saunders | [9783442718450](https://d-nb.info/1170498477) | Eingebaut: [B4192](https://bucharena.org/buch/6b1c55d228de78ad33b853d6) |
+| 427 | Unterwelt | Don DeLillo | [9783462051735](https://d-nb.info/1142550877) | Druckausgabe belegt |
+| 428 | Libra | Don DeLillo | [9783462051759](https://d-nb.info/1142550427) | Druckausgabe belegt |
+| 429 | Die Welt nach der Zeit | J. M. Coetzee | — | Kein verlässlicher Buchnachweis |
+| 430 | Schande | J. M. Coetzee | [9783596509515](https://d-nb.info/978084063) | Schon in Hauptliste: B823 |
+| 431 | Warten auf die Barbaren | J. M. Coetzee | [9783100108302](https://d-nb.info/96908482X) | Schon in Hauptliste: B824 |
+| 432 | Leben und Zeit des Michael K. | J. M. Coetzee | [9783596132522](https://d-nb.info/949806129) | Schon in Hauptliste: B825 |
+| 433 | Die Geburtstagsfeier / Der Hausmeister / Die Heimkehr / Betrogen / Celebration | Harold Pinter | [9783499240034](https://d-nb.info/972718729); [Verlag](https://www.rowohlt.de/buch/harold-pinter-die-geburtstagsfeier-der-hausmeister-die-heimkehr-betrogen-celebration-9783499240034) | Druckausgabe belegt |
+| 434 | Nichts als Gespenster | Judith Hermann | [9783596157983](https://d-nb.info/96979326X) | Druckausgabe belegt |
+| 435 | Daheim | Judith Hermann | [9783596700554](https://d-nb.info/1255720743) | Druckausgabe belegt |
+| 436 | Sommerhaus, später | Judith Hermann | [9783103975116](https://d-nb.info/1270622501) | Druckausgabe belegt |
+| 437 | Die Liebe zur Zeit des Mahlstädter Kindes | Clemens J. Setz | [9783518463352](https://d-nb.info/1017663351) | Druckausgabe belegt |
+| 438 | Die Stunde zwischen Frau und Gitarre | Clemens J. Setz | [9783518424957](https://d-nb.info/1070838438) | Doppelter Vorschlag: Nr. 72 |
+| 439 | Das Mädchen, das aus dem Dschungel kam | Marina Chapman | [9783499614590](https://d-nb.info/1028104685) | Druckausgabe belegt |
+| 440 | Draußen vor der Tür | Wolfgang Borchert | [9783150144121](https://d-nb.info/1289274436) | Druckausgabe belegt |
+
+### Nr. 441–460: Import abgeschlossen
+
+**18** Werke am 11.12.2026 neu eingebaut und auf den öffentlichen Detailseiten geprüft; **2** waren bereits im Live-Katalog vorhanden.
+
+Nr. 441 ist der Sammelband mit „Katharina Knie“, „Schinderhannes“ und „Rivalen“. Nr. 455 belegt Zuckmayers Theaterstück, nicht die Drehbuchausgabe. Bei Nr. 444, 456 und 458 sind die in den gewählten Ausgaben genannten Textmitarbeiterinnen Margarete Steffin, Elisabeth Hauptmann und Ruth Berlau erfasst; Hanns Eisler, Kurt Weill und Paul Dessau sind als Komponisten keine Textautoren. Nr. 459 ist Shakespeares Drama, nicht der gleichnamige Krimi von Jane Harper (B1553).
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 441 | Katharina Knie: Theaterstücke 1927–1929 | Carl Zuckmayer | [9783596127054](https://d-nb.info/945752911) | Eingebaut: B3757 |
+| 442 | Herr Puntila und sein Knecht Matti | Bertolt Brecht | [9783518101056](https://d-nb.info/94708178X) | Eingebaut: B3758 |
+| 443 | Mutter Courage und ihre Kinder | Bertolt Brecht | [9783518475027](https://d-nb.info/1361478888); [Verlag](https://www.suhrkamp.de/buch/bertolt-brecht-mutter-courage-und-ihre-kinder-t-9783518475027) | Eingebaut: B3759 |
+| 444 | Leben des Galilei | Bertolt Brecht / Margarete Steffin | [9783518475003](https://d-nb.info/1361479248); [Verlag](https://www.suhrkamp.de/buch/bertolt-brecht-leben-des-galilei-t-9783518475003) | Eingebaut: B3760 |
+| 445 | Woyzeck | Georg Büchner | [9783150143230](https://d-nb.info/1256113425) | Schon in Hauptliste: B292 |
+| 446 | Leonce und Lena | Georg Büchner | [9783150143681](https://d-nb.info/1289272883) | Eingebaut: B3761 |
+| 447 | Maria Stuart | Friedrich Schiller | [9783868207989](https://d-nb.info/1310303207) | Eingebaut: B3762 |
+| 448 | Kabale und Liebe | Friedrich Schiller | [9783150161142](https://d-nb.info/1222541610) | Eingebaut: B3763 |
+| 449 | Nathan der Weise | Gotthold Ephraim Lessing | [9783730614143](https://d-nb.info/1324941944) | Eingebaut: B3764 |
+| 450 | Emilia Galotti | Gotthold Ephraim Lessing | [9783150192627](https://d-nb.info/1284338819) | Eingebaut: B3765 |
+| 451 | Der zerbrochne Krug | Heinrich von Kleist | [9783150148617](https://d-nb.info/1381294235) | Eingebaut: B3766 |
+| 452 | Penthesilea | Heinrich von Kleist | [9783150013052](https://d-nb.info/1031252231) | Eingebaut: B3767 |
+| 453 | Minna von Barnhelm oder das Soldatenglück | Gotthold Ephraim Lessing | [9783150146347](https://d-nb.info/1348724633) | Eingebaut: B3768 |
+| 454 | Die Räuber | Friedrich Schiller | [9783868207354](https://d-nb.info/1285616898) | Schon in Hauptliste: B256 |
+| 455 | Der Hauptmann von Köpenick | Carl Zuckmayer | [9783596270026](https://d-nb.info/944123406); [Verlag](https://www.fischerverlage.de/buch/carl-zuckmayer-der-hauptmann-von-koepenick-9783596270026) | Eingebaut: B3769 |
+| 456 | Die Dreigroschenoper | Bertolt Brecht / Elisabeth Hauptmann | [9783518432556](https://d-nb.info/1361477571); [Leseprobe des Verlags](https://res.cloudinary.com/suhrkamp/images/q_auto/v1752798461/159199/die-dreigroschenoper_9783518432556_leseprobe.pdf#page=6) | Eingebaut: B3770 |
+| 457 | Der gute Mensch von Sezuan | Bertolt Brecht | [9783518475010](https://d-nb.info/1361476567) | Eingebaut: B3771 |
+| 458 | Der kaukasische Kreidekreis | Bertolt Brecht / Ruth Berlau | [9783518475065](https://d-nb.info/1361476540); [Verlag](https://www.suhrkamp.de/buch/bertolt-brecht-der-kaukasische-kreidekreis-t-9783518475065) | Eingebaut: B3772 |
+| 459 | Der Sturm | William Shakespeare | [9783150000465](https://d-nb.info/1072443708) | Eingebaut: B3773 |
+| 460 | Ein Sommernachtstraum | William Shakespeare | [9783868207378](https://d-nb.info/1272085864) | Eingebaut: B3774 |
 
 ## Erweiterter Recherchepool: 100 weitere Vorschläge (11.12.2026)
 
 Weitere ungeprüfte Recherchevorschläge für spätere Ausgabe- und Bestandsprüfung.
 
-| Nr. | Titel | Autor/in | Status |
-|---:|---|---|---|
-| 461 | Macbeth | William Shakespeare | Recherche offen |
-| 462 | Hamlet | William Shakespeare | Recherche offen |
-| 463 | König Lear | William Shakespeare | Recherche offen |
-| 464 | Othello | William Shakespeare | Recherche offen |
-| 465 | Romeo und Julia | William Shakespeare | Recherche offen |
-| 466 | Faust. Der Tragödie erster Teil | Johann Wolfgang von Goethe | Recherche offen |
-| 467 | Faust. Der Tragödie zweiter Teil | Johann Wolfgang von Goethe | Recherche offen |
-| 468 | Die Leiden des jungen Werthers | Johann Wolfgang von Goethe | Recherche offen |
-| 469 | Torquato Tasso | Johann Wolfgang von Goethe | Recherche offen |
-| 470 | Iphigenie auf Tauris | Johann Wolfgang von Goethe | Recherche offen |
-| 471 | Don Carlos | Friedrich Schiller | Recherche offen |
-| 472 | Wallenstein | Friedrich Schiller | Recherche offen |
-| 473 | Der Zauberlehrling | Johann Wolfgang von Goethe | Recherche offen |
-| 474 | Amphitryon | Heinrich von Kleist | Recherche offen |
-| 475 | Die Marquise von O... | Heinrich von Kleist | Recherche offen |
-| 476 | Das Erdbeben in Chili | Heinrich von Kleist | Recherche offen |
-| 477 | Der kleine Herr Friedemann | Thomas Mann | Recherche offen |
-| 478 | Tonio Kröger | Thomas Mann | Recherche offen |
-| 479 | Tristan | Thomas Mann | Recherche offen |
-| 480 | Mario und der Zauberer | Thomas Mann | Recherche offen |
-| 481 | Das Urteil | Franz Kafka | Recherche offen |
-| 482 | Blumfeld, ein älterer Junggeselle | Franz Kafka | Recherche offen |
-| 483 | In der Strafkolonie | Franz Kafka | Recherche offen |
-| 484 | Brief an den Vater | Franz Kafka | Recherche offen |
-| 485 | Ein Hungerkünstler | Franz Kafka | Recherche offen |
-| 486 | Der Steppenwolf | Hermann Hesse | Recherche offen |
-| 487 | Das Glasperlenspiel | Hermann Hesse | Recherche offen |
-| 488 | Klein und Wagner | Hermann Hesse | Recherche offen |
-| 489 | Die Morgenlandfahrt | Hermann Hesse | Recherche offen |
-| 490 | Der glückliche Tod | Albert Camus | Recherche offen |
-| 491 | Caligula | Albert Camus | Recherche offen |
-| 492 | Die Gerechten | Albert Camus | Recherche offen |
-| 493 | Der Jüngling | Fjodor Dostojewski | Recherche offen |
-| 494 | Schuld und Sühne | Fjodor Dostojewski | Recherche offen |
-| 495 | Der Idiot | Fjodor Dostojewski | Recherche offen |
-| 496 | Der Doppelgänger | Fjodor Dostojewski | Recherche offen |
-| 497 | Iwan Iljitsch | Lew Tolstoi | Recherche offen |
-| 498 | Auferstehung | Lew Tolstoi | Recherche offen |
-| 499 | Krieg und Frieden | Lew Tolstoi | Recherche offen |
-| 500 | Die Kreutzersonate | Lew Tolstoi | Recherche offen |
-| 501 | Erste Liebe | Iwan Turgenjew | Recherche offen |
-| 502 | Ein Held unserer Zeit | Michail Lermontow | Recherche offen |
-| 503 | Weiße Nächte | Fjodor Dostojewski | Recherche offen |
-| 504 | Hundeherz | Michail Bulgakow | Recherche offen |
-| 505 | Ein Tag im Leben des Iwan Denissowitsch | Alexander Solschenizyn | Recherche offen |
-| 506 | Der Mensch in der Revolte | Albert Camus | Recherche offen |
-| 507 | Die toten Seelen | Nikolai Gogol | Recherche offen |
-| 508 | Der Mantel | Nikolai Gogol | Recherche offen |
-| 509 | Die Nase | Nikolai Gogol | Recherche offen |
-| 510 | Der Kirschgarten | Anton Tschechow | Recherche offen |
-| 511 | Drei Schwestern | Anton Tschechow | Recherche offen |
-| 512 | Onkel Wanja | Anton Tschechow | Recherche offen |
-| 513 | Die Möwe | Anton Tschechow | Recherche offen |
-| 514 | Madame Bovary | Gustave Flaubert | Recherche offen |
-| 515 | Ein schlichtes Herz | Gustave Flaubert | Recherche offen |
-| 516 | Rot und Schwarz | Stendhal | Recherche offen |
-| 517 | Die Kartause von Parma | Stendhal | Recherche offen |
-| 518 | Germinal | Émile Zola | Recherche offen |
-| 519 | Nana | Émile Zola | Recherche offen |
-| 520 | Thérèse Raquin | Émile Zola | Recherche offen |
-| 521 | Der Graf von Monte Christo | Alexandre Dumas | Recherche offen |
-| 522 | Die drei Musketiere | Alexandre Dumas | Recherche offen |
-| 523 | Der Glöckner von Notre-Dame | Victor Hugo | Recherche offen |
-| 524 | Les Misérables | Victor Hugo | Recherche offen |
-| 525 | Die Elenden | Victor Hugo | Recherche offen |
-| 526 | Die Kameliendame | Alexandre Dumas der Jüngere | Recherche offen |
-| 527 | Gefährliche Liebschaften | Pierre Choderlos de Laclos | Recherche offen |
-| 528 | Candide oder der Optimismus | Voltaire | Recherche offen |
-| 529 | Der rote und der schwarze Stift | Voltaire | Recherche offen |
-| 530 | Gullivers Reisen | Jonathan Swift | Recherche offen |
-| 531 | Robinson Crusoe | Daniel Defoe | Recherche offen |
-| 532 | Moll Flanders | Daniel Defoe | Recherche offen |
-| 533 | Tristram Shandy | Laurence Sterne | Recherche offen |
-| 534 | Northanger Abbey | Jane Austen | Recherche offen |
-| 535 | Emma | Jane Austen | Recherche offen |
-| 536 | Sinn und Sinnlichkeit | Jane Austen | Recherche offen |
-| 537 | Mansfield Park | Jane Austen | Recherche offen |
-| 538 | Jane Eyre | Charlotte Brontë | Recherche offen |
-| 539 | Sturmhöhe | Emily Brontë | Recherche offen |
-| 540 | Villette | Charlotte Brontë | Recherche offen |
-| 541 | Agnes Grey | Anne Brontë | Recherche offen |
-| 542 | Middlemarch | George Eliot | Recherche offen |
-| 543 | Silas Marner | George Eliot | Recherche offen |
-| 544 | Große Erwartungen | Charles Dickens | Recherche offen |
-| 545 | David Copperfield | Charles Dickens | Recherche offen |
-| 546 | Oliver Twist | Charles Dickens | Recherche offen |
-| 547 | Eine Geschichte aus zwei Städten | Charles Dickens | Recherche offen |
-| 548 | Tess von den d’Urbervilles | Thomas Hardy | Recherche offen |
-| 549 | Jude the Obscure | Thomas Hardy | Recherche offen |
-| 550 | Eine kleine Prinzessin | Frances Hodgson Burnett | Recherche offen |
-| 551 | Der kleine Lord | Frances Hodgson Burnett | Recherche offen |
-| 552 | Das goldene Zeitalter | Kenneth Grahame | Recherche offen |
-| 553 | Der Nussknacker und der Mäusekönig | E. T. A. Hoffmann | Recherche offen |
-| 554 | Die Schneekönigin | Hans Christian Andersen | Recherche offen |
-| 555 | Das Dschungelbuch | Rudyard Kipling | Recherche offen |
-| 556 | Kim | Rudyard Kipling | Recherche offen |
-| 557 | Der Rabe | Edgar Allan Poe | Recherche offen |
-| 558 | Die denkwürdigen Erlebnisse des Arthur Gordon Pym | Edgar Allan Poe | Recherche offen |
-| 559 | Der seltsame Fall des Dr. Jekyll und Mr. Hyde | Robert Louis Stevenson | Recherche offen |
-| 560 | Entführt | Robert Louis Stevenson | Recherche offen |
+### Nr. 461–480: Import abgeschlossen
+
+**11** Werke am 11.12.2026 neu eingebaut und auf den öffentlichen Detailseiten geprüft; **9** waren bereits im Live-Katalog vorhanden.
+
+Nr. 466 und 467 belegen die beiden „Faust“-Teile getrennt. Nr. 471 folgt der Schreibweise der gewählten Reclam-Ausgabe: „Don Karlos“. Nr. 472 enthält die gesamte „Wallenstein“-Trilogie: „Wallensteins Lager“, „Die Piccolomini“ und „Wallensteins Tod“. Nr. 473 ist Goethes Ballade, illustriert von Sabine Wilharm. „Tonio Kröger“ (Nr. 478) war [bereits in einer anderen Einzelausgabe vorhanden](https://bucharena.org/buch/6af8a27b6766d5f0ebe9acb0) (ISBN 9783596523856) und wurde nicht doppelt importiert.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 461 | Macbeth | William Shakespeare | [9783868205275](https://d-nb.info/1182051979) | Schon in Hauptliste: B274 |
+| 462 | Hamlet | William Shakespeare | [9783868205893](https://d-nb.info/1209827131) | Schon in Hauptliste: B267 |
+| 463 | König Lear | William Shakespeare | [9783150000137](https://d-nb.info/1052115799) | Eingebaut: B3775 |
+| 464 | Othello | William Shakespeare | [9783872912565](https://d-nb.info/1249857422) | Eingebaut: B3776 |
+| 465 | Romeo und Julia | William Shakespeare | [9783150161654](https://d-nb.info/1311599401) | Schon in Hauptliste: B284 |
+| 466 | Faust. Der Tragödie erster Teil | Johann Wolfgang von Goethe | [9783150161036](https://d-nb.info/1222366177) | Schon in Hauptliste: B263 |
+| 467 | Faust. Der Tragödie zweiter Teil | Johann Wolfgang von Goethe | [9783150000021](https://d-nb.info/1038280427); [Verlag](https://www.reclam.de/produktdetail/faust-der-tragoedie-zweiter-teil-9783150000021) | Eingebaut: B3777 |
+| 468 | Die Leiden des jungen Werthers | Johann Wolfgang von Goethe | [9783150097625](https://d-nb.info/1289459819) | Schon in Hauptliste: B475 |
+| 469 | Torquato Tasso | Johann Wolfgang von Goethe | [9783150000885](https://d-nb.info/1035621746) | Eingebaut: B3778 |
+| 470 | Iphigenie auf Tauris | Johann Wolfgang von Goethe | [9783150161135](https://d-nb.info/1222540576) | Eingebaut: B3779 |
+| 471 | Don Karlos | Friedrich Schiller | [9783150161517](https://d-nb.info/125051634X) | Eingebaut: B3780 |
+| 472 | Wallenstein | Friedrich Schiller | [9783966624985](https://d-nb.info/1366900588); [Verlag](https://www.boerverlag.de/Schiller_Dramen_2.html) | Eingebaut: B3781 |
+| 473 | Der Zauberlehrling | Johann Wolfgang von Goethe | [9783934029255](https://d-nb.info/979930014); [Verlag](https://www.kindermannverlag.de/produkt/der-zauberlehrling/) | Eingebaut: B3782 |
+| 474 | Amphitryon | Heinrich von Kleist | [9783150074169](https://d-nb.info/1045115584) | Eingebaut: B3783 |
+| 475 | Die Marquise von O... | Heinrich von Kleist | [9783150161043](https://d-nb.info/1222367432) | Eingebaut: B3784 |
+| 476 | Das Erdbeben in Chili | Heinrich von Kleist | [9783988286048](https://d-nb.info/1279532106) | Eingebaut: B3785 |
+| 477 | Der kleine Herr Friedemann | Thomas Mann | [9783596523917](https://d-nb.info/1379002575) | Schon in Hauptliste: B886 |
+| 478 | Tonio Kröger | Thomas Mann | [9783150147061](https://d-nb.info/1364159139) | Bereits vorhanden: B3786 (andere Ausgabe) |
+| 479 | Tristan | Thomas Mann | [9783150196496](https://d-nb.info/1209828677) | Schon in Hauptliste: B884 |
+| 480 | Mario und der Zauberer | Thomas Mann | [9783458645207](https://d-nb.info/1361479302) | Schon in Hauptliste: B462 |
+
+### Nr. 481–520: Import abgeschlossen
+
+Am 11.12.2026 waren **23** der 40 Vorschläge bereits im Live-Katalog vorhanden oder in vorhandenen Sammelbänden enthalten. **17** weitere Werke wurden in **15** neuen Buchdatensätzen eingebaut. Die 15 neuen Detailseiten sind geprüft.
+
+Kafkas „Blumfeld, ein älterer Junggeselle“ und „Ein Hungerkünstler“ stehen gemeinsam in „Ein Hungerkünstler und andere Erzählungen“. Camus’ „Caligula“ und „Die Gerechten“ sind beide in „Sämtliche Dramen“ enthalten. „Der Jüngling“ erscheint in der gewählten Übersetzung unter „Ein grüner Junge“, „Ein Tag im Leben des Iwan Denissowitsch“ als „Ein Tag des Iwan Denissowitsch“.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 481 | Das Urteil | Franz Kafka | [9783150144169](https://d-nb.info/1289275297) | Eingebaut: B3787 |
+| 482 | Blumfeld, ein älterer Junggeselle | Franz Kafka | [9783990181522](https://d-nb.info/1031259996) | Eingebaut in [Ein Hungerkünstler und andere Erzählungen](https://bucharena.org/buch/6b1c1e082c901c8eb3c4584c) (B3788) |
+| 483 | In der Strafkolonie | Franz Kafka | [9783150161616](https://d-nb.info/1269716255) | Bereits vorhanden: [In der Strafkolonie](https://bucharena.org/buch/6b0be2dba4244667e3bad51b) |
+| 484 | Brief an den Vater | Franz Kafka | [9783596709601](https://d-nb.info/1285991036) | Bereits vorhanden: [Brief an den Vater](https://bucharena.org/buch/6b0af360dffda557922bb946) |
+| 485 | Ein Hungerkünstler | Franz Kafka | [9783990181522](https://d-nb.info/1031259996) | Eingebaut in [Ein Hungerkünstler und andere Erzählungen](https://bucharena.org/buch/6b1c1e082c901c8eb3c4584c) (B3788) |
+| 486 | Der Steppenwolf | Hermann Hesse | [9783518366752](https://d-nb.info/944721176) | Bereits vorhanden: [Der Steppenwolf](https://bucharena.org/buch/6af84786132b2ba33bac47ff) |
+| 487 | Das Glasperlenspiel | Hermann Hesse | [9783518463574](https://d-nb.info/101766353X) | Bereits vorhanden: [Das Glasperlenspiel](https://bucharena.org/buch/6af89f823653b709a6129c14) |
+| 488 | Klein und Wagner | Hermann Hesse | [9783518366165](https://d-nb.info/943116880) | Eingebaut: B3789 |
+| 489 | Die Morgenlandfahrt | Hermann Hesse | [9783518372500](https://d-nb.info/946128456) | Bereits vorhanden: [Die Morgenlandfahrt](https://bucharena.org/buch/6af8a27e6766d5f0ebe9acdf) |
+| 490 | Der glückliche Tod | Albert Camus | [9783499221965](https://d-nb.info/1002436265) | Eingebaut: B3790 |
+| 491 | Caligula | Albert Camus | [9783499269110](https://d-nb.info/1050668456) | Eingebaut in [Sämtliche Dramen](https://bucharena.org/buch/6b1c1e0a2c901c8eb3c4584f) (B3791) |
+| 492 | Die Gerechten | Albert Camus | [9783499269110](https://d-nb.info/1050668456) | Eingebaut in [Sämtliche Dramen](https://bucharena.org/buch/6b1c1e0a2c901c8eb3c4584f) (B3791) |
+| 493 | Ein grüner Junge | Fjodor Dostojewski | [9783596907335](https://d-nb.info/1219976768) | Eingebaut: B3792 |
+| 494 | Schuld und Sühne | Fjodor Dostojewski | [9783868208115](https://d-nb.info/1327464497) | Bereits vorhanden: [Schuld und Sühne](https://bucharena.org/buch/6b0af36cdffda557922bb990) |
+| 495 | Der Idiot | Fjodor Dostojewski | [9783596907298](https://d-nb.info/1219977713) | Bereits vorhanden: [Der Idiot](https://bucharena.org/buch/6b0af362dffda557922bb952) |
+| 496 | Der Doppelgänger | Fjodor Dostojewski | [9783869712383](https://d-nb.info/1232937118) | Eingebaut: B3793 |
+| 497 | Iwan Iljitsch | Lew Tolstoi | [9783150206898](https://d-nb.info/1256765414) | Bereits vorhanden als [Der Tod des Iwan Iljitsch](https://bucharena.org/buch/6b0af362dffda557922bb954) |
+| 498 | Auferstehung | Lew Tolstoi | [9783423146555](https://d-nb.info/1156664713) | Eingebaut: B3794 |
+| 499 | Krieg und Frieden | Lew Tolstoi | [9783868209242](https://d-nb.info/1347762175) | Bereits vorhanden: [Krieg und Frieden](https://bucharena.org/buch/6b0af369dffda557922bb97f) |
+| 500 | Die Kreutzersonate | Lew Tolstoi | [9783947618989](https://d-nb.info/1185348956) | Eingebaut: B3795 |
+| 501 | Erste Liebe | Iwan Turgenjew | [9783406727573](https://d-nb.info/1155497716) | Bereits vorhanden: [Erste Liebe](https://bucharena.org/buch/6b0becf36fb494542d17c144) |
+| 502 | Ein Held unserer Zeit | Michail Lermontow | [9783458360292](https://d-nb.info/1051098432) | Eingebaut: B3796 |
+| 503 | Weiße Nächte | Fjodor Dostojewski | [9783730615645](https://d-nb.info/1358977275) | Bereits vorhanden: [Weiße Nächte](https://bucharena.org/buch/6b0be2e2a4244667e3bad541) |
+| 504 | Hundeherz | Michail Bulgakow | [9783423143714](https://d-nb.info/1050262816) | Bereits vorhanden als [Das hündische Herz](https://bucharena.org/buch/6b0becf66fb494542d17c150) |
+| 505 | Ein Tag des Iwan Denissowitsch | Alexander Solschenizyn | [9783872911391](https://d-nb.info/750404574) | Eingebaut: B3797 |
+| 506 | Der Mensch in der Revolte | Albert Camus | [9783499221934](https://d-nb.info/1015956092) | Eingebaut: B3798 |
+| 507 | Die toten Seelen | Nikolai Gogol | [9783150206867](https://d-nb.info/1256763675) | Bereits vorhanden: [Die toten Seelen](https://bucharena.org/buch/6b0becf56fb494542d17c14c) |
+| 508 | Der Mantel | Nikolai Gogol | [9783150017449](https://d-nb.info/1149854146) | Bereits enthalten in [Der Mantel. Die Nase](https://bucharena.org/buch/6b0becf56fb494542d17c14d) |
+| 509 | Die Nase | Nikolai Gogol | [9783150017449](https://d-nb.info/1149854146) | Bereits enthalten in [Der Mantel. Die Nase](https://bucharena.org/buch/6b0becf56fb494542d17c14d) |
+| 510 | Der Kirschgarten | Anton Tschechow | [9783150140178](https://d-nb.info/1209617307) | Bereits vorhanden: [Der Kirschgarten](https://bucharena.org/buch/6b0becf46fb494542d17c147) |
+| 511 | Drei Schwestern | Anton Tschechow | [9783150144435](https://d-nb.info/1292112727) | Bereits vorhanden: [Drei Schwestern](https://bucharena.org/buch/6b0becf46fb494542d17c148) |
+| 512 | Onkel Wanja | Anton Tschechow | [9783150140062](https://d-nb.info/1204147388) | Bereits vorhanden: [Onkel Wanja](https://bucharena.org/buch/6b0becf56fb494542d17c149) |
+| 513 | Die Möwe | Anton Tschechow | [9783150192771](https://d-nb.info/1053630964) | Bereits vorhanden: [Die Möwe](https://bucharena.org/buch/6b0becf56fb494542d17c14a) |
+| 514 | Madame Bovary | Gustave Flaubert | [9783730612842](https://d-nb.info/1285431308) | Bereits vorhanden: [Madame Bovary](https://bucharena.org/buch/6b0af36adffda557922bb982) |
+| 515 | Ein schlichtes Herz | Gustave Flaubert | [9783446256590](https://d-nb.info/112961705X) | Bereits enthalten in [Drei Geschichten](https://bucharena.org/buch/6b1bb3fb6b58a4ab3daa969f) |
+| 516 | Rot und Schwarz | Stendhal | [9783458362456](https://d-nb.info/1028543999) | Eingebaut: B3799 |
+| 517 | Die Kartause von Parma | Stendhal | [9783596901067](https://d-nb.info/986634166) | Eingebaut: B3800 |
+| 518 | Germinal | Émile Zola | [9783150049280](https://d-nb.info/1149857552) | Bereits vorhanden: [Germinal](https://bucharena.org/buch/6b0af367dffda557922bb973) |
+| 519 | Nana | Émile Zola | [9783868208252](https://d-nb.info/1327236834) | Bereits vorhanden: [Nana](https://bucharena.org/buch/6b0becef6fb494542d17c134) |
+| 520 | Thérèse Raquin | Émile Zola | [9783423137041](https://d-nb.info/98698275X) | Eingebaut: B3801 |
+
+### Nr. 521–560: Import abgeschlossen
+
+Am 11.12.2026 wurden **21** Bücher neu eingebaut und auf ihren öffentlichen Detailseiten geprüft. **18** Vorschläge waren durch **17** vorhandene Datensätze abgedeckt: „Les Misérables“ (Nr. 524) und „Die Elenden“ (Nr. 525) sind dasselbe Werk. Für Nr. 529 ließ sich unter dem vorgeschlagenen Titel kein Werk Voltaires verlässlich belegen; der Vorschlag wurde zurückgestellt.
+
+Nr. 526 ist die „Kameliendame“ von Alexandre Dumas dem Jüngeren, nicht der gleichnamige Roman von C. W. Gortner. Nr. 533 („Tristram Shandy“), 548 („Tess von den d’Urbervilles“), 550 („Eine kleine Prinzessin“), 553 („Der Nussknacker und der Mäusekönig“) und 557 („Der Rabe“) folgen dem Titel ihrer gewählten Druckausgabe. „Jude the Obscure“ (Nr. 549) ist unter „Jude Fawley, der Unbekannte“ bereits vorhanden.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 521 | Der Graf von Monte Christo | Alexandre Dumas | [9783730615171](https://d-nb.info/1347131728) | Bereits vorhanden: [Der Graf von Monte Christo](https://bucharena.org/buch/6b0af361dffda557922bb950) |
+| 522 | Die drei Musketiere | Alexandre Dumas | [9783458684626](https://d-nb.info/1378663977) | Bereits vorhanden: [Die drei Musketiere](https://bucharena.org/buch/6b0af364dffda557922bb95e) |
+| 523 | Der Glöckner von Notre-Dame | Victor Hugo | [9783730601020](https://d-nb.info/104448408X) | Bereits vorhanden: [Der Glöckner von Notre-Dame](https://bucharena.org/buch/6b0af361dffda557922bb94e) |
+| 524 | Les Misérables | Victor Hugo | [9783730600429](https://d-nb.info/1034329480) | Bereits vorhanden als [Les Misérables – Die Elenden](https://bucharena.org/buch/6b0af364dffda557922bb95f) |
+| 525 | Die Elenden | Victor Hugo | [9783730600429](https://d-nb.info/1034329480) | Doppelter Vorschlag zu Nr. 524: [Les Misérables – Die Elenden](https://bucharena.org/buch/6b0af364dffda557922bb95f) |
+| 526 | Die Kameliendame | Alexandre Dumas der Jüngere | [9783458359678](https://d-nb.info/1062638530) | Eingebaut: B3802 |
+| 527 | Gefährliche Liebschaften | Pierre Choderlos de Laclos | [9783423144957](https://d-nb.info/1077337140) | Eingebaut: B3803 |
+| 528 | Candide oder der Optimismus | Voltaire | [9783150207550](https://d-nb.info/1327950375) | Eingebaut: B3804 |
+| 529 | Der rote und der schwarze Stift | Voltaire | — | Zurückgestellt: kein verlässlicher Buchnachweis |
+| 530 | Gullivers Reisen | Jonathan Swift | [9783150206676](https://d-nb.info/1246776278) | Eingebaut: B3805 |
+| 531 | Robinson Crusoe | Daniel Defoe | [9783866487222](https://d-nb.info/1286130883) | Eingebaut: B3806 |
+| 532 | Moll Flanders | Daniel Defoe | [9783730604120](https://d-nb.info/1098143833) | Eingebaut: B3807 |
+| 533 | Leben und Meinungen von Tristram Shandy Gentleman | Laurence Sterne | [9783458359685](https://d-nb.info/1034786830) | Eingebaut: B3808 |
+| 534 | Northanger Abbey | Jane Austen | [9783868207279](https://d-nb.info/1272084388) | Bereits vorhanden als [Die Abtei von Northanger](https://bucharena.org/buch/6b0af363dffda557922bb95b) |
+| 535 | Emma | Jane Austen | [9783730614785](https://d-nb.info/134712697X) | Bereits vorhanden: [Emma](https://bucharena.org/buch/6b0af367dffda557922bb96d) |
+| 536 | Sinn und Sinnlichkeit | Jane Austen | [9783730615270](https://d-nb.info/1361915269) | Bereits vorhanden als [Verstand und Gefühl](https://bucharena.org/buch/6b0af36ddffda557922bb993) |
+| 537 | Mansfield Park | Jane Austen | [9783868207286](https://d-nb.info/1272081818) | Bereits vorhanden: [Mansfield Park](https://bucharena.org/buch/6b0af36adffda557922bb983) |
+| 538 | Jane Eyre | Charlotte Brontë | [9783150189207](https://d-nb.info/1011878941) | Bereits vorhanden: [Jane Eyre](https://bucharena.org/buch/6af93a69d5752debde69f01f) |
+| 539 | Sturmhöhe | Emily Brontë | [9783423143554](https://d-nb.info/1050262654) | Bereits vorhanden: [Sturmhöhe](https://bucharena.org/buch/6af93a6ad5752debde69f021) |
+| 540 | Villette | Charlotte Brontë | [9783458360070](https://d-nb.info/1044988266) | Eingebaut: B3809 |
+| 541 | Agnes Grey | Anne Brontë | [9783423143561](https://d-nb.info/1050262662) | Eingebaut: B3810 |
+| 542 | Middlemarch | George Eliot | [9783423147859](https://d-nb.info/1220522414) | Bereits vorhanden: [Middlemarch](https://bucharena.org/buch/6b0af36bdffda557922bb987) |
+| 543 | Silas Marner | George Eliot | [9783423147118](https://d-nb.info/1184485771) | Eingebaut: B3811 |
+| 544 | Große Erwartungen | Charles Dickens | [9783730608425](https://d-nb.info/1199712787) | Bereits vorhanden: [Große Erwartungen](https://bucharena.org/buch/6b0af368dffda557922bb974) |
+| 545 | David Copperfield | Charles Dickens | [9783498002978](https://d-nb.info/1284870715) | Bereits vorhanden: [David Copperfield](https://bucharena.org/buch/6b0af360dffda557922bb948) |
+| 546 | Oliver Twist | Charles Dickens | [9783690430074](https://d-nb.info/136390468X) | Bereits vorhanden: [Oliver Twist](https://bucharena.org/buch/6b0af36cdffda557922bb98d) |
+| 547 | Eine Geschichte aus zwei Städten | Charles Dickens | [9783458357797](https://d-nb.info/1012168530) | Bereits vorhanden: [Eine Geschichte aus zwei Städten](https://bucharena.org/buch/6b0af366dffda557922bb96b) |
+| 548 | Tess | Thomas Hardy | [9783423144032](https://d-nb.info/1061063526) | Eingebaut: B3812 |
+| 549 | Jude the Obscure | Thomas Hardy | [9783446258280](https://d-nb.info/1141809168) | Bereits vorhanden als [Jude Fawley, der Unbekannte](https://bucharena.org/buch/6b1bb3fd6b58a4ab3daa96a2) |
+| 550 | Sara, die kleine Prinzessin | Frances Hodgson Burnett | [9783730615188](https://d-nb.info/1347125426) | Eingebaut: B3813 |
+| 551 | Der kleine Lord | Frances Hodgson Burnett | [9783868208108](https://d-nb.info/1328040267) | Eingebaut: B3814 |
+| 552 | Das goldene Zeitalter | Kenneth Grahame | [9783752604412](https://d-nb.info/1223558436) | Eingebaut: B3815 |
+| 553 | Nussknacker und Mausekönig | E. T. A. Hoffmann | [9783730615386](https://d-nb.info/1361910917) | Eingebaut: B3816 |
+| 554 | Die Schneekönigin | Hans Christian Andersen | [9783150144213](https://d-nb.info/128927178X) | Eingebaut: B3817 |
+| 555 | Das Dschungelbuch | Rudyard Kipling | [9783150207482](https://d-nb.info/132794782X) | Eingebaut: B3818 |
+| 556 | Kim | Rudyard Kipling | [9783423145756](https://d-nb.info/1118747070) | Eingebaut: B3819 |
+| 557 | Der Rabe und andere Gedichte | Edgar Allan Poe | [9783730601693](https://d-nb.info/1050660625) | Eingebaut: B3820 |
+| 558 | Die denkwürdigen Erlebnisse des Arthur Gordon Pym | Edgar Allan Poe | [9783868207415](https://d-nb.info/1272079732) | Eingebaut: B3821 |
+| 559 | Der seltsame Fall des Dr. Jekyll und Mr. Hyde | Robert Louis Stevenson | [9783717540090](https://d-nb.info/960719644) | Bereits vorhanden: [Der seltsame Fall des Dr. Jekyll und Mr. Hyde](https://bucharena.org/buch/6af94f8773580b2616f639b0) |
+| 560 | Entführt | Robert Louis Stevenson | [9783966624923](https://d-nb.info/1364009641) | Eingebaut: B3822 |
 
 ## Erweiterter Recherchepool: 100 weitere Vorschläge (11.12.2026)
 
 Weitere ungeprüfte Recherchevorschläge für spätere Ausgabe- und Bestandsprüfung.
 
-| Nr. | Titel | Autor/in | Status |
-|---:|---|---|---|
-| 561 | The Colossus | Sylvia Plath | Recherche offen |
-| 562 | Ariel | Sylvia Plath | Recherche offen |
-| 563 | Hebt den Dachbalken hoch, Zimmerleute | J. D. Salinger | Recherche offen |
-| 564 | Franny und Zooey | J. D. Salinger | Recherche offen |
-| 565 | Der Mann, der die Bäume pflanzte | Jean Giono | Recherche offen |
-| 566 | Inseln im Strom | Ernest Hemingway | Recherche offen |
-| 567 | Fiesta | Ernest Hemingway | Recherche offen |
-| 568 | Paris – Ein Fest fürs Leben | Ernest Hemingway | Recherche offen |
-| 569 | Tortilla Flat | John Steinbeck | Recherche offen |
-| 570 | Der Winter unseres Missvergnügens | John Steinbeck | Recherche offen |
-| 571 | Die Schönen und Verdammten | F. Scott Fitzgerald | Recherche offen |
-| 572 | Der letzte Tycoon | F. Scott Fitzgerald | Recherche offen |
-| 573 | Straße der Ölsardinen | John Steinbeck | Recherche offen |
-| 574 | Kunst | Yasmina Reza | Recherche offen |
-| 575 | Ediths Tagebuch | Patricia Highsmith | Recherche offen |
-| 576 | Das Fenster zum Hof | Cornell Woolrich | Recherche offen |
-| 577 | Zwei Fremde im Zug | Patricia Highsmith | Recherche offen |
-| 578 | Der lange Abschied | Raymond Chandler | Recherche offen |
-| 579 | Der große Schlaf | Raymond Chandler | Recherche offen |
-| 580 | Der Malteser Falke | Dashiell Hammett | Recherche offen |
-| 581 | Die Maske des Dimitrios | Eric Ambler | Recherche offen |
-| 582 | Das Ende einer Affäre | Graham Greene | Recherche offen |
-| 583 | Der stille Amerikaner | Graham Greene | Recherche offen |
-| 584 | Der Spion, der aus der Kälte kam | John le Carré | Recherche offen |
-| 585 | Dame, König, As, Spion | John le Carré | Recherche offen |
-| 586 | Der ewige Gärtner | John le Carré | Recherche offen |
-| 587 | Die Libelle | John le Carré | Recherche offen |
-| 588 | Der Schakal | Frederick Forsyth | Recherche offen |
-| 589 | Die Akte Odessa | Frederick Forsyth | Recherche offen |
-| 590 | Der Friedhof in Prag | Umberto Eco | Recherche offen |
-| 591 | Die Insel des vorigen Tages | Umberto Eco | Recherche offen |
-| 592 | Der Name der Rose: Nachschrift | Umberto Eco | Recherche offen |
-| 593 | Der Leopard | Giuseppe Tomasi di Lampedusa | Recherche offen |
-| 594 | Der Gattopardo | Giuseppe Tomasi di Lampedusa | Recherche offen |
-| 595 | Wenn ein Reisender in einer Winternacht | Italo Calvino | Recherche offen |
-| 596 | Der Baron auf den Bäumen | Italo Calvino | Recherche offen |
-| 597 | Die unsichtbaren Städte | Italo Calvino | Recherche offen |
-| 598 | Der Palast der Träume | Ismail Kadare | Recherche offen |
-| 599 | Chronik in Stein | Ismail Kadare | Recherche offen |
-| 600 | Die Brücke mit den drei Bögen | Ismail Kadare | Recherche offen |
-| 601 | Der Meister | Colm Tóibín | Recherche offen |
-| 602 | Brooklyn | Colm Tóibín | Recherche offen |
-| 603 | Nora Webster | Colm Tóibín | Recherche offen |
-| 604 | Die See | John Banville | Recherche offen |
-| 605 | Der Unberührbare | John Banville | Recherche offen |
-| 606 | Die Mitte der Welt | Andreas Steinhöfel | Recherche offen |
-| 607 | Anders | Andreas Steinhöfel | Recherche offen |
-| 608 | Paul Vier und die Schröders | Andreas Steinhöfel | Recherche offen |
-| 609 | Tschick | Wolfgang Herrndorf | Recherche offen |
-| 610 | Bilder deiner großen Liebe | Wolfgang Herrndorf | Recherche offen |
-| 611 | Sand | Wolfgang Herrndorf | Recherche offen |
-| 612 | In Zeiten des abnehmenden Lichts | Eugen Ruge | Recherche offen |
-| 613 | Cabo de Gata | Eugen Ruge | Recherche offen |
-| 614 | Metropol | Eugen Ruge | Recherche offen |
-| 615 | Sommerstück | Christa Wolf | Recherche offen |
-| 616 | Der rote | Klaus Modick | Recherche offen |
-| 617 | Ein Bild von Lydia | Klaus Modick | Recherche offen |
-| 618 | Die Welt im Rücken | Thomas Melle | Recherche offen |
-| 619 | 3000 Euro | Thomas Melle | Recherche offen |
-| 620 | Eine Art Familie | Katharina Hacker | Recherche offen |
-| 621 | Die Reiter | Dörte Hansen | Recherche offen |
-| 622 | Zur See: Inselgeschichten | Dörte Hansen | Recherche offen |
-| 623 | Altes Land | Dörte Hansen | Recherche offen |
-| 624 | Er liebt sie nicht | Mariana Leky | Recherche offen |
-| 625 | Kummer aller Art | Mariana Leky | Recherche offen |
-| 626 | Die Herrenausstatterin | Mariana Leky | Recherche offen |
-| 627 | Die Bagage: Familiengeschichte | Monika Helfer | Recherche offen |
-| 628 | Schau mich an | Monika Helfer | Recherche offen |
-| 629 | Die Bar im Apfelbaum | Monika Helfer | Recherche offen |
-| 630 | Irgendwann werden wir uns alles erzählen | Daniela Krien | Recherche offen |
-| 631 | Muldental | Daniela Krien | Recherche offen |
-| 632 | Mein drittes Leben | Daniela Krien | Recherche offen |
-| 633 | Limit | Frank Schätzing | Recherche offen |
-| 634 | Tod und Teufel | Frank Schätzing | Recherche offen |
-| 635 | Nachrichten aus einem unbekannten Universum | Frank Schätzing | Recherche offen |
-| 636 | Die Schule der magischen Tiere | Margit Auer | Recherche offen |
-| 637 | Rico, Oskar und das Herzgebreche | Andreas Steinhöfel | Recherche offen |
-| 638 | Rico, Oskar und der Diebstahlstein | Andreas Steinhöfel | Recherche offen |
-| 639 | Ophelias Schattentheater | Michael Ende | Recherche offen |
-| 640 | Jim Knopf und die Wilde 13 | Michael Ende | Recherche offen |
-| 641 | Der satanarchäolügenialkohöllische Wunschpunsch | Michael Ende | Recherche offen |
-| 642 | Hotzenplotz 2 | Otfried Preußler | Recherche offen |
-| 643 | Der Engel mit der Pudelmütze | Otfried Preußler | Recherche offen |
-| 644 | Die Abenteuer des starken Wanja | Otfried Preußler | Recherche offen |
-| 645 | Der Räuber Hotzenplotz | Otfried Preußler | Recherche offen |
-| 646 | Die rote Zora | Kurt Held | Recherche offen |
-| 647 | Die schwarze Schar | Kurt Held | Recherche offen |
-| 648 | Emil und die Detektive | Erich Kästner | Recherche offen |
-| 649 | Pünktchen und Anton | Erich Kästner | Recherche offen |
-| 650 | Das fliegende Klassenzimmer | Erich Kästner | Recherche offen |
-| 651 | Die Konferenz der Tiere | Erich Kästner | Recherche offen |
-| 652 | Die Wilden Hühner und das Glück | Cornelia Funke | Recherche offen |
-| 653 | Drachenreiter | Cornelia Funke | Recherche offen |
-| 654 | Reckless: Steinernes Fleisch | Cornelia Funke | Recherche offen |
-| 655 | Die Schule der Nacht | Deborah Harkness | Recherche offen |
-| 656 | Igraine Ohnefurcht | Cornelia Funke | Recherche offen |
-| 657 | Gregor und die graue Prophezeiung | Suzanne Collins | Recherche offen |
-| 658 | Gregs Tagebuch: Von Idioten umzingelt! | Jeff Kinney | Recherche offen |
-| 659 | Harry Potter und der Stein der Weisen | J. K. Rowling | Recherche offen |
-| 660 | Der kleine Prinz | Antoine de Saint-Exupéry | Recherche offen |
+### Nr. 561–600: Import abgeschlossen
+
+Am 11.12.2026 wurden **25 Bücher neu eingebaut** und auf ihren öffentlichen Detailseiten geprüft. **14** Vorschläge waren bereits vorhanden. **Ein** Vorschlag (Nr. 594) ist unter einem anderen Titel identisch mit Nr. 593. Kein Vorschlag blieb offen.
+
+„The Colossus“ (Nr. 561) und „Ariel“ (Nr. 562) sind als deutsch-englische Ausgaben eingetragen. Nr. 576 enthält die Titelgeschichte und vier weitere Erzählungen. Ecos Nachschrift (Nr. 592) ist eine eigene Druckausgabe, nicht der bereits vorhandene Roman „Der Name der Rose“. Bei Nr. 584 wurden ISBN, Ausgabedaten, Cover und Kaufverweis auf die belegte [Ullstein-Druckausgabe](https://www.ullstein.de/werke/der-spion-der-aus-der-kaelte-kam/taschenbuch/9783548061832) berichtigt. Le Carrés bestehendes Autorenprofil wurde wiederverwendet; der Anzeigename ist auf der geprüften Detailseite sichtbar.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 561 | Der Koloss | Sylvia Plath | [9783518243763](https://d-nb.info/1322241449) | Eingebaut: [B3823](https://bucharena.org/buch/6b1c22d7e3ca75d0f06e3004) |
+| 562 | Ariel | Sylvia Plath | [9783518243749](https://d-nb.info/1316074471) | Eingebaut: [B3824](https://bucharena.org/buch/6b1c22d8e3ca75d0f06e3005) |
+| 563 | Hebt den Dachbalken hoch, Zimmerleute | J. D. Salinger | [9783462043839](https://d-nb.info/1017525099) | Bereits vorhanden als [Hebt an den Dachbalken, Zimmerleute und Seymour eine Einführung](https://bucharena.org/buch/6af89a39b3c61793c3f79a84) |
+| 564 | Franny und Zooey | J. D. Salinger | [9783462037708](https://d-nb.info/982185693) | Bereits vorhanden: [Franny und Zooey](https://bucharena.org/buch/6af890bd06478737f437b7be) |
+| 565 | Der Mann, der Bäume pflanzte | Jean Giono | [9783836300391](https://d-nb.info/982895801) | Eingebaut: [B3825](https://bucharena.org/buch/6b1c22d8e3ca75d0f06e3007) |
+| 566 | Inseln im Strom | Ernest Hemingway | [9783499226076](https://d-nb.info/956671004) | Eingebaut: [B3826](https://bucharena.org/buch/6b1c22d9e3ca75d0f06e3008) |
+| 567 | Fiesta | Ernest Hemingway | [9783499269127](https://d-nb.info/1050668502) | Eingebaut: [B3827](https://bucharena.org/buch/6b1c22d9e3ca75d0f06e3009) |
+| 568 | Paris, ein Fest fürs Leben | Ernest Hemingway | [9783499227028](https://d-nb.info/1022261665) | Eingebaut: [B3828](https://bucharena.org/buch/6b1c22dae3ca75d0f06e300a) |
+| 569 | Tortilla Flat | John Steinbeck | [9783423107648](https://d-nb.info/871289806) | Eingebaut: [B3829](https://bucharena.org/buch/6b1c22dae3ca75d0f06e300b) |
+| 570 | Der Winter unseres Missvergnügens | John Steinbeck | [9783717524328](https://d-nb.info/1156220599) | Eingebaut: [B3830](https://bucharena.org/buch/6b1c22dbe3ca75d0f06e300c) |
+| 571 | Die Schönen und Verdammten | F. Scott Fitzgerald | [9783328106715](https://d-nb.info/1220711977) | Eingebaut: [B3831](https://bucharena.org/buch/6b1c22dbe3ca75d0f06e300d) |
+| 572 | Die Liebe des letzten Tycoon | F. Scott Fitzgerald | [9783257236934](https://d-nb.info/984296603) | Eingebaut: [B3832](https://bucharena.org/buch/6b1c22dce3ca75d0f06e300e) |
+| 573 | Die Straße der Ölsardinen | John Steinbeck | [9783423106252](https://d-nb.info/861033736) | Eingebaut: [B3833](https://bucharena.org/buch/6b1c22dce3ca75d0f06e300f) |
+| 574 | Kunst | Yasmina Reza | [9783446258877](https://d-nb.info/1141811308) | Bereits vorhanden: [Kunst](https://bucharena.org/buch/6b198e2fb0e2d5e519910433) |
+| 575 | Ediths Tagebuch | Patricia Highsmith | [9783257245707](https://d-nb.info/1208021915) | Bereits vorhanden: [Ediths Tagebuch](https://bucharena.org/buch/6b0bfe53339641d20ebb9d11) |
+| 576 | Das Fenster zum Hof | Cornell Woolrich | [9783257217186](https://d-nb.info/890616574) | Eingebaut: [B3834](https://bucharena.org/buch/6b1c22dde3ca75d0f06e3011) |
+| 577 | Zwei Fremde im Zug | Patricia Highsmith | [9783257245769](https://d-nb.info/1220371521) | Bereits vorhanden: [Zwei Fremde im Zug](https://bucharena.org/buch/6b0becce6fb494542d17c0c1) |
+| 578 | Der lange Abschied | Raymond Chandler | [9783257261059](https://d-nb.info/1028267312) | Bereits vorhanden: [Der lange Abschied](https://bucharena.org/buch/6b0beccc6fb494542d17c0ba) |
+| 579 | Der große Schlaf | Raymond Chandler | [9783257246292](https://d-nb.info/124453286X) | Bereits vorhanden: [Der große Schlaf](https://bucharena.org/buch/6b0beccc6fb494542d17c0b8) |
+| 580 | Der Malteser Falke | Dashiell Hammett | [9783257240719](https://d-nb.info/1001931173) | Bereits vorhanden: [Der Malteser Falke](https://bucharena.org/buch/6b0beccd6fb494542d17c0bd) |
+| 581 | Die Maske des Dimitrios | Eric Ambler | [9783455002515](https://d-nb.info/1131724887) | Eingebaut: [B3835](https://bucharena.org/buch/6b1c22dde3ca75d0f06e3013) |
+| 582 | Das Ende einer Affäre | Graham Greene | [9783552048799](https://d-nb.info/954393856) | Eingebaut: [B3836](https://bucharena.org/buch/6b1c22dde3ca75d0f06e3014) |
+| 583 | Der stille Amerikaner | Graham Greene | [9783552056398](https://d-nb.info/1034691465) | Bereits vorhanden: [Der stille Amerikaner](https://bucharena.org/buch/6b1bb7176707e529b3076ff1) |
+| 584 | Der Spion, der aus der Kälte kam | John le Carré | [9783548061832](https://d-nb.info/1183826281) | Bereits vorhanden und korrigiert: [Der Spion, der aus der Kälte kam](https://bucharena.org/buch/6af870e1aae3f02121aa67fc) |
+| 585 | Dame, König, As, Spion | John le Carré | [9783548061795](https://d-nb.info/118382730X) | Eingebaut: [B3837](https://bucharena.org/buch/6b1c22dee3ca75d0f06e3015) |
+| 586 | Der ewige Gärtner | John le Carré | [9783548286310](https://d-nb.info/1044101296) | Eingebaut: [B3838](https://bucharena.org/buch/6b1c22dee3ca75d0f06e3016) |
+| 587 | Die Libelle | John le Carré | [9783548067469](https://d-nb.info/1254648607) | Eingebaut: [B3839](https://bucharena.org/buch/6b1c22dfe3ca75d0f06e3017) |
+| 588 | Der Schakal | Frederick Forsyth | [9783492302142](https://d-nb.info/1022211072) | Eingebaut: [B3840](https://bucharena.org/buch/6b1c22dfe3ca75d0f06e3019) |
+| 589 | Die Akte ODESSA | Frederick Forsyth | [9783492302166](https://d-nb.info/1022211145) | Eingebaut: [B3841](https://bucharena.org/buch/6b1c22e0e3ca75d0f06e301a) |
+| 590 | Der Friedhof in Prag | Umberto Eco | [9783423142274](https://d-nb.info/1028317816) | Eingebaut: [B3842](https://bucharena.org/buch/6b1c22e0e3ca75d0f06e301b) |
+| 591 | Die Insel des vorigen Tages | Umberto Eco | [9783446180857](https://d-nb.info/943803586) | Bereits vorhanden: [Die Insel des vorigen Tages](https://bucharena.org/buch/6b0be2dfa4244667e3bad530) |
+| 592 | Nachschrift zum „Namen der Rose“ | Umberto Eco | [9783446276642](https://d-nb.info/1271996804) | Eingebaut: [B3843](https://bucharena.org/buch/6b1c22e1e3ca75d0f06e301c) |
+| 593 | Der Leopard | Giuseppe Tomasi di Lampedusa | [9783492318631](https://d-nb.info/1254706461) | Eingebaut: [B3844](https://bucharena.org/buch/6b1c22e1e3ca75d0f06e301e) |
+| 594 | Der Gattopardo | Giuseppe Tomasi di Lampedusa | [9783492318631](https://d-nb.info/1254706461) | Doppelter Vorschlag zu Nr. 593: [Der Leopard](https://bucharena.org/buch/6b1c22e1e3ca75d0f06e301e) |
+| 595 | Wenn ein Reisender in einer Winternacht | Italo Calvino | [9783596523368](https://d-nb.info/1285992334) | Bereits vorhanden: [Wenn ein Reisender in einer Winternacht](https://bucharena.org/buch/6b0be2dfa4244667e3bad52f) |
+| 596 | Der Baron auf den Bäumen | Italo Calvino | [9783596521722](https://d-nb.info/1142128393) | Bereits vorhanden: [Der Baron auf den Bäumen](https://bucharena.org/buch/6b0be2dea4244667e3bad52d) |
+| 597 | Die unsichtbaren Städte | Italo Calvino | [9783596523481](https://d-nb.info/1285980387) | Bereits vorhanden: [Die unsichtbaren Städte](https://bucharena.org/buch/6b0be2dea4244667e3bad52e) |
+| 598 | Der Palast der Träume | Ismail Kadare | [9783596157624](https://d-nb.info/972862986) | Eingebaut: [B3845](https://bucharena.org/buch/6b1c22e2e3ca75d0f06e3020) |
+| 599 | Chronik in Stein | Ismail Kadare | [9783596191789](https://d-nb.info/1017386323) | Eingebaut: [B3846](https://bucharena.org/buch/6b1c22e2e3ca75d0f06e3021) |
+| 600 | Die Brücke mit den drei Bögen | Ismail Kadare | [9783596157631](https://d-nb.info/971309647) | Eingebaut: [B3847](https://bucharena.org/buch/6b1c22e3e3ca75d0f06e3022) |
+
+### Nr. 601–640: Import abgeschlossen
+
+Am 11.12.2026 wurden **25 Bücher neu eingebaut** und auf ihren öffentlichen Detailseiten geprüft. **11** Vorschläge waren schon im Live-Katalog. **Vier** wurden zurückgestellt, weil sich kein passendes Buch des genannten Autors bzw. der genannten Autorin belegen ließ.
+
+„Der Meister“ (Nr. 601) wurde unter dem deutschen Ausgabentitel „Porträt des Meisters in mittleren Jahren“ erfasst. „Ein Bild von Lydia“ (Nr. 617) stammt von Lukas Hartmann, „Eine Art Familie“ (Nr. 620) von Jo Lendle; die falschen Zuschreibungen im Vorschlag wurden korrigiert. Nr. 622 ist durch den vorhandenen Roman „Zur See“ abgedeckt. Bei „Tschick“ (Nr. 609) und „Altes Land“ (Nr. 623) gehörte die alte ISBN jeweils zu einem anderen Buch. Ausgabedaten, Cover und Kaufverweis wurden am bestehenden Datensatz korrigiert und die Seiten danach geprüft.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 601 | Porträt des Meisters in mittleren Jahren | Colm Tóibín | [9783423136198](https://d-nb.info/984321233) | Eingebaut: [B3848](https://bucharena.org/buch/6b1c2567b1870a0f36e531cd) |
+| 602 | Brooklyn | Colm Tóibín | [9783423086493](https://d-nb.info/1076369197) | Eingebaut: [B3849](https://bucharena.org/buch/6b1c2568b1870a0f36e531ce) |
+| 603 | Nora Webster | Colm Tóibín | [9783423146296](https://d-nb.info/1144901383) | Eingebaut: [B3850](https://bucharena.org/buch/6b1c2568b1870a0f36e531cf) |
+| 604 | Die See | John Banville | [9783462048995](https://d-nb.info/1078859582) | Eingebaut: [B3851](https://bucharena.org/buch/6b1c2569b1870a0f36e531d1) |
+| 605 | Der Unberührbare | John Banville | [9783462026382](https://d-nb.info/951583603) | Eingebaut: [B3852](https://bucharena.org/buch/6b1c256ab1870a0f36e531d2) |
+| 606 | Die Mitte der Welt | Andreas Steinhöfel | [9783551583956](https://d-nb.info/1145172946) | Bereits vorhanden: [Die Mitte der Welt](https://bucharena.org/buch/6af89a37b3c61793c3f79a6b) |
+| 607 | Anders | Andreas Steinhöfel | [9783551315663](https://d-nb.info/1097768570) | Eingebaut: [B3853](https://bucharena.org/buch/6b1c256ab1870a0f36e531d3) |
+| 608 | Paul Vier und die Schröders | Andreas Steinhöfel | [9783551357434](https://d-nb.info/986810134) | Eingebaut: [B3854](https://bucharena.org/buch/6b1c256bb1870a0f36e531d4) |
+| 609 | Tschick | Wolfgang Herrndorf | [9783499256356](https://d-nb.info/1011962799) | Bereits vorhanden und korrigiert: [Tschick](https://bucharena.org/buch/6af84786132b2ba33bac4801) |
+| 610 | Bilder deiner großen Liebe | Wolfgang Herrndorf | [9783499269097](https://d-nb.info/1070566241) | Eingebaut: [B3855](https://bucharena.org/buch/6b1c256bb1870a0f36e531d5) |
+| 611 | Sand | Wolfgang Herrndorf | [9783499258640](https://d-nb.info/1028104901) | Eingebaut: [B3856](https://bucharena.org/buch/6b1c256cb1870a0f36e531d6) |
+| 612 | In Zeiten des abnehmenden Lichts | Eugen Ruge | [9783499254123](https://d-nb.info/1025787927) | Eingebaut: [B3857](https://bucharena.org/buch/6b1c256cb1870a0f36e531d8) |
+| 613 | Cabo de Gata | Eugen Ruge | [9783499267482](https://d-nb.info/1050668057) | Eingebaut: [B3858](https://bucharena.org/buch/6b1c256db1870a0f36e531d9) |
+| 614 | Metropol | Eugen Ruge | [9783499000973](https://d-nb.info/1221489372) | Eingebaut: [B3859](https://bucharena.org/buch/6b1c256db1870a0f36e531da) |
+| 615 | Sommerstück | Christa Wolf | [9783518459416](https://d-nb.info/984285504) | Eingebaut: [B3860](https://bucharena.org/buch/6b1c256eb1870a0f36e531dc) |
+| 616 | Der rote | Klaus Modick | — | Zurückgestellt: unvollständiger Titel; kein passendes Buch von Klaus Modick belegt |
+| 617 | Ein Bild von Lydia | Lukas Hartmann | [9783257244694](https://d-nb.info/1169767257) | Eingebaut: [B3861](https://bucharena.org/buch/6b1c256eb1870a0f36e531de); Autorenzuordnung korrigiert |
+| 618 | Die Welt im Rücken | Thomas Melle | [9783499272943](https://d-nb.info/1130884597) | Eingebaut: [B3862](https://bucharena.org/buch/6b1c256fb1870a0f36e531e0) |
+| 619 | 3000 Euro | Thomas Melle | [9783499268427](https://d-nb.info/1070566136) | Eingebaut: [B3863](https://bucharena.org/buch/6b1c2570b1870a0f36e531e1) |
+| 620 | Eine Art Familie | Jo Lendle | [9783328601944](https://d-nb.info/123076089X) | Eingebaut: [B3864](https://bucharena.org/buch/6b1c2571b1870a0f36e531e3); Autorenzuordnung korrigiert |
+| 621 | Die Reiter | Dörte Hansen | — | Zurückgestellt: kein passendes Buch von Dörte Hansen belegt |
+| 622 | Zur See: Inselgeschichten | Dörte Hansen | [9783328602224](https://d-nb.info/1254680586) | Bereits vorhanden als [Zur See](https://bucharena.org/buch/6b0850776fdbc42356c416c7) |
+| 623 | Altes Land | Dörte Hansen | [9783328100126](https://d-nb.info/1119731380) | Bereits vorhanden und korrigiert: [Altes Land](https://bucharena.org/buch/6af85f2f40b2c2a505c896a6) |
+| 624 | Er liebt sie nicht | Mariana Leky | — | Zurückgestellt: kein passendes Buch von Mariana Leky belegt |
+| 625 | Kummer aller Art | Mariana Leky | [9783832182168](https://d-nb.info/1256046590) | Bereits vorhanden: [Kummer aller Art](https://bucharena.org/buch/6af95505c0344e9908bc64cd) |
+| 626 | Die Herrenausstatterin | Mariana Leky | [9783832161651](https://d-nb.info/1011527286) | Eingebaut: [B3865](https://bucharena.org/buch/6b1c2571b1870a0f36e531e4) |
+| 627 | Die Bagage: Familiengeschichte | Monika Helfer | [9783446265622](https://d-nb.info/1196890439) | Bereits vorhanden als [Die Bagage](https://bucharena.org/buch/6b16c54f72fb05ba690a6023) |
+| 628 | Schau mich an, wenn ich mit dir rede! | Monika Helfer | [9783311150480](https://d-nb.info/125530264X) | Eingebaut: [B3866](https://bucharena.org/buch/6b1c2572b1870a0f36e531e5) |
+| 629 | Die Bar im Apfelbaum | Monika Helfer | — | Zurückgestellt: kein passendes Buch von Monika Helfer belegt |
+| 630 | Irgendwann werden wir uns alles erzählen | Daniela Krien | [9783257245462](https://d-nb.info/1325340596) | Eingebaut: [B3553](https://bucharena.org/buch/6b1c2572b1870a0f36e531e7) |
+| 631 | Muldental | Daniela Krien | [9783257247046](https://d-nb.info/130597042X) | Eingebaut: [B3867](https://bucharena.org/buch/6b1c2573b1870a0f36e531e8) |
+| 632 | Mein drittes Leben | Daniela Krien | [9783257248340](https://d-nb.info/137882959X) | Eingebaut: [B3868](https://bucharena.org/buch/6b1c2573b1870a0f36e531e9) |
+| 633 | Limit | Frank Schätzing | [9783596184880](https://d-nb.info/100865616X) | Eingebaut: [B3869](https://bucharena.org/buch/6b1c2574b1870a0f36e531ea) |
+| 634 | Tod und Teufel | Frank Schätzing | [9783740823269](https://d-nb.info/1330291689) | Eingebaut: [B3870](https://bucharena.org/buch/6b1c2574b1870a0f36e531eb) |
+| 635 | Nachrichten aus einem unbekannten Universum | Frank Schätzing | [9783596176748](https://d-nb.info/991783050) | Eingebaut: [B3871](https://bucharena.org/buch/6b1c2575b1870a0f36e531ec) |
+| 636 | Die Schule der magischen Tiere | Margit Auer | [9783551652713](https://d-nb.info/1028405499) | Bereits vorhanden: [Die Schule der magischen Tiere](https://bucharena.org/buch/6af88e7922e0e4cb2949eead) |
+| 637 | Rico, Oskar und das Herzgebreche | Andreas Steinhöfel | [9783551312334](https://d-nb.info/1028257236) | Bereits vorhanden: [Rico, Oskar und das Herzgebreche](https://bucharena.org/buch/6af890be06478737f437b7c2) |
+| 638 | Rico, Oskar und der Diebstahlstein | Andreas Steinhöfel | [9783551312891](https://d-nb.info/1033974250) | Bereits vorhanden: [Rico, Oskar und der Diebstahlstein](https://bucharena.org/buch/6af89304e252d493815da057) |
+| 639 | Ophelias Schattentheater | Michael Ende | [9783522435987](https://d-nb.info/988809575) | Bereits vorhanden: [Ophelias Schattentheater](https://bucharena.org/buch/6b0bece06fb494542d17c0f9) |
+| 640 | Jim Knopf und die Wilde 13 | Michael Ende | [9783522186773](https://d-nb.info/1308355599) | Bereits vorhanden: [Jim Knopf und die Wilde 13](https://bucharena.org/buch/6af89a38b3c61793c3f79a6e) |
+
+### Nr. 641–660: Import abgeschlossen
+
+Der Teilblock gehört zum Paket Nr. 641–680 vom 11.12.2026. Drei Bücher wurden neu angelegt, 16 waren vorhanden und ein Vorschlag wurde zurückgestellt. Bei Nr. 655 wurde der tatsächliche deutsche Ausgabentitel „Wo die Nacht beginnt“ verwendet. Bei Nr. 660 führte die bisherige ISBN zu einer französischsprachigen Schulausgabe. Der vorhandene Eintrag verweist nun auf eine [deutsche Druckausgabe](https://www.jpc.de/jpcng/books/detail/-/art/antoine-de-saint-exupery-der-kleine-prinz/hnum/6733774); ISBN, Sprache, Ausgabedaten, Cover, Kaufverweis und Anzeige des bestehenden Autorenprofils wurden korrigiert und geprüft.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 641 | Der satanarchäolügenialkohöllische Wunschpunsch | Michael Ende | [9783522185202](https://d-nb.info/1192319834) | Bereits vorhanden: [Der satanarchäolügenialkohöllische Wunschpunsch](https://bucharena.org/buch/6af89f823653b709a6129c19) |
+| 642 | Hotzenplotz 2 | Otfried Preußler | [9783522185592](https://d-nb.info/1207781002) | Bereits abgedeckt durch [Neues vom Räuber Hotzenplotz](https://bucharena.org/buch/6af89a37b3c61793c3f79a6c) |
+| 643 | Der Engel mit der Pudelmütze | Otfried Preußler | [9783551359377](https://d-nb.info/1002298229) | Bereits vorhanden: [Der Engel mit der Pudelmütze](https://bucharena.org/buch/6b0becde6fb494542d17c0f4) |
+| 644 | Die Abenteuer des starken Wanja | Otfried Preußler | [9783551318770](https://d-nb.info/1200043677) | Bereits vorhanden: [Die Abenteuer des starken Wanja](https://bucharena.org/buch/6b0becdf6fb494542d17c0f5) |
+| 645 | Der Räuber Hotzenplotz | Otfried Preußler | [9783522185585](https://d-nb.info/1207783463) | Bereits vorhanden: [Der Räuber Hotzenplotz](https://bucharena.org/buch/6af890bd06478737f437b7c0) |
+| 646 | Die rote Zora | Kurt Held | [9783737358644](https://d-nb.info/1219978507) | Bereits abgedeckt durch [Die rote Zora und ihre Bande](https://bucharena.org/buch/6af88e7822e0e4cb2949eea7) |
+| 647 | Die schwarze Schar | Kurt Held | — | Zurückgestellt: kein Werk unter diesem Titel belegt; „Die schwarzen Brüder“ ist ein anderer Titel |
+| 648 | Emil und die Detektive | Erich Kästner | [9783791530123](https://d-nb.info/988635275) | Bereits vorhanden: [Emil und die Detektive](https://bucharena.org/buch/6af85f2f40b2c2a505c896aa) |
+| 649 | Pünktchen und Anton | Erich Kästner | [9783423707312](https://d-nb.info/965600661) | Bereits vorhanden: [Pünktchen und Anton](https://bucharena.org/buch/6af9513ac5f69bc256af2d43) |
+| 650 | Das fliegende Klassenzimmer | Erich Kästner | [9783791530154](https://d-nb.info/205831052) | Bereits vorhanden: [Das fliegende Klassenzimmer](https://bucharena.org/buch/6b084e9187389a2bfc7e300a) |
+| 651 | Die Konferenz der Tiere | Erich Kästner | [9783855356768](https://d-nb.info/1278996664) | Eingebaut: [B3872](https://bucharena.org/buch/6b1c281848dfb5c1d6e674d4) |
+| 652 | Die Wilden Hühner und das Glück | Cornelia Funke | [9783751300933](https://d-nb.info/1285279492) | Bereits abgedeckt durch [Die wilden Hühner und das Glück der Erde](https://bucharena.org/buch/6af8a27d6766d5f0ebe9acda) |
+| 653 | Drachenreiter | Cornelia Funke | [9783791504544](https://d-nb.info/953532887) | Bereits vorhanden: [Drachenreiter](https://bucharena.org/buch/6af89a38b3c61793c3f79a6f) |
+| 654 | Reckless: Steinernes Fleisch | Cornelia Funke | [9783791500959](https://d-nb.info/1196654239) | Bereits abgedeckt durch [Reckless – Steinernes Fleisch](https://bucharena.org/buch/6b084e9087389a2bfc7e3006) |
+| 655 | Wo die Nacht beginnt | Deborah Harkness | [9783442381388](https://d-nb.info/1044715952) | Eingebaut: [B3873](https://bucharena.org/buch/6b1c281848dfb5c1d6e674d6) |
+| 656 | Igraine Ohnefurcht | Cornelia Funke | [9783791504711](https://d-nb.info/1144975565) | Bereits vorhanden: [Igraine Ohnefurcht](https://bucharena.org/buch/6b084e9187389a2bfc7e3011) |
+| 657 | Gregor und die graue Prophezeiung | Suzanne Collins | [9783751209335](https://d-nb.info/1376576392) | Eingebaut: [B3874](https://bucharena.org/buch/6b1c281948dfb5c1d6e674d7) |
+| 658 | Gregs Tagebuch: Von Idioten umzingelt! | Jeff Kinney | [9783833936326](https://d-nb.info/986885320) | Bereits abgedeckt durch [Gregs Tagebuch – Von Idioten umzingelt!](https://bucharena.org/buch/6af9506fafd9ea997c090eaf) |
+| 659 | Harry Potter und der Stein der Weisen | J. K. Rowling | [9783551557414](https://d-nb.info/1156401461) | Bereits vorhanden: [Harry Potter und der Stein der Weisen](https://bucharena.org/buch/6af84785132b2ba33bac47fb) |
+| 660 | Der kleine Prinz | Antoine de Saint-Exupéry | [9783730602287](https://d-nb.info/1064707793) | Bereits vorhanden und korrigiert: [Der kleine Prinz](https://bucharena.org/buch/6af85f2f40b2c2a505c896a8) |
 
 ## Erweiterter Recherchepool: 100 weitere Vorschläge (11.12.2026)
 
 Weitere ungeprüfte Recherchevorschläge für spätere Ausgabe- und Bestandsprüfung.
 
-| Nr. | Titel | Autor/in | Status |
-|---:|---|---|---|
-| 661 | Der erste Mensch | Albert Camus | Recherche offen |
-| 662 | Hochzeit des Lichts | Albert Camus | Recherche offen |
-| 663 | Der Belagerungszustand | Albert Camus | Recherche offen |
-| 664 | Der Mann in den hohen Bergen | Jean Giono | Recherche offen |
-| 665 | Der amerikanische Bürgerkrieg | Bruce Catton | Recherche offen |
-| 666 | Die Welt von Gestern | Stefan Zweig | Recherche offen |
-| 667 | Schachnovelle | Stefan Zweig | Recherche offen |
-| 668 | Ungeduld des Herzens | Stefan Zweig | Recherche offen |
-| 669 | Sternstunden der Menschheit | Stefan Zweig | Recherche offen |
-| 670 | 24 Stunden aus dem Leben einer Frau | Stefan Zweig | Recherche offen |
-| 671 | Drei Frauen | Robert Musil | Recherche offen |
-| 672 | Die Schuldlosen | Hermann Broch | Recherche offen |
-| 673 | Die Blendung | Elias Canetti | Recherche offen |
-| 674 | Masse und Macht | Elias Canetti | Recherche offen |
-| 675 | Auto-da-Fé | Elias Canetti | Recherche offen |
-| 676 | Die Strudlhofstiege | Heimito von Doderer | Recherche offen |
-| 677 | Ein Mord, den jeder begeht | Heimito von Doderer | Recherche offen |
-| 678 | Die Dämonen | Heimito von Doderer | Recherche offen |
-| 679 | Das Stunden-Buch | Rainer Maria Rilke | Recherche offen |
-| 680 | Duineser Elegien | Rainer Maria Rilke | Recherche offen |
-| 681 | Briefe an einen jungen Dichter | Rainer Maria Rilke | Recherche offen |
-| 682 | Der Bajazzo | Thomas Mann | Recherche offen |
-| 683 | Doktor Faustus | Thomas Mann | Recherche offen |
-| 684 | Lotte in Weimar | Thomas Mann | Recherche offen |
-| 685 | Die Betrogene | Thomas Mann | Recherche offen |
-| 686 | Eugénie oder Die Bürgerzeit | Heinrich Mann | Recherche offen |
-| 687 | Die kleine Stadt | Heinrich Mann | Recherche offen |
-| 688 | Lidice | Heinrich Mann | Recherche offen |
-| 689 | Der blaue Engel | Heinrich Mann | Recherche offen |
-| 690 | Berlin Alexanderplatz | Alfred Döblin | Recherche offen |
-| 691 | Die drei Sprünge des Wang-lun | Alfred Döblin | Recherche offen |
-| 692 | November 1918 | Alfred Döblin | Recherche offen |
-| 693 | Der Passagier | Ulrich Alexander Boschwitz | Recherche offen |
-| 694 | Menschen im Hotel | Vicki Baum | Recherche offen |
-| 695 | Vor Rehen wird gewarnt | Vicki Baum | Recherche offen |
-| 696 | Entfernung von der Truppe | Heinrich Böll | Recherche offen |
-| 697 | Irisches Tagebuch | Heinrich Böll | Recherche offen |
-| 698 | Nicht nur zur Weihnachtszeit | Heinrich Böll | Recherche offen |
-| 699 | Örtlich betäubt | Günter Grass | Recherche offen |
-| 700 | Hundejahre | Günter Grass | Recherche offen |
-| 701 | Der Butt | Günter Grass | Recherche offen |
-| 702 | Unkenrufe | Günter Grass | Recherche offen |
-| 703 | Kindheitsmuster | Christa Wolf | Recherche offen |
-| 704 | Stadt der Engel | Christa Wolf | Recherche offen |
-| 705 | Medea. Stimmen | Christa Wolf | Recherche offen |
-| 706 | Nachdenken über Christa T. | Christa Wolf | Recherche offen |
-| 707 | Krebsgang | Günter Grass | Recherche offen |
-| 708 | Der Tod in Rom | Wolfgang Koeppen | Recherche offen |
-| 709 | Tauben im Gras | Wolfgang Koeppen | Recherche offen |
-| 710 | Das Treibhaus | Wolfgang Koeppen | Recherche offen |
-| 711 | Der Fall Maurizius | Jakob Wassermann | Recherche offen |
-| 712 | Caspar Hauser oder Die Trägheit des Herzens | Jakob Wassermann | Recherche offen |
-| 713 | Die Juden von Zirndorf | Jakob Wassermann | Recherche offen |
-| 714 | Der Schüler Gerber | Friedrich Torberg | Recherche offen |
-| 715 | Mein Bruder sei ein Kaktus | Friedrich Torberg | Recherche offen |
-| 716 | Tante Jolesch | Friedrich Torberg | Recherche offen |
-| 717 | Der Weg zurück | Erich Maria Remarque | Recherche offen |
-| 718 | Zeit zu leben und Zeit zu sterben | Erich Maria Remarque | Recherche offen |
-| 719 | Liebe deinen Nächsten | Erich Maria Remarque | Recherche offen |
-| 720 | Der schwarze Obelisk | Erich Maria Remarque | Recherche offen |
-| 721 | Die Nacht von Lissabon | Erich Maria Remarque | Recherche offen |
-| 722 | Der Ausflug der toten Mädchen: Erzählungen | Anna Seghers | Recherche offen |
-| 723 | Die Rettung | Anna Seghers | Recherche offen |
-| 724 | Die Toten bleiben jung | Anna Seghers | Recherche offen |
-| 725 | Der Ausflug der toten Mädchen | Anna Seghers | Recherche offen |
-| 726 | Die Jünger Jesu | Julia Franck | Recherche offen |
-| 727 | Rücken an Rücken | Julia Franck | Recherche offen |
-| 728 | Lagerfeuer | Julia Franck | Recherche offen |
-| 729 | Die Jüngere | Monika Maron | Recherche offen |
-| 730 | Animal triste | Monika Maron | Recherche offen |
-| 731 | Ach Glück | Monika Maron | Recherche offen |
-| 732 | Stille Zeile Sechs | Monika Maron | Recherche offen |
-| 733 | Der Sturz | Martin Walser | Recherche offen |
-| 734 | Ein fliehendes Pferd | Martin Walser | Recherche offen |
-| 735 | Halbzeit | Martin Walser | Recherche offen |
-| 736 | Die Verteidigung der Kindheit | Martin Walser | Recherche offen |
-| 737 | Tod eines Kritikers | Martin Walser | Recherche offen |
-| 738 | Die Erfindung der Roten Armee Fraktion durch einen manisch-depressiven Teenager im Sommer 1969 | Frank Witzel | Recherche offen |
-| 739 | Das bessere Leben | Ulrich Peltzer | Recherche offen |
-| 740 | Teil der Lösung | Ulrich Peltzer | Recherche offen |
-| 741 | Der lange Sommer der Theorie | Philipp Felsch | Recherche offen |
-| 742 | Alix, Anton und die anderen | Katharina Hacker | Recherche offen |
-| 743 | Der Hals der Giraffe | Judith Schalansky | Recherche offen |
-| 744 | Verzeichnis einiger Verluste | Judith Schalansky | Recherche offen |
-| 745 | Fräulein Smillas Gespür für Schnee | Peter Høeg | Recherche offen |
-| 746 | Die Frau und der Affe | Peter Høeg | Recherche offen |
-| 747 | Der Plan von der Abschaffung des Dunkels | Peter Høeg | Recherche offen |
-| 748 | Die Geschichte der Liebe | Nicole Krauss | Recherche offen |
-| 749 | Das große Haus | Nicole Krauss | Recherche offen |
-| 750 | Unendliche Liebe | Nicole Krauss | Recherche offen |
-| 751 | Alles ist erleuchtet | Jonathan Safran Foer | Recherche offen |
-| 752 | Extrem laut und unglaublich nah | Jonathan Safran Foer | Recherche offen |
-| 753 | Hier bin ich | Jonathan Safran Foer | Recherche offen |
-| 754 | Das Ende vom Ende der Welt | Jonathan Franzen | Recherche offen |
-| 755 | Unschuld | Jonathan Franzen | Recherche offen |
-| 756 | Purity | Jonathan Franzen | Recherche offen |
-| 757 | Der Plot | Jean Hanff Korelitz | Recherche offen |
-| 758 | Das Buch der Spiegel | E. O. Chirovici | Recherche offen |
-| 759 | Die Wahrheit über den Fall Harry Quebert | Joël Dicker | Recherche offen |
-| 760 | Die Affäre Alaska Sanders | Joël Dicker | Recherche offen |
+### Nr. 661–680: Import abgeschlossen
+
+Acht Bücher wurden neu angelegt; neun Vorschläge waren durch vorhandene Titel abgedeckt. „Der Belagerungszustand“ (Nr. 663) ist bereits im vorhandenen Sammelband enthalten. „Auto-da-Fé“ (Nr. 675) ist der [Titel der englischen Übersetzung](https://www.penguin.co.uk/books/358370/auto-da-fe-by-elias-canetti/9781843432586) von Canettis „Die Blendung“ und wurde nicht doppelt angelegt. Zwei Vorschläge wurden zurückgestellt.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 661 | Der erste Mensch | Albert Camus | [9783499253096](https://d-nb.info/994326831) | Bereits vorhanden: [Der erste Mensch](https://bucharena.org/buch/6b0beced6fb494542d17c12b) |
+| 662 | Hochzeit des Lichts | Albert Camus | [9783716027066](https://d-nb.info/1034516574) | Eingebaut: [B3875](https://bucharena.org/buch/6b1c281948dfb5c1d6e674d8) |
+| 663 | Der Belagerungszustand | Albert Camus | [9783499269110](https://d-nb.info/1050668456) | Bereits enthalten in [Sämtliche Dramen](https://bucharena.org/buch/6b1c1e0a2c901c8eb3c4584f) |
+| 664 | Der Mann in den hohen Bergen | Jean Giono | — | Zurückgestellt: kein passendes Buch von Jean Giono belegt |
+| 665 | Der amerikanische Bürgerkrieg | Bruce Catton | — | Zurückgestellt: keine deutschsprachige Druckausgabe von Bruce Catton unter diesem Titel belegt |
+| 666 | Die Welt von Gestern | Stefan Zweig | [9783596211524](https://d-nb.info/944889603) | Bereits vorhanden: [Die Welt von Gestern](https://bucharena.org/buch/6af88ac0a826f2553e54b0c0) |
+| 667 | Schachnovelle | Stefan Zweig | [9783596215225](https://d-nb.info/943728584) | Bereits vorhanden: [Schachnovelle](https://bucharena.org/buch/6af89581cab04e7179df6dec) |
+| 668 | Ungeduld des Herzens | Stefan Zweig | [9783596216796](https://d-nb.info/941912582) | Bereits vorhanden: [Ungeduld des Herzens](https://bucharena.org/buch/6af89a39b3c61793c3f79a81) |
+| 669 | Sternstunden der Menschheit | Stefan Zweig | [9783596205950](https://d-nb.info/947042865) | Bereits vorhanden: [Sternstunden der Menschheit](https://bucharena.org/buch/6af89a39b3c61793c3f79a80) |
+| 670 | 24 Stunden aus dem Leben einer Frau | Stefan Zweig | [9783150141779](https://d-nb.info/1233130021) | Bereits abgedeckt durch [Vierundzwanzig Stunden aus dem Leben einer Frau](https://bucharena.org/buch/6b0bfe6e339641d20ebb9d8d) |
+| 671 | Drei Frauen | Robert Musil | [9783596906529](https://d-nb.info/1117487660) | Bereits abgedeckt durch [Drei Frauen / Vereinigungen](https://bucharena.org/buch/6b0c0593600ff8c5e41a2187) |
+| 672 | Die Schuldlosen | Hermann Broch | [9783518388679](https://d-nb.info/942986946) | Eingebaut: [B3876](https://bucharena.org/buch/6b1c281948dfb5c1d6e674d9) |
+| 673 | Die Blendung | Elias Canetti | [9783596512256](https://d-nb.info/1017387141) | Eingebaut: [B3877](https://bucharena.org/buch/6b1c281a48dfb5c1d6e674da) |
+| 674 | Masse und Macht | Elias Canetti | [9783596265442](https://d-nb.info/800460065) | Eingebaut: [B3878](https://bucharena.org/buch/6b1c281a48dfb5c1d6e674db) |
+| 675 | Auto-da-Fé | Elias Canetti | [9783596512256](https://d-nb.info/1017387141) | Doppelter Vorschlag zu Nr. 673: englischer Titel von [Die Blendung](https://bucharena.org/buch/6b1c281a48dfb5c1d6e674da) |
+| 676 | Die Strudlhofstiege | Heimito von Doderer | [9783406795534](https://d-nb.info/1323859802) | Eingebaut: [B3879](https://bucharena.org/buch/6b1c281b48dfb5c1d6e674dd) |
+| 677 | Ein Mord, den jeder begeht | Heimito von Doderer | [9783406795510](https://d-nb.info/1292111461) | Eingebaut: [B3880](https://bucharena.org/buch/6b1c281b48dfb5c1d6e674de) |
+| 678 | Die Dämonen | Heimito von Doderer | [9783406809040](https://d-nb.info/1307113753) | Eingebaut: [B3881](https://bucharena.org/buch/6b1c281c48dfb5c1d6e674df) |
+| 679 | Das Stunden-Buch | Rainer Maria Rilke | [9783730616895](https://d-nb.info/1395281912) | Eingebaut: [B3882](https://bucharena.org/buch/6b1c281c48dfb5c1d6e674e0) |
+| 680 | Duineser Elegien | Rainer Maria Rilke | [9783150096246](https://d-nb.info/1378934733) | Bereits abgedeckt durch [Duineser Elegien. Die Sonette an Orpheus](https://bucharena.org/buch/6b0af366dffda557922bb968) |
+
+### Nr. 681–720: Import abgeschlossen
+
+Am 11.12.2026 wurden **32 Bücher** zu **29 Vorschlägen** angelegt. Nr. 692 („November 1918“) ist mit allen vier Bänden vertreten. Zehn Vorschläge waren schon im Live-Katalog, einer wurde zurückgestellt. Nr. 689 folgt dem Titel „Professor Unrat“; Nr. 693 dem deutschen Titel „Der Reisende“.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 681 | Briefe an einen jungen Dichter | Rainer Maria Rilke | 9783730615263 | Bereits vorhanden: [Briefe an einen jungen Dichter](https://bucharena.org/buch/6b0beced6fb494542d17c12a) |
+| 682 | Der Bajazzo | Thomas Mann | [9783565162482](https://d-nb.info/1386167223) | Eingebaut: [B3883](https://bucharena.org/buch/6b1c3e8c032996a74186d776) |
+| 683 | Doktor Faustus | Thomas Mann | 9783596294282 | Bereits vorhanden: [Doktor Faustus](https://bucharena.org/buch/6b0becf76fb494542d17c153) |
+| 684 | Lotte in Weimar | Thomas Mann | 9783596904020 | Bereits vorhanden: [Lotte in Weimar](https://bucharena.org/buch/6b0bfe6b339641d20ebb9d83) |
+| 685 | Die Betrogene und andere Erzählungen | Thomas Mann | [9783596294428](https://d-nb.info/940640554) | Eingebaut: [B3884](https://bucharena.org/buch/6b1c3e8c032996a74186d777) |
+| 686 | Eugénie oder Die Bürgerzeit | Heinrich Mann | [9783966621526](https://d-nb.info/1227831498) | Eingebaut: [B3885](https://bucharena.org/buch/6b1c3e8d032996a74186d779) |
+| 687 | Die kleine Stadt | Heinrich Mann | [9783962818548](https://d-nb.info/123091787X) | Eingebaut: [B3886](https://bucharena.org/buch/6b1c3e8d032996a74186d77a) |
+| 688 | Lidice | Heinrich Mann | [9783988289957](https://d-nb.info/1279530537) | Eingebaut: [B3887](https://bucharena.org/buch/6b1c3e8e032996a74186d77b) |
+| 689 | Professor Unrat | Heinrich Mann | [9783962818227](https://d-nb.info/1227156618) | Eingebaut: [B3888](https://bucharena.org/buch/6b1c3e8e032996a74186d77c) |
+| 690 | Berlin Alexanderplatz | Alfred Döblin | [9783596904587](https://d-nb.info/1297868846) | Eingebaut: [B3889](https://bucharena.org/buch/6b1c3e8f032996a74186d77e) |
+| 691 | Die drei Sprünge des Wang-lun | Alfred Döblin | [9783596904600](https://d-nb.info/1022258591) | Eingebaut: [B3890](https://bucharena.org/buch/6b1c3e8f032996a74186d77f) |
+| 692 | November 1918 | Alfred Döblin | [9783596904686](https://d-nb.info/1034385100), [9783596904693](https://d-nb.info/1034385119), [9783596904709](https://d-nb.info/1034385127), [9783596904716](https://d-nb.info/104339530X) | Eingebaut: [B3891](https://bucharena.org/buch/6b1c3e8f032996a74186d780), [B3892](https://bucharena.org/buch/6b1c3e90032996a74186d781), [B3893](https://bucharena.org/buch/6b1c3e90032996a74186d782), [B3894](https://bucharena.org/buch/6b1c3e91032996a74186d783) |
+| 693 | Der Reisende | Ulrich Alexander Boschwitz | [9783608981544](https://d-nb.info/1243538902) | Eingebaut: [B3895](https://bucharena.org/buch/6b1c3e91032996a74186d785) |
+| 694 | Menschen im Hotel | Vicki Baum | [9783462037982](https://d-nb.info/982184549) | Eingebaut: [B3896](https://bucharena.org/buch/6b1c3e92032996a74186d787) |
+| 695 | Vor Rehen wird gewarnt | Vicki Baum | [9783716040324](https://d-nb.info/1219751243) | Eingebaut: [B3897](https://bucharena.org/buch/6b1c3e92032996a74186d788) |
+| 696 | Entfernung von der Truppe | Heinrich Böll | [9783423115933](https://d-nb.info/930124766) | Eingebaut: [B3898](https://bucharena.org/buch/6b1c3e93032996a74186d789) |
+| 697 | Irisches Tagebuch | Heinrich Böll | [9783423146043](https://d-nb.info/112675126X) | Eingebaut: [B3899](https://bucharena.org/buch/6b1c3e93032996a74186d78a) |
+| 698 | Nicht nur zur Weihnachtszeit | Heinrich Böll | [9783423115919](https://d-nb.info/945334257) | Eingebaut: [B3900](https://bucharena.org/buch/6b1c3e94032996a74186d78b) |
+| 699 | Örtlich betäubt | Günter Grass | [9783958294523](https://d-nb.info/1220091553) | Eingebaut: [B3901](https://bucharena.org/buch/6b1c3e94032996a74186d78c) |
+| 700 | Hundejahre | Günter Grass | 9783958294516 | Bereits vorhanden: [Hundejahre](https://bucharena.org/buch/6b0c0598600ff8c5e41a2198) |
+| 701 | Der Butt | Günter Grass | 9783958294547 | Bereits vorhanden: [Der Butt](https://bucharena.org/buch/6b0c0599600ff8c5e41a219a) |
+| 702 | Unkenrufe | Günter Grass | [9783958294585](https://d-nb.info/1220092819) | Eingebaut: [B3902](https://bucharena.org/buch/6b1c3e95032996a74186d78d) |
+| 703 | Kindheitsmuster | Christa Wolf | [9783518459157](https://d-nb.info/984267751) | Eingebaut: [B3903](https://bucharena.org/buch/6b1c3e95032996a74186d78e) |
+| 704 | Stadt der Engel oder The Overcoat of Dr. Freud | Christa Wolf | [9783518467183](https://d-nb.info/1100367667) | Eingebaut: [B3904](https://bucharena.org/buch/6b1c3e96032996a74186d78f) |
+| 705 | Medea. Stimmen | Christa Wolf | [9783518460085](https://d-nb.info/986496138) | Eingebaut: [B3905](https://bucharena.org/buch/6b1c3e96032996a74186d790) |
+| 706 | Nachdenken über Christa T. | Christa Wolf | [9783518459133](https://d-nb.info/984265961) | Eingebaut: [B3906](https://bucharena.org/buch/6b1c3e97032996a74186d791) |
+| 707 | Krebsgang | Günter Grass | 9783958294615 | Bereits vorhanden als [Im Krebsgang](https://bucharena.org/buch/6b0c0598600ff8c5e41a2199) |
+| 708 | Der Tod in Rom | Wolfgang Koeppen | [9783518367414](https://d-nb.info/947406913) | Eingebaut: [B3907](https://bucharena.org/buch/6b1c3e98032996a74186d793) |
+| 709 | Tauben im Gras | Wolfgang Koeppen | [9783518371015](https://d-nb.info/947408355) | Eingebaut: [B3908](https://bucharena.org/buch/6b1c3e98032996a74186d794) |
+| 710 | Das Treibhaus | Wolfgang Koeppen | [9783518242193](https://d-nb.info/1190975688) | Eingebaut: [B3909](https://bucharena.org/buch/6b1c3e99032996a74186d795) |
+| 711 | Der Fall Maurizius | Jakob Wassermann | [9783596901418](https://d-nb.info/988703084) | Eingebaut: [B3910](https://bucharena.org/buch/6b1c3e99032996a74186d797) |
+| 712 | Caspar Hauser oder Die Trägheit des Herzens | Jakob Wassermann | [9783423140812](https://d-nb.info/1011636107) | Eingebaut: [B3911](https://bucharena.org/buch/6b1c3e9a032996a74186d798) |
+| 713 | Die Juden von Zirndorf | Jakob Wassermann | [9783423131506](https://d-nb.info/967718155) | Eingebaut: [B3912](https://bucharena.org/buch/6b1c3e9a032996a74186d799) |
+| 714 | Der Schüler Gerber | Friedrich Torberg | [9783423195225](https://d-nb.info/1008776874) | Eingebaut: [B3913](https://bucharena.org/buch/6b1c3e9b032996a74186d79b) |
+| 715 | Mein Bruder sei ein Kaktus | Friedrich Torberg | — | Zurückgestellt: kein verlässlicher Nachweis als Werk von Friedrich Torberg |
+| 716 | Die Tante Jolesch oder Der Untergang des Abendlandes in Anekdoten | Friedrich Torberg | [9783784436906](https://d-nb.info/1283691760) | Eingebaut: [B3914](https://bucharena.org/buch/6b1c3e9c032996a74186d79c) |
+| 717 | Der Weg zurück | Erich Maria Remarque | 9783462046304 | Bereits vorhanden: [Der Weg zurück](https://bucharena.org/buch/6af8a27b6766d5f0ebe9acb4) |
+| 718 | Zeit zu leben und Zeit zu sterben | Erich Maria Remarque | 9783462051469 | Bereits vorhanden: [Zeit zu leben und Zeit zu sterben](https://bucharena.org/buch/6b0c0575600ff8c5e41a211b) |
+| 719 | Liebe deinen Nächsten | Erich Maria Remarque | 9783462050929 | Bereits vorhanden: [Liebe deinen Nächsten](https://bucharena.org/buch/6b0c0575600ff8c5e41a211a) |
+| 720 | Der schwarze Obelisk | Erich Maria Remarque | 9783462051476 | Bereits vorhanden: [Der schwarze Obelisk](https://bucharena.org/buch/6b0c0575600ff8c5e41a2119) |
+
+### Nr. 721–760: Import abgeschlossen
+
+Am 11.12.2026 wurden **32 Bücher** neu angelegt. Vier Vorschläge waren schon im Katalog. Nr. 725 ist im Erzählband zu Nr. 722 enthalten; Nr. 756 ist der englische Originaltitel von Nr. 755. Zwei Titel blieben ohne Nachweis. Die Zuschreibung von „Die Jünger Jesu“ (Nr. 726) wurde anhand der [Verlagsausgabe](https://verlag.koenigshausen-neumann.de/product/9783826099649-die-juenger-jesu/) von Julia Franck auf Leonhard Frank korrigiert.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 721 | Die Nacht von Lissabon | Erich Maria Remarque | 9783462050943 | Bereits vorhanden: [Die Nacht von Lissabon](https://bucharena.org/buch/6af8a27b6766d5f0ebe9acb6) |
+| 722 | Der Ausflug der toten Mädchen und andere Erzählungen | Anna Seghers | [9783746634708](https://d-nb.info/1156396743) | Eingebaut: [B3915](https://bucharena.org/buch/6b1c44a70326892aa5ef58a6) |
+| 723 | Die Rettung | Anna Seghers | [9783351034535](https://d-nb.info/1310173087) | Eingebaut: [B3916](https://bucharena.org/buch/6b1c44a80326892aa5ef58a7) |
+| 724 | Die Toten bleiben jung | Anna Seghers | [9783351020903](https://d-nb.info/920739369) | Eingebaut: [B3917](https://bucharena.org/buch/6b1c44a90326892aa5ef58a8) |
+| 725 | Der Ausflug der toten Mädchen | Anna Seghers | [9783746634708](https://d-nb.info/1156396743) | Im Erzählband zu Nr. 722 enthalten: [Der Ausflug der toten Mädchen und andere Erzählungen](https://bucharena.org/buch/6b1c44a70326892aa5ef58a6) |
+| 726 | Die Jünger Jesu | Leonhard Frank | [9783826099649](https://d-nb.info/1403177597) | Eingebaut: [B3918](https://bucharena.org/buch/6b1c44a90326892aa5ef58aa); Autorenzuordnung korrigiert |
+| 727 | Rücken an Rücken | Julia Franck | 9783596191864 | Bereits vorhanden: [Rücken an Rücken](https://bucharena.org/buch/6af89304e252d493815da05f) |
+| 728 | Lagerfeuer | Julia Franck | 9783596179527 | Bereits vorhanden: [Lagerfeuer](https://bucharena.org/buch/6af890be06478737f437b7c9) |
+| 729 | Die Jüngere | Monika Maron | — | Zurückgestellt: kein passendes Werk von Monika Maron belegt |
+| 730 | Animal triste | Monika Maron | [9783455012743](https://d-nb.info/1231462663) | Eingebaut: [B3919](https://bucharena.org/buch/6b1c44aa0326892aa5ef58ac) |
+| 731 | Ach Glück | Monika Maron | [9783455012729](https://d-nb.info/1231463856) | Eingebaut: [B3920](https://bucharena.org/buch/6b1c44aa0326892aa5ef58ad) |
+| 732 | Stille Zeile Sechs | Monika Maron | [9783455012897](https://d-nb.info/1231463031) | Eingebaut: [B3921](https://bucharena.org/buch/6b1c44ab0326892aa5ef58ae) |
+| 733 | Der Sturz | Martin Walser | [9783518368220](https://d-nb.info/911035834) | Eingebaut: [B3922](https://bucharena.org/buch/6b1c44ac0326892aa5ef58b0) |
+| 734 | Ein fliehendes Pferd | Martin Walser | [9783518188354](https://d-nb.info/96510673X) | Eingebaut: [B3923](https://bucharena.org/buch/6b1c44ac0326892aa5ef58b1) |
+| 735 | Halbzeit | Martin Walser | [9783518365946](https://d-nb.info/930848829) | Eingebaut: [B3924](https://bucharena.org/buch/6b1c44ad0326892aa5ef58b2) |
+| 736 | Die Verteidigung der Kindheit | Martin Walser | [9783518387528](https://d-nb.info/944284299) | Eingebaut: [B3925](https://bucharena.org/buch/6b1c44ad0326892aa5ef58b3) |
+| 737 | Tod eines Kritikers | Martin Walser | [9783499252266](https://d-nb.info/991627946) | Eingebaut: [B3926](https://bucharena.org/buch/6b1c44ae0326892aa5ef58b4) |
+| 738 | Die Erfindung der Roten Armee Fraktion durch einen manisch-depressiven Teenager im Sommer 1969 | Frank Witzel | [9783442714230](https://d-nb.info/109833499X) | Eingebaut: [B3927](https://bucharena.org/buch/6b1c44ae0326892aa5ef58b6) |
+| 739 | Das bessere Leben | Ulrich Peltzer | [9783596187423](https://d-nb.info/1098567587) | Eingebaut: [B3928](https://bucharena.org/buch/6b1c44af0326892aa5ef58b8) |
+| 740 | Teil der Lösung | Ulrich Peltzer | [9783596037131](https://d-nb.info/1098566734) | Eingebaut: [B3929](https://bucharena.org/buch/6b1c44b00326892aa5ef58b9) |
+| 741 | Der lange Sommer der Theorie | Philipp Felsch | [9783596036226](https://d-nb.info/1098564782) | Eingebaut: [B3930](https://bucharena.org/buch/6b1c44b10326892aa5ef58bb) |
+| 742 | Alix, Anton und die anderen | Katharina Hacker | [9783518421277](https://d-nb.info/994320833) | Eingebaut: [B3931](https://bucharena.org/buch/6b1c44b10326892aa5ef58bd) |
+| 743 | Der Hals der Giraffe | Judith Schalansky | [9783518463888](https://d-nb.info/1022506382) | Eingebaut: [B3932](https://bucharena.org/buch/6b1c44b20326892aa5ef58bf) |
+| 744 | Verzeichnis einiger Verluste | Judith Schalansky | [9783518470787](https://d-nb.info/1197072799) | Eingebaut: [B3933](https://bucharena.org/buch/6b1c44b30326892aa5ef58c0) |
+| 745 | Fräulein Smillas Gespür für Schnee | Peter Høeg | 9783446286405 | Bereits vorhanden als [Smillas Gespür für Schnee](https://bucharena.org/buch/6b168d47ba3f6e1ee28f6c0d) |
+| 746 | Die Frau und der Affe | Peter Høeg | [9783499223150](https://d-nb.info/956232639) | Eingebaut: [B3934](https://bucharena.org/buch/6b1c44b30326892aa5ef58c1) |
+| 747 | Der Plan von der Abschaffung des Dunkels | Peter Høeg | [9783499226632](https://d-nb.info/956149626) | Eingebaut: [B3935](https://bucharena.org/buch/6b1c44b40326892aa5ef58c2) |
+| 748 | Die Geschichte der Liebe | Nicole Krauss | [9783499254734](https://d-nb.info/998454451) | Eingebaut: [B3936](https://bucharena.org/buch/6b1c44b40326892aa5ef58c4) |
+| 749 | Das große Haus | Nicole Krauss | [9783499257261](https://d-nb.info/1017292965) | Eingebaut: [B3937](https://bucharena.org/buch/6b1c44b50326892aa5ef58c5) |
+| 750 | Unendliche Liebe | Nicole Krauss | — | Zurückgestellt: kein passendes Werk von Nicole Krauss belegt |
+| 751 | Alles ist erleuchtet | Jonathan Safran Foer | [9783596156283](https://d-nb.info/971312427) | Eingebaut: [B3938](https://bucharena.org/buch/6b1c44b60326892aa5ef58c7) |
+| 752 | Extrem laut und unglaublich nah | Jonathan Safran Foer | [9783596169221](https://d-nb.info/982579020) | Eingebaut: [B3939](https://bucharena.org/buch/6b1c44b60326892aa5ef58c8) |
+| 753 | Hier bin ich | Jonathan Safran Foer | [9783596701209](https://d-nb.info/1142127168) | Eingebaut: [B3940](https://bucharena.org/buch/6b1c44b70326892aa5ef58c9) |
+| 754 | Das Ende vom Ende der Welt | Jonathan Franzen | [9783499275753](https://d-nb.info/1221490753) | Eingebaut: [B3941](https://bucharena.org/buch/6b1c44b70326892aa5ef58cb) |
+| 755 | Unschuld | Jonathan Franzen | [9783499267758](https://d-nb.info/109971933X) | Eingebaut: [B3942](https://bucharena.org/buch/6b1c44b80326892aa5ef58cc) |
+| 756 | Purity | Jonathan Franzen | [9783499267758](https://d-nb.info/109971933X) | Englischer Originaltitel von Nr. 755: [Unschuld](https://bucharena.org/buch/6b1c44b80326892aa5ef58cc) |
+| 757 | Der Plot | Jean Hanff Korelitz | [9783453273979](https://d-nb.info/1254688803) | Eingebaut: [B3943](https://bucharena.org/buch/6b1c44b90326892aa5ef58ce) |
+| 758 | Das Buch der Spiegel | E. O. Chirovici | [9783442487554](https://d-nb.info/114428886X) | Eingebaut: [B3944](https://bucharena.org/buch/6b1c44b90326892aa5ef58d0) |
+| 759 | Die Wahrheit über den Fall Harry Quebert | Joël Dicker | [9783492056007](https://d-nb.info/1034598120) | Eingebaut: [B3945](https://bucharena.org/buch/6b1c44ba0326892aa5ef58d2) |
+| 760 | Die Affäre Alaska Sanders | Joël Dicker | [9783492320825](https://d-nb.info/132534379X) | Eingebaut: [B3946](https://bucharena.org/buch/6b1c44ba0326892aa5ef58d3) |
 
 ## Erweiterter Recherchepool: 100 weitere Vorschläge (11.12.2026)
 
 Weitere ungeprüfte Recherchevorschläge für spätere Ausgabe- und Bestandsprüfung.
 
-| Nr. | Titel | Autor/in | Status |
-|---:|---|---|---|
-| 761 | Der Fürst des Nebels | Carlos Ruiz Zafón | Recherche offen |
-| 762 | Marina | Carlos Ruiz Zafón | Recherche offen |
-| 763 | Der Gefangene des Himmels | Carlos Ruiz Zafón | Recherche offen |
-| 764 | Das Labyrinth der Lichter | Carlos Ruiz Zafón | Recherche offen |
-| 765 | Die wilde Reise durch die Nacht | Walter Moers | Recherche offen |
-| 766 | Das Labyrinth der träumenden Bücher | Walter Moers | Recherche offen |
-| 767 | Käpt’n Blaubärs Abenteuer | Walter Moers | Recherche offen |
-| 768 | Rumo und die Wunder im Dunkeln | Walter Moers | Recherche offen |
-| 769 | Die Stadt der träumenden Bücher: Erzählwelt | Walter Moers | Recherche offen |
-| 770 | Die Buchhandlung der Wünsche | Hika Harada | Recherche offen |
-| 771 | Die Telefonzelle am Ende der Welt | Laura Imai Messina | Recherche offen |
-| 772 | Das Restaurant der verlorenen Rezepte | Hisashi Kashiwai | Recherche offen |
-| 773 | Die Tage mit Frau Saito | Satoshi Yagisawa | Recherche offen |
-| 774 | Die kleine Parfümerie der Liebe | Rachel Linden | Recherche offen |
-| 775 | Gabriële | Anne Berest | Recherche offen |
-| 776 | Die Leben der Elfen | Muriel Barbery | Recherche offen |
-| 777 | Das Leben der Elfen | Muriel Barbery | Recherche offen |
-| 778 | Alle glücklichen Familien | Hervé Le Tellier | Recherche offen |
-| 779 | Die Möglichkeit einer Insel | Michel Houellebecq | Recherche offen |
-| 780 | Plattform | Michel Houellebecq | Recherche offen |
-| 781 | Elementarteilchen | Michel Houellebecq | Recherche offen |
-| 782 | Unterwerfung | Michel Houellebecq | Recherche offen |
-| 783 | Die Ordnung der Dinge | Michel Foucault | Recherche offen |
-| 784 | Sechs Spaziergänge durch die literarischen Wälder | Umberto Eco | Recherche offen |
-| 785 | Der dritte Zwilling | Ken Follett | Recherche offen |
-| 786 | Die Pfeiler der Macht | Ken Follett | Recherche offen |
-| 787 | Sturz der Titanen | Ken Follett | Recherche offen |
-| 788 | Winter der Welt | Ken Follett | Recherche offen |
-| 789 | Kinder der Freiheit | Ken Follett | Recherche offen |
-| 790 | Das Fundament der Ewigkeit | Ken Follett | Recherche offen |
-| 791 | Der Morgen einer neuen Zeit | Ken Follett | Recherche offen |
-| 792 | Eisfieber | Ken Follett | Recherche offen |
-| 793 | Der Medicus von Saragossa | Noah Gordon | Recherche offen |
-| 794 | Der Schamane | Noah Gordon | Recherche offen |
-| 795 | Die Erben des Medicus | Noah Gordon | Recherche offen |
-| 796 | Das Kloster der Ketzerin | Donna W. Cross | Recherche offen |
-| 797 | Die Säulen des Himmels | Tanja Kinkel | Recherche offen |
-| 798 | Götterdämmerung | Tanja Kinkel | Recherche offen |
-| 799 | Der Schatten von Thot | Michael Peinkofer | Recherche offen |
-| 800 | Das Salz der Erde | Daniel Wolf | Recherche offen |
-| 801 | Das Licht der Welt | Daniel Wolf | Recherche offen |
-| 802 | Das Gold der Meere | Daniel Wolf | Recherche offen |
-| 803 | Die Henkerstochter | Oliver Pötzsch | Recherche offen |
-| 804 | Der Spielmann | Oliver Pötzsch | Recherche offen |
-| 805 | Die Burg der Könige | Oliver Pötzsch | Recherche offen |
-| 806 | Die Wanderhure | Iny Lorentz | Recherche offen |
-| 807 | Die Kastellanin | Iny Lorentz | Recherche offen |
-| 808 | Das Vermächtnis der Wanderhure | Iny Lorentz | Recherche offen |
-| 809 | Der Hammer der Götter | Ken Follett | Recherche offen |
-| 810 | Der verborgene Garten | Kate Morton | Recherche offen |
-| 811 | Die fernen Stunden | Kate Morton | Recherche offen |
-| 812 | Das geheime Spiel | Kate Morton | Recherche offen |
-| 813 | Die verlorenen Spuren | Kate Morton | Recherche offen |
-| 814 | Das Seehaus | Kate Morton | Recherche offen |
-| 815 | Die Tochter des Uhrmachers: Familiengeheimnis | Kate Morton | Recherche offen |
-| 816 | Die dreizehnte Geschichte | Diane Setterfield | Recherche offen |
-| 817 | Once Upon a River | Diane Setterfield | Recherche offen |
-| 818 | Der Engelsbaum | Lucinda Riley | Recherche offen |
-| 819 | Der Lavendelgarten | Lucinda Riley | Recherche offen |
-| 820 | Das italienische Mädchen | Lucinda Riley | Recherche offen |
-| 821 | Die Sonnenschwester | Lucinda Riley | Recherche offen |
-| 822 | Die Mondschwester | Lucinda Riley | Recherche offen |
-| 823 | Die Schattenschwester | Lucinda Riley | Recherche offen |
-| 824 | Die Perlenschwester | Lucinda Riley | Recherche offen |
-| 825 | Die Sturmschwester | Lucinda Riley | Recherche offen |
-| 826 | Die verlorene Schwester | Lucinda Riley | Recherche offen |
-| 827 | Atlas: Die Geschichte von Pa Salt | Lucinda Riley / Harry Whittaker | Recherche offen |
-| 828 | Der fürsorgliche Mr. Cave | Matt Haig | Recherche offen |
-| 829 | Das Mädchen, das den Himmel berührte | Matt Haig | Recherche offen |
-| 830 | The Radleys | Matt Haig | Recherche offen |
-| 831 | Das Mädchen, das in den Wellen verschwand | Axie Oh | Recherche offen |
-| 832 | Die Sternennacht | Erin Morgenstern | Recherche offen |
-| 833 | Das verborgene Meer | Erin Morgenstern | Recherche offen |
-| 834 | Die Dame mit dem Einhorn | Susanna Clarke | Recherche offen |
-| 835 | Die philosophischen Geschichten | Susanna Clarke | Recherche offen |
-| 836 | Das wandelnde Schloss | Diana Wynne Jones | Recherche offen |
-| 837 | Der Merlin-Zyklus | Mary Stewart | Recherche offen |
-| 838 | Die Nebel von Avalon | Marion Zimmer Bradley | Recherche offen |
-| 839 | Die Herren des Nordens | Bernard Cornwell | Recherche offen |
-| 840 | Das letzte Königreich | Bernard Cornwell | Recherche offen |
-| 841 | Der weiße Reiter | Bernard Cornwell | Recherche offen |
-| 842 | Schwertgesang | Bernard Cornwell | Recherche offen |
-| 843 | Das brennende Land | Bernard Cornwell | Recherche offen |
-| 844 | Der sterbende König | Bernard Cornwell | Recherche offen |
-| 845 | Der Heidenfürst | Bernard Cornwell | Recherche offen |
-| 846 | Der leere Thron | Bernard Cornwell | Recherche offen |
-| 847 | Die Könige der Drachen | George R. R. Martin | Recherche offen |
-| 848 | Das Lied von Eis und Feuer: Die Königin der Drachen | George R. R. Martin | Recherche offen |
-| 849 | Die Saat des goldenen Löwen | George R. R. Martin | Recherche offen |
-| 850 | Zeit der Krähen | George R. R. Martin | Recherche offen |
-| 851 | Die dunkle Königin | George R. R. Martin | Recherche offen |
-| 852 | Das Erbe von Winterfell | George R. R. Martin | Recherche offen |
-| 853 | Der Thron der sieben Königreiche | George R. R. Martin | Recherche offen |
-| 854 | Sturm der Schwerter | George R. R. Martin | Recherche offen |
-| 855 | Feuer und Blut | George R. R. Martin | Recherche offen |
-| 856 | Das tiefe Grab | Robert Galbraith | Recherche offen |
-| 857 | Der Seidenspinner | Robert Galbraith | Recherche offen |
-| 858 | Die Ernte des Bösen | Robert Galbraith | Recherche offen |
-| 859 | Weißer Tod | Robert Galbraith | Recherche offen |
-| 860 | Böses Blut | Robert Galbraith | Recherche offen |
+### Nr. 761–800: Import abgeschlossen
+
+Am 11.12.2026 wurden **22 Bücher** neu angelegt. **13** standen bereits im Live-Katalog, **ein** Vorschlag war doppelt, **vier** blieben ohne eindeutigen Nachweis. Die deutschen Ausgabetitel und korrigierten Autorenzuordnungen stehen in der Tabelle.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 761 | Der Fürst des Nebels | Carlos Ruiz Zafón | [9783596187263](https://d-nb.info/1098565118) | Eingebaut: [B3947](https://bucharena.org/buch/6b1c472d8f3d225dfb9eb399) |
+| 762 | Marina | Carlos Ruiz Zafón | [9783596186242](https://d-nb.info/1017385947) | Eingebaut: [B3948](https://bucharena.org/buch/6b1c472d8f3d225dfb9eb39a) |
+| 763 | Der Gefangene des Himmels | Carlos Ruiz Zafón | 9783100954022 | Bereits vorhanden: [Der Gefangene des Himmels](https://bucharena.org/buch/6af94e973991c2ce748d3e2b) |
+| 764 | Das Labyrinth der Lichter | Carlos Ruiz Zafón | 9783100022837 | Bereits vorhanden: [Das Labyrinth der Lichter](https://bucharena.org/buch/6af94e923991c2ce748d3e25) |
+| 765 | Wilde Reise durch die Nacht | Walter Moers | [9783328109679](https://d-nb.info/1268798088) | Eingebaut: [B3949](https://bucharena.org/buch/6b1c472e8f3d225dfb9eb39b); Drucktitel ohne Artikel; auch im Recherchepool Nr. 324 geführt |
+| 766 | Das Labyrinth der träumenden Bücher | Walter Moers | 9783813503937 | Bereits vorhanden als [Das Labyrinth der Träumenden Bücher](https://bucharena.org/buch/6b0843d6d0764666b9d1dd4f) |
+| 767 | Käpt’n Blaubärs Abenteuer | Walter Moers | — | Zurückgestellt: eigenständiges Buch unter diesem Titel nicht belegt; verwandt: [Die 13½ Leben des Käpt'n Blaubär](https://bucharena.org/buch/6af8696d2e1a37276e286fbb) |
+| 768 | Rumo und die Wunder im Dunkeln | Walter Moers | 9783492267106 | Bereits vorhanden als [Rumo & Die Wunder im Dunkeln](https://bucharena.org/buch/6af93dcf3aceb72ff4600ae0) |
+| 769 | Die Stadt der träumenden Bücher: Erzählwelt | Walter Moers | 9783492045490 | Bereits vorhanden als [Die Stadt der Träumenden Bücher](https://bucharena.org/buch/6af83be17c019ef71314b959); Zusatz „Erzählwelt“ nicht als eigenes Werk belegt |
+| 770 | Die Buchhandlung der Wünsche | Shinsuke Yoshitake | [9783874399364](https://d-nb.info/1196891680) | Eingebaut: [B3950](https://bucharena.org/buch/6b1c472e8f3d225dfb9eb39d); Autor korrigiert (statt Hika Harada) |
+| 771 | Die Telefonzelle am Ende der Welt | Laura Imai Messina | [9783442772681](https://d-nb.info/125468400X) | Eingebaut: [B3951](https://bucharena.org/buch/6b1c472f8f3d225dfb9eb39f) |
+| 772 | Das Restaurant der verlorenen Rezepte | Hisashi Kashiwai | [9783548069685](https://d-nb.info/1325338656) | Eingebaut: [B3952](https://bucharena.org/buch/6b1c472f8f3d225dfb9eb3a1) |
+| 773 | Die Tage mit Frau Saito | Satoshi Yagisawa | — | Zurückgestellt: unter diesem Titel kein Werk belegt; [Verlagsbibliografie](https://www.suhrkamp.de/person/satoshi-yagisawa-p-17278) |
+| 774 | Die kleine Parfümerie der Liebe | Rebecca Raisin | 9783746637532 | Bereits vorhanden: [Die kleine Parfümerie der Liebe](https://bucharena.org/buch/6b199757bc4e58168fb46945); Autorin korrigiert (statt Rachel Linden) |
+| 775 | Ein Leben für die Avantgarde | Anne Berest / Claire Berest | [9783351038557](https://d-nb.info/1231245042) | Eingebaut: [B3953](https://bucharena.org/buch/6b1c47308f3d225dfb9eb3a4); deutscher Titel des Originals „Gabriële“; Claire Berest als Mitautorin ergänzt |
+| 776 | Die Leben der Elfen | Muriel Barbery | [9783423146197](https://d-nb.info/1126748625) | Doppelvorschlag zu Nr. 777: [Das Leben der Elfen](https://bucharena.org/buch/6b1c47308f3d225dfb9eb3a5) |
+| 777 | Das Leben der Elfen | Muriel Barbery | [9783423146197](https://d-nb.info/1126748625) | Eingebaut: [B3954](https://bucharena.org/buch/6b1c47308f3d225dfb9eb3a5) |
+| 778 | All die glücklichen Familien | Hervé Le Tellier | [9783423289719](https://d-nb.info/1156671566) | Eingebaut: [B3955](https://bucharena.org/buch/6b1c47318f3d225dfb9eb3a7); Drucktitel korrigiert |
+| 779 | Die Möglichkeit einer Insel | Michel Houellebecq | [9783832163655](https://d-nb.info/1079921729) | Eingebaut: [B3956](https://bucharena.org/buch/6b1c47328f3d225dfb9eb3a9) |
+| 780 | Plattform | Michel Houellebecq | [9783832161767](https://d-nb.info/106250240X) | Eingebaut: [B3957](https://bucharena.org/buch/6b1c47328f3d225dfb9eb3aa) |
+| 781 | Elementarteilchen | Michel Houellebecq | [9783832162788](https://d-nb.info/1044725966) | Eingebaut: [B3958](https://bucharena.org/buch/6b1c47338f3d225dfb9eb3ab) |
+| 782 | Unterwerfung | Michel Houellebecq | [9783832163594](https://d-nb.info/1079925058) | Eingebaut: [B3959](https://bucharena.org/buch/6b1c47338f3d225dfb9eb3ac) |
+| 783 | Die Ordnung der Dinge | Michel Foucault | [9783518276969](https://d-nb.info/944268277) | Eingebaut: [B3960](https://bucharena.org/buch/6b1c47348f3d225dfb9eb3ae) |
+| 784 | Im Wald der Fiktionen | Umberto Eco | [9783446286696](https://d-nb.info/1381022766) | Eingebaut: [B3961](https://bucharena.org/buch/6b1c47348f3d225dfb9eb3af); Titel der deutschsprachigen Ausgabe |
+| 785 | Der dritte Zwilling | Ken Follett | [9783404193257](https://d-nb.info/1307585590) | Eingebaut: [B3962](https://bucharena.org/buch/6b1c47358f3d225dfb9eb3b0) |
+| 786 | Die Pfeiler der Macht | Ken Follett | [9783404172320](https://d-nb.info/1060746123) | Eingebaut: [B3963](https://bucharena.org/buch/6b1c47358f3d225dfb9eb3b1) |
+| 787 | Sturz der Titanen | Ken Follett | 9783868009491 | Bereits vorhanden: [Sturz der Titanen](https://bucharena.org/buch/6af94ea73991c2ce748d3e43) |
+| 788 | Winter der Welt | Ken Follett | 9783785724651 | Bereits vorhanden: [Winter der Welt](https://bucharena.org/buch/6af94ea93991c2ce748d3e45) |
+| 789 | Kinder der Freiheit | Ken Follett | 9783404173204 | Bereits vorhanden: [Kinder der Freiheit](https://bucharena.org/buch/6af94ea63991c2ce748d3e42) |
+| 790 | Das Fundament der Ewigkeit | Ken Follett | 9783404177707 | Bereits vorhanden: [Das Fundament der Ewigkeit](https://bucharena.org/buch/6b0abe033a1fdd5e3c302328) |
+| 791 | Der Morgen einer neuen Zeit | Ken Follett | 9783404184002 | Bereits vorhanden: [Der Morgen einer neuen Zeit](https://bucharena.org/buch/6af94e993991c2ce748d3e2f) |
+| 792 | Eisfieber | Ken Follett | [9783404194773](https://d-nb.info/1362848255) | Eingebaut: [B3964](https://bucharena.org/buch/6b1c47368f3d225dfb9eb3b2) |
+| 793 | Der Medicus von Saragossa | Noah Gordon | [9783453418417](https://d-nb.info/1062641663) | Eingebaut: [B3965](https://bucharena.org/buch/6b1c47368f3d225dfb9eb3b3) |
+| 794 | Der Schamane | Noah Gordon | 9783426619537 | Bereits vorhanden: [Der Schamane](https://bucharena.org/buch/6af94e9c3991c2ce748d3e33) |
+| 795 | Die Erben des Medicus | Noah Gordon | 9783426193310 | Bereits vorhanden: [Die Erben des Medicus](https://bucharena.org/buch/6af94e9d3991c2ce748d3e34) |
+| 796 | Das Kloster der Ketzerin | Donna W. Cross | — | Zurückgestellt: unter diesem Titel kein Werk von Donna W. Cross belegt |
+| 797 | Die Säulen des Himmels | Tanja Kinkel | — | Zurückgestellt: unter diesem Titel kein Werk von Tanja Kinkel belegt; nicht mit [„Säulen der Ewigkeit“](https://tanja-kinkel.de/tanja-kinkel/bibliographie-3/) gleichgesetzt |
+| 798 | Götterdämmerung | Tanja Kinkel | [9783426628164](https://d-nb.info/971040907) | Eingebaut: [B3966](https://bucharena.org/buch/6b1c47368f3d225dfb9eb3b5) |
+| 799 | Der Schatten von Thot | Michael Peinkofer | [9783404156481](https://d-nb.info/980272793) | Eingebaut: [B3967](https://bucharena.org/buch/6b1c47378f3d225dfb9eb3b7) |
+| 800 | Das Salz der Erde | Daniel Wolf | [9783442479474](https://d-nb.info/1028150806) | Eingebaut: [B3968](https://bucharena.org/buch/6b1c47378f3d225dfb9eb3b9) |
+
+### Nr. 801–840: Import abgeschlossen
+
+Am 11.12.2026 wurden **30 Bücher aus 28 Vorschlägen** neu angelegt. Der Merlin-Zyklus ist mit drei Einzelbänden vertreten. **Acht** Vorschläge standen bereits im Live-Katalog; **vier** blieben ohne eindeutigen Nachweis. Die drei Wanderhuren-Romane sind dem [gemeinsamen Pseudonym Iny Lorentz](https://www.droemer-knaur.de/autor/iny-lorentz-3000270) zugeordnet.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 801 | Das Licht der Welt | Daniel Wolf | [9783442480500](https://d-nb.info/1044710853) | Eingebaut: [B3969](https://bucharena.org/buch/6b1c49162936578fe74f6918) |
+| 802 | Das Gold des Meeres | Daniel Wolf | [9783442483181](https://d-nb.info/1077751516) | Eingebaut: [B3970](https://bucharena.org/buch/6b1c49162936578fe74f6919); Drucktitel korrigiert (statt „Das Gold der Meere“) |
+| 803 | Die Henkerstochter | Oliver Pötzsch | [9783548074290](https://d-nb.info/1395075530) | Eingebaut: [B3971](https://bucharena.org/buch/6b1c49172936578fe74f691b) |
+| 804 | Der Spielmann | Oliver Pötzsch | [9783548061191](https://d-nb.info/1183828098) | Eingebaut: [B3972](https://bucharena.org/buch/6b1c49182936578fe74f691c) |
+| 805 | Die Burg der Könige | Oliver Pötzsch | [9783548286808](https://d-nb.info/1050728114) | Eingebaut: [B3973](https://bucharena.org/buch/6b1c49182936578fe74f691d) |
+| 806 | Die Wanderhure | Iny Lorentz | [9783426447932](https://d-nb.info/1293017272) | Eingebaut: [B3974](https://bucharena.org/buch/6b1c49192936578fe74f691f) |
+| 807 | Die Kastellanin | Iny Lorentz | [9783426631706](https://d-nb.info/977149986) | Eingebaut: [B3975](https://bucharena.org/buch/6b1c49192936578fe74f6920) |
+| 808 | Das Vermächtnis der Wanderhure | Iny Lorentz | [9783426513880](https://d-nb.info/1024745368) | Eingebaut: [B3976](https://bucharena.org/buch/6b1c491a2936578fe74f6921) |
+| 809 | Der Hammer der Götter | Ken Follett | — | Zurückgestellt: kein Buch von Ken Follett unter diesem Titel belegt; [gleichnamiges Werk von Wolfgang Hohlbein](https://bastei-luebbe.de/Buecher/Science-Fiction-Fantasy/Der-Hammer-der-Goetter/9783838705897) nicht gleichgesetzt |
+| 810 | Der verborgene Garten | Kate Morton | [9783453428539](https://d-nb.info/1275752772) | Eingebaut: [B3977](https://bucharena.org/buch/6b1c491a2936578fe74f6923) |
+| 811 | Die fernen Stunden | Kate Morton | [9783453428546](https://d-nb.info/1324939680) | Eingebaut: [B3978](https://bucharena.org/buch/6b1c491b2936578fe74f6924) |
+| 812 | Das geheime Spiel | Kate Morton | [9783453427891](https://d-nb.info/1308682425) | Eingebaut: [B3979](https://bucharena.org/buch/6b1c491b2936578fe74f6925) |
+| 813 | Die verlorenen Spuren | Kate Morton | [9783453427921](https://d-nb.info/1361912952) | Eingebaut: [B3980](https://bucharena.org/buch/6b1c491c2936578fe74f6926) |
+| 814 | Das Seehaus | Kate Morton | [9783453427907](https://d-nb.info/1299125174) | Eingebaut: [B3981](https://bucharena.org/buch/6b1c491d2936578fe74f6927) |
+| 815 | Die Tochter des Uhrmachers | Kate Morton | [9783453427914](https://d-nb.info/1380089859) | Eingebaut: [B3982](https://bucharena.org/buch/6b1c491d2936578fe74f6928); Zusatz „Familiengeheimnis“ ist nicht Teil des Drucktitels |
+| 816 | Die dreizehnte Geschichte | Diane Setterfield | [9783453405493](https://d-nb.info/986877255) | Eingebaut: [B3983](https://bucharena.org/buch/6b1c491e2936578fe74f692a) |
+| 817 | Was der Fluss erzählt | Diane Setterfield | [9783453426306](https://d-nb.info/1244861642) | Eingebaut: [B3984](https://bucharena.org/buch/6b1c491f2936578fe74f692b); deutsche Ausgabe von „Once Upon a River“ |
+| 818 | Der Engelsbaum | Lucinda Riley | [9783442495924](https://d-nb.info/1324944714) | Eingebaut: [B3985](https://bucharena.org/buch/6b1c491f2936578fe74f692c) |
+| 819 | Der Lavendelgarten | Lucinda Riley | [9783442496907](https://d-nb.info/1361916427) | Eingebaut: [B3986](https://bucharena.org/buch/6b1c49202936578fe74f692d) |
+| 820 | Das italienische Mädchen | Lucinda Riley | [9783442494828](https://d-nb.info/128542381X) | Eingebaut: [B3987](https://bucharena.org/buch/6b1c49202936578fe74f692e) |
+| 821 | Die Sonnenschwester | Lucinda Riley | 9783442491728 | Bereits vorhanden: [Die Sonnenschwester](https://bucharena.org/buch/6b0aeb96ecd2e4b5784ecbfb) |
+| 822 | Die Mondschwester | Lucinda Riley | 9783442490783 | Bereits vorhanden: [Die Mondschwester](https://bucharena.org/buch/6b0aeb95ecd2e4b5784ecbf8) |
+| 823 | Die Schattenschwester | Lucinda Riley | 9783442487455 | Bereits vorhanden: [Die Schattenschwester](https://bucharena.org/buch/6b0aeb96ecd2e4b5784ecbfa) |
+| 824 | Die Perlenschwester | Lucinda Riley | 9783442489213 | Bereits vorhanden: [Die Perlenschwester](https://bucharena.org/buch/6b0aeb96ecd2e4b5784ecbf9) |
+| 825 | Die Sturmschwester | Lucinda Riley | 9783442486243 | Bereits vorhanden: [Die Sturmschwester](https://bucharena.org/buch/6b0aeb96ecd2e4b5784ecbfc) |
+| 826 | Die verschwundene Schwester | Lucinda Riley | 9783442492756 | Bereits vorhanden: [Die verschwundene Schwester](https://bucharena.org/buch/6b0aeb97ecd2e4b5784ecbfd); Drucktitel korrigiert (statt „Die verlorene Schwester“) |
+| 827 | Atlas: Die Geschichte von Pa Salt | Lucinda Riley / Harry Whittaker | 9783442315673 | Bereits vorhanden als [Atlas – Die Geschichte von Pa Salt](https://bucharena.org/buch/6b0aeb95ecd2e4b5784ecbf7) |
+| 828 | Der fürsorgliche Mr. Cave | Matt Haig | [9783426308301](https://d-nb.info/1325724734) | Eingebaut: [B3988](https://bucharena.org/buch/6b1c49212936578fe74f692f) |
+| 829 | Das Mädchen, das den Himmel berührte | Luca Di Fulvio | [9783404167777](https://d-nb.info/1026139015) | Eingebaut: [B3989](https://bucharena.org/buch/6b1c49212936578fe74f6931); Autor korrigiert (statt Matt Haig) |
+| 830 | Die Radleys | Matt Haig | [9783426308318](https://d-nb.info/130835567X) | Eingebaut: [B3990](https://bucharena.org/buch/6b1c49222936578fe74f6932); deutsche Ausgabe von „The Radleys“ |
+| 831 | Das Mädchen, das in den Wellen verschwand | Axie Oh | [9783743217096](https://d-nb.info/1288186363) | Eingebaut: [B3991](https://bucharena.org/buch/6b1c49232936578fe74f6934) |
+| 832 | Die Sternennacht | Erin Morgenstern | — | Zurückgestellt: kein Buch von Erin Morgenstern unter diesem Titel belegt |
+| 833 | Das sternenlose Meer | Erin Morgenstern | [9783453320703](https://d-nb.info/1230762744) | Eingebaut: [B3992](https://bucharena.org/buch/6b1c49232936578fe74f6936); der belegte Titel von Erin Morgenstern; bereits als Nr. 122 vorgeschlagen |
+| 834 | Die Dame mit dem Einhorn | Susanna Clarke | — | Zurückgestellt: kein Werk unter diesem Titel in der [Bibliografie von Susanna Clarke](https://www.susannaclarke.uk/books) belegt |
+| 835 | Die philosophischen Geschichten | Susanna Clarke | — | Zurückgestellt: kein Erzählband unter diesem Titel in der [Bibliografie von Susanna Clarke](https://www.susannaclarke.uk/books) belegt |
+| 836 | Das wandelnde Schloss | Diana Wynne Jones | 9783426525388 | Bereits vorhanden: [Das wandelnde Schloss](https://bucharena.org/buch/6b0becbe6fb494542d17c08a) |
+| 837 | Der Merlin-Zyklus | Mary Stewart | [9783453133563](https://d-nb.info/952882876)<br>[9783453133570](https://d-nb.info/952869306)<br>[9783453133600](https://d-nb.info/953045536) | Drei Einzelbände eingebaut: [Flammender Kristall](https://bucharena.org/buch/6b1c49242936578fe74f6938); [Der Erbe](https://bucharena.org/buch/6b1c49252936578fe74f6939); [Merlins Abschied](https://bucharena.org/buch/6b1c49252936578fe74f693a) |
+| 838 | Die Nebel von Avalon | Marion Zimmer Bradley | [9783596509911](https://d-nb.info/979926661) | Eingebaut: [B3996](https://bucharena.org/buch/6b1c49262936578fe74f693c) |
+| 839 | Die Herren des Nordens | Bernard Cornwell | [9783499245381](https://d-nb.info/984317686) | Eingebaut: [B3997](https://bucharena.org/buch/6b1c49272936578fe74f693e) |
+| 840 | Das letzte Königreich | Bernard Cornwell | [9783499242229](https://d-nb.info/979823293) | Eingebaut: [B3998](https://bucharena.org/buch/6b1c49272936578fe74f693f) |
+
+### Nr. 841–860: Import abgeschlossen
+
+Am 11.12.2026 wurden aus diesem Abschnitt **14 Bücher** neu angelegt. **Vier** waren bereits im Katalog; **zwei** Vorschläge blieben ohne eindeutigen Nachweis. Zusätzlich wurden 20 ältere, schon bibliografisch belegte Vorschläge importiert; der Status steht bei den ursprünglichen Nummern.
+
+| Nr. | Titel | Autor/in | ISBN / Quelle | Status |
+|---:|---|---|---|---|
+| 841 | Der weiße Reiter | Bernard Cornwell | [9783499242830](https://d-nb.info/982684827) | Eingebaut: [B4019](https://bucharena.org/buch/6b1c4cf5c151c00b4b9b6cee) |
+| 842 | Schwertgesang | Bernard Cornwell | [9783499248023](https://d-nb.info/989016501) | Eingebaut: [B4020](https://bucharena.org/buch/6b1c4cf5c151c00b4b9b6cef) |
+| 843 | Das brennende Land | Bernard Cornwell | [9783499254147](https://d-nb.info/998453854) | Eingebaut: [B4021](https://bucharena.org/buch/6b1c4cf6c151c00b4b9b6cf0) |
+| 844 | Der sterbende König | Bernard Cornwell | [9783499259036](https://d-nb.info/1017293562) | Eingebaut: [B4022](https://bucharena.org/buch/6b1c4cf6c151c00b4b9b6cf1) |
+| 845 | Der Heidenfürst | Bernard Cornwell | [9783499268465](https://d-nb.info/1044315199) | Eingebaut: [B4023](https://bucharena.org/buch/6b1c4cf7c151c00b4b9b6cf2) |
+| 846 | Der leere Thron | Bernard Cornwell | [9783499270543](https://d-nb.info/1061001318) | Eingebaut: [B4024](https://bucharena.org/buch/6b1c4cf7c151c00b4b9b6cf3) |
+| 847 | Die Könige der Drachen | George R. R. Martin | — | Zurückgestellt: kein eigenständiges Buch von George R. R. Martin unter diesem Titel belegt |
+| 848 | Game of Thrones – Die Königin der Drachen | George R. R. Martin | [9783734164002](https://d-nb.info/1308686714) | Eingebaut: [B4025](https://bucharena.org/buch/6b1c4cf8c151c00b4b9b6cf4); Titel der Blanvalet-Ausgabe |
+| 849 | Game of Thrones – Die Saat des goldenen Löwen | George R. R. Martin | [9783734163982](https://d-nb.info/1308683111) | Eingebaut: [B4026](https://bucharena.org/buch/6b1c4cf9c151c00b4b9b6cf5) |
+| 850 | Game of Thrones – Zeit der Krähen | George R. R. Martin | [9783734164019](https://d-nb.info/1308685912) | Eingebaut: [B4027](https://bucharena.org/buch/6b1c4cf9c151c00b4b9b6cf6) |
+| 851 | Game of Thrones – Die dunkle Königin | George R. R. Martin | [9783734164026](https://d-nb.info/1308688067) | Eingebaut: [B4028](https://bucharena.org/buch/6b1c4cfac151c00b4b9b6cf7) |
+| 852 | Game of Thrones – Das Erbe von Winterfell | George R. R. Martin | [9783734163968](https://d-nb.info/1308682638) | Eingebaut: [B4029](https://bucharena.org/buch/6b1c4cfac151c00b4b9b6cf8); deutscher Einzelband 2; siehe Prüfhinweis bei Nr. 127 |
+| 853 | Game of Thrones – Der Thron der Sieben Königreiche | George R. R. Martin | [9783734163975](https://d-nb.info/1308684010) | Eingebaut: [B4030](https://bucharena.org/buch/6b1c4cfbc151c00b4b9b6cf9) |
+| 854 | Game of Thrones – Sturm der Schwerter | George R. R. Martin | [9783734163999](https://d-nb.info/1308689225) | Eingebaut: [B4031](https://bucharena.org/buch/6b1c4cfbc151c00b4b9b6cfa) |
+| 855 | Feuer und Blut | George R. R. Martin | [9783734163876](https://d-nb.info/1308682212) | Eingebaut: [B4032](https://bucharena.org/buch/6b1c4cfcc151c00b4b9b6cfb) |
+| 856 | Das tiefe Grab | Robert Galbraith | — | Zurückgestellt: kein Buch unter diesem Titel belegt; wahrscheinlich gemeint: [Das strömende Grab](https://bucharena.org/buch/6b0be2c7a4244667e3bad4b7) (bereits vorhanden) |
+| 857 | Der Seidenspinner | Robert Galbraith | 9783734102233 | Bereits vorhanden: [Der Seidenspinner](https://bucharena.org/buch/6b0aeb92ecd2e4b5784ecbec) |
+| 858 | Die Ernte des Bösen | Robert Galbraith | 9783734104091 | Bereits vorhanden: [Die Ernte des Bösen](https://bucharena.org/buch/6b084e9287389a2bfc7e301c) |
+| 859 | Weißer Tod | Robert Galbraith | 9783734108761 | Bereits vorhanden: [Weißer Tod](https://bucharena.org/buch/6b0be2c6a4244667e3bad4b4) |
+| 860 | Böses Blut | Robert Galbraith | 9783734110740 | Bereits vorhanden: [Böses Blut](https://bucharena.org/buch/6b0be2c6a4244667e3bad4b5) |
 
 Zentrale Arbeitsliste für alle Entwickler und KI-Assistenten, die den Buchkatalog erweitern. Hier Vorschläge sammeln, recherchieren, Aufgaben übernehmen und abgeschlossene Einträge dokumentieren.
 
@@ -1011,6 +1193,21 @@ B3490–B3529: 17 Bücher gespeichert und öffentlich geprüft. Die übrigen Vor
 - Das achte Großpaket am **07.12.2026** ergänzt **227 Bücher**. Der Live-Bestand stieg von **5.016** auf **5.243**. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft. Der erneute Leselauf erkennt 227 von 227 Ausgaben als vorhanden.
 - Am **09.12.2026** wurden **19 Bücher** ergänzt (Live-Bestand **5.251 → 5.270**). Alle 19 Detailseiten und Ausgabendaten sind geprüft.
 - Im Großpaket vom **09.12.2026** wurden weitere **211 Bücher** ergänzt. Live-Bestand: **5.270** vor dem Speichern, **5.481** danach. Alle Detailseiten und Ausgabendaten sind geprüft.
+- Am **11.12.2026** wurden aus den 40 Vorschlägen Nr. 441–480 **29 neue Werke** eingebaut (B3757–B3785); **11** waren live vorhanden. Katalogbestand direkt beim Import: **6.080 → 6.109 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr441-480.json) dokumentieren die Druckausgaben, Quellen und Inhaltsbeschreibungen. Alle 29 neuen Detailseiten sind im Browser und über das Live-API geprüft; auch die vorhandene Seite für „Tonio Kröger“ wurde geprüft.
+- Beim Paket Nr. 481–520 am **11.12.2026** wurden **15 Buchdatensätze für 17 weitere Werke** angelegt (B3787–B3801); **23** Vorschläge waren schon abgedeckt. Live-Bestand beim Import: **6.109 → 6.124 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr481-520.json) enthalten die recherchierten Druckausgaben mit Quellen. Die neuen Seiten sind im Browser und über das Live-API geprüft, die vorhandenen Datensätze über das öffentliche API abgeglichen.
+- Beim Paket Nr. 521–560 am **11.12.2026** wurden **21 Bücher** angelegt (B3802–B3822); **18** Vorschläge waren bereits abgedeckt und **1** wurde mangels Buchnachweis zurückgestellt. Live-Bestand beim Import: **6.124 → 6.145 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr521-560.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft; die vorhandenen Datensätze sind über das öffentliche API abgeglichen.
+- Beim Paket Nr. 561–600 am **11.12.2026** wurden **25 Bücher** angelegt (B3823–B3847); **14** waren bereits vorhanden und **1** war ein Doppeltitel im Paket. Live-Bestand beim Import: **6.145 → 6.170 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr561-600.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft. Beim vorhandenen „Der Spion, der aus der Kälte kam“ wurde die falsche ISBN samt Ausgabedaten korrigiert und die korrigierte öffentliche Seite erneut geprüft.
+- Beim Paket Nr. 601–640 am **11.12.2026** wurden **25 Bücher** angelegt (B3848–B3871 und der bestehende Vorschlag B3553); **11** waren vorhanden, davon **2** mit korrigierten ISBNs, und **4** wurden mangels Buchnachweis zurückgestellt. Live-Bestand beim Import: **6.170 → 6.195 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr601-640.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen und die zwei korrigierten Detailseiten sind im Browser und über das Live-API geprüft.
+- Beim Paket Nr. 641–680 am **11.12.2026** wurden **11 Bücher** angelegt (B3872–B3882); **25** Vorschläge waren bereits abgedeckt, darunter der korrigierte Eintrag zu „Der kleine Prinz“. **Einer** war ein Doppeltitel im Paket und **drei** wurden mangels Ausgabennachweis zurückgestellt. Live-Bestand beim Import: **6.195 → 6.206 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr641-680.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten und die Korrektur des „Kleinen Prinzen“ sind im Browser und über das Live-API geprüft.
+- Beim Paket Nr. 681–720 am **11.12.2026** wurden **32 Bücher** angelegt (B3883–B3914); ein Vorschlag deckt vier Einzelbände ab. **10** waren im Live-Katalog vorhanden, **einer** ließ sich nicht belegen. Live-Bestand beim Import: **6.207 → 6.239 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr681-720.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
+- Beim Paket Nr. 721–760 am **11.12.2026** wurden **32 Bücher** angelegt (B3915–B3946), **4** waren bereits im Katalog, **2** waren doppelt bzw. im Erzählband enthalten und **2** wurden mangels Buchnachweis zurückgestellt. Live-Bestand beim Import: **6.239 → 6.271 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr721-760.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
+- Beim Paket Nr. 761–800 am **11.12.2026** wurden **22 Bücher** angelegt (B3947–B3968), **13** waren bereits im Katalog, **1** war ein Doppelvorschlag und **4** wurden mangels eindeutigen Buchnachweises zurückgestellt. Live-Bestand beim Import: **6.271 → 6.293 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr761-800.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
+- Beim Paket Nr. 801–840 am **11.12.2026** wurden **30 Bücher** angelegt (B3969–B3998) aus 28 Vorschlägen, davon drei Einzelbände zum Merlin-Zyklus. **8** Vorschläge waren bereits im Katalog und **4** wurden mangels eindeutigen Buchnachweises zurückgestellt. Live-Bestand beim Import: **6.293 → 6.323 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr801-840.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
+- Beim Paket Nr. 841–860 und 20 älteren Vorschlägen am **11.12.2026** wurden **34 Bücher** angelegt (B3999–B4032). Von Nr. 841–860 waren **4** bereits im Katalog; **2** wurden mangels eindeutigen Nachweises zurückgestellt. Der Nachholblock umfasst die Nummern 6, 7, 9, 11–16, 19–24 und 28–32. Live-Bestand beim Import: **6.323 → 6.357 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nr841-860-und-nachholblock.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
+- Im zweiten Nachholblock am **11.12.2026** wurden **40 weitere Bücher** (B4033–B4072) aus früher recherchierten Vorschlägen Nr. 33–121 neu angelegt. Die Einzelstatus und Buchlinks stehen bei den ursprünglichen Vorschlagsnummern. Bei Nr. 98 wurde die belegte Fischer-Ausgabe „Doktor Shiwago“ mit passendem Verlagscover gewählt. Live-Bestand beim Import: **6.357 → 6.397 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nachholblock-2.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
+- Im dritten Nachholblock am **11.12.2026** wurden **40 weitere Bücher** (B4073–B4112) aus früher recherchierten Vorschlägen Nr. 141–265 neu angelegt. Drei weitere Vorschläge (Nr. 126, 129 und 180) sind in anderen Ausgaben bereits im Live-Katalog und wurden verlinkt, nicht erneut importiert. Live-Bestand beim Import: **6.397 → 6.437 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nachholblock-3.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
+- Im vierten Nachholblock am **11.12.2026** wurden **40 weitere Bücher** (B4113–B4152) aus früher recherchierten Vorschlägen Nr. 266–355 neu angelegt. Nr. 322 und 349 sind bereits in anderen Ausgaben im Live-Katalog und wurden verlinkt, nicht erneut importiert. Live-Bestand beim Import: **6.437 → 6.477 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nachholblock-4.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
+- Im fünften Nachholblock am **11.12.2026** wurden **40 weitere Bücher** (B4153–B4192) aus früher recherchierten Vorschlägen Nr. 82, 89 und 359–426 neu angelegt. Zehn weitere Vorschläge (Nr. 352–354, 356–357, 362–364 und 412–413) sind bereits im Live-Katalog und wurden verlinkt, nicht erneut importiert. Live-Bestand beim Import: **6.477 → 6.517 Bücher**. Die [Ausgabedaten](./docs/katalog-ausgaben-2026-12-11-nachholblock-5.json) dokumentieren die Druckausgaben mit Quellen. Alle neuen Detailseiten sind im Browser und über das Live-API geprüft.
 - Vor dem Einbau ISBN normalisieren und im aktuellen Bestand prüfen; zusätzlich Titel, Autor und Reihenteil vergleichen, damit andere Ausgaben nicht unbemerkt doppelt angelegt werden. Die öffentliche Katalogansicht kann durch Sichtbarkeitseinstellungen Bücher ausblenden.
 - `offen` bedeutet: konkrete **deutschsprachige Ausgabe** und ISBN müssen noch recherchiert werden. In die App werden ausschließlich deutsche Sprachversionen importiert; fremdsprachige ISBNs zählen nicht als Ersatz. ISBN, Seitenzahl, Erscheinungsjahr und Cover immer auf dieselbe Ausgabe beziehen.
 
@@ -4607,7 +4804,7 @@ Die IDs bleiben bei späteren Abgleichen unverändert. `Bereits vorhanden`-Titel
 | B3550 | P2 | Ich bleibe hier | Marco Balzano | Romane und Gegenwart | 9783257261806 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1325338877) |
 | B3551 | P2 | Im Château | Martin Walker | Romane und Gegenwart | 9783257072884 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/130597106X) |
 | B3552 | P2 | Ins Unbekannte | Lukas Hartmann | Romane und Gegenwart | 9783257247282 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1305970128) |
-| B3553 | P2 | Irgendwann werden wir uns alles erzählen | Daniela Krien | Romane und Gegenwart | 9783257245462 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1325340596) |
+| B3553 | P2 | Irgendwann werden wir uns alles erzählen | Daniela Krien | Romane und Gegenwart | 9783257245462 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2572b1870a0f36e531e7 / geprüft am 11.12.2026 |
 | B3554 | P2 | Joe Country | Mick Herron | Romane und Gegenwart | 9783257247558 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1325341193) |
 | B3555 | P2 | Judiths Liebe | Meʾir Shaleṿ | Romane und Gegenwart | 9783257261790 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1305972031) |
 | B3556 | P2 | Lektionen: Roman | Ian McEwan | Romane und Gegenwart | 9783257247602 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1325341894) |
@@ -4811,6 +5008,442 @@ Die IDs bleiben bei späteren Abgleichen unverändert. `Bereits vorhanden`-Titel
 | B3754 | P2 | Gegen Sainte-Beuve | Marcel Proust | Romane und Gegenwart | 9783518474129 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1324699639) |
 | B3755 | P2 | Gesellschaft mit beschränkter Haftung | Nora Bossong | Romane und Gegenwart | 9783518474631 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1324699124) |
 | B3756 | P2 | Gewässer im Ziplock | Dana Vowinckel | Romane und Gegenwart | 9783518474440 | Vorschlag | — | [DNB-Ausgabe](https://d-nb.info/1324699876) |
+| B3757 | P3 | Katharina Knie: Theaterstücke 1927–1929 | Carl Zuckmayer | Klassiker und Weltliteratur | 9783596127054 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b62171aabfb38eec4cb / geprüft am 11.12.2026 |
+| B3758 | P3 | Herr Puntila und sein Knecht Matti | Bertolt Brecht | Klassiker und Weltliteratur | 9783518101056 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b62171aabfb38eec4cd / geprüft am 11.12.2026 |
+| B3759 | P3 | Mutter Courage und ihre Kinder | Bertolt Brecht | Klassiker und Weltliteratur | 9783518475027 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b63171aabfb38eec4ce / geprüft am 11.12.2026 |
+| B3760 | P3 | Leben des Galilei | Bertolt Brecht / Margarete Steffin | Klassiker und Weltliteratur | 9783518475003 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b64171aabfb38eec4d0 / geprüft am 11.12.2026 |
+| B3761 | P3 | Leonce und Lena | Georg Büchner | Klassiker und Weltliteratur | 9783150143681 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b64171aabfb38eec4d1 / geprüft am 11.12.2026 |
+| B3762 | P3 | Maria Stuart | Friedrich Schiller | Klassiker und Weltliteratur | 9783868207989 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b65171aabfb38eec4d2 / geprüft am 11.12.2026 |
+| B3763 | P3 | Kabale und Liebe | Friedrich Schiller | Klassiker und Weltliteratur | 9783150161142 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b65171aabfb38eec4d3 / geprüft am 11.12.2026 |
+| B3764 | P3 | Nathan der Weise | Gotthold Ephraim Lessing | Klassiker und Weltliteratur | 9783730614143 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b66171aabfb38eec4d5 / geprüft am 11.12.2026 |
+| B3765 | P3 | Emilia Galotti | Gotthold Ephraim Lessing | Klassiker und Weltliteratur | 9783150192627 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b66171aabfb38eec4d6 / geprüft am 11.12.2026 |
+| B3766 | P3 | Der zerbrochne Krug | Heinrich von Kleist | Klassiker und Weltliteratur | 9783150148617 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b67171aabfb38eec4d8 / geprüft am 11.12.2026 |
+| B3767 | P3 | Penthesilea | Heinrich von Kleist | Klassiker und Weltliteratur | 9783150013052 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b67171aabfb38eec4d9 / geprüft am 11.12.2026 |
+| B3768 | P3 | Minna von Barnhelm oder das Soldatenglück | Gotthold Ephraim Lessing | Klassiker und Weltliteratur | 9783150146347 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b68171aabfb38eec4da / geprüft am 11.12.2026 |
+| B3769 | P3 | Der Hauptmann von Köpenick | Carl Zuckmayer | Klassiker und Weltliteratur | 9783596270026 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b68171aabfb38eec4db / geprüft am 11.12.2026 |
+| B3770 | P3 | Die Dreigroschenoper | Bertolt Brecht / Elisabeth Hauptmann | Klassiker und Weltliteratur | 9783518432556 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b69171aabfb38eec4dd / geprüft am 11.12.2026 |
+| B3771 | P3 | Der gute Mensch von Sezuan | Bertolt Brecht | Klassiker und Weltliteratur | 9783518475010 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b69171aabfb38eec4de / geprüft am 11.12.2026 |
+| B3772 | P3 | Der kaukasische Kreidekreis | Bertolt Brecht / Ruth Berlau | Klassiker und Weltliteratur | 9783518475065 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6a171aabfb38eec4e0 / geprüft am 11.12.2026 |
+| B3773 | P3 | Der Sturm | William Shakespeare | Klassiker und Weltliteratur | 9783150000465 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6a171aabfb38eec4e1 / geprüft am 11.12.2026 |
+| B3774 | P3 | Ein Sommernachtstraum | William Shakespeare | Klassiker und Weltliteratur | 9783868207378 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6b171aabfb38eec4e2 / geprüft am 11.12.2026 |
+| B3775 | P3 | König Lear | William Shakespeare | Klassiker und Weltliteratur | 9783150000137 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6b171aabfb38eec4e3 / geprüft am 11.12.2026 |
+| B3776 | P3 | Othello | William Shakespeare | Klassiker und Weltliteratur | 9783872912565 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6c171aabfb38eec4e4 / geprüft am 11.12.2026 |
+| B3777 | P3 | Faust. Der Tragödie zweiter Teil | Johann Wolfgang von Goethe | Klassiker und Weltliteratur | 9783150000021 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6c171aabfb38eec4e5 / geprüft am 11.12.2026 |
+| B3778 | P3 | Torquato Tasso | Johann Wolfgang von Goethe | Klassiker und Weltliteratur | 9783150000885 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6c171aabfb38eec4e6 / geprüft am 11.12.2026 |
+| B3779 | P3 | Iphigenie auf Tauris | Johann Wolfgang von Goethe | Klassiker und Weltliteratur | 9783150161135 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6d171aabfb38eec4e7 / geprüft am 11.12.2026 |
+| B3780 | P3 | Don Karlos | Friedrich Schiller | Klassiker und Weltliteratur | 9783150161517 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6d171aabfb38eec4e8 / geprüft am 11.12.2026 |
+| B3781 | P3 | Wallenstein | Friedrich Schiller | Klassiker und Weltliteratur | 9783966624985 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6e171aabfb38eec4e9 / geprüft am 11.12.2026 |
+| B3782 | P3 | Der Zauberlehrling | Johann Wolfgang von Goethe | Klassiker und Weltliteratur | 9783934029255 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6e171aabfb38eec4ea / geprüft am 11.12.2026 |
+| B3783 | P3 | Amphitryon | Heinrich von Kleist | Klassiker und Weltliteratur | 9783150074169 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6f171aabfb38eec4eb / geprüft am 11.12.2026 |
+| B3784 | P3 | Die Marquise von O... | Heinrich von Kleist | Klassiker und Weltliteratur | 9783150161043 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b6f171aabfb38eec4ec / geprüft am 11.12.2026 |
+| B3785 | P3 | Das Erdbeben in Chili | Heinrich von Kleist | Klassiker und Weltliteratur | 9783988286048 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1b70171aabfb38eec4ed / geprüft am 11.12.2026 |
+| B3786 | P3 | Tonio Kröger | Thomas Mann | Klassiker und Weltliteratur | 9783596523856 | Bereits vorhanden | Codex / 11.12.2026 | /buch/6af8a27b6766d5f0ebe9acb0 / geprüft am 11.12.2026 |
+| B3787 | P3 | Das Urteil | Franz Kafka | Klassiker und Weltliteratur | 9783150144169 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e082c901c8eb3c4584b / geprüft am 11.12.2026 |
+| B3788 | P3 | Ein Hungerkünstler und andere Erzählungen | Franz Kafka | Klassiker und Weltliteratur | 9783990181522 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e082c901c8eb3c4584c / geprüft am 11.12.2026 |
+| B3789 | P3 | Klein und Wagner | Hermann Hesse | Klassiker und Weltliteratur | 9783518366165 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e092c901c8eb3c4584d / geprüft am 11.12.2026 |
+| B3790 | P3 | Der glückliche Tod | Albert Camus | Klassiker und Weltliteratur | 9783499221965 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e092c901c8eb3c4584e / geprüft am 11.12.2026 |
+| B3791 | P3 | Sämtliche Dramen | Albert Camus | Klassiker und Weltliteratur | 9783499269110 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0a2c901c8eb3c4584f / geprüft am 11.12.2026 |
+| B3792 | P3 | Ein grüner Junge | Fjodor Dostojewski | Klassiker und Weltliteratur | 9783596907335 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0b2c901c8eb3c45850 / geprüft am 11.12.2026 |
+| B3793 | P3 | Der Doppelgänger | Fjodor Dostojewski | Klassiker und Weltliteratur | 9783869712383 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0b2c901c8eb3c45851 / geprüft am 11.12.2026 |
+| B3794 | P3 | Auferstehung | Lew Tolstoi | Klassiker und Weltliteratur | 9783423146555 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0c2c901c8eb3c45852 / geprüft am 11.12.2026 |
+| B3795 | P3 | Die Kreutzersonate | Lew Tolstoi | Klassiker und Weltliteratur | 9783947618989 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0c2c901c8eb3c45853 / geprüft am 11.12.2026 |
+| B3796 | P3 | Ein Held unserer Zeit | Michail Lermontow | Klassiker und Weltliteratur | 9783458360292 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0d2c901c8eb3c45855 / geprüft am 11.12.2026 |
+| B3797 | P3 | Ein Tag des Iwan Denissowitsch | Alexander Solschenizyn | Klassiker und Weltliteratur | 9783872911391 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0e2c901c8eb3c45857 / geprüft am 11.12.2026 |
+| B3798 | P3 | Der Mensch in der Revolte | Albert Camus | Klassiker und Weltliteratur | 9783499221934 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0f2c901c8eb3c45858 / geprüft am 11.12.2026 |
+| B3799 | P3 | Rot und Schwarz | Stendhal | Klassiker und Weltliteratur | 9783458362456 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e0f2c901c8eb3c4585a / geprüft am 11.12.2026 |
+| B3800 | P3 | Die Kartause von Parma | Stendhal | Klassiker und Weltliteratur | 9783596901067 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e102c901c8eb3c4585b / geprüft am 11.12.2026 |
+| B3801 | P3 | Thérèse Raquin | Émile Zola | Klassiker und Weltliteratur | 9783423137041 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c1e112c901c8eb3c4585c / geprüft am 11.12.2026 |
+| B3802 | P3 | Die Kameliendame | Alexandre Dumas der Jüngere | Klassiker und Weltliteratur | 9783458359678 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c204d75eb47d5949f9220 / geprüft am 11.12.2026 |
+| B3803 | P3 | Gefährliche Liebschaften | Pierre Choderlos de Laclos | Klassiker und Weltliteratur | 9783423144957 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c204d75eb47d5949f9222 / geprüft am 11.12.2026 |
+| B3804 | P3 | Candide oder der Optimismus | Voltaire | Klassiker und Weltliteratur | 9783150207550 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c204e75eb47d5949f9224 / geprüft am 11.12.2026 |
+| B3805 | P3 | Gullivers Reisen | Jonathan Swift | Klassiker und Weltliteratur | 9783150206676 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c204e75eb47d5949f9226 / geprüft am 11.12.2026 |
+| B3806 | P3 | Robinson Crusoe | Daniel Defoe | Klassiker und Weltliteratur | 9783866487222 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c204f75eb47d5949f9228 / geprüft am 11.12.2026 |
+| B3807 | P3 | Moll Flanders | Daniel Defoe | Klassiker und Weltliteratur | 9783730604120 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c204f75eb47d5949f9229 / geprüft am 11.12.2026 |
+| B3808 | P3 | Leben und Meinungen von Tristram Shandy Gentleman | Laurence Sterne | Klassiker und Weltliteratur | 9783458359685 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205075eb47d5949f922b / geprüft am 11.12.2026 |
+| B3809 | P3 | Villette | Charlotte Brontë | Klassiker und Weltliteratur | 9783458360070 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205075eb47d5949f922c / geprüft am 11.12.2026 |
+| B3810 | P3 | Agnes Grey | Anne Brontë | Klassiker und Weltliteratur | 9783423143561 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205175eb47d5949f922e / geprüft am 11.12.2026 |
+| B3811 | P3 | Silas Marner | George Eliot | Klassiker und Weltliteratur | 9783423147118 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205175eb47d5949f922f / geprüft am 11.12.2026 |
+| B3812 | P3 | Tess | Thomas Hardy | Klassiker und Weltliteratur | 9783423144032 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205275eb47d5949f9230 / geprüft am 11.12.2026 |
+| B3813 | P3 | Sara, die kleine Prinzessin | Frances Hodgson Burnett | Klassiker und Weltliteratur | 9783730615188 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205275eb47d5949f9232 / geprüft am 11.12.2026 |
+| B3814 | P3 | Der kleine Lord | Frances Hodgson Burnett | Klassiker und Weltliteratur | 9783868208108 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205375eb47d5949f9233 / geprüft am 11.12.2026 |
+| B3815 | P3 | Das goldene Zeitalter | Kenneth Grahame | Klassiker und Weltliteratur | 9783752604412 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205375eb47d5949f9235 / geprüft am 11.12.2026 |
+| B3816 | P3 | Nussknacker und Mausekönig | E. T. A. Hoffmann | Klassiker und Weltliteratur | 9783730615386 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205475eb47d5949f9237 / geprüft am 11.12.2026 |
+| B3817 | P3 | Die Schneekönigin | Hans Christian Andersen | Klassiker und Weltliteratur | 9783150144213 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205475eb47d5949f9239 / geprüft am 11.12.2026 |
+| B3818 | P3 | Das Dschungelbuch | Rudyard Kipling | Klassiker und Weltliteratur | 9783150207482 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205575eb47d5949f923b / geprüft am 11.12.2026 |
+| B3819 | P3 | Kim | Rudyard Kipling | Klassiker und Weltliteratur | 9783423145756 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205575eb47d5949f923c / geprüft am 11.12.2026 |
+| B3820 | P3 | Der Rabe und andere Gedichte | Edgar Allan Poe | Klassiker und Weltliteratur | 9783730601693 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205675eb47d5949f923e / geprüft am 11.12.2026 |
+| B3821 | P3 | Die denkwürdigen Erlebnisse des Arthur Gordon Pym | Edgar Allan Poe | Klassiker und Weltliteratur | 9783868207415 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205675eb47d5949f923f / geprüft am 11.12.2026 |
+| B3822 | P3 | Entführt | Robert Louis Stevenson | Klassiker und Weltliteratur | 9783966624923 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c205775eb47d5949f9240 / geprüft am 11.12.2026 |
+| B3823 | P3 | Der Koloss | Sylvia Plath | Lyrik | 9783518243763 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22d7e3ca75d0f06e3004 / geprüft am 11.12.2026 |
+| B3824 | P3 | Ariel | Sylvia Plath | Lyrik | 9783518243749 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22d8e3ca75d0f06e3005 / geprüft am 11.12.2026 |
+| B3825 | P3 | Der Mann, der Bäume pflanzte | Jean Giono | Klassiker und Weltliteratur | 9783836300391 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22d8e3ca75d0f06e3007 / geprüft am 11.12.2026 |
+| B3826 | P3 | Inseln im Strom | Ernest Hemingway | Klassiker und Weltliteratur | 9783499226076 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22d9e3ca75d0f06e3008 / geprüft am 11.12.2026 |
+| B3827 | P3 | Fiesta | Ernest Hemingway | Klassiker und Weltliteratur | 9783499269127 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22d9e3ca75d0f06e3009 / geprüft am 11.12.2026 |
+| B3828 | P3 | Paris, ein Fest fürs Leben | Ernest Hemingway | Klassiker und Weltliteratur | 9783499227028 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dae3ca75d0f06e300a / geprüft am 11.12.2026 |
+| B3829 | P3 | Tortilla Flat | John Steinbeck | Klassiker und Weltliteratur | 9783423107648 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dae3ca75d0f06e300b / geprüft am 11.12.2026 |
+| B3830 | P3 | Der Winter unseres Missvergnügens | John Steinbeck | Klassiker und Weltliteratur | 9783717524328 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dbe3ca75d0f06e300c / geprüft am 11.12.2026 |
+| B3831 | P3 | Die Schönen und Verdammten | F. Scott Fitzgerald | Klassiker und Weltliteratur | 9783328106715 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dbe3ca75d0f06e300d / geprüft am 11.12.2026 |
+| B3832 | P3 | Die Liebe des letzten Tycoon | F. Scott Fitzgerald | Klassiker und Weltliteratur | 9783257236934 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dce3ca75d0f06e300e / geprüft am 11.12.2026 |
+| B3833 | P3 | Die Straße der Ölsardinen | John Steinbeck | Klassiker und Weltliteratur | 9783423106252 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dce3ca75d0f06e300f / geprüft am 11.12.2026 |
+| B3834 | P3 | Das Fenster zum Hof | Cornell Woolrich | Krimi, Thriller und Spionage | 9783257217186 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dde3ca75d0f06e3011 / geprüft am 11.12.2026 |
+| B3835 | P3 | Die Maske des Dimitrios | Eric Ambler | Krimi, Thriller und Spionage | 9783455002515 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dde3ca75d0f06e3013 / geprüft am 11.12.2026 |
+| B3836 | P3 | Das Ende einer Affäre | Graham Greene | Klassiker und Weltliteratur | 9783552048799 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dde3ca75d0f06e3014 / geprüft am 11.12.2026 |
+| B3837 | P3 | Dame, König, As, Spion | John le Carré | Krimi, Thriller und Spionage | 9783548061795 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dee3ca75d0f06e3015 / geprüft am 11.12.2026 |
+| B3838 | P3 | Der ewige Gärtner | John le Carré | Krimi, Thriller und Spionage | 9783548286310 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dee3ca75d0f06e3016 / geprüft am 11.12.2026 |
+| B3839 | P3 | Die Libelle | John le Carré | Krimi, Thriller und Spionage | 9783548067469 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dfe3ca75d0f06e3017 / geprüft am 11.12.2026 |
+| B3840 | P3 | Der Schakal | Frederick Forsyth | Krimi, Thriller und Spionage | 9783492302142 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22dfe3ca75d0f06e3019 / geprüft am 11.12.2026 |
+| B3841 | P3 | Die Akte ODESSA | Frederick Forsyth | Krimi, Thriller und Spionage | 9783492302166 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22e0e3ca75d0f06e301a / geprüft am 11.12.2026 |
+| B3842 | P3 | Der Friedhof in Prag | Umberto Eco | Klassiker und Weltliteratur | 9783423142274 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22e0e3ca75d0f06e301b / geprüft am 11.12.2026 |
+| B3843 | P3 | Nachschrift zum „Namen der Rose“ | Umberto Eco | Literatur und Sprache | 9783446276642 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22e1e3ca75d0f06e301c / geprüft am 11.12.2026 |
+| B3844 | P3 | Der Leopard | Giuseppe Tomasi di Lampedusa | Klassiker und Weltliteratur | 9783492318631 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22e1e3ca75d0f06e301e / geprüft am 11.12.2026 |
+| B3845 | P3 | Der Palast der Träume | Ismail Kadare | Klassiker und Weltliteratur | 9783596157624 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22e2e3ca75d0f06e3020 / geprüft am 11.12.2026 |
+| B3846 | P3 | Chronik in Stein | Ismail Kadare | Klassiker und Weltliteratur | 9783596191789 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22e2e3ca75d0f06e3021 / geprüft am 11.12.2026 |
+| B3847 | P3 | Die Brücke mit den drei Bögen | Ismail Kadare | Klassiker und Weltliteratur | 9783596157631 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c22e3e3ca75d0f06e3022 / geprüft am 11.12.2026 |
+| B3848 | P2 | Porträt des Meisters in mittleren Jahren | Colm Tóibín | Historische Romane und Familiensagas | 9783423136198 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2567b1870a0f36e531cd / geprüft am 11.12.2026 |
+| B3849 | P2 | Brooklyn | Colm Tóibín | Historische Romane und Familiensagas | 9783423086493 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2568b1870a0f36e531ce / geprüft am 11.12.2026 |
+| B3850 | P2 | Nora Webster | Colm Tóibín | Romane und Gegenwart | 9783423146296 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2568b1870a0f36e531cf / geprüft am 11.12.2026 |
+| B3851 | P2 | Die See | John Banville | Romane und Gegenwart | 9783462048995 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2569b1870a0f36e531d1 / geprüft am 11.12.2026 |
+| B3852 | P2 | Der Unberührbare | John Banville | Krimi und Thriller | 9783462026382 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256ab1870a0f36e531d2 / geprüft am 11.12.2026 |
+| B3853 | P2 | Anders | Andreas Steinhöfel | Kinder und Jugend | 9783551315663 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256ab1870a0f36e531d3 / geprüft am 11.12.2026 |
+| B3854 | P2 | Paul Vier und die Schröders | Andreas Steinhöfel | Kinder und Jugend | 9783551357434 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256bb1870a0f36e531d4 / geprüft am 11.12.2026 |
+| B3855 | P2 | Bilder deiner großen Liebe | Wolfgang Herrndorf | Romane und Gegenwart | 9783499269097 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256bb1870a0f36e531d5 / geprüft am 11.12.2026 |
+| B3856 | P2 | Sand | Wolfgang Herrndorf | Krimi und Thriller | 9783499258640 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256cb1870a0f36e531d6 / geprüft am 11.12.2026 |
+| B3857 | P2 | In Zeiten des abnehmenden Lichts | Eugen Ruge | Romane und Gegenwart | 9783499254123 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256cb1870a0f36e531d8 / geprüft am 11.12.2026 |
+| B3858 | P2 | Cabo de Gata | Eugen Ruge | Romane und Gegenwart | 9783499267482 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256db1870a0f36e531d9 / geprüft am 11.12.2026 |
+| B3859 | P2 | Metropol | Eugen Ruge | Historische Romane und Familiensagas | 9783499000973 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256db1870a0f36e531da / geprüft am 11.12.2026 |
+| B3860 | P2 | Sommerstück | Christa Wolf | Romane und Gegenwart | 9783518459416 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256eb1870a0f36e531dc / geprüft am 11.12.2026 |
+| B3861 | P2 | Ein Bild von Lydia | Lukas Hartmann | Historische Romane und Familiensagas | 9783257244694 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256eb1870a0f36e531de / geprüft am 11.12.2026 |
+| B3862 | P2 | Die Welt im Rücken | Thomas Melle | Romane und Gegenwart | 9783499272943 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c256fb1870a0f36e531e0 / geprüft am 11.12.2026 |
+| B3863 | P2 | 3000 Euro | Thomas Melle | Romane und Gegenwart | 9783499268427 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2570b1870a0f36e531e1 / geprüft am 11.12.2026 |
+| B3864 | P2 | Eine Art Familie | Jo Lendle | Romane und Gegenwart | 9783328601944 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2571b1870a0f36e531e3 / geprüft am 11.12.2026 |
+| B3865 | P2 | Die Herrenausstatterin | Mariana Leky | Romane und Gegenwart | 9783832161651 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2571b1870a0f36e531e4 / geprüft am 11.12.2026 |
+| B3866 | P2 | Schau mich an, wenn ich mit dir rede! | Monika Helfer | Romane und Gegenwart | 9783311150480 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2572b1870a0f36e531e5 / geprüft am 11.12.2026 |
+| B3867 | P2 | Muldental | Daniela Krien | Romane und Gegenwart | 9783257247046 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2573b1870a0f36e531e8 / geprüft am 11.12.2026 |
+| B3868 | P2 | Mein drittes Leben | Daniela Krien | Romane und Gegenwart | 9783257248340 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2573b1870a0f36e531e9 / geprüft am 11.12.2026 |
+| B3869 | P2 | Limit | Frank Schätzing | Fantasy und Science-Fiction | 9783596184880 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2574b1870a0f36e531ea / geprüft am 11.12.2026 |
+| B3870 | P2 | Tod und Teufel | Frank Schätzing | Historische Romane und Familiensagas | 9783740823269 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2574b1870a0f36e531eb / geprüft am 11.12.2026 |
+| B3871 | P2 | Nachrichten aus einem unbekannten Universum | Frank Schätzing | Sachbücher, Wissen und Biografien | 9783596176748 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c2575b1870a0f36e531ec / geprüft am 11.12.2026 |
+| B3872 | P2 | Die Konferenz der Tiere | Erich Kästner | Kinder und Jugend | 9783855356768 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281848dfb5c1d6e674d4 / geprüft am 11.12.2026 |
+| B3873 | P2 | Wo die Nacht beginnt | Deborah Harkness | Fantasy und Science-Fiction | 9783442381388 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281848dfb5c1d6e674d6 / geprüft am 11.12.2026 |
+| B3874 | P2 | Gregor und die graue Prophezeiung | Suzanne Collins | Kinder und Jugend | 9783751209335 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281948dfb5c1d6e674d7 / geprüft am 11.12.2026 |
+| B3875 | P2 | Hochzeit des Lichts | Albert Camus | Klassiker und Weltliteratur | 9783716027066 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281948dfb5c1d6e674d8 / geprüft am 11.12.2026 |
+| B3876 | P2 | Die Schuldlosen | Hermann Broch | Klassiker und Weltliteratur | 9783518388679 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281948dfb5c1d6e674d9 / geprüft am 11.12.2026 |
+| B3877 | P2 | Die Blendung | Elias Canetti | Klassiker und Weltliteratur | 9783596512256 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281a48dfb5c1d6e674da / geprüft am 11.12.2026 |
+| B3878 | P2 | Masse und Macht | Elias Canetti | Sachbücher, Wissen und Biografien | 9783596265442 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281a48dfb5c1d6e674db / geprüft am 11.12.2026 |
+| B3879 | P2 | Die Strudlhofstiege | Heimito von Doderer | Klassiker und Weltliteratur | 9783406795534 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281b48dfb5c1d6e674dd / geprüft am 11.12.2026 |
+| B3880 | P2 | Ein Mord, den jeder begeht | Heimito von Doderer | Krimi und Thriller | 9783406795510 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281b48dfb5c1d6e674de / geprüft am 11.12.2026 |
+| B3881 | P2 | Die Dämonen | Heimito von Doderer | Klassiker und Weltliteratur | 9783406809040 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281c48dfb5c1d6e674df / geprüft am 11.12.2026 |
+| B3882 | P2 | Das Stunden-Buch | Rainer Maria Rilke | Lyrik | 9783730616895 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c281c48dfb5c1d6e674e0 / geprüft am 11.12.2026 |
+| B3883 | P2 | Der Bajazzo | Thomas Mann | Klassiker und Weltliteratur | 9783565162482 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8c032996a74186d776 / geprüft am 11.12.2026 |
+| B3884 | P2 | Die Betrogene und andere Erzählungen | Thomas Mann | Klassiker und Weltliteratur | 9783596294428 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8c032996a74186d777 / geprüft am 11.12.2026 |
+| B3885 | P2 | Eugénie oder Die Bürgerzeit | Heinrich Mann | Klassiker und Weltliteratur | 9783966621526 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8d032996a74186d779 / geprüft am 11.12.2026 |
+| B3886 | P2 | Die kleine Stadt | Heinrich Mann | Klassiker und Weltliteratur | 9783962818548 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8d032996a74186d77a / geprüft am 11.12.2026 |
+| B3887 | P2 | Lidice | Heinrich Mann | Klassiker und Weltliteratur | 9783988289957 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8e032996a74186d77b / geprüft am 11.12.2026 |
+| B3888 | P2 | Professor Unrat | Heinrich Mann | Klassiker und Weltliteratur | 9783962818227 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8e032996a74186d77c / geprüft am 11.12.2026 |
+| B3889 | P2 | Berlin Alexanderplatz | Alfred Döblin | Klassiker und Weltliteratur | 9783596904587 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8f032996a74186d77e / geprüft am 11.12.2026 |
+| B3890 | P2 | Die drei Sprünge des Wang-lun | Alfred Döblin | Klassiker und Weltliteratur | 9783596904600 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8f032996a74186d77f / geprüft am 11.12.2026 |
+| B3891 | P2 | November 1918 – Bürger und Soldaten 1918 | Alfred Döblin | Klassiker und Weltliteratur | 9783596904686 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e8f032996a74186d780 / geprüft am 11.12.2026 |
+| B3892 | P2 | November 1918 – Verratenes Volk | Alfred Döblin | Klassiker und Weltliteratur | 9783596904693 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e90032996a74186d781 / geprüft am 11.12.2026 |
+| B3893 | P2 | November 1918 – Heimkehr der Fronttruppen | Alfred Döblin | Klassiker und Weltliteratur | 9783596904709 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e90032996a74186d782 / geprüft am 11.12.2026 |
+| B3894 | P2 | November 1918 – Karl und Rosa | Alfred Döblin | Klassiker und Weltliteratur | 9783596904716 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e91032996a74186d783 / geprüft am 11.12.2026 |
+| B3895 | P2 | Der Reisende | Ulrich Alexander Boschwitz | Klassiker und Weltliteratur | 9783608981544 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e91032996a74186d785 / geprüft am 11.12.2026 |
+| B3896 | P2 | Menschen im Hotel | Vicki Baum | Klassiker und Weltliteratur | 9783462037982 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e92032996a74186d787 / geprüft am 11.12.2026 |
+| B3897 | P2 | Vor Rehen wird gewarnt | Vicki Baum | Klassiker und Weltliteratur | 9783716040324 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e92032996a74186d788 / geprüft am 11.12.2026 |
+| B3898 | P2 | Entfernung von der Truppe | Heinrich Böll | Klassiker und Weltliteratur | 9783423115933 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e93032996a74186d789 / geprüft am 11.12.2026 |
+| B3899 | P2 | Irisches Tagebuch | Heinrich Böll | Klassiker und Weltliteratur | 9783423146043 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e93032996a74186d78a / geprüft am 11.12.2026 |
+| B3900 | P2 | Nicht nur zur Weihnachtszeit | Heinrich Böll | Klassiker und Weltliteratur | 9783423115919 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e94032996a74186d78b / geprüft am 11.12.2026 |
+| B3901 | P2 | Örtlich betäubt | Günter Grass | Klassiker und Weltliteratur | 9783958294523 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e94032996a74186d78c / geprüft am 11.12.2026 |
+| B3902 | P2 | Unkenrufe | Günter Grass | Klassiker und Weltliteratur | 9783958294585 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e95032996a74186d78d / geprüft am 11.12.2026 |
+| B3903 | P2 | Kindheitsmuster | Christa Wolf | Klassiker und Weltliteratur | 9783518459157 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e95032996a74186d78e / geprüft am 11.12.2026 |
+| B3904 | P2 | Stadt der Engel oder The Overcoat of Dr. Freud | Christa Wolf | Klassiker und Weltliteratur | 9783518467183 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e96032996a74186d78f / geprüft am 11.12.2026 |
+| B3905 | P2 | Medea. Stimmen | Christa Wolf | Klassiker und Weltliteratur | 9783518460085 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e96032996a74186d790 / geprüft am 11.12.2026 |
+| B3906 | P2 | Nachdenken über Christa T. | Christa Wolf | Klassiker und Weltliteratur | 9783518459133 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e97032996a74186d791 / geprüft am 11.12.2026 |
+| B3907 | P2 | Der Tod in Rom | Wolfgang Koeppen | Klassiker und Weltliteratur | 9783518367414 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e98032996a74186d793 / geprüft am 11.12.2026 |
+| B3908 | P2 | Tauben im Gras | Wolfgang Koeppen | Klassiker und Weltliteratur | 9783518371015 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e98032996a74186d794 / geprüft am 11.12.2026 |
+| B3909 | P2 | Das Treibhaus | Wolfgang Koeppen | Klassiker und Weltliteratur | 9783518242193 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e99032996a74186d795 / geprüft am 11.12.2026 |
+| B3910 | P2 | Der Fall Maurizius | Jakob Wassermann | Klassiker und Weltliteratur | 9783596901418 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e99032996a74186d797 / geprüft am 11.12.2026 |
+| B3911 | P2 | Caspar Hauser oder Die Trägheit des Herzens | Jakob Wassermann | Klassiker und Weltliteratur | 9783423140812 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e9a032996a74186d798 / geprüft am 11.12.2026 |
+| B3912 | P2 | Die Juden von Zirndorf | Jakob Wassermann | Klassiker und Weltliteratur | 9783423131506 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e9a032996a74186d799 / geprüft am 11.12.2026 |
+| B3913 | P2 | Der Schüler Gerber | Friedrich Torberg | Klassiker und Weltliteratur | 9783423195225 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e9b032996a74186d79b / geprüft am 11.12.2026 |
+| B3914 | P2 | Die Tante Jolesch oder Der Untergang des Abendlandes in Anekdoten | Friedrich Torberg | Klassiker und Weltliteratur | 9783784436906 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c3e9c032996a74186d79c / geprüft am 11.12.2026 |
+| B3915 | P2 | Der Ausflug der toten Mädchen und andere Erzählungen | Anna Seghers | Romane und Gegenwart | 9783746634708 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44a70326892aa5ef58a6 / geprüft am 11.12.2026 |
+| B3916 | P2 | Die Rettung | Anna Seghers | Romane und Gegenwart | 9783351034535 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44a80326892aa5ef58a7 / geprüft am 11.12.2026 |
+| B3917 | P2 | Die Toten bleiben jung | Anna Seghers | Romane und Gegenwart | 9783351020903 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44a90326892aa5ef58a8 / geprüft am 11.12.2026 |
+| B3918 | P2 | Die Jünger Jesu | Leonhard Frank | Romane und Gegenwart | 9783826099649 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44a90326892aa5ef58aa / geprüft am 11.12.2026 |
+| B3919 | P2 | Animal triste | Monika Maron | Romane und Gegenwart | 9783455012743 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44aa0326892aa5ef58ac / geprüft am 11.12.2026 |
+| B3920 | P2 | Ach Glück | Monika Maron | Romane und Gegenwart | 9783455012729 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44aa0326892aa5ef58ad / geprüft am 11.12.2026 |
+| B3921 | P2 | Stille Zeile Sechs | Monika Maron | Romane und Gegenwart | 9783455012897 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ab0326892aa5ef58ae / geprüft am 11.12.2026 |
+| B3922 | P2 | Der Sturz | Martin Walser | Romane und Gegenwart | 9783518368220 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ac0326892aa5ef58b0 / geprüft am 11.12.2026 |
+| B3923 | P2 | Ein fliehendes Pferd | Martin Walser | Romane und Gegenwart | 9783518188354 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ac0326892aa5ef58b1 / geprüft am 11.12.2026 |
+| B3924 | P2 | Halbzeit | Martin Walser | Romane und Gegenwart | 9783518365946 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ad0326892aa5ef58b2 / geprüft am 11.12.2026 |
+| B3925 | P2 | Die Verteidigung der Kindheit | Martin Walser | Romane und Gegenwart | 9783518387528 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ad0326892aa5ef58b3 / geprüft am 11.12.2026 |
+| B3926 | P2 | Tod eines Kritikers | Martin Walser | Romane und Gegenwart | 9783499252266 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ae0326892aa5ef58b4 / geprüft am 11.12.2026 |
+| B3927 | P2 | Die Erfindung der Roten Armee Fraktion durch einen manisch-depressiven Teenager im Sommer 1969 | Frank Witzel | Romane und Gegenwart | 9783442714230 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ae0326892aa5ef58b6 / geprüft am 11.12.2026 |
+| B3928 | P2 | Das bessere Leben | Ulrich Peltzer | Romane und Gegenwart | 9783596187423 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44af0326892aa5ef58b8 / geprüft am 11.12.2026 |
+| B3929 | P2 | Teil der Lösung | Ulrich Peltzer | Romane und Gegenwart | 9783596037131 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b00326892aa5ef58b9 / geprüft am 11.12.2026 |
+| B3930 | P2 | Der lange Sommer der Theorie | Philipp Felsch | Sachbücher, Wissen und Biografien | 9783596036226 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b10326892aa5ef58bb / geprüft am 11.12.2026 |
+| B3931 | P2 | Alix, Anton und die anderen | Katharina Hacker | Romane und Gegenwart | 9783518421277 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b10326892aa5ef58bd / geprüft am 11.12.2026 |
+| B3932 | P2 | Der Hals der Giraffe | Judith Schalansky | Romane und Gegenwart | 9783518463888 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b20326892aa5ef58bf / geprüft am 11.12.2026 |
+| B3933 | P2 | Verzeichnis einiger Verluste | Judith Schalansky | Romane und Gegenwart | 9783518470787 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b30326892aa5ef58c0 / geprüft am 11.12.2026 |
+| B3934 | P2 | Die Frau und der Affe | Peter Høeg | Romane und Gegenwart | 9783499223150 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b30326892aa5ef58c1 / geprüft am 11.12.2026 |
+| B3935 | P2 | Der Plan von der Abschaffung des Dunkels | Peter Høeg | Romane und Gegenwart | 9783499226632 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b40326892aa5ef58c2 / geprüft am 11.12.2026 |
+| B3936 | P2 | Die Geschichte der Liebe | Nicole Krauss | Romane und Gegenwart | 9783499254734 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b40326892aa5ef58c4 / geprüft am 11.12.2026 |
+| B3937 | P2 | Das große Haus | Nicole Krauss | Romane und Gegenwart | 9783499257261 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b50326892aa5ef58c5 / geprüft am 11.12.2026 |
+| B3938 | P2 | Alles ist erleuchtet | Jonathan Safran Foer | Romane und Gegenwart | 9783596156283 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b60326892aa5ef58c7 / geprüft am 11.12.2026 |
+| B3939 | P2 | Extrem laut und unglaublich nah | Jonathan Safran Foer | Romane und Gegenwart | 9783596169221 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b60326892aa5ef58c8 / geprüft am 11.12.2026 |
+| B3940 | P2 | Hier bin ich | Jonathan Safran Foer | Romane und Gegenwart | 9783596701209 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b70326892aa5ef58c9 / geprüft am 11.12.2026 |
+| B3941 | P2 | Das Ende vom Ende der Welt | Jonathan Franzen | Sachbücher, Wissen und Biografien | 9783499275753 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b70326892aa5ef58cb / geprüft am 11.12.2026 |
+| B3942 | P2 | Unschuld | Jonathan Franzen | Romane und Gegenwart | 9783499267758 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b80326892aa5ef58cc / geprüft am 11.12.2026 |
+| B3943 | P2 | Der Plot | Jean Hanff Korelitz | Krimi und Thriller | 9783453273979 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b90326892aa5ef58ce / geprüft am 11.12.2026 |
+| B3944 | P2 | Das Buch der Spiegel | E. O. Chirovici | Krimi und Thriller | 9783442487554 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44b90326892aa5ef58d0 / geprüft am 11.12.2026 |
+| B3945 | P2 | Die Wahrheit über den Fall Harry Quebert | Joël Dicker | Krimi und Thriller | 9783492056007 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ba0326892aa5ef58d2 / geprüft am 11.12.2026 |
+| B3946 | P2 | Die Affäre Alaska Sanders | Joël Dicker | Krimi und Thriller | 9783492320825 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c44ba0326892aa5ef58d3 / geprüft am 11.12.2026 |
+| B3947 | P2 | Der Fürst des Nebels | Carlos Ruiz Zafón | Mystery | 9783596187263 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c472d8f3d225dfb9eb399 / geprüft am 11.12.2026 |
+| B3948 | P2 | Marina | Carlos Ruiz Zafón | Mystery | 9783596186242 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c472d8f3d225dfb9eb39a / geprüft am 11.12.2026 |
+| B3949 | P2 | Wilde Reise durch die Nacht | Walter Moers | Fantasy | 9783328109679 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c472e8f3d225dfb9eb39b / geprüft am 11.12.2026 |
+| B3950 | P2 | Die Buchhandlung der Wünsche | Shinsuke Yoshitake | Comic / Manga / Graphic Novel | 9783874399364 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c472e8f3d225dfb9eb39d / geprüft am 11.12.2026 |
+| B3951 | P2 | Die Telefonzelle am Ende der Welt | Laura Imai Messina | Contemporary / Gegenwartsliteratur | 9783442772681 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c472f8f3d225dfb9eb39f / geprüft am 11.12.2026 |
+| B3952 | P2 | Das Restaurant der verlorenen Rezepte | Hisashi Kashiwai | Contemporary / Gegenwartsliteratur | 9783548069685 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c472f8f3d225dfb9eb3a1 / geprüft am 11.12.2026 |
+| B3953 | P2 | Ein Leben für die Avantgarde | Anne Berest / Claire Berest | Biografie / Autobiografie | 9783351038557 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47308f3d225dfb9eb3a4 / geprüft am 11.12.2026 |
+| B3954 | P2 | Das Leben der Elfen | Muriel Barbery | Fantasy | 9783423146197 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47308f3d225dfb9eb3a5 / geprüft am 11.12.2026 |
+| B3955 | P2 | All die glücklichen Familien | Hervé Le Tellier | Familienroman | 9783423289719 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47318f3d225dfb9eb3a7 / geprüft am 11.12.2026 |
+| B3956 | P2 | Die Möglichkeit einer Insel | Michel Houellebecq | Dystopie | 9783832163655 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47328f3d225dfb9eb3a9 / geprüft am 11.12.2026 |
+| B3957 | P2 | Plattform | Michel Houellebecq | Gesellschaftsroman | 9783832161767 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47328f3d225dfb9eb3aa / geprüft am 11.12.2026 |
+| B3958 | P2 | Elementarteilchen | Michel Houellebecq | Gesellschaftsroman | 9783832162788 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47338f3d225dfb9eb3ab / geprüft am 11.12.2026 |
+| B3959 | P2 | Unterwerfung | Michel Houellebecq | Gesellschaftsroman | 9783832163594 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47338f3d225dfb9eb3ac / geprüft am 11.12.2026 |
+| B3960 | P2 | Die Ordnung der Dinge | Michel Foucault | Philosophie | 9783518276969 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47348f3d225dfb9eb3ae / geprüft am 11.12.2026 |
+| B3961 | P2 | Im Wald der Fiktionen | Umberto Eco | Sachbuch – Sprache / Kultur | 9783446286696 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47348f3d225dfb9eb3af / geprüft am 11.12.2026 |
+| B3962 | P2 | Der dritte Zwilling | Ken Follett | Thriller | 9783404193257 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47358f3d225dfb9eb3b0 / geprüft am 11.12.2026 |
+| B3963 | P2 | Die Pfeiler der Macht | Ken Follett | Historischer Roman | 9783404172320 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47358f3d225dfb9eb3b1 / geprüft am 11.12.2026 |
+| B3964 | P2 | Eisfieber | Ken Follett | Thriller | 9783404194773 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47368f3d225dfb9eb3b2 / geprüft am 11.12.2026 |
+| B3965 | P2 | Der Medicus von Saragossa | Noah Gordon | Historischer Roman | 9783453418417 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47368f3d225dfb9eb3b3 / geprüft am 11.12.2026 |
+| B3966 | P2 | Götterdämmerung | Tanja Kinkel | Thriller | 9783426628164 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47368f3d225dfb9eb3b5 / geprüft am 11.12.2026 |
+| B3967 | P2 | Der Schatten von Thot | Michael Peinkofer | Historischer Roman | 9783404156481 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47378f3d225dfb9eb3b7 / geprüft am 11.12.2026 |
+| B3968 | P2 | Das Salz der Erde | Daniel Wolf | Historischer Roman | 9783442479474 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c47378f3d225dfb9eb3b9 / geprüft am 11.12.2026 |
+| B3969 | P2 | Das Licht der Welt | Daniel Wolf | Historischer Roman | 9783442480500 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49162936578fe74f6918 / geprüft am 11.12.2026 |
+| B3970 | P2 | Das Gold des Meeres | Daniel Wolf | Historischer Roman | 9783442483181 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49162936578fe74f6919 / geprüft am 11.12.2026 |
+| B3971 | P2 | Die Henkerstochter | Oliver Pötzsch | Krimi | 9783548074290 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49172936578fe74f691b / geprüft am 11.12.2026 |
+| B3972 | P2 | Der Spielmann | Oliver Pötzsch | Historischer Roman | 9783548061191 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49182936578fe74f691c / geprüft am 11.12.2026 |
+| B3973 | P2 | Die Burg der Könige | Oliver Pötzsch | Historischer Roman | 9783548286808 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49182936578fe74f691d / geprüft am 11.12.2026 |
+| B3974 | P2 | Die Wanderhure | Iny Lorentz | Historischer Roman | 9783426447932 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49192936578fe74f691f / geprüft am 11.12.2026 |
+| B3975 | P2 | Die Kastellanin | Iny Lorentz | Historischer Roman | 9783426631706 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49192936578fe74f6920 / geprüft am 11.12.2026 |
+| B3976 | P2 | Das Vermächtnis der Wanderhure | Iny Lorentz | Historischer Roman | 9783426513880 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491a2936578fe74f6921 / geprüft am 11.12.2026 |
+| B3977 | P2 | Der verborgene Garten | Kate Morton | Familienroman | 9783453428539 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491a2936578fe74f6923 / geprüft am 11.12.2026 |
+| B3978 | P2 | Die fernen Stunden | Kate Morton | Familienroman | 9783453428546 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491b2936578fe74f6924 / geprüft am 11.12.2026 |
+| B3979 | P2 | Das geheime Spiel | Kate Morton | Familienroman | 9783453427891 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491b2936578fe74f6925 / geprüft am 11.12.2026 |
+| B3980 | P2 | Die verlorenen Spuren | Kate Morton | Familienroman | 9783453427921 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491c2936578fe74f6926 / geprüft am 11.12.2026 |
+| B3981 | P2 | Das Seehaus | Kate Morton | Familienroman | 9783453427907 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491d2936578fe74f6927 / geprüft am 11.12.2026 |
+| B3982 | P2 | Die Tochter des Uhrmachers | Kate Morton | Familienroman | 9783453427914 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491d2936578fe74f6928 / geprüft am 11.12.2026 |
+| B3983 | P2 | Die dreizehnte Geschichte | Diane Setterfield | Mystery | 9783453405493 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491e2936578fe74f692a / geprüft am 11.12.2026 |
+| B3984 | P2 | Was der Fluss erzählt | Diane Setterfield | Mystery | 9783453426306 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491f2936578fe74f692b / geprüft am 11.12.2026 |
+| B3985 | P2 | Der Engelsbaum | Lucinda Riley | Familienroman | 9783442495924 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c491f2936578fe74f692c / geprüft am 11.12.2026 |
+| B3986 | P2 | Der Lavendelgarten | Lucinda Riley | Familienroman | 9783442496907 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49202936578fe74f692d / geprüft am 11.12.2026 |
+| B3987 | P2 | Das italienische Mädchen | Lucinda Riley | Familienroman | 9783442494828 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49202936578fe74f692e / geprüft am 11.12.2026 |
+| B3988 | P2 | Der fürsorgliche Mr. Cave | Matt Haig | Psychothriller | 9783426308301 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49212936578fe74f692f / geprüft am 11.12.2026 |
+| B3989 | P2 | Das Mädchen, das den Himmel berührte | Luca Di Fulvio | Historischer Roman | 9783404167777 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49212936578fe74f6931 / geprüft am 11.12.2026 |
+| B3990 | P2 | Die Radleys | Matt Haig | Humor / Satire | 9783426308318 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49222936578fe74f6932 / geprüft am 11.12.2026 |
+| B3991 | P2 | Das Mädchen, das in den Wellen verschwand | Axie Oh | Jugendbuch (ab 12) | 9783743217096 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49232936578fe74f6934 / geprüft am 11.12.2026 |
+| B3992 | P2 | Das sternenlose Meer | Erin Morgenstern | Fantasy | 9783453320703 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49232936578fe74f6936 / geprüft am 11.12.2026 |
+| B3993 | P2 | Flammender Kristall | Mary Stewart | Fantasy | 9783453133563 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49242936578fe74f6938 / geprüft am 11.12.2026 |
+| B3994 | P2 | Der Erbe | Mary Stewart | Fantasy | 9783453133570 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49252936578fe74f6939 / geprüft am 11.12.2026 |
+| B3995 | P2 | Merlins Abschied | Mary Stewart | Fantasy | 9783453133600 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49252936578fe74f693a / geprüft am 11.12.2026 |
+| B3996 | P2 | Die Nebel von Avalon | Marion Zimmer Bradley | Fantasy | 9783596509911 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49262936578fe74f693c / geprüft am 11.12.2026 |
+| B3997 | P2 | Die Herren des Nordens | Bernard Cornwell | Historischer Roman | 9783499245381 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49272936578fe74f693e / geprüft am 11.12.2026 |
+| B3998 | P2 | Das letzte Königreich | Bernard Cornwell | Historischer Roman | 9783499242229 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c49272936578fe74f693f / geprüft am 11.12.2026 |
+| B3999 | P2 | Zwischen Welten | Juli Zeh / Simon Urban | Gesellschaftsroman | 9783630877419 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4ce9c151c00b4b9b6ccd / geprüft am 11.12.2026 |
+| B4000 | P2 | Die Möglichkeit von Glück | Anne Rabe | Familienroman | 9783608984637 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4ce9c151c00b4b9b6ccf / geprüft am 11.12.2026 |
+| B4001 | P2 | Der längste Tag im Leben des Pedro Fernández García | Moritz Rinke | Contemporary / Gegenwartsliteratur | 9783462004410 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4ceac151c00b4b9b6cd1 / geprüft am 11.12.2026 |
+| B4002 | P2 | Eine redliche Lüge | Husch Josten | Gesellschaftsroman | 9783492319607 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cebc151c00b4b9b6cd3 / geprüft am 11.12.2026 |
+| B4003 | P2 | Falsche Ursula | Mercedes Rosende | Krimi | 9783293209305 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cecc151c00b4b9b6cd5 / geprüft am 11.12.2026 |
+| B4004 | P2 | Muna oder Die Hälfte des Lebens | Terézia Mora | Contemporary / Gegenwartsliteratur | 9783630874968 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cecc151c00b4b9b6cd7 / geprüft am 11.12.2026 |
+| B4005 | P2 | Auf immer verbunden | Domenico Starnone | Familienroman | 9783421048073 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cedc151c00b4b9b6cd9 / geprüft am 11.12.2026 |
+| B4006 | P2 | Die rechtschaffenen Mörder | Ingo Schulze | Gesellschaftsroman | 9783423148047 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4ceec151c00b4b9b6cdb / geprüft am 11.12.2026 |
+| B4007 | P2 | Der Held vom Bahnhof Friedrichstraße | Maxim Leo | Humor / Satire | 9783462012552 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4ceec151c00b4b9b6cdd / geprüft am 11.12.2026 |
+| B4008 | P2 | Streulicht | Deniz Ohde | Contemporary / Gegenwartsliteratur | 9783518429631 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cefc151c00b4b9b6cdf / geprüft am 11.12.2026 |
+| B4009 | P2 | Blauschmuck | Katharina Winkler | Contemporary / Gegenwartsliteratur | 9783518467718 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cefc151c00b4b9b6ce1 / geprüft am 11.12.2026 |
+| B4010 | P2 | Der Russe ist einer, der Birken liebt | Olga Grjasnowa | Contemporary / Gegenwartsliteratur | 9783423142465 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf0c151c00b4b9b6ce2 / geprüft am 11.12.2026 |
+| B4011 | P2 | Adas Raum | Sharon Dodua Otoo | Contemporary / Gegenwartsliteratur | 9783596299386 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf1c151c00b4b9b6ce4 / geprüft am 11.12.2026 |
+| B4012 | P2 | Die Hauptstadt | Robert Menasse | Gesellschaftsroman | 9783518427583 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf1c151c00b4b9b6ce5 / geprüft am 11.12.2026 |
+| B4013 | P2 | Die Erweiterung | Robert Menasse | Gesellschaftsroman | 9783518430804 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf2c151c00b4b9b6ce6 / geprüft am 11.12.2026 |
+| B4014 | P2 | Der Brand | Daniela Krien | Familienroman | 9783257246827 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf2c151c00b4b9b6ce7 / geprüft am 11.12.2026 |
+| B4015 | P2 | Die Liebe im Ernstfall | Daniela Krien | Familienroman | 9783257245479 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf3c151c00b4b9b6ce8 / geprüft am 11.12.2026 |
+| B4016 | P2 | Die Unschärfe der Welt | Iris Wolff | Familienroman | 9783608983265 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf3c151c00b4b9b6cea / geprüft am 11.12.2026 |
+| B4017 | P2 | Lichtungen | Iris Wolff | Contemporary / Gegenwartsliteratur | 9783608987706 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf4c151c00b4b9b6ceb / geprüft am 11.12.2026 |
+| B4018 | P2 | Der ehrliche Finder | Lize Spit | Contemporary / Gegenwartsliteratur | 9783103975642 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf4c151c00b4b9b6ced / geprüft am 11.12.2026 |
+| B4019 | P2 | Der weiße Reiter | Bernard Cornwell | Historischer Roman | 9783499242830 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf5c151c00b4b9b6cee / geprüft am 11.12.2026 |
+| B4020 | P2 | Schwertgesang | Bernard Cornwell | Historischer Roman | 9783499248023 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf5c151c00b4b9b6cef / geprüft am 11.12.2026 |
+| B4021 | P2 | Das brennende Land | Bernard Cornwell | Historischer Roman | 9783499254147 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf6c151c00b4b9b6cf0 / geprüft am 11.12.2026 |
+| B4022 | P2 | Der sterbende König | Bernard Cornwell | Historischer Roman | 9783499259036 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf6c151c00b4b9b6cf1 / geprüft am 11.12.2026 |
+| B4023 | P2 | Der Heidenfürst | Bernard Cornwell | Historischer Roman | 9783499268465 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf7c151c00b4b9b6cf2 / geprüft am 11.12.2026 |
+| B4024 | P2 | Der leere Thron | Bernard Cornwell | Historischer Roman | 9783499270543 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf7c151c00b4b9b6cf3 / geprüft am 11.12.2026 |
+| B4025 | P2 | Game of Thrones – Die Königin der Drachen | George R. R. Martin | Fantasy – High Fantasy | 9783734164002 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf8c151c00b4b9b6cf4 / geprüft am 11.12.2026 |
+| B4026 | P2 | Game of Thrones – Die Saat des goldenen Löwen | George R. R. Martin | Fantasy – High Fantasy | 9783734163982 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf9c151c00b4b9b6cf5 / geprüft am 11.12.2026 |
+| B4027 | P2 | Game of Thrones – Zeit der Krähen | George R. R. Martin | Fantasy – High Fantasy | 9783734164019 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cf9c151c00b4b9b6cf6 / geprüft am 11.12.2026 |
+| B4028 | P2 | Game of Thrones – Die dunkle Königin | George R. R. Martin | Fantasy – High Fantasy | 9783734164026 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cfac151c00b4b9b6cf7 / geprüft am 11.12.2026 |
+| B4029 | P2 | Game of Thrones – Das Erbe von Winterfell | George R. R. Martin | Fantasy – High Fantasy | 9783734163968 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cfac151c00b4b9b6cf8 / geprüft am 11.12.2026 |
+| B4030 | P2 | Game of Thrones – Der Thron der Sieben Königreiche | George R. R. Martin | Fantasy – High Fantasy | 9783734163975 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cfbc151c00b4b9b6cf9 / geprüft am 11.12.2026 |
+| B4031 | P2 | Game of Thrones – Sturm der Schwerter | George R. R. Martin | Fantasy – High Fantasy | 9783734163999 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cfbc151c00b4b9b6cfa / geprüft am 11.12.2026 |
+| B4032 | P2 | Feuer und Blut | George R. R. Martin | Fantasy – High Fantasy | 9783734163876 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4cfcc151c00b4b9b6cfb / geprüft am 11.12.2026 |
+| B4033 | P2 | Die Wut, die bleibt | Mareike Fallwickl | Gesellschaftsroman | 9783498002961 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f04051e1066533c0123 / geprüft am 11.12.2026 |
+| B4034 | P2 | Und alle so still | Mareike Fallwickl | Gesellschaftsroman | 9783498002985 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f05051e1066533c0124 / geprüft am 11.12.2026 |
+| B4035 | P2 | Der Sprung | Simone Lappert | Contemporary / Gegenwartsliteratur | 9783257070743 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f05051e1066533c0126 / geprüft am 11.12.2026 |
+| B4036 | P2 | Jeder stirbt für sich allein | Hans Fallada | Historischer Roman | 9783746628110 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f06051e1066533c0127 / geprüft am 11.12.2026 |
+| B4037 | P2 | Kleiner Mann – was nun? | Hans Fallada | Klassiker | 9783746633442 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f06051e1066533c0128 / geprüft am 11.12.2026 |
+| B4038 | P2 | Transit | Anna Seghers | Historischer Roman | 9783746635019 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f07051e1066533c0129 / geprüft am 11.12.2026 |
+| B4039 | P2 | Das siebte Kreuz | Anna Seghers | Historischer Roman | 9783746634692 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f07051e1066533c012a / geprüft am 11.12.2026 |
+| B4040 | P2 | Die neuen Leiden des jungen W. | Ulrich Plenzdorf | Klassiker | 9783518368008 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f08051e1066533c012c / geprüft am 11.12.2026 |
+| B4041 | P2 | Der geteilte Himmel | Christa Wolf | Klassiker | 9783423085649 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f08051e1066533c012d / geprüft am 11.12.2026 |
+| B4042 | P2 | Kassandra | Christa Wolf | Klassiker | 9783518460528 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f09051e1066533c012e / geprüft am 11.12.2026 |
+| B4043 | P2 | Es geht seinen Gang oder Mühen in unserer Ebene | Erich Loest | Gesellschaftsroman | 9783423130141 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f09051e1066533c0130 / geprüft am 11.12.2026 |
+| B4044 | P2 | Der Turm | Uwe Tellkamp | Historischer Roman | 9783518461600 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0a051e1066533c0132 / geprüft am 11.12.2026 |
+| B4045 | P2 | Kruso | Lutz Seiler | Contemporary / Gegenwartsliteratur | 9783518466308 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0b051e1066533c0134 / geprüft am 11.12.2026 |
+| B4046 | P2 | Stern 111 | Lutz Seiler | Contemporary / Gegenwartsliteratur | 9783518471302 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0b051e1066533c0135 / geprüft am 11.12.2026 |
+| B4047 | P2 | Der goldene Handschuh | Heinz Strunk | True Crime | 9783499271274 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0b051e1066533c0137 / geprüft am 11.12.2026 |
+| B4048 | P2 | Die Stunde zwischen Frau und Gitarre | Clemens J. Setz | Contemporary / Gegenwartsliteratur | 9783518424957 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0c051e1066533c0139 / geprüft am 11.12.2026 |
+| B4049 | P2 | Liebe in Zeiten des Hasses | Florian Illies | Sachbuch – Geschichte | 9783596705764 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0d051e1066533c013b / geprüft am 11.12.2026 |
+| B4050 | P2 | Katzenberge | Sabrina Janesch | Familienroman | 9783499020155 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0d051e1066533c013d / geprüft am 11.12.2026 |
+| B4051 | P2 | Das achte Leben (für Brilka) | Nino Haratischwili | Familienroman | 9783548289274 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0e051e1066533c013f / geprüft am 11.12.2026 |
+| B4052 | P2 | Die Katze und der General | Nino Haratischwili | Historischer Roman | 9783548066677 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0e051e1066533c0140 / geprüft am 11.12.2026 |
+| B4053 | P2 | Der Klang der Zeit | Richard Powers | Familienroman | 9783596159710 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0f051e1066533c0142 / geprüft am 11.12.2026 |
+| B4054 | P2 | Die Korrekturen | Jonathan Franzen | Familienroman | 9783499235238 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f0f051e1066533c0143 / geprüft am 11.12.2026 |
+| B4055 | P2 | Middlesex | Jeffrey Eugenides | Familienroman | 9783423149365 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f10051e1066533c0145 / geprüft am 11.12.2026 |
+| B4056 | P2 | Die geheime Geschichte | Donna Tartt | Psychothriller | 9783442487332 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f10051e1066533c0147 / geprüft am 11.12.2026 |
+| B4057 | P2 | Der Distelfink | Donna Tartt | Contemporary / Gegenwartsliteratur | 9783442473601 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f11051e1066533c0148 / geprüft am 11.12.2026 |
+| B4058 | P2 | Stoner | John Williams | Klassiker | 9783423143950 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f11051e1066533c014a / geprüft am 11.12.2026 |
+| B4059 | P2 | Butcher’s Crossing | John Williams | Historischer Roman | 9783423145183 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f12051e1066533c014b / geprüft am 11.12.2026 |
+| B4060 | P2 | Die Glasglocke | Sylvia Plath | Klassiker | 9783518460603 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f13051e1066533c014c / geprüft am 11.12.2026 |
+| B4061 | P2 | Der Meister und Margarita | Michail Bulgakow | Fantasy | 9783730614259 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f13051e1066533c014d / geprüft am 11.12.2026 |
+| B4062 | P2 | Doktor Shiwago | Boris Pasternak | Historischer Roman | 9783596903290 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f14051e1066533c014f / geprüft am 11.12.2026 |
+| B4063 | P2 | Ein wirklich erstaunliches Ding | Hank Green | Science-Fiction | 9783423790406 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f14051e1066533c0151 / geprüft am 11.12.2026 |
+| B4064 | P2 | Das steinerne Floß | José Saramago | Fantasy | 9783455650761 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f15051e1066533c0152 / geprüft am 11.12.2026 |
+| B4065 | P2 | Der Gott der kleinen Dinge | Arundhati Roy | Familienroman | 9783596299522 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f15051e1066533c0154 / geprüft am 11.12.2026 |
+| B4066 | P2 | Das verlorene Paradies | Abdulrazak Gurnah | Historischer Roman | 9783328602583 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f16051e1066533c0156 / geprüft am 11.12.2026 |
+| B4067 | P2 | Nachleben | Abdulrazak Gurnah | Historischer Roman | 9783328602590 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f16051e1066533c0157 / geprüft am 11.12.2026 |
+| B4068 | P2 | Die Masken des Teufels | Maxime Chattam | Thriller | 9783442473373 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f17051e1066533c0159 / geprüft am 11.12.2026 |
+| B4069 | P2 | Die Erfindung der Flügel | Sue Monk Kidd | Historischer Roman | 9783442714674 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f17051e1066533c015b / geprüft am 11.12.2026 |
+| B4070 | P2 | Die Unbarmherzigen | Danielle Vega | Horror | 9783845807232 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f18051e1066533c015d / geprüft am 11.12.2026 |
+| B4071 | P2 | Die sieben oder acht Leben der Stella Fortuna | Juliet Grames | Familienroman | 9783426306871 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f18051e1066533c015f / geprüft am 11.12.2026 |
+| B4072 | P2 | Der Nachtzirkus | Erin Morgenstern | Fantasy | 9783453321601 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c4f19051e1066533c0160 / geprüft am 11.12.2026 |
+| B4073 | P2 | Die Arena | Stephen King | Horror | 9783453435230 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51172f94ab3fcf7298e6 / geprüft am 11.12.2026 |
+| B4074 | P2 | Rebecca | Daphne du Maurier | Mystery | 9783458361343 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51172f94ab3fcf7298e8 / geprüft am 11.12.2026 |
+| B4075 | P2 | Nachtzug nach Lissabon | Pascal Mercier | Contemporary / Gegenwartsliteratur | 9783442746248 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51182f94ab3fcf7298e9 / geprüft am 11.12.2026 |
+| B4076 | P2 | Die zwölf Geschworenen | Reginald Rose / Horst Budjuhn | Drama | 9783150144664 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51192f94ab3fcf7298ec / geprüft am 11.12.2026 |
+| B4077 | P2 | Wir | Jewgeni Samjatin | Dystopie | 9783963211317 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51192f94ab3fcf7298ee / geprüft am 11.12.2026 |
+| B4078 | P2 | Unser Mann in Havanna | Graham Greene | Spionageroman | 9783423120340 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511a2f94ab3fcf7298ef / geprüft am 11.12.2026 |
+| B4079 | P2 | Die schwarze Dahlie | James Ellroy | Krimi | 9783548290003 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511a2f94ab3fcf7298f1 / geprüft am 11.12.2026 |
+| B4080 | P2 | Die Chemie des Todes | Simon Beckett | Thriller | 9783499241970 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511b2f94ab3fcf7298f3 / geprüft am 11.12.2026 |
+| B4081 | P2 | Er ist wieder da | Timur Vermes | Humor / Satire | 9783404171781 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511b2f94ab3fcf7298f5 / geprüft am 11.12.2026 |
+| B4082 | P2 | Die Klavierspielerin | Elfriede Jelinek | Contemporary / Gegenwartsliteratur | 9783499019111 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511c2f94ab3fcf7298f7 / geprüft am 11.12.2026 |
+| B4083 | P2 | Das ewige Leben | Wolf Haas | Krimi | 9783455010664 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511c2f94ab3fcf7298f8 / geprüft am 11.12.2026 |
+| B4084 | P2 | Komm, süßer Tod | Wolf Haas | Krimi | 9783499228148 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511d2f94ab3fcf7298f9 / geprüft am 11.12.2026 |
+| B4085 | P2 | Der Knochenmann | Wolf Haas | Krimi | 9783499228322 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511d2f94ab3fcf7298fa / geprüft am 11.12.2026 |
+| B4086 | P2 | Die Figaro-Trilogie | Pierre-Augustin Caron de Beaumarchais | Drama | 9783458319283 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511e2f94ab3fcf7298fc / geprüft am 11.12.2026 |
+| B4087 | P2 | Die Mauer | John Lanchester | Dystopie | 9783453424081 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511e2f94ab3fcf7298fe / geprüft am 11.12.2026 |
+| B4088 | P2 | Die Kieferninseln | Marion Poschmann | Contemporary / Gegenwartsliteratur | 9783518469217 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511f2f94ab3fcf729900 / geprüft am 11.12.2026 |
+| B4089 | P2 | Die Habenichtse | Katharina Hacker | Gesellschaftsroman | 9783596189717 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c511f2f94ab3fcf729901 / geprüft am 11.12.2026 |
+| B4090 | P2 | Der weiße Tiger | Aravind Adiga | Gesellschaftsroman | 9783406774065 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51202f94ab3fcf729903 / geprüft am 11.12.2026 |
+| B4091 | P2 | Die Letzten ihrer Art | Maja Lunde | Familienroman | 9783442770403 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51202f94ab3fcf729904 / geprüft am 11.12.2026 |
+| B4092 | P2 | Die Postkarte | Anne Berest | Familienroman | 9783492321051 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51212f94ab3fcf729905 / geprüft am 11.12.2026 |
+| B4093 | P2 | Die Anomalie | Hervé Le Tellier | Science-Fiction | 9783499006975 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51212f94ab3fcf729906 / geprüft am 11.12.2026 |
+| B4094 | P2 | Du hast das Leben vor dir | Romain Gary | Contemporary / Gegenwartsliteratur | 9783858697615 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51222f94ab3fcf729908 / geprüft am 11.12.2026 |
+| B4095 | P2 | Der Liebhaber | Marguerite Duras | Klassiker | 9783518465073 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51222f94ab3fcf72990a / geprüft am 11.12.2026 |
+| B4096 | P2 | Bonjour tristesse | Françoise Sagan | Klassiker | 9783548290836 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51232f94ab3fcf72990c / geprüft am 11.12.2026 |
+| B4097 | P2 | Zärtlich ist die Nacht | F. Scott Fitzgerald | Klassiker | 9783730613733 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51232f94ab3fcf72990d / geprüft am 11.12.2026 |
+| B4098 | P2 | Die letzten Tage der Nacht | Graham Moore | Historischer Roman | 9783847901136 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51242f94ab3fcf72990f / geprüft am 11.12.2026 |
+| B4099 | P2 | Der Zauberer von Oz | L. Frank Baum | Kinderbuch (ab 8) | 9783730614792 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51252f94ab3fcf729911 / geprüft am 11.12.2026 |
+| B4100 | P2 | Alice im Wunderland | Lewis Carroll | Kinderbuch (ab 8) | 9783737410076 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51252f94ab3fcf729913 / geprüft am 11.12.2026 |
+| B4101 | P2 | Peter Pan | James Matthew Barrie | Kinderbuch (ab 8) | 9783458360834 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51262f94ab3fcf729915 / geprüft am 11.12.2026 |
+| B4102 | P2 | Der Wind in den Weiden | Kenneth Grahame | Kinderbuch (ab 8) | 9783314104039 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51262f94ab3fcf729916 / geprüft am 11.12.2026 |
+| B4103 | P2 | Die Schatzinsel | Robert Louis Stevenson | Abenteuer | 9783328109792 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51272f94ab3fcf729917 / geprüft am 11.12.2026 |
+| B4104 | P2 | Der geheime Garten | Frances Hodgson Burnett | Kinderbuch (ab 8) | 9783730614174 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51272f94ab3fcf729918 / geprüft am 11.12.2026 |
+| B4105 | P2 | Anne auf Green Gables | Lucy Maud Montgomery | Kinderbuch (ab 8) | 9783855356638 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51282f94ab3fcf72991a / geprüft am 11.12.2026 |
+| B4106 | P2 | Artemis Fowl | Eoin Colfer | Jugendbuch (ab 12) | 9783548060637 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51282f94ab3fcf72991b / geprüft am 11.12.2026 |
+| B4107 | P2 | Steelheart | Brandon Sanderson | Science-Fiction | 9783453316959 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51282f94ab3fcf72991c / geprüft am 11.12.2026 |
+| B4108 | P2 | Ensel und Krete | Walter Moers | Fantasy | 9783328107644 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51292f94ab3fcf72991d / geprüft am 11.12.2026 |
+| B4109 | P2 | Die Chroniken von Narnia: Illustrierte Gesamtausgabe | C. S. Lewis | Kinderbuch (ab 8) | 9783764153427 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c51292f94ab3fcf72991f / geprüft am 11.12.2026 |
+| B4110 | P2 | Die Wahlverwandtschaften | Johann Wolfgang von Goethe | Klassiker | 9783150207390 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c512a2f94ab3fcf729920 / geprüft am 11.12.2026 |
+| B4111 | P2 | Wilhelm Meisters Lehrjahre | Johann Wolfgang von Goethe | Klassiker | 9783150141823 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c512a2f94ab3fcf729921 / geprüft am 11.12.2026 |
+| B4112 | P2 | Hyperion oder Der Eremit in Griechenland | Friedrich Hölderlin | Klassiker | 9783150005590 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c512b2f94ab3fcf729923 / geprüft am 11.12.2026 |
+| B4113 | P2 | Der Sandmann | E. T. A. Hoffmann | Klassiker | 9783458195641 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53ae56a993a45753a2fa / geprüft am 11.12.2026 |
+| B4114 | P2 | Michael Kohlhaas | Heinrich von Kleist | Klassiker | 9783730614150 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53ae56a993a45753a2fb / geprüft am 11.12.2026 |
+| B4115 | P2 | Das Fräulein von Scuderi | E. T. A. Hoffmann | Klassiker | 9783150161241 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53af56a993a45753a2fc / geprüft am 11.12.2026 |
+| B4116 | P2 | Die Judenbuche | Annette von Droste-Hülshoff | Klassiker | 9783150161180 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53af56a993a45753a2fe / geprüft am 11.12.2026 |
+| B4117 | P2 | Der Schimmelreiter | Theodor Storm | Klassiker | 9783150206102 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b056a993a45753a300 / geprüft am 11.12.2026 |
+| B4118 | P2 | Nachlaß zu Lebzeiten | Robert Musil | Kurzgeschichten | 9783499105005 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b056a993a45753a301 / geprüft am 11.12.2026 |
+| B4119 | P2 | Das kunstseidene Mädchen | Irmgard Keun | Klassiker | 9783548069791 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b156a993a45753a303 / geprüft am 11.12.2026 |
+| B4120 | P2 | Nach Mitternacht | Irmgard Keun | Klassiker | 9783548068978 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b156a993a45753a304 / geprüft am 11.12.2026 |
+| B4121 | P2 | Fabian | Erich Kästner | Klassiker | 9783038820086 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b256a993a45753a305 / geprüft am 11.12.2026 |
+| B4122 | P2 | Fürsorgliche Belagerung | Heinrich Böll | Gesellschaftsroman | 9783423100014 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b256a993a45753a306 / geprüft am 11.12.2026 |
+| B4123 | P2 | Der Untertan | Heinrich Mann | Humor / Satire | 9783868208559 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b356a993a45753a307 / geprüft am 11.12.2026 |
+| B4124 | P2 | Die größere Hoffnung | Ilse Aichinger | Historischer Roman | 9783596110414 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b356a993a45753a309 / geprüft am 11.12.2026 |
+| B4125 | P2 | Der Mann, der das Glück bringt | Catalin Dorian Florescu | Familienroman | 9783423146210 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b456a993a45753a30b / geprüft am 11.12.2026 |
+| B4126 | P2 | Eine Hand voller Sterne | Rafik Schami | Jugendbuch (ab 12) | 9783423119733 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b556a993a45753a30c / geprüft am 11.12.2026 |
+| B4127 | P2 | So tun, als ob es regnet | Iris Wolff | Familienroman | 9783608984910 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b556a993a45753a30d / geprüft am 11.12.2026 |
+| B4128 | P2 | Der Markisenmann | Jan Weiler | Familienroman | 9783453427495 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b656a993a45753a30f / geprüft am 11.12.2026 |
+| B4129 | P2 | Die Bienen | Laline Paull | Dystopie | 9783426304785 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b656a993a45753a311 / geprüft am 11.12.2026 |
+| B4130 | P2 | Der unsichtbare Apfel | Robert Gwisdek | Contemporary / Gegenwartsliteratur | 9783462046410 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b756a993a45753a313 / geprüft am 11.12.2026 |
+| B4131 | P2 | Die vierzig Tage des Musa Dagh | Franz Werfel | Historischer Roman | 9783458361275 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b756a993a45753a314 / geprüft am 11.12.2026 |
+| B4132 | P2 | Die Puppenspieler | Tanja Kinkel | Historischer Roman | 9783442484683 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b856a993a45753a315 / geprüft am 11.12.2026 |
+| B4133 | P2 | Nacht über den Wassern | Ken Follett | Historischer Roman | 9783404178094 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b856a993a45753a316 / geprüft am 11.12.2026 |
+| B4134 | P2 | Das Echo aller Furcht | Tom Clancy | Spionageroman | 9783453436763 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b956a993a45753a318 / geprüft am 11.12.2026 |
+| B4135 | P2 | Die Landkarte der Zeit | Félix J. Palma | Science-Fiction | 9783499253195 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53b956a993a45753a31a / geprüft am 11.12.2026 |
+| B4136 | P2 | Die Landkarte des Himmels | Félix J. Palma | Science-Fiction | 9783499258152 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53ba56a993a45753a31b / geprüft am 11.12.2026 |
+| B4137 | P2 | Die Landkarte des Chaos | Félix J. Palma | Science-Fiction | 9783463406589 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53ba56a993a45753a31c / geprüft am 11.12.2026 |
+| B4138 | P2 | Crescent City 1: Wenn das Dunkel erwacht | Sarah J. Maas | Romantasy | 9783423719308 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53bb56a993a45753a31d / geprüft am 11.12.2026 |
+| B4139 | P2 | Die Chroniken von Amber 1: Die neun Prinzen von Amber | Roger Zelazny | Fantasy – High Fantasy | 9783608981278 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53bb56a993a45753a31f / geprüft am 11.12.2026 |
+| B4140 | P2 | Das Rad der Zeit: Die Suche nach dem Auge der Welt | Robert Jordan | Fantasy – High Fantasy | 9783492707114 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53bc56a993a45753a321 / geprüft am 11.12.2026 |
+| B4141 | P2 | Das Lied der Dunkelheit | Peter V. Brett | Fantasy – Dark Fantasy | 9783453524767 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53bc56a993a45753a323 / geprüft am 11.12.2026 |
+| B4142 | P2 | Stadt der Finsternis 1: Die Nacht der Magie | Ilona Andrews | Fantasy – Urban Fantasy | 9783802582141 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53bd56a993a45753a325 / geprüft am 11.12.2026 |
+| B4143 | P2 | Die erste Chronik von Thomas Covenant 1: Lord Fouls Fluch | Stephen R. Donaldson | Fantasy – High Fantasy | 9783453306431 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53be56a993a45753a327 / geprüft am 11.12.2026 |
+| B4144 | P2 | Das Schwert der Wahrheit 1: Das erste Gesetz der Magie | Terry Goodkind | Fantasy – High Fantasy | 9783442369676 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53be56a993a45753a329 / geprüft am 11.12.2026 |
+| B4145 | P2 | Ein gutes Omen | Terry Pratchett / Neil Gaiman | Humor / Satire | 9783492281669 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53bf56a993a45753a32a / geprüft am 11.12.2026 |
+| B4146 | P2 | Das Restaurant am Ende des Universums | Douglas Adams | Humor / Satire | 9783036959566 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53bf56a993a45753a32b / geprüft am 11.12.2026 |
+| B4147 | P2 | Der elektrische Mönch: Dirk Gentlys holistische Detektei | Douglas Adams | Humor / Satire | 9783453199088 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53c056a993a45753a32c / geprüft am 11.12.2026 |
+| B4148 | P2 | Picknick am Wegesrand | Arkadi Strugatzki / Boris Strugatzki | Science-Fiction | 9783763274611 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53c156a993a45753a32f / geprüft am 11.12.2026 |
+| B4149 | P2 | Die Hyperion-Gesänge | Dan Simmons | Science-Fiction – Space Opera | 9783453529786 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53c156a993a45753a330 / geprüft am 11.12.2026 |
+| B4150 | P2 | Die Enklave | Ann Aguirre | Dystopie | 9783442268122 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53c256a993a45753a332 / geprüft am 11.12.2026 |
+| B4151 | P2 | Der ewige Krieg | Joe Haldeman | Science-Fiction | 9783453164147 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53c256a993a45753a334 / geprüft am 11.12.2026 |
+| B4152 | P2 | Die ersten Menschen auf dem Mond | H. G. Wells | Science-Fiction | 9783961880638 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c53c356a993a45753a335 / geprüft am 11.12.2026 |
+| B4153 | P2 | Freiheit | Jonathan Franzen | Gesellschaftsroman | 9783423148726 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55bc28de78ad33b853a3 / geprüft am 11.12.2026 |
+| B4154 | P2 | Die Straße | Cormac McCarthy | Dystopie | 9783499246005 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55bd28de78ad33b853a5 / geprüft am 11.12.2026 |
+| B4155 | P2 | Die Stadt & die Stadt | China Miéville | Krimi | 9783404243938 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55bd28de78ad33b853a7 / geprüft am 11.12.2026 |
+| B4156 | P2 | Perdido Street Station | China Miéville | Fantasy – Dark Fantasy | 9783453315396 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55be28de78ad33b853a8 / geprüft am 11.12.2026 |
+| B4157 | P2 | Der fernste Ort | Daniel Kehlmann | Contemporary / Gegenwartsliteratur | 9783518456279 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55be28de78ad33b853a9 / geprüft am 11.12.2026 |
+| B4158 | P2 | Der große Plan | Wolfgang Schorlau | Krimi / Thriller | 9783462046670 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55bf28de78ad33b853aa / geprüft am 11.12.2026 |
+| B4159 | P2 | Jetzt wirds ernst | Robert Seethaler | Contemporary / Gegenwartsliteratur | 9783442476725 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55bf28de78ad33b853ab / geprüft am 11.12.2026 |
+| B4160 | P2 | Sinnliche Gewissheit | Robert Menasse | Gesellschaftsroman | 9783518391884 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c028de78ad33b853ac / geprüft am 11.12.2026 |
+| B4161 | P2 | Don Juan de la Mancha oder Die Erziehung der Lust | Robert Menasse | Gesellschaftsroman | 9783518460405 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c028de78ad33b853ad / geprüft am 11.12.2026 |
+| B4162 | P2 | Indigo | Clemens J. Setz | Mystery | 9783518464779 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c128de78ad33b853ae / geprüft am 11.12.2026 |
+| B4163 | P2 | Die Frequenzen | Clemens J. Setz | Contemporary / Gegenwartsliteratur | 9783442741113 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c228de78ad33b853af / geprüft am 11.12.2026 |
+| B4164 | P2 | Das Mädchen mit dem Fingerhut | Michael Köhlmeier | Contemporary / Gegenwartsliteratur | 9783423146173 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c228de78ad33b853b0 / geprüft am 11.12.2026 |
+| B4165 | P2 | Zwei Herren am Strand | Michael Köhlmeier | Historischer Roman | 9783423144681 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c328de78ad33b853b1 / geprüft am 11.12.2026 |
+| B4166 | P2 | Kürzere Tage | Anna Katharina Hahn | Gesellschaftsroman | 9783518467923 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c328de78ad33b853b3 / geprüft am 11.12.2026 |
+| B4167 | P2 | Glück | Jackie Thomae | Gesellschaftsroman | 9783546100465 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c428de78ad33b853b4 / geprüft am 11.12.2026 |
+| B4168 | P2 | Das Meer in meinem Zimmer | Jana Scheerer | Familienroman | 9783895613524 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c428de78ad33b853b6 / geprüft am 11.12.2026 |
+| B4169 | P2 | Die Erdbeeren von Antons Mutter | Katharina Hacker | Familienroman | 9783596187638 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c528de78ad33b853b7 / geprüft am 11.12.2026 |
+| B4170 | P2 | Der Schmerz | Marguerite Duras | Biografie / Autobiografie | 9783803127464 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c628de78ad33b853b8 / geprüft am 11.12.2026 |
+| B4171 | P2 | Der Klavierstimmer | Pascal Mercier | Familienroman | 9783442740413 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c628de78ad33b853b9 / geprüft am 11.12.2026 |
+| B4172 | P2 | Lea | Pascal Mercier | Contemporary / Gegenwartsliteratur | 9783442743278 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c728de78ad33b853ba / geprüft am 11.12.2026 |
+| B4173 | P2 | Nacht ist der Tag | Peter Stamm | Contemporary / Gegenwartsliteratur | 9783596189908 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c728de78ad33b853bc / geprüft am 11.12.2026 |
+| B4174 | P2 | Agnes | Peter Stamm | Contemporary / Gegenwartsliteratur | 9783596179121 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c828de78ad33b853bd / geprüft am 11.12.2026 |
+| B4175 | P2 | Die sanfte Gleichgültigkeit der Welt | Peter Stamm | Contemporary / Gegenwartsliteratur | 9783596297849 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c928de78ad33b853be / geprüft am 11.12.2026 |
+| B4176 | P2 | Die hellen Tage | Zsuzsa Bánk | Familienroman | 9783596184378 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55c928de78ad33b853c0 / geprüft am 11.12.2026 |
+| B4177 | P2 | Schlafen werden wir später | Zsuzsa Bánk | Familienroman | 9783596198313 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55ca28de78ad33b853c1 / geprüft am 11.12.2026 |
+| B4178 | P2 | Der Schwimmer | Zsuzsa Bánk | Historischer Roman | 9783596152483 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55ca28de78ad33b853c2 / geprüft am 11.12.2026 |
+| B4179 | P2 | Frau im Dunkeln | Elena Ferrante | Contemporary / Gegenwartsliteratur | 9783518470954 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55cb28de78ad33b853c3 / geprüft am 11.12.2026 |
+| B4180 | P2 | Das mangelnde Licht | Nino Haratischwili | Historischer Roman | 9783627002930 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55cc28de78ad33b853c4 / geprüft am 11.12.2026 |
+| B4181 | P2 | Juja | Nino Haratischwili | Mystery | 9783548287928 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55cc28de78ad33b853c5 / geprüft am 11.12.2026 |
+| B4182 | P2 | Mein sanfter Zwilling | Nino Haratischwili | Familienroman | 9783548066714 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55cd28de78ad33b853c6 / geprüft am 11.12.2026 |
+| B4183 | P2 | Das Geräusch einer Schnecke beim Essen | Elisabeth Tova Bailey | Biografie / Autobiografie | 9783492307970 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55cd28de78ad33b853c8 / geprüft am 11.12.2026 |
+| B4184 | P2 | Die Rückkehr der Kraniche | Romy Fölck | Familienroman | 9783499010101 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55ce28de78ad33b853ca / geprüft am 11.12.2026 |
+| B4185 | P2 | Schloss aus Glas | Jeannette Walls | Biografie / Autobiografie | 9783455012446 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55ce28de78ad33b853cc / geprüft am 11.12.2026 |
+| B4186 | P2 | Die Ladenhüterin | Sayaka Murata | Gesellschaftsroman | 9783746636061 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55cf28de78ad33b853cd / geprüft am 11.12.2026 |
+| B4187 | P2 | Das Seidenraupenzimmer | Sayaka Murata | Gesellschaftsroman | 9783746638591 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55cf28de78ad33b853ce / geprüft am 11.12.2026 |
+| B4188 | P2 | Die Tage in der Buchhandlung Morisaki | Satoshi Yagisawa | Contemporary / Gegenwartsliteratur | 9783458643692 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55d028de78ad33b853d0 / geprüft am 11.12.2026 |
+| B4189 | P2 | Die Unvollkommenheit der Liebe | Elizabeth Strout | Familienroman | 9783630875095 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55d128de78ad33b853d2 / geprüft am 11.12.2026 |
+| B4190 | P2 | Lincoln im Bardo | George Saunders | Historischer Roman | 9783630875521 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55d128de78ad33b853d4 / geprüft am 11.12.2026 |
+| B4191 | P2 | Die kurze und schreckliche Regentschaft von Phil | George Saunders | Humor / Satire | 9783630876825 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55d228de78ad33b853d5 / geprüft am 11.12.2026 |
+| B4192 | P2 | Zehnter Dezember | George Saunders | Kurzgeschichten | 9783442718450 | Eingebaut | Codex / 11.12.2026 | /buch/6b1c55d228de78ad33b853d6 / geprüft am 11.12.2026 |
 
 ## Vorgehen pro Paket
 
