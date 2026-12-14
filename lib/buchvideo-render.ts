@@ -313,9 +313,10 @@ export async function renderBuchvideoVariant(
         args.push("-f", "lavfi", "-i", `anullsrc=r=48000:cl=stereo:d=${audioDuration}`);
       }
 
-      // Reuse the decoded frame instead of decoding and scaling the PNG 30 times per second.
+      // Set the rate and time base in the graph: tpad uses them for clone timestamps,
+      // and xfade rejects inputs without a constant rate. Decode and scale the PNG only once.
       filterParts.push(
-        `[${i * 2}:v]scale=${width}:${height},setsar=1,format=yuv444p,tpad=stop_mode=clone:stop=${frameCount - 1},setpts=PTS-STARTPTS[v${i}]`,
+        `[${i * 2}:v]scale=${width}:${height},setsar=1,format=yuv444p,fps=${VIDEO_FPS}:start_time=0,tpad=stop_mode=clone:stop=${frameCount - 1}[v${i}]`,
       );
       filterParts.push(
         `${audioInput}${narrationFilters}aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad=whole_dur=${audioDuration},atrim=duration=${audioDuration},asetpts=PTS-STARTPTS[a${i}]`,

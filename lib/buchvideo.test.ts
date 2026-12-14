@@ -653,6 +653,47 @@ test("MP4 export trims trailing MP3 silence, holds the slide, crossfades and sho
   }
 });
 
+test("the full landscape export keeps a constant frame rate across all four transitions", async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "buchvideo-landscape-test-"));
+  const id = path.basename(tmpDir);
+  const audioKey = `${BUCHVIDEO_STORAGE_PREFIX}${id}/audio/narration.wav`;
+
+  try {
+    const wav = path.join(tmpDir, "narration.wav");
+    await execFileAsync("ffmpeg", [
+      "-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000:duration=0.6", wav,
+    ]);
+    const narration = await fs.readFile(wav);
+    await putBuchvideoAsset(audioKey, narration, "audio/wav");
+
+    const exportResult = await renderBuchvideoVariant({
+      id,
+      slides: SAMPLE_SLIDES,
+      slideAudios: BUCHVIDEO_SPOKEN_SLIDES.map((slideNumber) => ({
+        slideNumber, storageKey: audioKey, fileName: "narration.wav", mimeType: "audio/wav",
+        sizeBytes: narration.byteLength, durationSec: 0.6, uploadedBy: "test", uploadedAt: new Date().toISOString(),
+      })),
+    }, STANDARD_VIDEO_VARIANTS[0]);
+
+    const output = path.join(tmpDir, "verify.mp4");
+    await fs.writeFile(output, exportResult.buffer);
+    const { stdout } = await execFileAsync("ffprobe", [
+      "-v", "error", "-select_streams", "v:0",
+      "-show_entries", "stream=width,height,r_frame_rate,avg_frame_rate,duration", "-of", "json", output,
+    ]);
+    const [video] = JSON.parse(stdout).streams;
+    assert.equal(video.width, 1920);
+    assert.equal(video.height, 1080);
+    assert.equal(video.r_frame_rate, "30/1");
+    assert.equal(video.avg_frame_rate, "30/1");
+    assert.ok(Math.abs(Number(video.duration) - 16.2) < 0.06, `Unexpected video duration: ${video.duration}`);
+    assert.ok(Math.abs(exportResult.durationSec - Number(video.duration)) < 0.06, "Video and muxed duration must match");
+  } finally {
+    await deleteBuchvideoAsset(audioKey);
+    await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
+  }
+});
+
 test("a landscape export of slide 5 alone lasts five seconds with no recording", async () => {
   const { durationSec } = await renderBuchvideoVariant(
     { id: "silent-summary", slides: SAMPLE_SLIDES, slideAudios: [] },
