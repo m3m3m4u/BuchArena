@@ -152,6 +152,92 @@ test("a visitor cannot subscribe or reactivate someone else's newsletter address
   assert.equal((await route.POST(new Request("http://test.invalid", { method: "POST" }))).status, 403);
 });
 
+function buchvideoStudioHarness({ role = "ADMIN", status = "rendered", conflict = false } = {}) {
+  const types = load("lib/buchvideo-types.ts");
+  const validation = load("lib/buchvideo-validation.ts", { "@/lib/buchvideo-types": types });
+  const id = new ObjectId();
+  const updatedAt = new Date("2026-12-01T10:00:00Z");
+  const project = {
+    _id: id, ownerUsername: "Test", status, updatedAt, arenaReleasedAt: updatedAt,
+    slides: { ...types.createEmptySlideData(), buchtitel: "Testbuch", autorName: "Test", inhalt: "Vorher" },
+    speakerTexts: ["Titel", "Fakten", "Alter Text", "Autor", ""],
+    slideAudios: [null, null, { storageKey: "audio.mp3" }],
+    renderedVideos: [
+      { status: "ready", slides: [1, 3, 5], storageKey: "book.mp4" },
+      { status: "ready", slides: [1, 2, 5], storageKey: "facts.mp4" },
+    ],
+  };
+  const writes = [];
+  const route = load("app/api/buchvideo/projects/[id]/route.ts", {
+    "@/lib/buchvideo-types": types,
+    "@/lib/buchvideo-validation": validation,
+    "@/lib/buchvideo-storage": { deleteBuchvideoAsset: () => { throw new Error("Edits must preserve media files"); } },
+    "@/lib/server-auth": { getServerAccount: async () => ({ username: "Test", role }) },
+    "@/lib/buchvideo-access": { canManageBuchvideo: () => true, isBuchvideoAdmin: (account) => account.role === "ADMIN" },
+    "@/lib/buchvideo-db": {
+      parseBuchvideoObjectId: () => id,
+      serializeBuchvideoProject: (doc) => doc,
+      getBuchvideoProjectsCollection: async () => ({
+        findOne: async () => project,
+        findOneAndUpdate: async (filter, update) => {
+          writes.push({ filter, update });
+          if (conflict) return null;
+          assert.equal(filter.updatedAt, updatedAt);
+          assert.equal(filter.status, status);
+          const result = { ...project, ...update.$set };
+          for (const key of Object.keys(update.$unset ?? {})) delete result[key];
+          return result;
+        },
+      }),
+    },
+  });
+  const save = (patch) => route.PATCH(new Request("http://test.invalid", {
+    method: "PATCH", body: JSON.stringify({ editContent: true, updatedAt: updatedAt.toISOString(), ...patch }),
+  }), { params: Promise.resolve({ id: id.toHexString() }) });
+  return { save, writes };
+}
+
+test("studio edits preserve recordings and invalidate only affected MP4s and their approval", async () => {
+  const { save } = buchvideoStudioHarness();
+  const response = await save({ slides: { inhalt: "Neue Fassung" }, speakerTexts: [null, null, "Neuer Sprechertext"] });
+  assert.equal(response.status, 200);
+  const { project } = await response.json();
+  assert.equal(project.slides.inhalt, "Neue Fassung");
+  assert.equal(project.speakerTexts[2], "Neuer Sprechertext");
+  assert.equal(project.slideAudios[2].storageKey, "audio.mp3");
+  assert.equal(project.renderedVideos[0].status, "outdated");
+  assert.equal(project.renderedVideos[0].storageKey, "book.mp4");
+  assert.equal(project.renderedVideos[1].status, "ready");
+  assert.equal(project.arenaReleasedAt, undefined);
+});
+
+test("studio speaker text edits alone do not claim that existing recordings or videos changed", async () => {
+  const { save } = buchvideoStudioHarness();
+  const response = await save({ speakerTexts: ["Neue Einleitung"] });
+  assert.equal(response.status, 200);
+  const { project } = await response.json();
+  assert.equal(project.speakerTexts[0], "Neue Einleitung");
+  assert.equal(project.renderedVideos[0].status, "ready");
+  assert.ok(project.arenaReleasedAt);
+});
+
+test("studio content saves reject non-admins, active exports and stale drafts", async () => {
+  for (const [options, patch, status] of [
+    [{ role: "USER" }, {}, 403],
+    [{ status: "audio_ready" }, {}, 409],
+    [{ status: "rendering" }, {}, 409],
+    [{ status: "published" }, {}, 409],
+    [{}, { updatedAt: "old" }, 409],
+    [{}, { slides: { buchtitel: "" } }, 400],
+  ]) {
+    const { save, writes } = buchvideoStudioHarness(options);
+    assert.equal((await save(patch)).status, status);
+    assert.equal(writes.length, 0);
+  }
+  const { save } = buchvideoStudioHarness({ conflict: true });
+  assert.equal((await save({ slides: { inhalt: "Neue Fassung" } })).status, 409);
+});
+
 const zirkel = { _id: new ObjectId(), veranstalterUsername: "Author", typ: "betaleser", agbPflicht: true };
 for (const [label, participant, accepted, expected] of [
   ["no participation", null, true, false],

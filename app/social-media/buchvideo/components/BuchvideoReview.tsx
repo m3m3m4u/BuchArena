@@ -12,6 +12,7 @@ export default function BuchvideoReview({ project, onRelease }: {
 }) {
   const [playingVariant, setPlayingVariant] = useState<string>();
   const ready = project.renderedVideos.filter((video) => video.status === "ready" && video.storageKey);
+  const needsRender = project.renderedVideos.some((video) => video.status === "outdated");
   const recordings = BUCHVIDEO_SPOKEN_SLIDES.flatMap((slide) => {
     const audio = project.slideAudios[slide - 1];
     return audio ? [{ slide, audio }] : [];
@@ -56,7 +57,7 @@ export default function BuchvideoReview({ project, onRelease }: {
     }
   }
 
-  if (!recordings.length && !ready.length) return null;
+  if (!recordings.length && !ready.length && !needsRender) return null;
 
   return (
     <section className="card-base grid gap-4" aria-labelledby="buchvideo-review-title">
@@ -74,6 +75,7 @@ export default function BuchvideoReview({ project, onRelease }: {
                 : "Es konnte kein Video erstellt werden. Die Sprecheraufnahmen bleiben gespeichert."}
             </p>
           ) : null}
+          {needsRender && <p className="text-sm text-arena-muted" role="status">Folien wurden geändert. Betroffene Videos müssen neu erstellt werden.</p>}
         </div>
         <div className="flex flex-wrap gap-2">
           {canRelease && (

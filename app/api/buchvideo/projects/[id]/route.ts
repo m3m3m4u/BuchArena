@@ -4,11 +4,14 @@ import {
   parseBuchvideoObjectId,
   serializeBuchvideoProject,
 } from "@/lib/buchvideo-db";
-import { BUCHVIDEO_TEXT_LIMITS as limits, hasReviewableBuchvideo } from "@/lib/buchvideo-types";
+import { BUCHVIDEO_TEXT_LIMITS as limits, BUCHVIDEO_SPOKEN_SLIDES, BUCHVIDEO_SPEAKER_TEXT_LIMITS, canEditBuchvideoInStudio, hasReviewableBuchvideo } from "@/lib/buchvideo-types";
 import { deleteBuchvideoAsset } from "@/lib/buchvideo-storage";
 import {
   findOverlongSlide,
   findOverlongSpeakerText,
+  BUCHVIDEO_SLIDE_TEXT_LIMIT,
+  getChangedBuchvideoSlides,
+  getSlideTextLengths,
   sanitizeSlideData,
   sanitizeSpeakerTexts,
   slideTextLimitMessage,
@@ -95,8 +98,58 @@ export async function PATCH(request: Request, context: RouteContext) {
       );
     }
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ success: false, error: "Ungültige Projektdaten." }, { status: 400 });
+    }
     const unchanged = { _id: oid, status: doc.status, updatedAt: doc.updatedAt };
+    if (body.editContent === true) {
+      if (!isBuchvideoAdmin(account)) {
+        return NextResponse.json({ success: false, error: "Nur das BuchArena-Team kann im Studio bearbeiten." }, { status: 403 });
+      }
+      if (!canEditBuchvideoInStudio(doc.status)) {
+        return NextResponse.json({ success: false, error: "Dieses Projekt wird gerade exportiert oder ist bereits veröffentlicht." }, { status: 409 });
+      }
+      const conflict = () => NextResponse.json({ success: false, error: "Das Projekt wurde inzwischen geändert. Bitte lade es neu." }, { status: 409 });
+      if (body.updatedAt !== doc.updatedAt.toISOString()) return conflict();
+
+      const slides = sanitizeSlideData(body.slides, doc.slides);
+      const speakerTexts = sanitizeSpeakerTexts(body.speakerTexts, doc.speakerTexts);
+      const changedSlides = getChangedBuchvideoSlides(doc.slides, slides);
+      const previousLengths = getSlideTextLengths(doc.slides);
+      const lengths = getSlideTextLengths(slides);
+      const overlong = changedSlides.find((slide) => lengths[slide] > Math.max(BUCHVIDEO_SLIDE_TEXT_LIMIT, previousLengths[slide]));
+      const overlongSpeaker = BUCHVIDEO_SPOKEN_SLIDES.find((slide) =>
+        speakerTexts[slide - 1].length > Math.max(BUCHVIDEO_SPEAKER_TEXT_LIMITS[slide], doc.speakerTexts?.[slide - 1]?.length ?? 0),
+      );
+      const error = overlong ? slideTextLimitMessage(overlong)
+        : overlongSpeaker ? speakerTextLimitMessage(overlongSpeaker)
+        : doc.status !== "draft" && !slides.buchtitel.trim() ? "Bitte gib einen Buchtitel auf Folie 1 an."
+        : doc.status !== "draft" && !slides.autorName.trim() ? "Bitte gib den Autor auf Folie 1 an."
+        : null;
+      if (error) return NextResponse.json({ success: false, error }, { status: 400 });
+      const clearedText = doc.status !== "draft" && BUCHVIDEO_SPOKEN_SLIDES.find((slide) =>
+        doc.speakerTexts?.[slide - 1]?.trim() && !speakerTexts[slide - 1],
+      );
+      if (clearedText) {
+        return NextResponse.json({ success: false, error: `Bitte fülle den Sprechertext für Folie ${clearedText} aus.` }, { status: 400 });
+      }
+
+      const affected = (doc.renderedVideos ?? []).filter((video) => video.status === "ready" && video.slides.some((slide) => changedSlides.includes(slide)));
+      const revokeRelease = affected.length > 0 && Boolean(doc.arenaReleasedAt);
+      const updated = await col.findOneAndUpdate(unchanged, {
+        $set: {
+          slides, speakerTexts,
+          ...(affected.length > 0 && {
+            renderedVideos: doc.renderedVideos.map((video) => affected.includes(video) ? { ...video, status: "outdated" as const } : video),
+          }),
+          updatedAt: new Date(Math.max(Date.now(), doc.updatedAt.getTime() + 1)),
+        },
+        ...(revokeRelease && { $unset: { arenaReleasedAt: "" } }),
+      }, { returnDocument: "after" });
+      if (!updated) return conflict();
+      return NextResponse.json({ success: true, project: serializeBuchvideoProject(updated) });
+    }
     if (body.releaseForBuchArena === true) {
       if (doc.ownerUsername !== account.username) {
         return NextResponse.json({ success: false, error: "Nur der Projekteigentümer kann die Videos freigeben." }, { status: 403 });

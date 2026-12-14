@@ -9,9 +9,13 @@ import {
   type LoggedInAccount,
 } from "@/lib/client-account";
 import SlideCanvasPreview from "@/app/social-media/buchvideo/components/SlideCanvasPreview";
+import BuchvideoContentFields, { type BuchvideoContentDraft, type BuchvideoImageField } from "./BuchvideoContentFields";
+import { compressBuchvideoImage } from "@/lib/buchvideo-client-image";
+import { getChangedBuchvideoSlides } from "@/lib/buchvideo-validation";
 import {
   BUCHVIDEO_AI_CAPTIONS_ENABLED,
   BUCHVIDEO_SPOKEN_SLIDES,
+  canEditBuchvideoInStudio,
   getMissingBuchvideoAudioSlides,
   hasReviewableBuchvideo,
   PROJECT_STATUS_META,
@@ -35,6 +39,7 @@ import {
   MicrophoneIcon,
   CloudArrowUpIcon,
   XMarkIcon,
+  PencilSquareIcon,
 } from "@heroicons/react/24/outline";
 
 const SLIDE_NUMBERS: BuchvideoSlideNumber[] = [1, 2, 3, 4, 5];
@@ -62,6 +67,8 @@ export default function AdminBuchvideosPage() {
   const [activeTab, setActiveTab] = useState<
     Record<string, "videos" | "caption" | "details">
   >({});
+  const [contentDrafts, setContentDrafts] = useState<Record<string, BuchvideoContentDraft>>({});
+  const [contentError, setContentError] = useState("");
 
   const [captionDrafts, setCaptionDrafts] = useState<Record<string, string>>({});
   const [showPrompt, setShowPrompt] = useState<Record<string, boolean>>({});
@@ -162,6 +169,78 @@ export default function AdminBuchvideosPage() {
     setProjects((prev) =>
       prev.map((p) => (p.id === updated.id ? updated : p)),
     );
+  }
+
+  function startContentEdit(project: BuchvideoProjectDTO) {
+    setContentError("");
+    setContentDrafts((drafts) => ({
+      ...drafts,
+      [project.id]: drafts[project.id] ?? {
+        slides: project.slides,
+        speakerTexts: project.speakerTexts,
+        updatedAt: project.updatedAt,
+      },
+    }));
+    setActiveTab((tabs) => ({ ...tabs, [project.id]: "details" }));
+  }
+
+  function updateContentDraft(id: string, patch: Partial<BuchvideoContentDraft>) {
+    setContentDrafts((drafts) => (drafts[id] ? { ...drafts, [id]: { ...drafts[id], ...patch } } : drafts));
+  }
+
+  function closeContentEdit(id: string) {
+    setContentError("");
+    setContentDrafts((drafts) => {
+      const next = { ...drafts };
+      delete next[id];
+      return next;
+    });
+  }
+
+  async function handleContentImage(id: string, field: BuchvideoImageField, file: File) {
+    setBusyAction(`content-image-${id}`);
+    setContentError("");
+    try {
+      const image = await compressBuchvideoImage(file);
+      setContentDrafts((drafts) => {
+        const draft = drafts[id];
+        return draft ? { ...drafts, [id]: { ...draft, slides: { ...draft.slides, [field]: image } } } : drafts;
+      });
+    } catch {
+      setContentError("Das Bild konnte nicht geladen werden.");
+    } finally {
+      setBusyAction(null);
+    }
+  }
+
+  async function saveContent(project: BuchvideoProjectDTO, draft: BuchvideoContentDraft) {
+    setBusyAction(`content-save-${project.id}`);
+    setContentError("");
+    setMessage("");
+    try {
+      const response = await fetch(`/api/buchvideo/projects/${project.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...draft,
+          editContent: true,
+          slides: { ...draft.slides, coverImg: draft.slides.coverImg ?? null, autorImg: draft.slides.autorImg ?? null },
+        }),
+      });
+      const data = await response.json() as { project?: BuchvideoProjectDTO; error?: string };
+      if (!response.ok || !data.project) {
+        setContentError(data.error ?? "Die Inhalte konnten nicht gespeichert werden.");
+        return;
+      }
+      replaceProject(data.project);
+      closeContentEdit(project.id);
+      const needsRender = data.project.renderedVideos.some((video) => video.status === "outdated");
+      setMessage(needsRender ? "Inhalte gespeichert. Betroffene Videos sind zum Neurendern markiert." : "Inhalte gespeichert.");
+    } catch {
+      setContentError("Netzwerkfehler beim Speichern.");
+    } finally {
+      setBusyAction(null);
+    }
   }
 
   async function handleRenderStandard(projectId: string, variantKey?: string) {
@@ -485,6 +564,12 @@ export default function AdminBuchvideosPage() {
             {projects.map((proj) => {
               const isExpanded = expandedId === proj.id;
               const tab = activeTab[proj.id] || "videos";
+              const draft = contentDrafts[proj.id];
+              const canEdit = canEditBuchvideoInStudio(proj.status);
+              const canRender = canEdit && !draft;
+              const changed = Boolean(draft && (getChangedBuchvideoSlides(proj.slides, draft.slides).length > 0
+                || draft.speakerTexts.some((text, index) => text !== proj.speakerTexts[index])));
+              const needsRender = proj.renderedVideos.some((video) => video.status === "outdated");
               const meta =
                 PROJECT_STATUS_META[proj.status] ?? PROJECT_STATUS_META.draft;
               const missingAudio = getMissingBuchvideoAudioSlides(BUCHVIDEO_SPOKEN_SLIDES, proj.slideAudios);
@@ -508,7 +593,7 @@ export default function AdminBuchvideosPage() {
                         <span
                           className={`text-xs rounded-full px-2.5 py-0.5 font-semibold ${meta.badgeClass}`}
                         >
-                          {meta.label}
+                          {proj.status === "rendered" && needsRender ? "Inhalte geändert" : meta.label}
                         </span>
                         <span className="text-xs rounded-full bg-arena-bg text-arena-blue px-2.5 py-0.5 font-semibold">
                           {audioCount}/{BUCHVIDEO_SPOKEN_SLIDES.length} Audios
@@ -604,11 +689,17 @@ export default function AdminBuchvideosPage() {
                             {tLabel}
                           </button>
                         ))}
+                        {canEdit && !draft && (
+                          <button type="button" className="btn btn-primary text-xs" disabled={Boolean(busyAction)} onClick={() => startContentEdit(proj)}>
+                            <PencilSquareIcon className="size-4" aria-hidden="true" /> Inhalte bearbeiten
+                          </button>
+                        )}
                       </div>
 
                       {/* TAB 1: VIDEOS */}
                       {tab === "videos" && (
                         <div className="grid gap-4">
+                          {draft && <p className="text-sm text-arena-muted">Speichere oder verwirf deine Inhaltsänderungen unter „Folien, Sprechertexte &amp; Audios“, bevor du neu renderst.</p>}
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <p className="text-sm text-arena-muted">
                               Standardmäßig werden automatisch 1× 16:9 und 4×
@@ -618,7 +709,7 @@ export default function AdminBuchvideosPage() {
                             <button
                               type="button"
                               disabled={
-                                missingAudio.length > 0 ||
+                                !canRender || missingAudio.length > 0 ||
                                 busyAction === `render-${proj.id}-all`
                               }
                               onClick={() => handleRenderStandard(proj.id)}
@@ -641,7 +732,7 @@ export default function AdminBuchvideosPage() {
                                   aspect={spec.aspect}
                                   slides={spec.slides}
                                   rendered={rendered}
-                                  canRender={getMissingBuchvideoAudioSlides(spec.slides, proj.slideAudios).length === 0}
+                                  canRender={canRender && getMissingBuchvideoAudioSlides(spec.slides, proj.slideAudios).length === 0}
                                   busy={
                                     busyAction ===
                                     `render-${proj.id}-${spec.key}`
@@ -674,7 +765,7 @@ export default function AdminBuchvideosPage() {
                                   aspect={customVid.aspect}
                                   slides={customVid.slides}
                                   rendered={customVid}
-                                  canRender={getMissingBuchvideoAudioSlides(customVid.slides, proj.slideAudios).length === 0}
+                                  canRender={canRender && getMissingBuchvideoAudioSlides(customVid.slides, proj.slideAudios).length === 0}
                                   busy={busyAction === `custom-${proj.id}`}
                                   onRender={() =>
                                     handleRenderCustom(proj.id, customVid)
@@ -745,7 +836,7 @@ export default function AdminBuchvideosPage() {
                               <button
                                 type="button"
                                 disabled={
-                                  busyAction === `custom-${proj.id}` ||
+                                  !canRender || busyAction === `custom-${proj.id}` ||
                                   customSlides.length === 0 ||
                                   getMissingBuchvideoAudioSlides(customSlides, proj.slideAudios).length > 0
                                 }
@@ -914,14 +1005,38 @@ export default function AdminBuchvideosPage() {
                               }
                             >
                               <SlideCanvasPreview
-                                data={proj.slides}
+                                data={draft?.slides ?? proj.slides}
                                 slideNumber={previewSlide}
                                 aspect={previewAspect}
+                                showTextFitNote={Boolean(draft)}
                               />
                             </div>
                           </div>
 
                           <div className="grid gap-3">
+                            {draft ? (
+                              <form className="grid gap-4" onSubmit={(event) => {
+                                event.preventDefault();
+                                if (changed && canEdit && !busyAction) void saveContent(proj, draft);
+                              }}>
+                                <BuchvideoContentFields draft={draft} project={proj} slide={previewSlide}
+                                  disabled={!canEdit || Boolean(busyAction)}
+                                  onChange={(patch) => updateContentDraft(proj.id, patch)}
+                                  onImage={(field, file) => void handleContentImage(proj.id, field, file)} />
+                                {proj.arenaReleasedAt && (
+                                  <p className="text-xs text-arena-muted">Wenn du bereits freigegebene Folien änderst, müssen die neuen Videos erneut freigegeben werden.</p>
+                                )}
+                                {contentError && <p role="alert" className="text-sm text-red-700">{contentError}</p>}
+                                <div className="flex flex-wrap gap-2">
+                                  <button type="submit" className="btn btn-primary text-sm" disabled={!changed || !canEdit || Boolean(busyAction)}>
+                                    {busyAction === `content-save-${proj.id}` ? "Speichert…" : "Änderungen speichern"}
+                                  </button>
+                                  <button type="button" className="btn text-sm" disabled={Boolean(busyAction)} onClick={() => closeContentEdit(proj.id)}>
+                                    Abbrechen
+                                  </button>
+                                </div>
+                              </form>
+                            ) : <>
                             {BUCHVIDEO_SPOKEN_SLIDES.map((n) => {
                               const audio = proj.slideAudios[n - 1];
                               const text = proj.speakerTexts[n - 1] || "";
@@ -982,6 +1097,7 @@ export default function AdminBuchvideosPage() {
                               );
                             })}
                             <p className="text-xs text-arena-muted">Folie 5 bleibt stumm.</p>
+                            </>}
                           </div>
                         </div>
                       )}
@@ -1065,6 +1181,7 @@ function VariantCard({
     rendering: { text: "Rendert…", cls: "bg-purple-100 text-purple-800" },
     ready: { text: "Fertig", cls: "bg-emerald-100 text-emerald-800" },
     failed: { text: "Fehler", cls: "bg-red-100 text-red-800" },
+    outdated: { text: "Neu rendern nötig", cls: "bg-amber-100 text-amber-800" },
   };
   const badge = status ? badgeMap[status] : null;
 

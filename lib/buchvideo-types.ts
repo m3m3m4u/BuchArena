@@ -132,7 +132,7 @@ export interface BuchvideoSlideAudio {
   uploadedAt: string;
 }
 
-export type BuchvideoVideoStatus = "pending" | "rendering" | "ready" | "failed";
+export type BuchvideoVideoStatus = "pending" | "rendering" | "ready" | "failed" | "outdated";
 
 export interface BuchvideoRenderedVideo {
   variantKey: string;
@@ -211,6 +211,10 @@ export const BUCHVIDEO_FEEDBACK_TEXT_LIMIT = 2000;
 
 export function canSendBuchvideoFeedback(project: BuchvideoReviewState) {
   return hasReviewableBuchvideo(project) || (project.status === "published" && hasReadyBuchvideo(project));
+}
+
+export function canEditBuchvideoInStudio(status: BuchvideoProjectStatus) {
+  return status !== "audio_ready" && status !== "rendering" && status !== "published";
 }
 
 export const SLIDE_TITLES: Record<BuchvideoSlideNumber, string> = {

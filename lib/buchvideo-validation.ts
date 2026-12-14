@@ -4,10 +4,32 @@ import {
   BUCHVIDEO_TEXT_LIMITS as limits,
   createEmptySlideData,
   type BuchvideoSlideData,
+  type BuchvideoSlideNumber,
   type BuchvideoSpokenSlide,
 } from "@/lib/buchvideo-types";
 
 type SlideTextKey = Exclude<Extract<keyof BuchvideoSlideData, keyof typeof limits>, "zusammenfassung">;
+
+export const BUCHVIDEO_SLIDE_TEXT_FIELDS: Record<BuchvideoSlideNumber, readonly [SlideTextKey, string][]> = {
+  1: [["buchtitel", "Buchtitel"], ["untertitel", "Untertitel"], ["autorName", "Autor:innen"]],
+  2: [["erscheinungsjahr", "Erscheinungsjahr"], ["genre", "Genre"], ["verlag", "Verlag"], ["coverInfo", "Cover-Design"], ["besonderheit", "Besonderheit"]],
+  3: [["hauptfigur", "Hauptfigur"], ["thema", "Thema"], ["inhalt", "Inhalt"], ["schwerpunkt", "Schwerpunkt"]],
+  4: [["autorHeading", "Überschrift"], ["autorDisplayName", "Angezeigter Name"], ["autorHerkunft", "Herkunft"], ["autorBeruf", "Beruf"], ["autorStil", "Schreibstil"], ["autorMotivation", "Motivation"]],
+  5: [],
+};
+
+export function getChangedBuchvideoSlides(previous: BuchvideoSlideData, next: BuchvideoSlideData): BuchvideoSlideNumber[] {
+  return ([1, 2, 3, 4, 5] as const).filter((slide) => {
+    if (BUCHVIDEO_SLIDE_TEXT_FIELDS[slide].some(([key]) => (previous[key] ?? "") !== (next[key] ?? ""))) return true;
+    if (slide === 1) return previous.coverImg !== next.coverImg;
+    if (slide === 4) {
+      const previousName = previous.autorDisplayName?.trim() || previous.autorName;
+      const nextName = next.autorDisplayName?.trim() || next.autorName;
+      return previous.autorImg !== next.autorImg || previousName !== nextName;
+    }
+    return slide === 5 && next.zusammenfassung.some((text, index) => text !== (previous.zusammenfassung?.[index] ?? ""));
+  });
+}
 
 export const BUCHVIDEO_SLIDE_TEXT_LIMIT = 600;
 
@@ -64,14 +86,15 @@ export function sanitizeSlideData(
     return limitedText(obj[key] ?? base[key], base[key], limits[key]);
   }
 
+  const previousBullets = base.zusammenfassung ?? [];
   const rawBullets = Array.isArray(obj.zusammenfassung)
     ? obj.zusammenfassung
-    : base.zusammenfassung;
+    : previousBullets;
   const zusammenfassung: [string, string, string, string] = [
-    limitedText(rawBullets[0], base.zusammenfassung[0], limits.zusammenfassung),
-    limitedText(rawBullets[1], base.zusammenfassung[1], limits.zusammenfassung),
-    limitedText(rawBullets[2], base.zusammenfassung[2], limits.zusammenfassung),
-    limitedText(rawBullets[3], base.zusammenfassung[3], limits.zusammenfassung),
+    limitedText(rawBullets[0], previousBullets[0], limits.zusammenfassung),
+    limitedText(rawBullets[1], previousBullets[1], limits.zusammenfassung),
+    limitedText(rawBullets[2], previousBullets[2], limits.zusammenfassung),
+    limitedText(rawBullets[3], previousBullets[3], limits.zusammenfassung),
   ];
 
   return {

@@ -11,6 +11,7 @@ import GenrePicker from "@/app/components/genre-picker";
 import type { BookDocument } from "@/lib/books";
 import SlideCanvasPreview from "./components/SlideCanvasPreview";
 import BuchvideoReview from "./components/BuchvideoReview";
+import { compressBuchvideoImage as compressImage } from "@/lib/buchvideo-client-image";
 import {
   BUCHVIDEO_AUTHOR_HEADINGS,
   BUCHVIDEO_SPEAKER_TEXT_LIMITS,
@@ -63,28 +64,6 @@ type OwnBook = Pick<
 > & { id: string };
 
 type BookAuthor = { name: string; username: string };
-
-async function compressImage(source: File | URL): Promise<string> {
-  const fileUrl = source instanceof File ? URL.createObjectURL(source) : null;
-  const img = new Image();
-  const timeout = setTimeout(() => img.removeAttribute("src"), 12_000);
-  try {
-    img.crossOrigin = "anonymous";
-    img.src = fileUrl ?? source.toString();
-    await img.decode();
-    const scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("Canvas nicht verfügbar.");
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL("image/jpeg", 0.85);
-  } finally {
-    clearTimeout(timeout);
-    if (fileUrl) URL.revokeObjectURL(fileUrl);
-  }
-}
 
 async function loadBookCover(src: string): Promise<string> {
   const url = new URL(src, window.location.origin);
