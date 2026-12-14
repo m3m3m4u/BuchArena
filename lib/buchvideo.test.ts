@@ -378,7 +378,7 @@ test("short and dense slide text fit both formats without collisions or undersiz
         }
         if (aspect === "9:16" && slide !== 1 && (data === short || data === sparse)) {
           const [heading, ...body] = bounds.filter(({ text }) => text !== "mehr auf BuchArena.org");
-          assert.ok(heading.top > height * 0.25, `${scenario}: short section starts further down`);
+          assert.ok(heading.top >= height * 0.10 && heading.top < height * 0.16, `${scenario}: heading has a top margin without drifting toward the center`);
           if (slide !== 4) {
             assert.ok(body[0].top - heading.bottom < 100, `${scenario}: heading stays close to the text`);
             assert.ok(body.at(-1)!.bottom < height - 586, `${scenario}: content stays above the chair`);
@@ -522,7 +522,7 @@ test("the author photo can be added, retained on partial edits and removed", asy
 
   const previews = [
     { aspect: "16:9", x: 1600, y: 450 },
-    { aspect: "9:16", x: 540, y: 800 },
+    { aspect: "9:16", x: 540, y: 520 },
   ] as const;
   for (const { aspect, x, y } of previews) {
     const rendered = await loadImage(await renderSlidePngBuffer(withPhoto, 4, aspect));

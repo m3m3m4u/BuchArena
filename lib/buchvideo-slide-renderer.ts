@@ -346,7 +346,8 @@ const PORTRAIT_CHAIR_HEIGHT = 510;
 const PORTRAIT_CHAIR_BOTTOM_MARGIN = 76;
 const PORTRAIT_CHAIR_INSET = PORTRAIT_CHAIR_HEIGHT + PORTRAIT_CHAIR_BOTTOM_MARGIN;
 const SECTION_CONTENT_GAP = 60;
-const PORTRAIT_SECTION_TOP = 130;
+const PORTRAIT_SECTION_MIN_TOP = 130;
+const PORTRAIT_SECTION_TOP = 220;
 const PORTRAIT_SECTION_GAP = 34;
 const PORTRAIT_LOGO_TOP = 136;
 
@@ -359,8 +360,8 @@ function landscapeTextWidth(width: number, x: number): number {
   return width - LANDSCAPE_CHAIR_INSET - x - 28;
 }
 
-function portraitBlockTop(height: number, minTop: number, bottom: number, center: number): number {
-  return Math.max(minTop, Math.min(center - height / 2, bottom - height));
+function fitBlockTop(height: number, minTop: number, bottom: number, preferredTop: number): number {
+  return Math.max(minTop, Math.min(preferredTop, bottom - height));
 }
 
 function packedHeight(heights: number[], gap: number): number {
@@ -598,7 +599,7 @@ function drawSlide1(
     const coverGap = 28;
     const framedHeight = image.height + 2 * frame;
     const height = framedHeight + coverGap + title.height + title.badgeGap + title.badgeHeight;
-    const top = portraitBlockTop(height, 350, h - 120, h * 0.57);
+    const top = fitBlockTop(height, 350, h - 120, h * 0.57 - height / 2);
     image.y = top + frame;
     banner.y = top + framedHeight + coverGap;
   }
@@ -665,7 +666,7 @@ function drawDetailsSlide(
   const isWide = aspect === "16:9";
   drawContentBackground(ctx, photo ? null : assets.bgContent, w, h, aspect);
   const x = isWide ? 110 : 85;
-  const top = isWide ? LANDSCAPE_HEADING_TOP : PORTRAIT_SECTION_TOP;
+  const top = isWide ? LANDSCAPE_HEADING_TOP : PORTRAIT_SECTION_MIN_TOP;
   const bottom = isWide ? h - 46 : photo ? h - 120 : h - PORTRAIT_CHAIR_INSET - 24;
   const heading = layoutSectionHeading(ctx, title, x, {
     width: isWide && isAuthor ? 850 : 680,
@@ -695,7 +696,7 @@ function drawDetailsSlide(
   } else {
     const heightBeforeRows = content ? rowsOffset : heading.height + (photoHeight ? headingGap + photoHeight : 0);
     const rowsHeight = content ? packedHeight(content.heights, gap) : 0;
-    const y = portraitBlockTop(heightBeforeRows + rowsHeight, top, bottom, h * (photo ? 0.53 : 0.50));
+    const y = fitBlockTop(heightBeforeRows + rowsHeight, top, bottom, PORTRAIT_SECTION_TOP);
     if (photo) drawLogo(ctx, assets.logo, w - 215, PORTRAIT_LOGO_TOP, 130);
     else drawSlideLogo(ctx, assets.logo, w, false, y + rowsOffset);
     heading.draw(y);
@@ -760,7 +761,7 @@ function drawSlide5(
   const chair = drawContentBackground(ctx, assets.bgContent, w, h, aspect);
 
   const startX = isWide ? 110 : 85;
-  const headerY = isWide ? LANDSCAPE_HEADING_TOP : PORTRAIT_SECTION_TOP;
+  const headerY = isWide ? LANDSCAPE_HEADING_TOP : PORTRAIT_SECTION_MIN_TOP;
   const bottom = isWide ? h - 70 : h - PORTRAIT_CHAIR_INSET - 24;
   const gap = isWide ? 30 : 32;
   const listWidth = isWide ? landscapeTextWidth(w, startX) : w - 170;
@@ -780,7 +781,7 @@ function drawSlide5(
   });
   const heights = texts.map((text) => text.height);
   const contentHeight = textOffset + packedHeight(heights, gap);
-  const top = isWide ? headerY : portraitBlockTop(contentHeight, headerY, bottom, h * 0.50);
+  const top = isWide ? headerY : fitBlockTop(contentHeight, headerY, bottom, PORTRAIT_SECTION_TOP);
   drawSlideLogo(ctx, assets.logo, w, isWide, top + textOffset);
   heading.draw(top);
   const spacing = isWide
