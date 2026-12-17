@@ -672,8 +672,8 @@ export default function MeineBuecherTab({ username }: MeineBuecherTabProps) {
       )}
 
       {isBookOverlayOpen && (
-        <div className="overlay-backdrop" onClick={resetForm}>
-          <section className="w-[min(960px,100%)] bg-white rounded-xl p-4 box-border grid gap-2.5 font-sans" onClick={(event) => event.stopPropagation()}>
+        <div className="overlay-backdrop">
+          <section className="w-[min(960px,100%)] bg-white rounded-xl p-4 box-border grid gap-2.5 font-sans">
             <h2 className="font-sans text-xl font-bold text-arena-blue tracking-tight m-0 mb-1">{editingBookId ? "Buch bearbeiten" : "Neues Buch"}</h2>
 
             {!editingBookId && (
