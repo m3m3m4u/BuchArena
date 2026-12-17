@@ -29,10 +29,12 @@ import {
   type BuchvideoSpokenSlide,
 } from "@/lib/buchvideo-types";
 import {
+  applyBuchvideoAuthorSlide,
   BUCHVIDEO_SLIDE_TEXT_LIMIT,
   findOverlongSlide,
   findOverlongSpeakerText,
   getSlideTextLengths,
+  hasBuchvideoAuthorSlideData,
   slideTextLimitMessage,
   speakerTextLimitMessage,
 } from "@/lib/buchvideo-validation";
@@ -179,6 +181,9 @@ export default function BuchvideoEditorPage() {
   const [importingBook, setImportingBook] = useState(false);
   const [uploadingImage, setUploadingImage] = useState<"coverImg" | "autorImg" | null>(null);
   const [bookImportMessage, setBookImportMessage] = useState("");
+  const [selectedAuthorProjectId, setSelectedAuthorProjectId] = useState("");
+  const [includeAuthorSpeakerText, setIncludeAuthorSpeakerText] = useState(true);
+  const [authorImportMessage, setAuthorImportMessage] = useState("");
   const [genreLimitReached, setGenreLimitReached] = useState(false);
 
   const [step, setStep] = useState<BuchvideoSlideNumber>(1);
@@ -245,6 +250,25 @@ export default function BuchvideoEditorPage() {
 
   const currentBookList = bookList?.username === username ? bookList : null;
   const ownBooks = currentBookList && "books" in currentBookList ? currentBookList.books : [];
+  const authorSourceProjects = myProjects.filter(
+    (p) => p.id !== projectId && hasBuchvideoAuthorSlideData(p),
+  );
+  const normalizedAuthor = slides.autorName.trim().toLowerCase();
+  const effectiveAuthorSourceId = authorSourceProjects.some(
+    (p) => p.id === selectedAuthorProjectId,
+  )
+    ? selectedAuthorProjectId
+    : (authorSourceProjects.find(
+        (p) =>
+          normalizedAuthor &&
+          (p.slides.autorDisplayName.trim() || p.slides.autorName.trim()).toLowerCase() ===
+            normalizedAuthor,
+      )?.id ??
+      authorSourceProjects[0]?.id ??
+      "");
+  const selectedAuthorSource = authorSourceProjects.find(
+    (p) => p.id === effectiveAuthorSourceId,
+  );
   const busy = saving || submitting || importingBook || uploadingImage !== null;
   const activeSpokenSlide = hasBuchvideoNarration(step) ? step : null;
   const speakerTextLimit = activeSpokenSlide ? BUCHVIDEO_SPEAKER_TEXT_LIMITS[activeSpokenSlide] : 0;
@@ -289,6 +313,8 @@ export default function BuchvideoEditorPage() {
   function handleResetNew() {
     setSelectedBookId("");
     setBookImportMessage("");
+    setSelectedAuthorProjectId("");
+    setAuthorImportMessage("");
     setGenreLimitReached(false);
     setProjectId(null);
     setProjectStatus("draft");
@@ -304,6 +330,8 @@ export default function BuchvideoEditorPage() {
   const loadProjectIntoForm = useCallback((p: BuchvideoProjectDTO) => {
     setSelectedBookId("");
     setBookImportMessage("");
+    setSelectedAuthorProjectId("");
+    setAuthorImportMessage("");
     setGenreLimitReached(false);
     setProjectId(p.id);
     setProjectStatus(p.status);
@@ -409,6 +437,33 @@ export default function BuchvideoEditorPage() {
     } finally {
       setImportingBook(false);
     }
+  }
+
+  function importAuthorFromProject() {
+    if (!selectedAuthorSource || busy) return;
+    const next = applyBuchvideoAuthorSlide(slides, speakerTexts, selectedAuthorSource, {
+      includeSpeakerText: includeAuthorSpeakerText,
+    });
+    setSlides(next.slides);
+    setSpeakerTexts(next.speakerTexts);
+    setError("");
+    setSuccessMsg("");
+
+    const overlongSlide = findOverlongSlide(next.slides);
+    const overlongSpeaker = findOverlongSpeakerText(next.speakerTexts);
+    if (overlongSlide) {
+      setError(slideTextLimitMessage(overlongSlide));
+    } else if (overlongSpeaker) {
+      setError(speakerTextLimitMessage(overlongSpeaker));
+    }
+
+    const copiedSpeaker =
+      includeAuthorSpeakerText && Boolean(selectedAuthorSource.speakerTexts[3]?.trim());
+    setAuthorImportMessage(
+      `Autorendaten aus „${selectedAuthorSource.slides.buchtitel || "Ohne Titel"}“ übernommen${
+        copiedSpeaker ? " (inkl. Sprechertext)" : ""
+      }.`,
+    );
   }
 
   async function handleImageUpload(
@@ -1070,6 +1125,58 @@ export default function BuchvideoEditorPage() {
 
             {step === 4 && (
               <div className="grid gap-4">
+                {canEdit && authorSourceProjects.length > 0 && (
+                  <div className="grid gap-2 rounded-lg border border-arena-border-light bg-arena-bg p-3">
+                    <label htmlFor="buchvideo-author-source" className="text-sm font-semibold text-arena-blue">
+                      Autorendaten aus einem anderen Buch übernehmen (optional)
+                    </label>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <select
+                        id="buchvideo-author-source"
+                        className="input-base w-full min-w-0"
+                        value={effectiveAuthorSourceId}
+                        onChange={(e) => {
+                          setSelectedAuthorProjectId(e.target.value);
+                          setAuthorImportMessage("");
+                        }}
+                        disabled={busy}
+                      >
+                        {authorSourceProjects.map((proj) => (
+                          <option key={proj.id} value={proj.id}>
+                            {proj.slides.buchtitel || "Ohne Titel"} –{" "}
+                            {proj.slides.autorDisplayName.trim() ||
+                              proj.slides.autorName.trim() ||
+                              "Autor/in"}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        className="btn shrink-0"
+                        onClick={importAuthorFromProject}
+                        disabled={busy || !effectiveAuthorSourceId}
+                      >
+                        Übernehmen
+                      </button>
+                    </div>
+                    {selectedAuthorSource?.speakerTexts[3]?.trim() && (
+                      <label className="inline-flex items-center gap-2 text-xs text-arena-blue cursor-pointer w-fit">
+                        <input
+                          type="checkbox"
+                          checked={includeAuthorSpeakerText}
+                          disabled={busy}
+                          onChange={(e) => setIncludeAuthorSpeakerText(e.target.checked)}
+                        />
+                        <span>Sprechertext für Folie 4 mit übernehmen</span>
+                      </label>
+                    )}
+                    <p role="status" className="text-xs text-arena-muted m-0">
+                      {authorImportMessage ||
+                        "Übernimmt Überschrift, Name, Bild, Herkunft, Beruf, Schreibstil und Motivation für Folie 4."}
+                    </p>
+                  </div>
+                )}
+
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
                     <label htmlFor="buchvideo-author-heading" className="block text-sm font-semibold text-arena-blue mb-1">

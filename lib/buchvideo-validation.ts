@@ -3,6 +3,7 @@ import {
   BUCHVIDEO_SPOKEN_SLIDES,
   BUCHVIDEO_TEXT_LIMITS as limits,
   createEmptySlideData,
+  type BuchvideoProjectDTO,
   type BuchvideoSlideData,
   type BuchvideoSlideNumber,
   type BuchvideoSpokenSlide,
@@ -169,4 +170,57 @@ export function validateProjectForSpeakerRelease(
     }
   }
   return null;
+}
+
+export function hasBuchvideoAuthorSlideData(
+  project: Pick<BuchvideoProjectDTO, "slides" | "speakerTexts">,
+): boolean {
+  const { slides, speakerTexts } = project;
+  return Boolean(
+    slides.autorDisplayName?.trim() ||
+      slides.autorHerkunft?.trim() ||
+      slides.autorBeruf?.trim() ||
+      slides.autorStil?.trim() ||
+      slides.autorMotivation?.trim() ||
+      slides.autorImg ||
+      speakerTexts?.[3]?.trim(),
+  );
+}
+
+export function applyBuchvideoAuthorSlide(
+  currentSlides: BuchvideoSlideData,
+  currentSpeakerTexts: [string, string, string, string, string],
+  source: Pick<BuchvideoProjectDTO, "slides" | "speakerTexts">,
+  options?: { includeSpeakerText?: boolean },
+): {
+  slides: BuchvideoSlideData;
+  speakerTexts: [string, string, string, string, string];
+} {
+  const nextSlides: BuchvideoSlideData = {
+    ...currentSlides,
+    autorHeading:
+      source.slides.autorHeading || currentSlides.autorHeading || "Die Autorin",
+    autorDisplayName:
+      source.slides.autorDisplayName.trim() || source.slides.autorName.trim(),
+    autorImg: source.slides.autorImg,
+    autorHerkunft: source.slides.autorHerkunft,
+    autorBeruf: source.slides.autorBeruf,
+    autorStil: source.slides.autorStil,
+    autorMotivation: source.slides.autorMotivation,
+  };
+
+  const nextSpeakerTexts: [string, string, string, string, string] = [
+    ...currentSpeakerTexts,
+  ];
+  if (
+    options?.includeSpeakerText !== false &&
+    source.speakerTexts?.[3]?.trim()
+  ) {
+    nextSpeakerTexts[3] = source.speakerTexts[3];
+  }
+
+  return {
+    slides: nextSlides,
+    speakerTexts: nextSpeakerTexts,
+  };
 }

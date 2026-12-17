@@ -39,10 +39,12 @@ import {
 } from "./buchvideo-types";
 import { drawBuchvideoSlide, getSlideDimensions, type CanvasContextLike } from "./buchvideo-slide-renderer";
 import {
+  applyBuchvideoAuthorSlide,
   BUCHVIDEO_SLIDE_TEXT_LIMIT,
   findOverlongSlide,
   findOverlongSpeakerText,
   getSlideTextLengths,
+  hasBuchvideoAuthorSlideData,
   sanitizeSlideData,
   sanitizeSpeakerTexts,
   validateProjectForSpeakerRelease,
@@ -754,4 +756,113 @@ test("a landscape export of slide 5 alone lasts five seconds with no recording",
     buildCustomVariantSpec("16:9", [5]),
   );
   assert.ok(Math.abs(durationSec - 5) <= 0.04, `Unexpected duration: ${durationSec}`);
+});
+
+test("hasBuchvideoAuthorSlideData detects populated Slide 4 data or speaker text", () => {
+  const emptySlides = createEmptySlideData();
+  assert.equal(
+    hasBuchvideoAuthorSlideData({
+      slides: { ...emptySlides, buchtitel: "Titel", autorName: "Max Mustermann" },
+      speakerTexts: ["Intro", "Fakten", "Inhalt", "", ""],
+    }),
+    false,
+  );
+  assert.equal(
+    hasBuchvideoAuthorSlideData({
+      slides: { ...emptySlides, autorHerkunft: "Wien" },
+      speakerTexts: ["", "", "", "", ""],
+    }),
+    true,
+  );
+  assert.equal(
+    hasBuchvideoAuthorSlideData({
+      slides: { ...emptySlides, autorImg: "data:image/jpeg;base64,abc" },
+      speakerTexts: ["", "", "", "", ""],
+    }),
+    true,
+  );
+  assert.equal(
+    hasBuchvideoAuthorSlideData({
+      slides: emptySlides,
+      speakerTexts: ["", "", "", "Autor-Text", ""],
+    }),
+    true,
+  );
+});
+
+test("applyBuchvideoAuthorSlide copies only Slide 4 fields and optional Slide 4 speaker text", () => {
+  const currentSlides: BuchvideoSlideData = {
+    ...createEmptySlideData(),
+    buchtitel: "Mein zweites Buch",
+    untertitel: "Band 2",
+    autorName: "Martina Zöchinger",
+    coverImg: "data:image/jpeg;base64,cover2",
+    genre: "Fantasy",
+    hauptfigur: "Neue Figur",
+    zusammenfassung: ["A", "B", "C", "D"],
+  };
+  const currentTexts: [string, string, string, string, string] = [
+    "Intro 2",
+    "Fakten 2",
+    "Inhalt 2",
+    "Bestehender Text 4",
+    "",
+  ];
+  const sourceSlides: BuchvideoSlideData = {
+    ...SAMPLE_SLIDES,
+    autorHeading: "Die Autorin",
+    autorDisplayName: "",
+    autorImg: "data:image/jpeg;base64,author1",
+  };
+  const sourceTexts: [string, string, string, string, string] = [
+    "Intro 1",
+    "Fakten 1",
+    "Inhalt 1",
+    "Übernommen 4",
+    "",
+  ];
+
+  // With speaker text included
+  const withSpeaker = applyBuchvideoAuthorSlide(
+    currentSlides,
+    currentTexts,
+    { slides: sourceSlides, speakerTexts: sourceTexts },
+    { includeSpeakerText: true },
+  );
+  assert.equal(withSpeaker.slides.buchtitel, "Mein zweites Buch");
+  assert.equal(withSpeaker.slides.coverImg, "data:image/jpeg;base64,cover2");
+  assert.equal(withSpeaker.slides.hauptfigur, "Neue Figur");
+  assert.deepEqual(withSpeaker.slides.zusammenfassung, ["A", "B", "C", "D"]);
+  assert.equal(withSpeaker.slides.autorHeading, "Die Autorin");
+  assert.equal(withSpeaker.slides.autorDisplayName, "Martina Zöchinger");
+  assert.equal(withSpeaker.slides.autorImg, "data:image/jpeg;base64,author1");
+  assert.equal(withSpeaker.slides.autorHerkunft, SAMPLE_SLIDES.autorHerkunft);
+  assert.equal(withSpeaker.slides.autorBeruf, SAMPLE_SLIDES.autorBeruf);
+  assert.equal(withSpeaker.slides.autorStil, SAMPLE_SLIDES.autorStil);
+  assert.equal(withSpeaker.slides.autorMotivation, SAMPLE_SLIDES.autorMotivation);
+  assert.deepEqual(withSpeaker.speakerTexts, [
+    "Intro 2",
+    "Fakten 2",
+    "Inhalt 2",
+    "Übernommen 4",
+    "",
+  ]);
+
+  // Without speaker text included
+  const withoutSpeaker = applyBuchvideoAuthorSlide(
+    currentSlides,
+    currentTexts,
+    { slides: sourceSlides, speakerTexts: sourceTexts },
+    { includeSpeakerText: false },
+  );
+  assert.equal(withoutSpeaker.speakerTexts[3], "Bestehender Text 4");
+
+  // Source with empty Slide 4 speaker text preserves current speakerTexts[3]
+  const emptySourceSpeaker = applyBuchvideoAuthorSlide(
+    currentSlides,
+    currentTexts,
+    { slides: sourceSlides, speakerTexts: ["", "", "", "   ", ""] },
+    { includeSpeakerText: true },
+  );
+  assert.equal(emptySourceSpeaker.speakerTexts[3], "Bestehender Text 4");
 });
