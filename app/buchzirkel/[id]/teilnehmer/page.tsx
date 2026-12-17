@@ -8,6 +8,7 @@ import Link from "next/link";
 import { getStoredAccount } from "@/lib/client-account";
 import { ALLOWED_BEITRAG_EMOJIS, STANDARD_AGB_TEXT } from "@/lib/buchzirkel";
 import { CommentToolbar } from "@/app/components/comment-toolbar";
+import { ChatComposer } from "@/app/components/chat-composer";
 import dynamic from "next/dynamic";
 
 const EpubReader = dynamic(() => import("@/app/components/EpubReader"), { ssr: false });
@@ -606,29 +607,16 @@ export default function TeilnehmerBereichPage() {
 
           {/* Eingabe */}
           <div className="border-t border-arena-border px-4 py-3 bg-gray-50">
-            <form onSubmit={sendChat} className="flex gap-2 items-end">
-              <textarea
-                className="input-base flex-1 resize-none"
-                rows={1}
-                placeholder="Nachricht an Gruppe…"
+            <form onSubmit={sendChat}>
+              <ChatComposer
                 value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
+                onChange={setChatInput}
+                onSend={() => void sendChat({ preventDefault() {} } as React.FormEvent)}
+                sending={chatSending}
+                placeholder="Nachricht an Gruppe …"
                 maxLength={2000}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    void sendChat(e as unknown as React.FormEvent);
-                  }
-                }}
-                style={{ minHeight: 40, maxHeight: 120 }}
+                submitButtonType="submit"
               />
-              <button
-                type="submit"
-                disabled={chatSending || !chatInput.trim()}
-                className="btn btn-primary btn-sm !py-2 !px-4"
-              >
-                {chatSending ? "…" : "↑"}
-              </button>
             </form>
           </div>
         </section>

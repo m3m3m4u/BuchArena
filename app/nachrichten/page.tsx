@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, useCallback, useRef, Suspense } from "react";
 import { getStoredAccount, clearStoredAccount, type AccountRole } from "@/lib/client-account";
 import { toProxyUrl } from "@/app/components/progressive-image";
+import { ChatComposer } from "@/app/components/chat-composer";
 
 /* ── Typen ── */
 type ConversationItem = {
@@ -1164,31 +1165,15 @@ function NachrichtenPageInner() {
                 </div>
 
                 {/* BZ-Eingabe */}
-                <div className="border-t border-arena-border-light px-4 py-3 bg-white">
-                  <div className="flex gap-2 items-end">
-                    <textarea
-                      className="input-base font-normal flex-1 resize-none font-sans"
-                      rows={1}
-                      value={bzInput}
-                      onChange={(e) => setBzInput(e.target.value)}
-                      placeholder="Nachricht an Gruppe …"
-                      maxLength={2000}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" && !e.shiftKey) {
-                          e.preventDefault();
-                          void handleBzSend();
-                        }
-                      }}
-                      style={{ minHeight: 40, maxHeight: 120 }}
-                    />
-                    <button
-                      className="btn btn-primary btn-sm font-sans !py-2 !px-4 font-bold text-base"
-                      disabled={bzSending || !bzInput.trim()}
-                      onClick={() => void handleBzSend()}
-                    >
-                      {bzSending ? "…" : "↑"}
-                    </button>
-                  </div>
+                <div className="shrink-0 border-t border-arena-border-light px-4 py-3 bg-white">
+                  <ChatComposer
+                    value={bzInput}
+                    onChange={setBzInput}
+                    onSend={() => void handleBzSend()}
+                    sending={bzSending}
+                    placeholder="Nachricht an Gruppe …"
+                    maxLength={2000}
+                  />
                 </div>
               </>
             ) : activePartner ? (
@@ -1290,7 +1275,7 @@ function NachrichtenPageInner() {
                 </div>
 
                 {/* Eingabefeld */}
-                <div className="border-t border-arena-border-light px-4 py-3 bg-white">
+                <div className="shrink-0 border-t border-arena-border-light px-4 py-3 bg-white">
                   {isPartnerBlocked ? (
                     <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg text-center text-sm text-arena-muted flex items-center justify-between gap-3">
                       <span>Du hast diesen Benutzer blockiert.</span>
@@ -1306,31 +1291,15 @@ function NachrichtenPageInner() {
                       Dies ist ein offizieller Benachrichtigungskanal der BuchArena. Antworten sind hier nicht möglich.
                     </div>
                   ) : (
-                    <div className="flex gap-2 items-end">
-                      <textarea
-                        ref={inputRef}
-                        className="input-base font-normal flex-1 resize-none font-sans"
-                        rows={1}
-                        value={inputText}
-                        onChange={(e) => setInputText(e.target.value)}
-                        placeholder="Nachricht schreiben …"
-                        maxLength={5000}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && !e.shiftKey) {
-                            e.preventDefault();
-                            void handleSend();
-                          }
-                        }}
-                        style={{ minHeight: 40, maxHeight: 120 }}
-                      />
-                      <button
-                        className="btn btn-primary btn-sm font-sans !py-2 !px-4 font-bold text-base"
-                        disabled={isSending || !inputText.trim()}
-                        onClick={() => void handleSend()}
-                      >
-                        {isSending ? "…" : "↑"}
-                      </button>
-                    </div>
+                    <ChatComposer
+                      textareaRef={inputRef}
+                      value={inputText}
+                      onChange={setInputText}
+                      onSend={() => void handleSend()}
+                      sending={isSending}
+                      placeholder="Nachricht schreiben …"
+                      maxLength={5000}
+                    />
                   )}
                 </div>
               </>

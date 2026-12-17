@@ -10,6 +10,7 @@ import { getStoredAccount } from "@/lib/client-account";
 import GenrePicker from "@/app/components/genre-picker";
 import { STANDARD_AGB_TEXT, ALLOWED_BEITRAG_EMOJIS } from "@/lib/buchzirkel";
 import { CommentToolbar } from "@/app/components/comment-toolbar";
+import { ChatComposer } from "@/app/components/chat-composer";
 import { toProxyUrl, ProgressiveImg } from "@/app/components/progressive-image";
 
 type Bewerber = {
@@ -1064,25 +1065,16 @@ export default function BuchzirkelDashboardPage() {
             <div ref={chatEndRef} />
           </div>
           <div className="border-t border-arena-border px-4 py-3 bg-gray-50">
-            <form onSubmit={sendChat} className="flex gap-2 items-end">
-              <textarea
-                className="input-base flex-1 resize-none"
-                rows={1}
-                placeholder="Nachricht an Gruppe…"
+            <form onSubmit={sendChat}>
+              <ChatComposer
                 value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
+                onChange={setChatInput}
+                onSend={() => void sendChat({ preventDefault() {} } as React.FormEvent)}
+                sending={chatSending}
+                placeholder="Nachricht an Gruppe …"
                 maxLength={2000}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    void sendChat(e as unknown as React.FormEvent);
-                  }
-                }}
-                style={{ minHeight: 40, maxHeight: 120 }}
+                submitButtonType="submit"
               />
-              <button type="submit" disabled={chatSending || !chatInput.trim()} className="btn btn-primary btn-sm !py-2 !px-4">
-                {chatSending ? "…" : "↑"}
-              </button>
             </form>
           </div>
         </section>
