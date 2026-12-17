@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBucharenaSubmissionsCollection } from "@/lib/bucharena-db";
 import { davPut, davGet, davDelete, davList } from "@/lib/bucharena-webdav";
-import { getServerAccount } from "@/lib/server-auth";
+import { getServerAccount, requireAdmin } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 export const maxDuration = 120;
@@ -14,6 +14,12 @@ function sanitizeFileName(name: string): string {
 
 export async function POST(request: Request) {
   try {
+    if (!(await requireAdmin())) {
+      return NextResponse.json(
+        { success: false, error: "Die bisherige 5-Folien-Vorlage wurde durch das neue Buchvideo-Tool (/social-media/buchvideo) abgelöst." },
+        { status: 410 },
+      );
+    }
     const formData = await request.formData();
     const uploadId = formData.get("uploadId") as string;
     const chunkIndex = parseInt(formData.get("chunkIndex") as string);

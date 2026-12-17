@@ -242,34 +242,34 @@ export const PROJECT_STATUS_META: Record<
   BuchvideoProjectStatus,
   { label: string; badgeClass: string }
 > = {
-  draft: { label: "Entwurf", badgeClass: "bg-gray-100 text-gray-700" },
+  draft: { label: "Entwurf", badgeClass: "bg-gray-100 text-gray-700 border border-gray-200" },
   open_for_speaker: {
     label: "Offen für Sprecher",
-    badgeClass: "bg-amber-100 text-amber-800",
+    badgeClass: "bg-arena-bg text-arena-blue border border-arena-border-light",
   },
   speaker_claimed: {
     label: "Vom Sprecher reserviert",
-    badgeClass: "bg-blue-100 text-blue-800",
+    badgeClass: "bg-arena-bg text-arena-blue border border-arena-border",
   },
   audio_ready: {
     label: "Audio komplett (Warteschlange)",
-    badgeClass: "bg-indigo-100 text-indigo-800",
+    badgeClass: "bg-arena-bg text-arena-blue border border-arena-border",
   },
   rendering: {
     label: "Videos werden gerendert",
-    badgeClass: "bg-purple-100 text-purple-800",
+    badgeClass: "bg-arena-bg text-arena-blue border border-arena-border",
   },
   rendered: {
     label: "Videos fertig",
-    badgeClass: "bg-emerald-100 text-emerald-800",
+    badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
   },
   render_error: {
     label: "Render-Fehler",
-    badgeClass: "bg-red-100 text-red-800",
+    badgeClass: "bg-red-50 text-red-700 border border-red-200",
   },
   published: {
     label: "Veröffentlicht",
-    badgeClass: "bg-green-100 text-green-800",
+    badgeClass: "bg-emerald-50 text-emerald-800 border border-emerald-200",
   },
 };
 

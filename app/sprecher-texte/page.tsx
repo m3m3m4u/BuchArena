@@ -206,6 +206,14 @@ export default function SprecherTextePage() {
           <p className="font-sans text-arena-muted mt-1.5 text-sm">Wähle einen Text aus, trage deinen Namen ein und lade deine Aufnahme hoch.</p>
         </div>
 
+        <div className="rounded-lg border border-arena-border-light bg-arena-bg/70 px-4 py-2.5 text-sm text-arena-muted text-center">
+          <strong className="text-arena-blue">Hinweis:</strong> Für neue 5-Folien-Buchvideos gibt es jetzt den{" "}
+          <Link href="/sprecher-videos" className="text-arena-link hover:underline font-medium">
+            neuen Sprecher-Bereich
+          </Link>
+          . Bestehende PDF-Texte bleiben hier weiterhin verfügbar.
+        </div>
+
         {/* Filter */}
         <div className="segmented-control justify-center max-w-md mx-auto mb-4">
           {(["alle", "offen", "gebucht", "erledigt"] as const).map(f => (

@@ -42,6 +42,13 @@ export async function POST(request: Request) {
     if (!account?.username) {
       return NextResponse.json({ success: false, error: "Nicht eingeloggt" }, { status: 401 });
     }
+    const isAdmin = account.role === "ADMIN" || account.role === "SUPERADMIN";
+    if (!isAdmin) {
+      return NextResponse.json(
+        { success: false, error: "Die bisherige 5-Folien-Vorlage wurde durch das neue Buchvideo-Tool (/social-media/buchvideo) abgelöst." },
+        { status: 410 },
+      );
+    }
 
     const body = await request.json();
     if (!body.buchtitel?.trim()) {

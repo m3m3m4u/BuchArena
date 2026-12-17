@@ -620,8 +620,8 @@ export default function BuchvideoEditorPage() {
               >
                 ← Social Media
               </Link>
-              <span className="text-xs rounded-full bg-amber-100 text-amber-800 px-2.5 py-0.5 font-semibold">
-                Neues Buchvideo-System (ohne PowerPoint)
+              <span className="text-xs rounded-full bg-arena-bg text-arena-blue border border-arena-border-light px-2.5 py-0.5 font-semibold">
+                Neu
               </span>
               {projectId && (
                 <span
@@ -666,6 +666,14 @@ export default function BuchvideoEditorPage() {
               Neues Projekt
             </button>
           </div>
+        </div>
+
+        <div className="rounded-lg border border-arena-border-light bg-arena-bg/70 px-4 py-3 text-sm text-arena-muted">
+          <strong className="text-arena-blue">Neu:</strong> Dieses Buchvideo-System löst die bisherige 5-Folien-Vorlage ab. Wir bitten um Rückmeldungen – melde dich bei Fragen, Fehlern oder Wünschen gerne über den{" "}
+          <Link href="/support" className="text-arena-link hover:underline font-medium">
+            Support
+          </Link>
+          .
         </div>
 
         {/* Saved projects drawer */}
@@ -758,7 +766,7 @@ export default function BuchvideoEditorPage() {
           </div>
         )}
         {submittedBanner && (activeStatus === "open_for_speaker" || activeStatus === "speaker_claimed") && (
-          <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl border border-arena-border-light bg-arena-bg/70 p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
               <MicrophoneIcon className="size-5 text-arena-blue mt-0.5 shrink-0" />
               <div className="text-sm text-arena-blue">
@@ -847,7 +855,7 @@ export default function BuchvideoEditorPage() {
                 <span
                   className={`inline-flex size-5 items-center justify-center rounded-full text-xs font-bold ${
                     active
-                      ? "bg-arena-yellow text-arena-blue"
+                      ? "bg-white/20 text-white"
                       : "bg-arena-bg text-arena-blue"
                   }`}
                 >
@@ -857,7 +865,7 @@ export default function BuchvideoEditorPage() {
                 {hasSpeakerText && (
                   <span
                     className={`size-2 rounded-full ${
-                      active ? "bg-emerald-300" : "bg-emerald-500"
+                      active ? "bg-white/80" : "bg-arena-blue/50"
                     }`}
                     title="Sprechertext ausgefüllt"
                   />
@@ -886,7 +894,7 @@ export default function BuchvideoEditorPage() {
               </div>
             </div>
             {slideTextLength > BUCHVIDEO_SLIDE_TEXT_LIMIT && (
-              <p role="status" className="m-0 text-sm text-amber-800">
+              <p role="status" className="m-0 text-sm text-red-700">
                 Kürze den Folientext vor dem Speichern um mindestens {slideTextLength - BUCHVIDEO_SLIDE_TEXT_LIMIT} Zeichen.
               </p>
             )}
@@ -1207,10 +1215,10 @@ export default function BuchvideoEditorPage() {
             )}
 
             {activeSpokenSlide ? (
-              <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 grid gap-2">
+              <div className="rounded-xl border border-arena-border-light bg-arena-bg/70 p-4 grid gap-2">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <label htmlFor="buchvideo-speaker-text" className="font-sans text-sm font-bold text-arena-blue flex items-center gap-1.5">
-                    <MicrophoneIcon className="size-4 text-amber-700" />
+                    <MicrophoneIcon className="size-4 text-arena-blue" />
                     Sprechertext für Folie {activeSpokenSlide} *
                   </label>
                   <span className="text-xs text-arena-muted">

@@ -482,8 +482,8 @@ export default function AdminBuchvideosPage() {
               >
                 ← Admin-Dashboard
               </Link>
-              <span className="text-xs rounded-full bg-amber-100 text-amber-800 px-2.5 py-0.5 font-semibold">
-                Neues Buchvideo-Studio (v6 – getrennt von v5)
+              <span className="text-xs rounded-full bg-arena-bg text-arena-blue border border-arena-border-light px-2.5 py-0.5 font-semibold">
+                Buchvideo-Studio
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-arena-blue mt-1 flex items-center gap-2">
@@ -865,8 +865,8 @@ export default function AdminBuchvideosPage() {
                                 <span
                                   className={`text-[11px] rounded-full px-2 py-0.5 font-semibold ${
                                     proj.caption.aiConnected
-                                      ? "bg-emerald-100 text-emerald-800"
-                                      : "bg-amber-100 text-amber-800"
+                                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                                      : "bg-arena-bg text-arena-blue border border-arena-border-light"
                                   }`}
                                 >
                                   {proj.caption.aiConnected
@@ -1177,11 +1177,11 @@ function VariantCard({
 }) {
   const status = rendered?.status;
   const badgeMap: Record<string, { text: string; cls: string }> = {
-    pending: { text: "Warteschlange", cls: "bg-indigo-100 text-indigo-800" },
-    rendering: { text: "Rendert…", cls: "bg-purple-100 text-purple-800" },
-    ready: { text: "Fertig", cls: "bg-emerald-100 text-emerald-800" },
-    failed: { text: "Fehler", cls: "bg-red-100 text-red-800" },
-    outdated: { text: "Neu rendern nötig", cls: "bg-amber-100 text-amber-800" },
+    pending: { text: "Warteschlange", cls: "bg-arena-bg text-arena-blue border border-arena-border-light" },
+    rendering: { text: "Rendert…", cls: "bg-arena-bg text-arena-blue border border-arena-border" },
+    ready: { text: "Fertig", cls: "bg-emerald-50 text-emerald-800 border border-emerald-200" },
+    failed: { text: "Fehler", cls: "bg-red-50 text-red-700 border border-red-200" },
+    outdated: { text: "Neu rendern nötig", cls: "bg-arena-bg text-arena-blue border border-arena-border" },
   };
   const badge = status ? badgeMap[status] : null;
 

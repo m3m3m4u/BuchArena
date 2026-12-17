@@ -23,7 +23,6 @@ import {
   FilmIcon,
   ChevronLeftIcon,
   PlayIcon,
-  StarIcon,
   HeartIcon,
   SparklesIcon,
 } from "@heroicons/react/24/outline";
@@ -293,21 +292,22 @@ export default function SocialMediaPage() {
               </Link>
 
               {/* e) Sprecher */}
-              {account && (
-                <Link
-                  href="/sprecher-videos"
-                  className={`${optionCls} no-underline text-inherit`}
-                >
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-arena-blue">
-                    <MicrophoneIcon className="size-6" />
+              <Link
+                href="/sprecher-videos"
+                className={`${optionCls} no-underline text-inherit`}
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
+                  <MicrophoneIcon className="size-6" />
+                </div>
+                <div className="grid gap-0.5 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <strong className="text-[0.95rem]">Sprecher-Bereich: Buchvideos (5 Folien)</strong>
+                    <span className="text-[11px] rounded-full bg-arena-bg text-arena-blue border border-arena-border-light px-2 py-0.5 font-semibold">Neu</span>
                   </div>
-                  <div className="grid gap-0.5 flex-1">
-                    <strong className="text-[0.95rem]">Sprecher-Bereich: Neue Buchvideos (5 Folien)</strong>
-                    <span className="text-sm text-arena-muted">Lies die Sprechertexte online und lade Aufnahmen für Folien 1–4 hoch. Die Schlussfolie bleibt stumm.</span>
-                  </div>
-                  <span className="text-arena-muted self-center shrink-0">→</span>
-                </Link>
-              )}
+                  <span className="text-sm text-arena-muted">Lies die Sprechertexte für neue Buchvideos direkt online und lade deine Aufnahmen für Folien 1–4 hoch. Die Schlussfolie bleibt stumm. Wir freuen uns über Rückmeldungen.</span>
+                </div>
+                <span className="text-arena-muted self-center shrink-0">→</span>
+              </Link>
 
               <Link
                 href="/sprecher-texte"
@@ -317,8 +317,8 @@ export default function SocialMediaPage() {
                   <MicrophoneIcon className="size-6" />
                 </div>
                 <div className="grid gap-0.5 flex-1">
-                  <strong className="text-[0.95rem]">Ich bin Sprecher und möchte Texte lesen</strong>
-                  <span className="text-sm text-arena-muted">Wähle einen Text, trage deinen Namen ein und lade deine Aufnahme als MP3 hoch.</span>
+                  <strong className="text-[0.95rem]">Sprecher-Bereich: Bisherige Texte (PDF)</strong>
+                  <span className="text-sm text-arena-muted">Für bestehende PDF-Texte aus der bisherigen Version: Text wählen, Namen eintragen und MP3 hochladen.</span>
                 </div>
                 <span className="text-arena-muted self-center shrink-0">→</span>
               </Link>
@@ -370,24 +370,23 @@ export default function SocialMediaPage() {
             </div>
             <div className="grid gap-3">
               {/* Buchvideo-Tool */}
-              {account && (
-                <Link
-                  href="/social-media/buchvideo"
-                  className="card-base grid gap-2 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors border-arena-yellow"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-arena-blue">
-                      <SparklesIcon className="size-6" />
-                    </div>
-                    <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Neues Buchvideo-Tool – 5 Folien (automatisches Video)</strong>
+              <Link
+                href="/social-media/buchvideo"
+                className="card-base grid gap-2 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
+                    <SparklesIcon className="size-6" />
                   </div>
-                  <ul className="font-sans text-sm text-arena-muted list-disc list-inside space-y-1 mt-1 pl-1">
-                    <li><strong>5 Folien</strong> mit Sprechertexten für Folien 1–4 (ohne PowerPoint)</li>
-                    <li>Landet sofort im neuen Sprecher-Bereich</li>
-                    <li>Automatisch <strong>1× 16:9</strong> und <strong>4× 9:16</strong> Videos direkt vom Server</li>
-                  </ul>
-                </Link>
-              )}
+                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Buchvideo-Tool – 5 Folien (automatisches Video)</strong>
+                  <span className="ml-auto text-xs rounded-full bg-arena-bg text-arena-blue border border-arena-border-light px-2 py-0.5 font-semibold">Neu</span>
+                </div>
+                <ul className="font-sans text-sm text-arena-muted list-disc list-inside space-y-1 mt-1 pl-1">
+                  <li><strong>5 Folien</strong> mit Sprechertexten für Folien 1–4 (ohne PowerPoint)</li>
+                  <li>Landet direkt im neuen Sprecher-Bereich</li>
+                  <li>Automatisch <strong>1× 16:9</strong> und <strong>4× 9:16</strong> Videos – wir bitten um Rückmeldungen</li>
+                </ul>
+              </Link>
 
               {/* Reel-Tool */}
               <Link
@@ -406,26 +405,6 @@ export default function SocialMediaPage() {
                   <li>Musik im Hintergrund</li>
                   <li>Format: 9:16 (Instagram Reels, YouTube Shorts, TikTok)</li>
                   <li>Bearbeitung dauert aktuell <strong>wenige Tage</strong></li>
-                </ul>
-              </Link>
-
-              {/* Reel + Video-Tool */}
-              <Link
-                href="/social-media/shorts-erstellen"
-                className="card-base grid gap-2 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
-                    <StarIcon className="size-6" />
-                  </div>
-                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Reel- und Video-Tool – Kurzvideo + längere Version</strong>
-                  <span className="ml-auto text-xs rounded-full bg-arena-bg text-arena-blue px-2 py-0.5 font-semibold">Aufwendig</span>
-                </div>
-                <ul className="font-sans text-sm text-arena-muted list-disc list-inside space-y-1 mt-1 pl-1">
-                  <li><strong>5 Seiten</strong> mit Buchinformationen und Sprechertext</li>
-                  <li>Professioneller Sprecher liest den Text vor</li>
-                  <li>Kurzvideo (Reel) <strong>und</strong> längere Version</li>
-                  <li>Bearbeitung dauert aktuell <strong>einige Wochen</strong></li>
                 </ul>
               </Link>
             </div>
@@ -501,7 +480,7 @@ export default function SocialMediaPage() {
                 href="/admin/buchvideos"
                 className="card-base font-sans flex items-center gap-3 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-arena-blue">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
                   <SparklesIcon className="size-6" />
                 </div>
                 <div className="grid gap-0.5 flex-1 text-[0.95rem]">

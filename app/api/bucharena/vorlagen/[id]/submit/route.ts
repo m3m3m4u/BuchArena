@@ -28,6 +28,13 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
     if (!account?.username) {
       return NextResponse.json({ success: false, error: "Nicht eingeloggt" }, { status: 401 });
     }
+    const isAdmin = account.role === "ADMIN" || account.role === "SUPERADMIN";
+    if (!isAdmin) {
+      return NextResponse.json(
+        { success: false, error: "Die bisherige 5-Folien-Vorlage wurde durch das neue Buchvideo-Tool (/social-media/buchvideo) abgelöst." },
+        { status: 410 },
+      );
+    }
     if (!ObjectId.isValid(id) || new ObjectId(id).toHexString() !== id) {
       return NextResponse.json({ success: false, error: "Ungültige ID" }, { status: 400 });
     }

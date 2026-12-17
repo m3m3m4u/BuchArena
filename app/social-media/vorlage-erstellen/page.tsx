@@ -308,9 +308,11 @@ export default function VorlageErstellenPage() {
     } catch { /* ignore */ }
   }, []);
 
+  const isAdmin = account?.role === "ADMIN" || account?.role === "SUPERADMIN";
+
   useEffect(() => {
-    if (account) { loadVorlagen(); loadSubmissions(); }
-  }, [account, loadVorlagen, loadSubmissions]);
+    if (isAdmin) { loadVorlagen(); loadSubmissions(); }
+  }, [isAdmin, loadVorlagen, loadSubmissions]);
 
   async function saveVorlage() {
     setError("");
@@ -1046,15 +1048,25 @@ export default function VorlageErstellenPage() {
     );
   }
 
-  if (!account) {
+  if (!isAdmin) {
     return (
       <main className="top-centered-main">
-        <section className="card">
-          <h1 className="text-xl font-bold">Anmeldung erforderlich</h1>
-          <p className="text-arena-muted text-[0.95rem]">Um eine Vorlage zu erstellen, musst du eingeloggt sein.</p>
-          <div className="flex gap-3 pt-2">
-            <Link href="/auth" className="btn btn-primary">Jetzt einloggen</Link>
-            <Link href="/social-media" className="btn">← Zurück</Link>
+        <section className="card-base max-w-lg text-center grid gap-3">
+          <h1 className="text-xl font-bold text-arena-blue">
+            Bisherige 5-Folien-Vorlage wurde abgelöst
+          </h1>
+          <p className="text-sm text-arena-muted">
+            Für neue 5-Folien-Buchvideos steht jetzt das neue Buchvideo-Tool ohne
+            PowerPoint zur Verfügung. Bestehende Einreichungen werden weiterhin
+            bearbeitet.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-1">
+            <Link href="/social-media/buchvideo" className="btn btn-primary">
+              Zum neuen Buchvideo-Tool
+            </Link>
+            <Link href="/social-media" className="btn">
+              Zurück zu Social Media
+            </Link>
           </div>
         </section>
       </main>

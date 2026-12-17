@@ -289,8 +289,8 @@ export default function SprecherVideosPage() {
               >
                 ← Social Media
               </Link>
-              <span className="text-xs rounded-full bg-amber-100 text-amber-800 px-2.5 py-0.5 font-semibold">
-                Neues Buchvideo-System (getrennt von /sprecher-texte)
+              <span className="text-xs rounded-full bg-arena-bg text-arena-blue border border-arena-border-light px-2.5 py-0.5 font-semibold">
+                Neu
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-arena-blue mt-1 flex items-center gap-2">
@@ -316,6 +316,18 @@ export default function SprecherVideosPage() {
               Aktualisieren
             </button>
           </div>
+        </div>
+
+        <div className="rounded-lg border border-arena-border-light bg-arena-bg/70 px-4 py-3 text-sm text-arena-muted">
+          <strong className="text-arena-blue">Neu:</strong> Dies ist der neue Sprecher-Bereich für die 5-Folien-Buchvideos. Der bisherige Bereich ({" "}
+          <Link href="/sprecher-texte" className="text-arena-link hover:underline font-medium">
+            Sprecher-Texte
+          </Link>
+          ) bleibt für bestehende PDF-Texte weiter verfügbar. Wir bitten um Rückmeldungen über den{" "}
+          <Link href="/support" className="text-arena-link hover:underline font-medium">
+            Support
+          </Link>
+          , wenn dir etwas auffällt oder fehlt.
         </div>
 
         {/* Filter Tabs */}
@@ -465,13 +477,13 @@ export default function SprecherVideosPage() {
                       </a>
                       {canUpload && <BuchvideoBatchUpload busy={uploadingKey !== null} upload={(form) => uploadRecordings(proj.id, form)} />}
                       {proj.notes && (
-                        <div className="rounded-lg bg-blue-50/70 border border-blue-200 px-3.5 py-2.5 text-sm text-arena-blue">
+                        <div className="rounded-lg bg-arena-bg/70 border border-arena-border-light px-3.5 py-2.5 text-sm text-arena-blue">
                           <strong>Autoren-Hinweis:</strong> {proj.notes}
                         </div>
                       )}
 
                       {missingAudio.length === 0 && (
-                        <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800 flex items-center justify-between gap-3 flex-wrap">
+                        <div className="rounded-lg bg-arena-bg/70 border border-arena-border-light px-4 py-3 text-sm text-arena-blue flex items-center justify-between gap-3 flex-wrap">
                           <div className="flex items-center gap-2">
                             <FilmIcon className="size-5 shrink-0" />
                             <span>
@@ -527,7 +539,7 @@ export default function SprecherVideosPage() {
                               key={slideNum}
                               className={`rounded-xl border p-4 grid gap-3 ${
                                 audio
-                                  ? "border-emerald-200 bg-emerald-50/30"
+                                  ? "border-arena-border bg-white"
                                   : "border-arena-border-light bg-white"
                               }`}
                             >
@@ -541,7 +553,7 @@ export default function SprecherVideosPage() {
                                   </strong>
                                   {!spoken && <span className="text-xs text-arena-muted">Ohne Sprechertext</span>}
                                   {audio && (
-                                    <span className="text-xs rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 font-semibold">
+                                    <span className="text-xs rounded-full bg-arena-bg text-arena-blue border border-arena-border-light px-2 py-0.5 font-semibold">
                                       Audio hochgeladen (
                                       {formatDuration(audio.durationSec)})
                                     </span>
@@ -581,7 +593,7 @@ export default function SprecherVideosPage() {
                               {spoken && (
                                 <>
                                   {/* Speaker text */}
-                                  <div className="rounded-lg bg-amber-50/70 border border-amber-200/80 p-3.5 text-[15px] leading-relaxed text-gray-900 whitespace-pre-wrap">
+                                  <div className="rounded-lg bg-arena-bg/60 border border-arena-border-light p-3.5 text-[15px] leading-relaxed text-gray-900 whitespace-pre-wrap">
                                     {text || (
                                       <span className="text-arena-muted italic">
                                         Kein Sprechertext hinterlegt.
