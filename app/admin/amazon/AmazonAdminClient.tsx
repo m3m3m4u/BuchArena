@@ -4,6 +4,7 @@ import { InformationCircleIcon } from "@heroicons/react/24/outline";
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { normalizeBuyLinkUrl } from "@/lib/books";
 
 type AmazonBookRow = {
   id: string;
@@ -13,11 +14,6 @@ type AmazonBookRow = {
   amazonUrlOverride: string;
   effectiveAmazonUrls: string[];
 };
-
-function normalizeHref(url: string): string {
-  if (!url) return "";
-  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
-}
 
 type FilterMode = "alle" | "ohne" | "mit";
 
@@ -107,7 +103,7 @@ export default function AmazonAdminClient() {
             </h1>
             <p className="text-arena-muted text-sm mt-1">
               Hier verwaltest du alternative Amazon-Affiliate-Links für Bücher von <strong>registrierten Autoren</strong>.
-              Bücher von Katalogautoren sind automatisch ausgeschlossen, da diese bereits mit deinen BuchArena-Affiliate-Links importiert wurden.
+              Amazon-Links auf BuchArena werden automatisch mit deinem Partner-Tag versehen; manuelle Overrides sind nur noch für Sonderfälle nötig.
             </p>
           </div>
           <Link href="/admin" className="btn btn-sm font-sans" title="Zurück zur Admin-Zentrale">
@@ -149,6 +145,10 @@ export default function AmazonAdminClient() {
               const draftValue = drafts[book.id] ?? "";
               const hasChanges = changedIds.has(book.id);
               const isSaving = savingId === book.id;
+              const firstAuthorHref = book.amazonUrls[0] ? normalizeBuyLinkUrl(book.amazonUrls[0]) : null;
+              const firstEffectiveHref = book.effectiveAmazonUrls[0]
+                ? normalizeBuyLinkUrl(book.effectiveAmazonUrls[0])
+                : null;
 
               return (
                 <article key={book.id} className="rounded-lg border border-arena-border-light p-4 grid gap-3">
@@ -164,9 +164,15 @@ export default function AmazonAdminClient() {
                         <span className="text-arena-muted"> Kein Amazon-Link hinterlegt.</span>
                       ) : (
                         <span className="ml-1">
-                          <a href={normalizeHref(book.amazonUrls[0])} target="_blank" rel="noopener noreferrer" className="text-arena-link">
-                            {book.amazonUrls[0].length > 40 ? book.amazonUrls[0].slice(0, 40) + "…" : book.amazonUrls[0]}
-                          </a>
+                          {firstAuthorHref ? (
+                            <a href={firstAuthorHref} target="_blank" rel="noopener noreferrer" className="text-arena-link">
+                              {book.amazonUrls[0].length > 40 ? book.amazonUrls[0].slice(0, 40) + "…" : book.amazonUrls[0]}
+                            </a>
+                          ) : (
+                            <span className="text-arena-muted" title={book.amazonUrls[0]}>
+                              Ungültiger Link ({book.amazonUrls[0].length > 35 ? book.amazonUrls[0].slice(0, 35) + "…" : book.amazonUrls[0]})
+                            </span>
+                          )}
                           {book.amazonUrls.length > 1 && <span className="text-arena-muted ml-1">+{book.amazonUrls.length - 1} weitere</span>}
                         </span>
                       )}
@@ -177,9 +183,15 @@ export default function AmazonAdminClient() {
                         <span className="text-arena-muted"> Kein aktiver Link.</span>
                       ) : (
                         <span className="ml-1">
-                          <a href={normalizeHref(book.effectiveAmazonUrls[0])} target="_blank" rel="noopener noreferrer" className="text-arena-link">
-                            {book.effectiveAmazonUrls[0].length > 40 ? book.effectiveAmazonUrls[0].slice(0, 40) + "…" : book.effectiveAmazonUrls[0]}
-                          </a>
+                          {firstEffectiveHref ? (
+                            <a href={firstEffectiveHref} target="_blank" rel="noopener noreferrer" className="text-arena-link">
+                              {book.effectiveAmazonUrls[0].length > 40 ? book.effectiveAmazonUrls[0].slice(0, 40) + "…" : book.effectiveAmazonUrls[0]}
+                            </a>
+                          ) : (
+                            <span className="text-arena-muted" title={book.effectiveAmazonUrls[0]}>
+                              Ungültiger Link ({book.effectiveAmazonUrls[0].length > 35 ? book.effectiveAmazonUrls[0].slice(0, 35) + "…" : book.effectiveAmazonUrls[0]})
+                            </span>
+                          )}
                         </span>
                       )}
                     </div>

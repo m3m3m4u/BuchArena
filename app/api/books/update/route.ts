@@ -1,6 +1,7 @@
 import { ObjectId } from "mongodb";
 import { NextResponse } from "next/server";
 import type { CreateBookPayload } from "@/lib/books";
+import { affiliatizeBuyLinks } from "@/lib/amazon-affiliate";
 import { getBooksCollection } from "@/lib/mongodb";
 import { getServerAccount } from "@/lib/server-auth";
 
@@ -36,7 +37,7 @@ export async function POST(request: Request) {
     const pageCount = toNumber(body.pageCount, 0);
     const language = body.language?.trim() ?? "";
     const description = body.description?.trim() ?? "";
-    const buyLinks = (body.buyLinks ?? []).map((entry) => entry.trim()).filter(Boolean);
+    const buyLinks = await affiliatizeBuyLinks(body.buyLinks, { maxCount: 20 });
     const presentationVideoUrl = body.presentationVideoUrl?.trim() ?? "";
 
     if (!ownerUsername || !bookId || !title || !genre) {

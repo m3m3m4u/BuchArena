@@ -3,7 +3,8 @@
 import { ProgressiveImage } from "@/app/components/progressive-image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { normalizeGenre } from "@/lib/genres";
+import { normalizeGenre, getGenreSlug } from "@/lib/genres";
+import { bookGenrePath } from "@/lib/book-catalog-path";
 import { HeartIcon } from "@heroicons/react/24/solid";
 import {
   ACCOUNT_CHANGED_EVENT,
@@ -11,6 +12,7 @@ import {
   type LoggedInAccount,
 } from "@/lib/client-account";
 import { showLesezeichenToast } from "@/app/components/lesezeichen-toast";
+import { sanitizeBuyLinks } from "@/lib/books";
 import type {
   AuthorBookSummaryDto,
   AuthorInfoDto,
@@ -29,8 +31,18 @@ function parseBuyLink(url: string): { label: string; isAffiliate: boolean } {
     const host = u.hostname.toLowerCase();
     const search = u.search.toLowerCase();
 
-    if (host.includes("amazon") || host.includes("amzn.to") || host.includes("amzn.eu")) {
-      const isAff = search.includes("tag=") || host.includes("amzn.to") || host.includes("amzn.eu");
+    if (
+      host.includes("amazon") ||
+      host.includes("amzn.to") ||
+      host.includes("amzn.eu") ||
+      host.includes("amzlinks.")
+    ) {
+      const isAff =
+        search.includes("tag=") ||
+        host.includes("amzn.to") ||
+        host.includes("amzn.eu") ||
+        host === "link.amazon" ||
+        host.includes("amzlinks.");
       return { label: "Amazon", isAffiliate: isAff };
     }
     if (host.includes("thalia")) {
@@ -77,6 +89,7 @@ export default function BookDetailClient({
   const author = initialAuthor;
   const coAuthors = initialCoAuthors;
   const authorBooks = initialAuthorBooks;
+  const validBuyLinks = sanitizeBuyLinks(book.buyLinks);
 
   const [account, setAccount] = useState<LoggedInAccount | null>(null);
   const [empfehlungen, setEmpfehlungen] = useState<Empfehlung[]>([]);
@@ -249,18 +262,28 @@ export default function BookDetailClient({
               {book.genre && (
                 <p className="font-sans my-1">
                   <strong>Genre:</strong>{" "}
-                  {book.genre
-                    .split(",")
-                    .map((g) => normalizeGenre(g.trim()))
-                    .filter(Boolean)
-                    .map((g, i) => (
+                  {Array.from(
+                    new Set(
+                      book.genre
+                        .split(",")
+                        .map((g) => normalizeGenre(g.trim()))
+                        .filter(Boolean),
+                    ),
+                  ).map((g, i) => {
+                    const slug = getGenreSlug(g);
+                    return (
                       <span key={g} className="font-sans">
                         {i > 0 && ", "}
-                        <Link href={`/buecher?genre=${encodeURIComponent(g)}`} className="font-sans text-arena-link hover:underline">
-                          {g}
-                        </Link>
+                        {slug && slug !== "sonstiges" ? (
+                          <Link href={bookGenrePath(slug)} className="font-sans text-arena-link hover:underline">
+                            {g}
+                          </Link>
+                        ) : (
+                          <span>{g}</span>
+                        )}
                       </span>
-                    ))}
+                    );
+                  })}
                 </p>
               )}
               {(book.ageFrom > 0 || book.ageTo > 0) && (
@@ -299,25 +322,21 @@ export default function BookDetailClient({
           </div>
         )}
 
-        {book.buyLinks.length > 0 && (
+        {validBuyLinks.length > 0 && (
           <div className="mb-4">
             <h2 className="font-sans text-xl font-bold text-arena-blue tracking-tight mb-2">Kaufen</h2>
             <div className="flex flex-wrap gap-2">
-              {book.buyLinks.map((link) => {
-                let fixedUrl = link;
-                if (!/^https?:\/\//i.test(fixedUrl)) {
-                  fixedUrl = "https://" + fixedUrl;
-                }
-                const { label, isAffiliate } = parseBuyLink(fixedUrl);
+              {validBuyLinks.map((link) => {
+                const { label, isAffiliate } = parseBuyLink(link);
                 return (
-                  <a key={link} href={fixedUrl} target="_blank" rel={isAffiliate ? "noreferrer sponsored" : "noreferrer"} className="btn inline-flex items-center gap-1.5 font-sans">
+                  <a key={link} href={link} target="_blank" rel={isAffiliate ? "noreferrer sponsored" : "noreferrer"} className="btn inline-flex items-center gap-1.5 font-sans">
                     {label}
                     {isAffiliate && <span className="text-[0.7rem] opacity-70 font-sans" title="Affiliate-Link">*</span>}
                   </a>
                 );
               })}
             </div>
-            {book.buyLinks.some((l) => parseBuyLink(l).isAffiliate) && (
+            {validBuyLinks.some((l) => parseBuyLink(l).isAffiliate) && (
               <p className="font-sans text-xs text-arena-muted mt-1.5">* Affiliate-Link – bei einem Kauf über diesen Link erhalten wir eine kleine Provision, ohne Mehrkosten für dich.</p>
             )}
           </div>

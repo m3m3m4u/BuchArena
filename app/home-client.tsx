@@ -6,6 +6,7 @@ import { useEffect, useState, useCallback } from "react";
 import { getStoredAccount, ACCOUNT_CHANGED_EVENT, type LoggedInAccount } from "@/lib/client-account";
 import { extractYouTubeId, isYouTubeShort } from "@/lib/bucharena-types";
 import { fetchUnreadCountShared } from "@/lib/client-unread-count";
+import { normalizeBuyLinkUrl, toAmazonAffiliateUrl } from "@/lib/books";
 import { 
   BookmarkIcon, 
   EnvelopeIcon, 
@@ -34,6 +35,8 @@ export default function HomeClient() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [isSavingNewsletter, setIsSavingNewsletter] = useState(false);
+  const rawBdwBuyUrl = bdw?.buyUrl ? normalizeBuyLinkUrl(bdw.buyUrl) : null;
+  const safeBdwBuyUrl = rawBdwBuyUrl ? toAmazonAffiliateUrl(rawBdwBuyUrl) : null;
 
   const closeVideo = useCallback(() => setShowVideo(false), []);
 
@@ -240,8 +243,8 @@ export default function HomeClient() {
                 <p className="font-sans text-lg font-bold text-arena-blue m-0 flex items-center gap-2 flex-wrap">
                   <span>Buch der Woche:</span>
                   <span className="font-normal">{bdw.bookId ? <Link href={`/buch/${bdw.bookId}`} className="font-sans hover:underline text-arena-blue font-bold">{bdw.title}</Link> : bdw.title} <span className="font-normal text-arena-muted">von {bdw.authorUsername ? <Link href={`/autor/${bdw.authorUsername}`} className="hover:underline text-arena-text font-semibold">{bdw.author}</Link> : bdw.author}</span>{bdw.speaker && <span className="font-normal text-arena-muted"> · Sprecher: {bdw.speakerUsername ? <Link href={`/sprecher/${bdw.speakerUsername}`} className="hover:underline text-arena-text font-semibold">{bdw.speaker}</Link> : bdw.speaker}</span>}</span>
-                  {bdw.buyUrl && (
-                    <a href={bdw.buyUrl} target="_blank" rel="noopener noreferrer nofollow" className="btn btn-primary btn-sm inline-flex items-center">
+                  {safeBdwBuyUrl && (
+                    <a href={safeBdwBuyUrl} target="_blank" rel="noopener noreferrer nofollow" className="btn btn-primary btn-sm inline-flex items-center">
                       HIER ERHÄLTLICH *
                     </a>
                   )}
@@ -250,7 +253,7 @@ export default function HomeClient() {
                   Mit eigenem Buch bewerben →
                 </Link>
               </div>
-              {bdw.buyUrl && <p className="font-sans text-xs text-arena-muted mt-1 m-0">* Affiliate-Link</p>}
+              {safeBdwBuyUrl && <p className="font-sans text-xs text-arena-muted mt-1 m-0">* Affiliate-Link</p>}
               {bdw.youtubeUrl && (() => {
                 const ytId = extractYouTubeId(bdw.youtubeUrl);
                 const isShort = isYouTubeShort(bdw.youtubeUrl);
@@ -416,13 +419,13 @@ export default function HomeClient() {
           <p className="font-sans text-xl m-0 flex items-center justify-center gap-2 flex-wrap text-arena-blue font-bold">
             <span>Buch der Woche:</span>
             <span className="font-normal">{bdw.bookId ? <Link href={`/buch/${bdw.bookId}`} className="font-sans hover:underline text-arena-blue font-bold">{bdw.title}</Link> : bdw.title} <span className="font-normal text-arena-muted">von {bdw.authorUsername ? <Link href={`/autor/${bdw.authorUsername}`} className="hover:underline text-arena-text font-semibold">{bdw.author}</Link> : bdw.author}</span>{bdw.speaker && <span className="font-normal text-arena-muted"> · Sprecher: {bdw.speakerUsername ? <Link href={`/sprecher/${bdw.speakerUsername}`} className="hover:underline text-arena-text font-semibold">{bdw.speaker}</Link> : bdw.speaker}</span>}</span>
-            {bdw.buyUrl && (
-              <a href={bdw.buyUrl} target="_blank" rel="noopener noreferrer nofollow" className="btn btn-primary btn-sm inline-flex items-center gap-1">
+            {safeBdwBuyUrl && (
+              <a href={safeBdwBuyUrl} target="_blank" rel="noopener noreferrer nofollow" className="btn btn-primary btn-sm inline-flex items-center gap-1">
                 HIER ERHÄLTLICH *
               </a>
             )}
           </p>
-          {bdw.buyUrl && <p className="font-sans text-xs text-arena-muted mt-1.5">* Affiliate-Link</p>}
+          {safeBdwBuyUrl && <p className="font-sans text-xs text-arena-muted mt-1.5">* Affiliate-Link</p>}
           {bdw.youtubeUrl && (() => {
             const ytId = extractYouTubeId(bdw.youtubeUrl);
             const isShort = isYouTubeShort(bdw.youtubeUrl);

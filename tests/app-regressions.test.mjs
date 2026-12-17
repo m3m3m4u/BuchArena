@@ -294,10 +294,21 @@ test("legacy profiles resolve encoded names without including private fields in 
 });
 
 test("the sitemap lists canonical, active URLs and does not invent modification dates", async () => {
-  const active = { username: "Altes Profil", speakerProfile: {}, profile: { name: { value: "" } } };
+  const active = {
+    username: "Altes Profil",
+    speakerProfile: {
+      name: { value: "Altes Profil", visibility: "public" },
+      ueberMich: { value: "Erfahrener Sprecher für Hörbücher.", visibility: "public" },
+    },
+    profile: { name: { value: "" } },
+  };
   const inactive = { username: "abgeschaltet", status: "deactivated", profile: { name: { value: "Archiv" } } };
   const userDocs = [active, inactive];
-  const books = [{ _id: "sichtbar", ownerUsername: active.username }, { _id: "inaktiv", ownerUsername: inactive.username }];
+  const validDesc = "Eine ausführliche Beschreibung eines sichtbaren Buches für den Katalog.";
+  const books = [
+    { _id: "sichtbar", ownerUsername: active.username, description: validDesc },
+    { _id: "inaktiv", ownerUsername: inactive.username, description: validDesc },
+  ];
   const mongodb = {
     getUsersCollection: async () => ({ find: () => ({ toArray: async () => userDocs }) }),
     getBooksCollection: async () => ({ find: () => ({ toArray: async () => books }) }),
@@ -306,6 +317,8 @@ test("the sitemap lists canonical, active URLs and does not invent modification 
   const { default: sitemap } = load("app/sitemap.ts", {
     "@/lib/mongodb": mongodb,
     "@/lib/public-profile": profiles,
+    "@/lib/genres": load("lib/genres.ts"),
+    "@/lib/book-catalog-path": load("lib/book-catalog-path.ts"),
     "@/lib/blog": { getBlogCollection: async () => ({ find: () => ({ toArray: async () => [] }) }) },
   });
   const pages = await sitemap();
@@ -446,9 +459,12 @@ test("profile maps exclude internal names and locations while retaining public f
 });
 
 test("book-of-the-week admin submissions are excluded from shared caches", async () => {
+  const booksMock = load("lib/books.ts");
   const route = load("app/api/buch-der-woche/route.ts", {
     "@/lib/server-auth": { requireAdmin: async () => ({ username: "Admin", role: "ADMIN" }) },
     "@/lib/mongodb": { getDatabase: async () => ({ collection: () => ({ findOne: async () => null }) }) },
+    "@/lib/books": booksMock,
+    "@/lib/amazon-affiliate": load("lib/amazon-affiliate.ts", { "@/lib/books": booksMock, "./books": booksMock }),
     "@/lib/buch-der-woche": {
       ensureBuchDerWocheSelection: async () => {}, getBdwCycleInfo: () => ({}),
       getBdwSubmissionsCollection: async () => ({ find: () => ({ sort: () => ({ toArray: async () => [] }) }) }),
@@ -462,4 +478,169 @@ test("book-of-the-week admin submissions are excluded from shared caches", async
   assert.equal(publicResponse.status, 200);
   assert.match(publicResponse.headers.get("Cache-Control"), /^public,/);
   assert.equal(Object.hasOwn(await publicResponse.json(), "submissions"), false);
+});
+
+test("genre slugs are unique, normalize German characters and aliases, and enforce SEO eligibility", () => {
+  const genres = load("lib/genres.ts");
+  const slugs = genres.GENRE_OPTIONS.map((genre) => genres.genreToSlug(genre));
+  assert.equal(new Set(slugs).size, genres.GENRE_OPTIONS.length);
+  assert.equal(genres.genreToSlug("Märchen / Sagen"), "maerchen-sagen");
+
+  for (const genre of genres.GENRE_OPTIONS) {
+    assert.equal(genres.genreFromSlug(genres.genreToSlug(genre)), genre);
+  }
+
+  assert.equal(genres.getGenreSlug("Krimi und Thriller"), "krimi-thriller");
+  assert.equal(genres.getGenreSlug("Sachbücher"), "sachbuch");
+  assert.equal(genres.getGenreSlug("Gegenwartsliteratur"), "contemporary-gegenwartsliteratur");
+  assert.equal(genres.getGenreSlug("Kinderbücher und Vorlesebücher"), null);
+
+  assert.equal(genres.isGenreSeoEligible("Fantasy", genres.INDEXABLE_GENRE_MIN_BOOKS), true);
+  assert.equal(genres.isGenreSeoEligible("Fantasy", genres.INDEXABLE_GENRE_MIN_BOOKS - 1), false);
+  assert.equal(genres.isGenreSeoEligible("Sonstiges", 100), false);
+});
+
+test("book discovery matches genres as whole comma-separated tokens and includes canonical/alias variants", async () => {
+  const pipelines = [];
+  const { discoverBooks } = load("lib/book-discovery.ts", {
+    "@/lib/mongodb": {
+      getBooksCollection: async () => ({
+        aggregate: (pipeline) => {
+          pipelines.push(pipeline);
+          return { toArray: async () => [{ items: [], count: [] }] };
+        },
+      }),
+      getDatabase: async () => ({ collection: () => ({ aggregate: () => ({ toArray: async () => [] }) }) }),
+    },
+    "@/lib/books": load("lib/books.ts"),
+    "@/lib/genres": load("lib/genres.ts"),
+    "@/lib/book-catalog-path": load("lib/book-catalog-path.ts"),
+    "@/lib/catalog-settings": {
+      isRegisteredAuthorUser: async () => false,
+      getCatalogSettings: async () => ({ hideUnclaimedAuthors: false, hideUnclaimedBooks: false }),
+    },
+  });
+
+  await discoverBooks({ genre: "Fantasy", page: 1 });
+  await discoverBooks({ genre: "Krimi und Thriller", page: 1 });
+
+  const fantasyMatch = pipelines[0].find((stage) => stage.$match && stage.$match.genre)?.$match;
+  assert.equal(fantasyMatch.genre.$regex, "(?:^|,)\\s*Fantasy\\s*(?:,|$)");
+  assert.equal(new RegExp(fantasyMatch.genre.$regex, "i").test("Fantasy"), true);
+  assert.equal(new RegExp(fantasyMatch.genre.$regex, "i").test("Romantasy, Fantasy"), true);
+  assert.equal(new RegExp(fantasyMatch.genre.$regex, "i").test("Fantasy – High Fantasy"), false);
+  assert.equal(new RegExp(fantasyMatch.genre.$regex, "i").test("Grounded Fantasy Sci-Fi"), false);
+
+  const krimiMatch = pipelines[1].find((stage) => stage.$match && stage.$match.$or)?.$match;
+  const regexes = krimiMatch.$or.map((cond) => cond.genre.$regex);
+  assert.ok(regexes.includes("(?:^|,)\\s*Krimi / Thriller\\s*(?:,|$)"));
+  assert.ok(regexes.includes("(?:^|,)\\s*krimi und thriller\\s*(?:,|$)"));
+});
+
+test("the sitemap includes eligible genre pages and excludes thin, Sonstiges, and deactivated-owner counts", async () => {
+  const active = { username: "Aktiv", profile: { name: { value: "Autor" } } };
+  const inactive = { username: "Inaktiv", status: "deactivated", profile: { name: { value: "Alt" } } };
+  const validDesc = "Eine ausführliche Beschreibung mit deutlich mehr als fünfzig Zeichen Länge.";
+  const books = [
+    ...Array.from({ length: 5 }, (_, i) => ({ _id: `f-${i}`, ownerUsername: active.username, genre: "Fantasy, Fantasy", description: validDesc })),
+    ...Array.from({ length: 4 }, (_, i) => ({ _id: `k-${i}`, ownerUsername: active.username, genre: "Krimi", description: validDesc })),
+    { _id: "k-inactive", ownerUsername: inactive.username, genre: "Krimi", description: validDesc },
+    ...Array.from({ length: 6 }, (_, i) => ({ _id: `s-${i}`, ownerUsername: active.username, genre: "Sonstiges", description: validDesc })),
+  ];
+  const mongodb = {
+    getUsersCollection: async () => ({ find: () => ({ toArray: async () => [active, inactive] }) }),
+    getBooksCollection: async () => ({ find: () => ({ toArray: async () => books }) }),
+  };
+  const profiles = load("lib/public-profile.ts", { react: { cache: (fn) => fn }, "@/lib/mongodb": mongodb });
+  const { default: sitemap } = load("app/sitemap.ts", {
+    "@/lib/mongodb": mongodb,
+    "@/lib/public-profile": profiles,
+    "@/lib/genres": load("lib/genres.ts"),
+    "@/lib/book-catalog-path": load("lib/book-catalog-path.ts"),
+    "@/lib/blog": { getBlogCollection: async () => ({ find: () => ({ toArray: async () => [] }) }) },
+  });
+
+  const pages = await sitemap();
+  const paths = pages.map((page) => new URL(page.url).pathname);
+  assert.ok(paths.includes("/buecher/genre/fantasy"));
+  assert.ok(!paths.includes("/buecher/genre/krimi"));
+  assert.ok(!paths.includes("/buecher/genre/sonstiges"));
+  const fantasyEntry = pages.find((page) => new URL(page.url).pathname === "/buecher/genre/fantasy");
+  assert.equal(fantasyEntry.lastModified, undefined);
+});
+
+test("sitemap Stage 1 cleanup excludes legal pages, merged accounts, thin books, and private or empty profiles", async () => {
+  const validDesc = "Dieser Roman erzählt eine vollständige Geschichte mit über fünfzig Zeichen.";
+  const longBio = "Autorin für fantastische Literatur und historische Romane aus Österreich.";
+  const userDocs = [
+    {
+      username: "merged-user",
+      mergedInto: "book-author",
+      profile: { name: { value: "Merged", visibility: "public" }, ueberMich: { value: longBio, visibility: "public" } },
+    },
+    {
+      username: "internal-author",
+      profile: { name: { value: "Privat", visibility: "internal" }, ueberMich: { value: longBio, visibility: "public" } },
+    },
+    {
+      username: "empty-author",
+      profile: { name: { value: "Ohne Bio", visibility: "public" }, ueberMich: { value: "Kurz", visibility: "public" } },
+    },
+    {
+      username: "bio-author",
+      profile: { name: { value: "Mit Bio", visibility: "public" }, ueberMich: { value: longBio, visibility: "public" } },
+    },
+    {
+      username: "book-author",
+      profile: { name: { value: "Mit Buch", visibility: "public" }, ueberMich: { value: "", visibility: "internal" } },
+    },
+    {
+      username: "empty-roles",
+      testleserProfile: {},
+      bloggerProfile: { name: { value: "", visibility: "internal" }, beschreibung: { value: "Text", visibility: "public" } },
+    },
+    {
+      username: "filled-roles",
+      testleserProfile: { name: { value: "Leserin", visibility: "public" }, genres: "Fantasy, Krimi" },
+      bloggerProfile: { name: { value: "Blogger", visibility: "public" }, beschreibung: { value: "Rezensionen und Buchtipps.", visibility: "public" } },
+    },
+  ];
+  const books = [
+    { _id: "valid-book", ownerUsername: "book-author", description: validDesc, genre: "Fantasy" },
+    { _id: "short-book", ownerUsername: "book-author", description: "Zu kurz.", genre: "Fantasy" },
+    { _id: "empty-book", ownerUsername: "book-author", description: "", genre: "Fantasy" },
+  ];
+  const mongodb = {
+    getUsersCollection: async () => ({ find: () => ({ toArray: async () => userDocs }) }),
+    getBooksCollection: async () => ({ find: () => ({ toArray: async () => books }) }),
+  };
+  const profiles = load("lib/public-profile.ts", { react: { cache: (fn) => fn }, "@/lib/mongodb": mongodb });
+  const { default: sitemap } = load("app/sitemap.ts", {
+    "@/lib/mongodb": mongodb,
+    "@/lib/public-profile": profiles,
+    "@/lib/genres": load("lib/genres.ts"),
+    "@/lib/book-catalog-path": load("lib/book-catalog-path.ts"),
+    "@/lib/blog": { getBlogCollection: async () => ({ find: () => ({ toArray: async () => [] }) }) },
+  });
+
+  const pages = await sitemap();
+  const paths = pages.map((page) => new URL(page.url).pathname);
+
+  assert.ok(!paths.includes("/impressum"));
+  assert.ok(!paths.includes("/nutzungsbedingungen"));
+
+  assert.ok(paths.includes("/buch/valid-book"));
+  assert.ok(!paths.includes("/buch/short-book"));
+  assert.ok(!paths.includes("/buch/empty-book"));
+
+  assert.ok(!paths.includes("/autor/merged-user"));
+  assert.ok(!paths.includes("/autor/internal-author"));
+  assert.ok(!paths.includes("/autor/empty-author"));
+  assert.ok(paths.includes("/autor/bio-author"));
+  assert.ok(paths.includes("/autor/book-author"));
+
+  assert.ok(!paths.includes("/testleser/empty-roles"));
+  assert.ok(!paths.includes("/blogger/empty-roles"));
+  assert.ok(paths.includes("/testleser/filled-roles"));
+  assert.ok(paths.includes("/blogger/filled-roles"));
 });

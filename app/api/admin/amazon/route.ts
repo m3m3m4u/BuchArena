@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { ObjectId, type UpdateFilter } from "mongodb";
 import { getBooksCollection, getUsersCollection } from "@/lib/mongodb";
-import { applyAmazonOverride, getAllAmazonLinks, type BookDocument } from "@/lib/books";
+import {
+  applyAmazonOverride,
+  getAllAmazonLinks,
+  normalizeBuyLinkUrl,
+  toAmazonAffiliateUrl,
+  type BookDocument,
+} from "@/lib/books";
 import { requireSuperAdmin } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
@@ -74,7 +80,19 @@ export async function PUT(request: Request) {
       return NextResponse.json({ message: "Ungültige Buch-ID." }, { status: 400 });
     }
 
-    const overrideUrl = body.amazonUrlOverride?.trim() ?? "";
+    const rawOverrideUrl = body.amazonUrlOverride?.trim() ?? "";
+    let overrideUrl = "";
+    if (rawOverrideUrl) {
+      const normalizedOverride = normalizeBuyLinkUrl(rawOverrideUrl);
+      if (!normalizedOverride) {
+        return NextResponse.json(
+          { message: "Ungültiger Amazon-Link. Bitte eine gültige URL (z. B. https://www.amazon.de/...) eingeben." },
+          { status: 400 }
+        );
+      }
+      overrideUrl = toAmazonAffiliateUrl(normalizedOverride);
+    }
+
     const col = await getBooksCollection();
     const update: UpdateFilter<BookDocument> = overrideUrl
       ? {

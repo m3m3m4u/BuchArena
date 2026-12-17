@@ -764,6 +764,7 @@ export default function MeineBuecherTab({ username }: MeineBuecherTabProps) {
                     className="input-base font-normal mt-1 resize-y font-sans"
                     value={buyLinksText}
                     onChange={(event) => setBuyLinksText(event.target.value)}
+                    placeholder={"https://www.amazon.de/...\nhttps://www.thalia.de/..."}
                     rows={2}
                   />
                 </label>

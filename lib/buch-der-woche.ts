@@ -6,6 +6,7 @@ import {
 } from "@/lib/mongodb";
 import { type Collection } from "mongodb";
 import { getLesezeichenCollection } from "@/lib/lesezeichen";
+import { toAmazonAffiliateUrl } from "@/lib/books";
 import { sendMail } from "@/lib/mail";
 import { invalidateUnreadCountCache } from "@/lib/messages-unread-cache";
 import type {
@@ -127,13 +128,14 @@ export async function runBuchDerWocheSelection(options?: {
     const winner = chosenCandidate.sub;
     const now = new Date();
     const totalWeight = candidates.reduce((sum, c) => sum + c.weight, 0);
+    const affiliateBuyUrl = winner.buyUrl ? toAmazonAffiliateUrl(winner.buyUrl) : "";
 
     const bdwSetting: BuchDerWocheSettings = {
       title: winner.title,
       author: winner.author,
       speaker: winner.speaker || "",
       youtubeUrl: winner.youtubeUrl,
-      buyUrl: winner.buyUrl || "",
+      buyUrl: affiliateBuyUrl,
       active: true,
       updatedAt: now.toISOString(),
       bookId: winner.bookId || undefined,
@@ -181,7 +183,7 @@ export async function runBuchDerWocheSelection(options?: {
       author: winner.author,
       speaker: winner.speaker,
       youtubeUrl: winner.youtubeUrl,
-      buyUrl: winner.buyUrl,
+      buyUrl: affiliateBuyUrl,
       bookId: winner.bookId,
       authorBookmarksAtDraw: chosenCandidate.bookmarks,
       weightAtDraw: chosenCandidate.weight,

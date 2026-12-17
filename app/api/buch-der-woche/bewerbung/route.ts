@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerAccount } from "@/lib/server-auth";
 import { getBooksCollection } from "@/lib/mongodb";
+import { applyAmazonOverride, extractBuyLinksFromEntry } from "@/lib/books";
+import { affiliatizeAmazonUrl } from "@/lib/amazon-affiliate";
 import { extractYouTubeId } from "@/lib/bucharena-types";
 import {
   getBdwSubmissionsCollection,
@@ -98,6 +100,7 @@ export async function GET() {
         publisher: 1,
         presentationVideoUrl: 1,
         buyLinks: 1,
+        amazonOverrideUrl: 1,
         coverImageUrl: 1,
       })
       .toArray();
@@ -107,7 +110,7 @@ export async function GET() {
       title: b.title,
       ownerUsername: b.ownerUsername,
       presentationVideoUrl: b.presentationVideoUrl ?? "",
-      buyUrl: b.buyLinks && b.buyLinks.length > 0 ? b.buyLinks[0].url : "",
+      buyUrl: applyAmazonOverride(b.buyLinks, b.amazonOverrideUrl)[0] ?? "",
       coverImageUrl: b.coverImageUrl ?? "",
     }));
 
@@ -143,7 +146,18 @@ export async function POST(request: NextRequest) {
     const trimmedAuthor = typeof author === "string" ? author.trim().slice(0, 200) : "";
     const trimmedSpeaker = typeof speaker === "string" ? speaker.trim().slice(0, 200) : "";
     const trimmedYoutube = typeof youtubeUrl === "string" ? youtubeUrl.trim().slice(0, 500) : "";
-    const trimmedBuyUrl = typeof buyUrl === "string" ? buyUrl.trim().slice(0, 500) : "";
+    const rawBuyUrl = typeof buyUrl === "string" ? buyUrl.trim().slice(0, 500) : "";
+    let trimmedBuyUrl = "";
+    if (rawBuyUrl) {
+      const extracted = extractBuyLinksFromEntry(rawBuyUrl)[0];
+      if (!extracted) {
+        return NextResponse.json(
+          { error: "Bitte einen gültigen Kaufen-Link (https://...) eingeben." },
+          { status: 400 }
+        );
+      }
+      trimmedBuyUrl = (await affiliatizeAmazonUrl(extracted)).slice(0, 500);
+    }
     const cleanBookId = typeof bookId === "string" ? bookId.trim().slice(0, 100) : undefined;
 
     if (!trimmedTitle) {

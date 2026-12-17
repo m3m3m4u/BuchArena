@@ -4,6 +4,8 @@
  * und generiert automatisch den Amazon-Affiliate-Kauf-Link.
  */
 
+import { getAmazonPartnerTag } from "./books";
+
 export type BookLookupResult = {
   isbn: string;
   title: string;
@@ -42,7 +44,7 @@ export function isbn13ToIsbn10(isbn13: string): string | null {
  * Erzeugt einen direkten Amazon-Produktlink (/dp/ASIN) mit deinem Partner-Tag.
  */
 export function buildAmazonAffiliateUrl(isbnOrAsin: string): string {
-  const tag = process.env.AMAZON_PARTNER_TAG || "erklaerung-21";
+  const tag = getAmazonPartnerTag();
   const cleanId = isbnOrAsin.replace(/[^0-9X]/gi, "");
 
   // Wenn es 13-stellig ist, in 10-stellige ASIN/ISBN für den direkten Produkt-Link umrechnen

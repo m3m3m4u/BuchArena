@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDatabase } from "@/lib/mongodb";
+import { extractBuyLinksFromEntry, toAmazonAffiliateUrl } from "@/lib/books";
+import { affiliatizeAmazonUrl } from "@/lib/amazon-affiliate";
 import { requireAdmin } from "@/lib/server-auth";
 import {
   ensureBuchDerWocheSelection,
@@ -41,7 +43,13 @@ export async function GET(request: NextRequest) {
 
     const db = await getDatabase();
     const doc = await db.collection("settings").findOne({ key: "buchDerWoche" });
-    const bdw = (doc?.value as BuchDerWoche) || null;
+    const rawBdw = (doc?.value as BuchDerWoche) || null;
+    const bdw = rawBdw
+      ? {
+          ...rawBdw,
+          buyUrl: rawBdw.buyUrl ? toAmazonAffiliateUrl(rawBdw.buyUrl) : "",
+        }
+      : null;
 
     const isAdmin = request.nextUrl.searchParams.get("admin") === "1";
     if (!isAdmin && bdw && bdw.active === false) {
@@ -152,12 +160,25 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Titel und Autor sind Pflichtfelder" }, { status: 400 });
     }
 
+    const rawBuyUrl = (buyUrl ?? "").trim().slice(0, 500);
+    let normalizedBuyUrl = "";
+    if (rawBuyUrl) {
+      const extracted = extractBuyLinksFromEntry(rawBuyUrl)[0];
+      if (!extracted) {
+        return NextResponse.json(
+          { error: "Ungültiger Kaufen-Link. Bitte eine gültige URL (https://...) eingeben." },
+          { status: 400 }
+        );
+      }
+      normalizedBuyUrl = (await affiliatizeAmazonUrl(extracted)).slice(0, 500);
+    }
+
     const value: BuchDerWoche = {
       title: title.trim().slice(0, 200),
       author: author.trim().slice(0, 200),
       speaker: (speaker ?? "").trim().slice(0, 200),
       youtubeUrl: (youtubeUrl ?? "").trim().slice(0, 500),
-      buyUrl: (buyUrl ?? "").trim().slice(0, 500),
+      buyUrl: normalizedBuyUrl,
       active: active ?? true,
       updatedAt: new Date().toISOString(),
       bookId: (bookId ?? "").trim().slice(0, 100) || undefined,
