@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { BOOK_PAGE_SIZE, bookCatalogPath } from "@/lib/book-catalog-path";
-import { discoverBooks } from "@/lib/book-discovery";
-import { normalizeGenre } from "@/lib/genres";
+import { notFound, permanentRedirect } from "next/navigation";
+import {
+  BOOK_PAGE_SIZE,
+  bookCatalogPath,
+  bookGenrePath,
+  parseCatalogPageParam,
+} from "@/lib/book-catalog-path";
+import { discoverBooks, getCatalogGenreCounts } from "@/lib/book-discovery";
+import { getGenreSlug, isGenreSeoEligible, normalizeGenre } from "@/lib/genres";
 import BuecherContent from "./buecher-content";
 
 type Props = {
@@ -11,8 +16,8 @@ type Props = {
 
 async function readCatalogParams(searchParams: Props["searchParams"]) {
   const { seite, q, genre } = await searchParams;
-  const page = seite === undefined ? 1 : Number(seite);
-  if (seite !== undefined && (typeof seite !== "string" || !/^[1-9]\d*$/.test(seite) || !Number.isSafeInteger(page * BOOK_PAGE_SIZE))) {
+  const page = parseCatalogPageParam(seite);
+  if (page === null) {
     notFound();
   }
 
@@ -38,9 +43,23 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function BuecherPage({ searchParams }: Props) {
   const { page, query, genre } = await readCatalogParams(searchParams);
-  const { books, total } = await discoverBooks({ page });
+  if (!query && genre) {
+    const canonicalSlug = getGenreSlug(genre);
+    if (canonicalSlug) {
+      permanentRedirect(bookGenrePath(canonicalSlug, page));
+    }
+  }
+
+  const [{ books, total }, genreCounts] = await Promise.all([
+    discoverBooks({ page }),
+    getCatalogGenreCounts(),
+  ]);
   const totalPages = Math.max(1, Math.ceil(total / BOOK_PAGE_SIZE));
   if (page > totalPages) notFound();
+
+  const seoGenreChips = genreCounts.filter((item) =>
+    isGenreSeoEligible(item.genre, item.count),
+  );
 
   return (
     <BuecherContent
@@ -50,6 +69,7 @@ export default async function BuecherPage({ searchParams }: Props) {
       browseTotalPages={totalPages}
       initialQuery={query}
       initialGenre={genre}
+      genreChips={seoGenreChips}
     />
   );
 }

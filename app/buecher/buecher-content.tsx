@@ -2,10 +2,11 @@
 
 import { ProgressiveImage } from "@/app/components/progressive-image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { BookCard } from "@/lib/book-discovery";
-import { BOOK_PAGE_SIZE, bookCatalogPath } from "@/lib/book-catalog-path";
-import { normalizeGenre, GENRE_OPTIONS } from "@/lib/genres";
+import type { BookCard, GenreBookCount } from "@/lib/book-discovery";
+import { BOOK_PAGE_SIZE, bookCatalogPath, bookGenrePath } from "@/lib/book-catalog-path";
+import { normalizeGenre, getGenreSlug, GENRE_OPTIONS, type Genre } from "@/lib/genres";
 import { SparklesIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 
 function mulberry32(seed: number) {
@@ -38,11 +39,26 @@ type Props = {
   browseTotalPages: number;
   initialQuery: string;
   initialGenre: string;
+  activeGenre?: Genre;
+  activeGenreSlug?: string;
+  genreIntro?: string;
+  totalBooksCount?: number;
+  genreChips?: GenreBookCount[];
 };
 
 export default function BuecherContent({
-  initialBooks, browsePage, browseTotalPages, initialQuery, initialGenre,
+  initialBooks,
+  browsePage,
+  browseTotalPages,
+  initialQuery,
+  initialGenre,
+  activeGenre,
+  activeGenreSlug,
+  genreIntro,
+  totalBooksCount,
+  genreChips = [],
 }: Props) {
+  const router = useRouter();
   const [results, setResults] = useState<{ key: string; books?: DiscoverBook[] }>();
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [genreFilter, setGenreFilter] = useState(initialGenre);
@@ -56,7 +72,7 @@ export default function BuecherContent({
   if (genreFilter) params.set("genre", genreFilter);
   if (ageFilter) params.set("age", ageFilter);
   const filterKey = params.toString();
-  const isBrowsing = !searchQuery.trim() && !genreFilter && !ageFilter;
+  const isBrowsing = !searchQuery.trim() && !ageFilter && genreFilter === (activeGenre ?? "");
   const isLoading = !isBrowsing && (debouncedQuery !== searchQuery.trim() || results?.key !== filterKey);
   const message = !isBrowsing && !isLoading && !results?.books
     ? "Bücher konnten nicht geladen werden."
@@ -107,8 +123,9 @@ export default function BuecherContent({
     const isCurrent = typeof label === "number" && currentPage === target;
     const className = "btn btn-sm text-sm" + (isCurrent ? " btn-primary" : "");
     if (isBrowsing && target >= 1 && target <= totalPages) {
+      const href = activeGenreSlug ? bookGenrePath(activeGenreSlug, target) : bookCatalogPath(target);
       return (
-        <Link key={label} className={className} href={bookCatalogPath(target)} prefetch={false} aria-current={isCurrent ? "page" : undefined}>
+        <Link key={label} className={className} href={href} prefetch={false} aria-current={isCurrent ? "page" : undefined}>
           {label}
         </Link>
       );
@@ -118,6 +135,22 @@ export default function BuecherContent({
         {label}
       </button>
     );
+  }
+
+  function handleGenreChange(nextGenre: string) {
+    if (!searchQuery.trim() && !ageFilter) {
+      if (!nextGenre && activeGenreSlug) {
+        router.push("/buecher");
+        return;
+      }
+      const nextSlug = nextGenre ? getGenreSlug(nextGenre) : null;
+      if (nextSlug) {
+        router.push(bookGenrePath(nextSlug));
+        return;
+      }
+    }
+    setGenreFilter(nextGenre);
+    setPage(1);
   }
 
   return (
@@ -135,7 +168,28 @@ export default function BuecherContent({
       </Link>
 
       <section className="card mt-3">
-        <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Bücher entdecken</h1>
+        {activeGenre ? (
+          <>
+            <nav aria-label="Breadcrumb" className="font-sans text-xs text-arena-muted mb-2 flex items-center gap-1.5 flex-wrap">
+              <Link href="/buecher" className="text-arena-link hover:underline">Bücher</Link>
+              <span aria-hidden="true">/</span>
+              <span className="text-arena-text font-medium">{activeGenre}</span>
+            </nav>
+            <div className="flex items-baseline justify-between gap-3 flex-wrap">
+              <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">{activeGenre}</h1>
+              {typeof totalBooksCount === "number" && (
+                <span className="font-sans text-sm text-arena-muted">
+                  {totalBooksCount} {totalBooksCount === 1 ? "Buch" : "Bücher"}
+                </span>
+              )}
+            </div>
+            {genreIntro && (
+              <p className="font-sans text-sm text-arena-muted mt-2 mb-0 leading-relaxed">{genreIntro}</p>
+            )}
+          </>
+        ) : (
+          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Bücher entdecken</h1>
+        )}
 
         <div className="grid gap-3 w-full">
           <label className="font-sans grid gap-1 text-sm font-bold text-arena-blue mt-4">
@@ -146,7 +200,7 @@ export default function BuecherContent({
           <div className="grid grid-cols-[1fr_220px] items-end gap-3 max-sm:grid-cols-1">
             <label className="font-sans grid gap-1 text-sm font-bold text-arena-blue mt-2">
               Genre
-              <select className="input-base font-normal" value={genreFilter} onChange={(e) => { setGenreFilter(e.target.value); setPage(1); }}>
+              <select className="input-base font-normal" value={genreFilter} onChange={(e) => handleGenreChange(e.target.value)}>
                 <option value="">Alle Genres</option>
                 {GENRE_OPTIONS.map((g) => <option key={g} value={g}>{g}</option>)}
               </select>
@@ -163,7 +217,16 @@ export default function BuecherContent({
         {isLoading ? (
           <p className="font-sans text-arena-muted text-sm mt-4">Lade Bücher ...</p>
         ) : message ? null : pagedBooks.length === 0 ? (
-          <p className="font-sans text-arena-muted text-sm mt-4">Keine Bücher für den gewählten Filter gefunden.</p>
+          <p className="font-sans text-arena-muted text-sm mt-4">
+            {isBrowsing && activeGenre ? (
+              <>
+                Aktuell sind in diesem Genre noch keine Bücher gelistet.{" "}
+                <Link href="/buecher" className="text-arena-link hover:underline">Alle Bücher entdecken</Link>
+              </>
+            ) : (
+              "Keine Bücher für den gewählten Filter gefunden."
+            )}
+          </p>
         ) : (
           <>
           <div className="grid gap-3 min-[1200px]:grid-cols-2 mt-4">
@@ -243,6 +306,43 @@ export default function BuecherContent({
           </>
         )}
       </section>
+
+      {genreChips.length > 0 && (
+        <section className="card mt-3" aria-label="Bücher nach Genre">
+          <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
+            <h2 className="font-sans text-lg font-bold text-arena-blue m-0">
+              {activeGenre ? "Weitere Genres entdecken" : "Nach Genre stöbern"}
+            </h2>
+            {activeGenre && (
+              <Link href="/buecher" prefetch={false} className="font-sans text-sm text-arena-link hover:underline">
+                Alle Bücher anzeigen →
+              </Link>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {genreChips.map((item) => {
+              const isCurrent = item.genre === activeGenre;
+              return (
+                <Link
+                  key={item.slug}
+                  href={bookGenrePath(item.slug)}
+                  prefetch={false}
+                  className={
+                    "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs sm:text-sm font-sans no-underline transition-colors " +
+                    (isCurrent
+                      ? "bg-arena-blue text-white border-arena-blue font-semibold"
+                      : "bg-arena-bg text-arena-text border-arena-border-light hover:border-arena-blue hover:text-arena-blue")
+                  }
+                  aria-current={isCurrent ? "page" : undefined}
+                >
+                  <span>{item.genre}</span>
+                  <span className={isCurrent ? "opacity-80" : "text-arena-muted"}>({item.count})</span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </main>
   );
 }

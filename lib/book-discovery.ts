@@ -1,7 +1,14 @@
 import type { ObjectId } from "mongodb";
 import { getBooksCollection, getDatabase } from "@/lib/mongodb";
 import { applyAmazonOverride } from "@/lib/books";
-import { normalizeGenre, getGenreVariants } from "@/lib/genres";
+import {
+  normalizeGenre,
+  getGenreVariants,
+  parseGenres,
+  isCanonicalGenre,
+  genreToSlug,
+  type Genre,
+} from "@/lib/genres";
 import { getCatalogSettings, isRegisteredAuthorUser } from "@/lib/catalog-settings";
 import { BOOK_PAGE_SIZE } from "@/lib/book-catalog-path";
 
@@ -49,19 +56,15 @@ function toBookCard(book: DiscoverBookRow): BookCard {
   };
 }
 
-type Filters = { q?: string; genre?: string; age?: number };
-
-export async function discoverBooks(options: Filters & { page: number }): Promise<{ books: BookCard[]; total: number }>;
-export async function discoverBooks(options: Filters): Promise<{ books: BookCard[] }>;
-export async function discoverBooks({ q, genre: genreParam, age, page }: Filters & { page?: number }) {
-  const books = await getBooksCollection();
-
-  const [isAuthor, catalogSettings] = await Promise.all([
+async function buildVisibleBooksContext() {
+  const [books, isAuthor, catalogSettings] = await Promise.all([
+    getBooksCollection(),
     isRegisteredAuthorUser(),
     getCatalogSettings(),
   ]);
   const shouldHideUnclaimedBooks = isAuthor || catalogSettings.hideUnclaimedBooks;
   const shouldHideUnclaimedAuthors = isAuthor || catalogSettings.hideUnclaimedAuthors;
+
   // Bücher laden – Lookup zuerst, damit Anzeigename für Suche verfügbar ist
   const pipeline: object[] = [
     {
@@ -77,6 +80,20 @@ export async function discoverBooks({ q, genre: genreParam, age, page }: Filters
     // Deaktivierte User ausschließen
     { $match: { "_owner.status": { $ne: "deactivated" }, "_owner.profile.deaktiviert": { $ne: true } } },
   ];
+
+  const visibilityConditions: object[] = [];
+  if (shouldHideUnclaimedBooks) visibilityConditions.push({ isUnclaimed: { $ne: true } });
+  if (shouldHideUnclaimedAuthors) visibilityConditions.push({ "_owner.isUnclaimed": { $ne: true } });
+
+  return { books, pipeline, visibilityConditions };
+}
+
+type Filters = { q?: string; genre?: string; age?: number };
+
+export async function discoverBooks(options: Filters & { page: number }): Promise<{ books: BookCard[]; total: number }>;
+export async function discoverBooks(options: Filters): Promise<{ books: BookCard[] }>;
+export async function discoverBooks({ q, genre: genreParam, age, page }: Filters & { page?: number }) {
+  const { books, pipeline, visibilityConditions } = await buildVisibleBooksContext();
 
   // Suchfilter nach Lookup anwenden, damit _owner.profile.name.value und _owner.displayName verfügbar sind
   const matchConditions: object[] = [];
@@ -101,24 +118,18 @@ export async function discoverBooks({ q, genre: genreParam, age, page }: Filters
   }
   if (genreParam) {
     // Normalize the incoming param (e.g. "High-Fantasy" → "Fantasy – High Fantasy"),
-    // then match any variant stored in the DB (canonical form OR legacy aliases).
+    // then match any variant stored in the DB (canonical form OR legacy aliases) as a whole comma-separated token.
     const canonical = normalizeGenre(genreParam);
     const variants = getGenreVariants(canonical);
-    // Each variant is matched as a whole "word" within the comma-separated genre field.
     const variantConditions = variants.map((v) => ({
-      genre: { $regex: escapeRegex(v), $options: "i" },
+      genre: { $regex: `(?:^|,)\\s*${escapeRegex(v)}\\s*(?:,|$)`, $options: "i" },
     }));
     matchConditions.push(variantConditions.length === 1 ? variantConditions[0] : { $or: variantConditions });
   }
   if (age !== undefined) {
     matchConditions.push({ ageFrom: { $lte: age }, ageTo: { $gte: age } });
   }
-  if (shouldHideUnclaimedBooks) {
-    matchConditions.push({ isUnclaimed: { $ne: true } });
-  }
-  if (shouldHideUnclaimedAuthors) {
-    matchConditions.push({ "_owner.isUnclaimed": { $ne: true } });
-  }
+  matchConditions.push(...visibilityConditions);
 
   if (matchConditions.length > 0) {
     pipeline.push({ $match: matchConditions.length === 1 ? matchConditions[0] : { $and: matchConditions } });
@@ -204,4 +215,39 @@ export async function discoverBooks({ q, genre: genreParam, age, page }: Filters
       empfehlungenCount: countMap.get(_id.toString()) ?? 0,
     })),
   };
+}
+
+export type GenreBookCount = {
+  genre: Genre;
+  slug: string;
+  count: number;
+};
+
+export async function getCatalogGenreCounts(): Promise<GenreBookCount[]> {
+  const { books, pipeline, visibilityConditions } = await buildVisibleBooksContext();
+
+  if (visibilityConditions.length > 0) {
+    pipeline.push({ $match: visibilityConditions.length === 1 ? visibilityConditions[0] : { $and: visibilityConditions } });
+  }
+
+  pipeline.push({ $project: { genre: 1 } });
+  const rows = await books.aggregate<{ genre?: string }>(pipeline).toArray();
+
+  const counts = new Map<Genre, number>();
+  for (const row of rows) {
+    const uniqueGenres = new Set<Genre>();
+    for (const token of parseGenres(row.genre)) {
+      const normalized = normalizeGenre(token);
+      if (isCanonicalGenre(normalized)) {
+        uniqueGenres.add(normalized);
+      }
+    }
+    for (const genre of uniqueGenres) {
+      counts.set(genre, (counts.get(genre) ?? 0) + 1);
+    }
+  }
+
+  return Array.from(counts.entries())
+    .map(([genre, count]) => ({ genre, slug: genreToSlug(genre), count }))
+    .sort((a, b) => b.count - a.count || a.genre.localeCompare(b.genre, "de"));
 }
