@@ -29,11 +29,6 @@ export function WorkshopFaq() {
         <p>{f.mediaBody}</p>
       </details>
       <details>
-        <summary>{f.aiSummary}</summary>
-        <p>{f.aiP1Part1}<strong>{f.aiP1Bold}</strong>{f.aiP1Part2}</p>
-        <p>{f.aiP2Part1}<strong>{f.aiP2ActionsBold}</strong>{f.aiP2Part2}<strong>{f.aiP2TemplateBold}</strong> (<code>{f.aiP2TemplateCode}</code>){f.aiP2Part3}<strong>{f.aiP2OpenBold}</strong>{f.aiP2Part4}</p>
-      </details>
-      <details>
         <summary>{f.previewSummary}</summary>
         <p>{f.previewP1Part1}<strong>{f.previewP1Bold}</strong>{f.previewP1Part2}</p>
         <p>{f.previewP2Part1}<strong>{f.previewP2Bold}</strong>{f.previewP2Part2}</p>

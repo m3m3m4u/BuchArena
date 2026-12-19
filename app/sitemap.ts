@@ -22,7 +22,7 @@ const MIN_AUTHOR_BIO_LENGTH = 50;
 const STATIC_PATHS = [
   "/", "/buecher", "/autoren", "/blog", "/kalender", "/blogger", "/sprecher", "/lektoren",
   "/testleser", "/verlage", "/diskussionen", "/buchempfehlung", "/tauschboerse",
-  "/podcast", "/news", "/quiz", "/schnipsel", "/social-media", "/info", "/schreibwerkstatt",
+  "/podcast", "/quiz", "/schnipsel", "/social-media", "/info", "/schreibwerkstatt",
 ];
 const PROFILE_ROLES = Object.keys(PROFILE_FIELDS) as ProfileRole[];
 

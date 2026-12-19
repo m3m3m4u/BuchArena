@@ -129,9 +129,9 @@ export default function SiteHeader() {
       <Link href="/testleser" className="header-link-public w-full xl:w-auto">(Test)Leser</Link>
       <Link href="/lektoren" className="header-link-public w-full xl:w-auto">Lektoren</Link>
       {verlageCount > 0 && <Link href="/verlage" className="header-link-public w-full xl:w-auto">Verlage</Link>}
-        <Link href="/news" className="header-link-public w-full xl:w-auto">News</Link>
-        <Link href="/blog" className="header-link-public w-full xl:w-auto">Blog</Link>
-        <Link href="/podcast" className="header-link-public w-full xl:w-auto">Podcast</Link>
+      <Link href="/schreibwerkstatt" className="header-link-public w-full xl:w-auto">Schreibwerkstatt</Link>
+      <Link href="/blog" className="header-link-public w-full xl:w-auto">Blog</Link>
+      <Link href="/podcast" className="header-link-public w-full xl:w-auto">Podcast</Link>
       <Link href="/kalender" className="header-link-public w-full xl:w-auto">Kalender</Link>
       {!loggedIn && <Link href="/auth" className="header-link-public w-full xl:w-auto font-bold">Anmelden</Link>}
     </>

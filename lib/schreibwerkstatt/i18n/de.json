@@ -227,8 +227,8 @@
         "description": "Ein eigenes Profil für deine Kurse, deine Erfahrung und deine Links."
       },
       {
-        "title": "Kostenlos starten.",
-        "description": "Erstelle und veröffentliche kostenlose Kurse. Preise und Kursbündel kannst du bereits vorbereiten; der Verkauf ist noch nicht verfügbar."
+        "title": "Kostenlos starten und verkaufen.",
+        "description": "Erstelle und veröffentliche kostenlose oder kostenpflichtige Kurse sowie Kursbündel — ohne monatliche Grundgebühr."
       }
     ],
     "faq": {
@@ -243,7 +243,7 @@
         },
         {
           "question": "Was kostet das Lernen auf BuchArena Schreibwerkstatt?",
-          "answer": "Bei kostenlosen Kursen ist auch die Einschreibung kostenlos. Den Preis eines Kurses siehst du im Kursverzeichnis und auf seiner Kursseite. Der Kauf kostenpflichtiger Kurse ist derzeit noch nicht verfügbar."
+          "answer": "Es gibt sowohl kostenlose als auch kostenpflichtige Kurse. Bei kostenlosen Kursen ist die Einschreibung direkt gratis. Den Preis kostenpflichtiger Kurse und Kursbündel siehst du im Kursverzeichnis und auf der jeweiligen Kursseite — dort kannst du sie sicher online kaufen und sofort loslegen."
         },
         {
           "question": "Kann ich in meinem eigenen Tempo lernen?",
@@ -251,15 +251,15 @@
         },
         {
           "question": "Wie funktionieren die Übungen?",
-          "answer": "Je nach Kurs gibt es Auswahl- und Zuordnungsfragen (auch mit Bild- oder MP3-Hörkarten), Sortieraufgaben, Lückentexte (zum Einsetzen oder Eintippen), Kurzantworten, Wahr/Falsch-Aussagentabellen, Zahlenantworten (exakt oder als Bereich), Fehlerkorrekturen, Kategorisierungsmatrizen, Bildzuordnungen mit Pfeilen, Bildbereich-Markierungen (Hotspots) und Freitextfragen. Optionale Tipps helfen bei Bedarf vor dem Prüfen; falsch beantwortete Fragen werden am Ende der Runde gezielt wiederholt. Bei Freitextfragen helfen dir eine Musterlösung, klare Bewertungskriterien und – sofern aktiviert – eine KI-Rückmeldung bei der Einschätzung."
+          "answer": "Je nach Kurs gibt es Auswahl- und Zuordnungsfragen (auch mit Bild- oder MP3-Hörkarten), Sortieraufgaben, Lückentexte (zum Einsetzen oder Eintippen), Kurzantworten, Wahr/Falsch-Aussagentabellen, Zahlenantworten (exakt oder als Bereich), Fehlerkorrekturen, Kategorisierungsmatrizen, Bildzuordnungen mit Pfeilen, Bildbereich-Markierungen (Hotspots) und Freitextfragen. Optionale Tipps helfen bei Bedarf vor dem Prüfen; falsch beantwortete Fragen werden am Ende der Runde gezielt wiederholt. Bei Freitextfragen helfen dir eine Musterlösung und klare Bewertungskriterien beim Selbstvergleich."
         },
         {
           "question": "Kann ich selbst einen Kurs erstellen?",
-          "answer": "Ja. In der Kurswerkstatt stellst du Lektionen mit Texten, Medien, Glossar, optionalem Abschluss-Feedback und vielfältigen Übungen zusammen – auf Wunsch unterstützt durch den integrierten KI-Assistenten oder über die herunterladbare KI-Kursvorlage – und prüfst alles direkt in der zweispaltigen Vorschau. Zum Speichern im Konto und Veröffentlichen aktivierst du dort deinen kostenlosen Creator-Zugang."
+          "answer": "Ja. Jedes registrierte BuchArena-Mitglied kann direkt eigene Kurse erstellen und kostenlos oder kostenpflichtig anbieten. In der Kurswerkstatt stellst du Lektionen mit Texten, Medien, Glossar, optionalem Abschluss-Feedback und vielfältigen Übungen zusammen und prüfst alles direkt in der Vorschau. Nach dem Anmelden werden deine Entwürfe automatisch im Konto gespeichert und lassen sich jederzeit veröffentlichen."
         },
         {
           "question": "Wie sichere ich meinen Kursentwurf?",
-          "answer": "Beim Bearbeiten wird dein Entwurf laufend lokal im Browser gesichert. Mit aktivem Creator-Zugang kannst du ihn zusätzlich im Konto speichern und auf anderen Geräten öffnen. Über „Datei und weitere Aktionen“ sicherst du Entwürfe jederzeit als JSON-Datei, importierst eigene Dateien oder lädst die kommentierte KI-Kursvorlage herunter."
+          "answer": "Beim Bearbeiten wird dein Entwurf laufend lokal im Browser gesichert. Als angemeldetes BuchArena-Mitglied wird er zusätzlich automatisch in deinem Konto gespeichert, sodass du ihn auf anderen Geräten weiterbearbeiten kannst. Über „Datei und weitere Aktionen“ kannst du Entwürfe außerdem jederzeit als JSON-Datei exportieren oder importieren."
         }
       ]
     },
@@ -442,7 +442,7 @@
       "complete": "Du hast alle Fragen gelöst. Dein Ergebnis ist im Konto gespeichert.",
       "reset": "Der Kurs wurde aktualisiert. Die Übungen beginnen für diesen Kursstand neu.",
       "freeTextNote": "Die KI prüft deine Antwort anhand von Musterlösung und Kriterien. Dafür werden Frage, Musterlösung, Kriterien und deine Antwort an OpenAI übermittelt. Wenn die KI nicht verfügbar ist oder unsicher bleibt, kannst du deine Antwort selbst vergleichen.",
-      "freeTextManualNote": "Vergleiche deine Antwort anschließend mit Musterlösung und Kriterien und schätze sie selbst ein. Die KI-Bewertung ist gerade nicht aktiviert.",
+      "freeTextManualNote": "Vergleiche deine Antwort anschließend mit Musterlösung und Bewertungskriterien und schätze sie selbst ein.",
       "aiCheck": "Antwort mit KI prüfen",
       "aiRetry": "KI-Bewertung erneut versuchen",
       "aiResume": "Gespeicherte Antwort mit KI prüfen",
@@ -466,7 +466,7 @@
       "aiUncertain": "Die KI konnte deine Antwort nicht sicher bewerten. Vergleiche sie bitte selbst mit Musterlösung und Kriterien.",
       "aiUnavailable": "Die KI-Bewertung ist gerade nicht verfügbar. Deine Antwort bleibt gespeichert. Du kannst es erneut versuchen oder den Selbstvergleich nutzen.",
       "aiLimited": "Das Nutzungslimit für KI-Bewertungen ist erreicht. Deine Antwort bleibt gespeichert; du kannst den Selbstvergleich nutzen oder es später erneut versuchen.",
-      "manual": "Selbsteinschätzung – keine KI-Bewertung",
+      "manual": "Selbstvergleich mit Musterlösung",
       "selfCorrect": "Meine Antwort erfüllt die Kriterien",
       "selfIncorrect": "Diese Frage noch einmal üben"
     },
@@ -931,22 +931,22 @@
         "imageReady": "Bild wird geladen; die Kreise erscheinen nach dem Laden."
       },
       "criteria": "Bewertungskriterien",
-      "freeTextNote": "Im Kurs kann die KI Freitext anhand von Musterlösung und Bewertungskriterien beurteilen. In der Vorschau erfolgt nur ein Selbstvergleich; es wird keine Antwort an die KI gesendet.",
+      "freeTextNote": "Bei Freitextfragen vergleichen Lernende ihre Antwort selbst mit Musterlösung und Bewertungskriterien.",
       "assessment": {
-        "title": "Beurteilung mit KI",
-        "previewTitle": "KI-Beurteilung · Vorschau ohne KI",
-        "manualTitle": "Selbstvergleich · KI nicht aktiviert",
-        "details": "So funktioniert die Freitext-Beurteilung",
-        "authorIntro": "Freitextantworten werden im veröffentlichten Kurs mit KI beurteilt, sofern die KI-Funktion auf der Plattform aktiviert ist. In der Kursvorschau findet nur ein Selbstvergleich statt.",
-        "learnerIntro": "Nach einem Klick auf „Antwort mit KI prüfen“ wird deine Antwort gespeichert und zur Beurteilung an OpenAI gesendet.",
-        "previewIntro": "In dieser Vorschau wird deine Antwort nicht an die KI gesendet. Du vergleichst sie selbst mit der Musterlösung und den Kriterien. Im veröffentlichten Kurs ist bei aktivierter KI die folgende Beurteilung möglich.",
-        "manualIntro": "Die KI-Beurteilung ist derzeit nicht aktiviert. Deine Antwort wird gespeichert, aber nicht an OpenAI gesendet. Vergleiche sie selbst mit Musterlösung und Kriterien. Bei aktivierter KI funktioniert die Beurteilung wie folgt.",
-        "method": "Die KI prüft den fachlichen Inhalt anhand der Frage und der vorgegebenen Bewertungskriterien. Die Musterlösung dient als Referenz; sinngleiche, fachlich richtige Formulierungen sind erlaubt. Sind alle wesentlichen Kriterien erfüllt, gilt die Antwort als richtig. Fehlen wesentliche Inhalte oder sind sie falsch, wird die Frage zur Wiederholung vorgemerkt. Du erhältst eine Rückmeldung mit Stärken und Verbesserungshinweisen.",
-        "data": "An OpenAI werden die Frage, die Musterlösung, die Bewertungskriterien und deine Antwort übermittelt. Kontodaten wie Name und E-Mail-Adresse werden nicht zusätzlich mitgesendet.",
-        "media": "Bilder und MP3-Anhänge werden nicht an die KI übermittelt und nicht automatisch ausgewertet. Die Beurteilung berücksichtigt nur die übermittelten Texte.",
-        "authorHint": "Formuliere eine fachlich richtige Musterlösung und konkrete, überprüfbare Kriterien. Beschreibe bei Bild- oder Höraufgaben auch die entscheidenden Inhalte in Musterlösung und Kriterien, damit die Antwort anhand des Textes beurteilt werden kann.",
-        "limits": "Eine KI-Einschätzung kann Fehler enthalten und ersetzt keine persönliche Beurteilung durch eine Lehrperson.",
-        "fallback": "Bei einer unsicheren Einschätzung, einem Fehler oder einem erreichten Nutzungslimit kannst du deine Antwort selbst mit Musterlösung und Kriterien vergleichen. Im angemeldeten Kurs bleibt deine Antwort gespeichert.",
+        "title": "Selbstvergleich",
+        "previewTitle": "Selbstvergleich · Vorschau",
+        "manualTitle": "Selbstvergleich",
+        "details": "So funktioniert die Freitext-Übung",
+        "authorIntro": "Freitextantworten werden im Kurs im Selbstvergleich anhand deiner Musterlösung und Bewertungskriterien eingeschätzt.",
+        "learnerIntro": "Nach dem Absenden wird deine Antwort gespeichert und du vergleichst sie direkt mit der Musterlösung und den Bewertungskriterien.",
+        "previewIntro": "In der Vorschau testest du den Selbstvergleich mit Musterlösung und Bewertungskriterien genau wie im veröffentlichten Kurs.",
+        "manualIntro": "Deine Antwort wird gespeichert. Vergleiche sie anschließend mit der Musterlösung und den Bewertungskriterien und schätze ein, ob alle wesentlichen Punkte erfüllt sind.",
+        "method": "Anhand von Frage, Musterlösung und Bewertungskriterien prüfst du, ob alle wichtigen Inhalte abgedeckt sind. Sinngleiche, fachlich richtige Formulierungen zählen selbstverständlich mit.",
+        "data": "Deine Antworten werden nur in deinem Konto für deinen Lernfortschritt gespeichert und nicht an externe KI-Dienste übermittelt.",
+        "media": "Bei Bild- oder Höraufgaben helfen klare Hinweise in Musterlösung und Kriterien beim Vergleichen.",
+        "authorHint": "Formuliere eine verständliche Musterlösung und konkrete, überprüfbare Kriterien, damit Lernende ihre Antwort sicher selbst einschätzen können.",
+        "limits": "Wenn noch wesentliche Punkte fehlen, markiere die Frage einfach zum Wiederholen — sie erscheint am Ende der Runde erneut.",
+        "fallback": "Im angemeldeten Kurs bleibt deine Antwort gespeichert, sodass du jederzeit darauf zurückgreifen kannst.",
         "close": "Schließen"
       },
       "previewTitle": "Teste dein Wissen",
@@ -999,7 +999,7 @@
       "compare": "Mit der Musterlösung vergleichen",
       "selfCorrect": "Für die Vorschau als richtig bestätigen",
       "selfIncorrect": "In der Vorschau wiederholen",
-      "manual": "Selbstvergleich in der Vorschau – keine KI-Bewertung",
+      "manual": "Selbstvergleich in der Vorschau",
       "moveItemUp": "{item} nach oben",
       "moveItemDown": "{item} nach unten",
       "answers": "Antworten und Musterlösung prüfen",
@@ -2036,7 +2036,7 @@
         },
         {
           "bold": "Freitext:",
-          "text": "Offene Aufgaben mit Musterlösung, Bewertungskriterien und – sofern aktiviert – automatischer KI-Rückmeldung."
+          "text": "Offene Aufgaben mit Musterlösung und Bewertungskriterien zum Selbstvergleich."
         }
       ],
       "hintsSummary": "Wie funktionieren Tipps, optionale Erklärungen und die (i)-Hilfe?",
@@ -2067,7 +2067,7 @@
       "previewP1Part2": " testest du deinen Kurs aus Lernendensicht: Links läuft die aktuelle Lektion, rechts in der Seitenleiste siehst du Kursinhalt, Fortschritt und die Vorschau-Einstellungen („Als eingeschriebene Person“ vs. „Als Gast“ sowie „Testlauf zurücksetzen“).",
       "previewP2Part1": "Optional kannst du unter ",
       "previewP2Bold": "Feedback am Kursende",
-      "previewP2Part2": " einen freiwilligen Rückmeldebogen aktivieren. Die geschätzte Kursdauer wird beim Veröffentlichen automatisch aus Textumfang, Videolängen sowie Art und Umfang der Übungen berechnet. Dein Entwurf wird lokal gesichert und lässt sich mit Creator-Zugang im Konto speichern und veröffentlichen.",
+      "previewP2Part2": " einen freiwilligen Rückmeldebogen aktivieren. Die geschätzte Kursdauer wird beim Veröffentlichen automatisch aus Textumfang, Videolängen sowie Art und Umfang der Übungen berechnet. Dein Entwurf wird lokal gesichert und als angemeldetes BuchArena-Mitglied zusätzlich im Konto gespeichert und veröffentlicht.",
       "formulaSummary": "Wie füge ich mathematische Formeln ein?",
       "formulaPart1": "Wähle im Texteditor „Formel einfügen“. Gib die LaTeX-Formel ohne Begrenzungszeichen ein, zum Beispiel ",
       "formulaCode": "\\frac{a}{b}",
