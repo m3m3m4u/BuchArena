@@ -25,9 +25,9 @@ async function people(db: Db, ids: string[]) {
   const users = await db.collection<User>("sw_users").find({ _id: { $in: ids } }, { projection: { _id: 1, name: 1, email: 1, managedByUserId: 1 } }).toArray();
   return (id: string) => { const user = users.find(user => user._id === id); return { name: user?.name ?? "Gelöschtes Konto", email: user?.managedByUserId ? null : user?.email ?? null }; };
 }
-const emptySplit: SaleRevenueShare = { hasAffiliate: false, authorShareCents: 0, affiliateShareCents: 0, platformShareCents: 0 };
+const emptySplit: SaleRevenueShare = { hasAffiliate: false, netCents: 0, retainedTaxCents: 0, authorShareCents: 0, affiliateShareCents: 0, platformShareCents: 0 };
 function saleDto(row: AuthorSale, buyer: { name: string; email: string | null }, split: SaleRevenueShare): SaleRow {
-  return { id: row._id, courseId: row.courseId, courseTitle: row.courseTitle, ...buyer, reference: row.reference, purchasedAt: row.purchasedAt.toISOString(), currency: row.currency, amountCents: row.amountCents, refundedCents: row.refundedCents, feeCents: row.feeCents, payoutCents: row.payoutCents, paymentStatus: row.paymentStatus, payoutStatus: row.payoutStatus, invoiceNumber: row.invoiceNumber, settlementReference: row.settlementReference, paidOutAt: row.paidOutAt?.toISOString() ?? null, ...split };
+  return { id: row._id, courseId: row.courseId, courseTitle: row.courseTitle, ...buyer, reference: row.reference, purchasedAt: row.purchasedAt.toISOString(), currency: row.currency, amountCents: row.amountCents, taxCents: row.taxCents, refundedCents: row.refundedCents, feeCents: row.feeCents, payoutCents: row.payoutCents, paymentStatus: row.paymentStatus, payoutStatus: row.payoutStatus, invoiceNumber: row.invoiceNumber, settlementReference: row.settlementReference, paidOutAt: row.paidOutAt?.toISOString() ?? null, ...split };
 }
 export type AuthorReport = {
   courses: AuthorCourse[]; summary: AuthorSummary; payoutOverview: CreatorPayoutOverview; page: number; pageSize: number; total: number;
@@ -116,10 +116,10 @@ export async function exportAuthorSales(db: Db, actor: Actor, query: AuthorRepor
   ]);
   const euro = (value: number | null) => value === null ? null : (value / 100).toFixed(2).replace(".", ",");
   return csvDocument([
-    ["Bestellung", "Gekauft am (UTC)", "Kurs", "Käufer", "E-Mail", "Währung", "Betrag", "Erstattet", "Autor-Anteil", "Affiliate-Anteil", "Plattform-Anteil", "Affiliate-Verkauf", "Gebühren", "Auszahlungsbetrag", "Zahlungsstatus", "Auszahlungsstatus", "Rechnungsnummer", "Abrechnung", "Ausgezahlt am (UTC)"],
+    ["Bestellung", "Gekauft am (UTC)", "Kurs", "Käufer", "E-Mail", "Währung", "Betrag", "Erstattet", "Steuer", "Netto (Basis)", "Autor-Anteil", "Affiliate-Anteil", "Plattform-Anteil", "Affiliate-Verkauf", "Gebühren", "Auszahlungsbetrag", "Zahlungsstatus", "Auszahlungsstatus", "Rechnungsnummer", "Abrechnung", "Ausgezahlt am (UTC)"],
     ...rows.map(row => {
       const split = splits.get(row._id) ?? emptySplit;
-      return [row.reference, row.purchasedAt.toISOString(), row.courseTitle, person(row.userId).name, person(row.userId).email, row.currency, euro(row.amountCents), euro(row.refundedCents), euro(split.authorShareCents), euro(split.affiliateShareCents), euro(split.platformShareCents), split.hasAffiliate ? "Ja" : "Nein", euro(row.feeCents), euro(row.payoutCents), row.paymentStatus, row.payoutStatus, row.invoiceNumber, row.settlementReference, row.paidOutAt?.toISOString() ?? null];
+      return [row.reference, row.purchasedAt.toISOString(), row.courseTitle, person(row.userId).name, person(row.userId).email, row.currency, euro(row.amountCents), euro(row.refundedCents), euro(split.retainedTaxCents), euro(split.netCents), euro(split.authorShareCents), euro(split.affiliateShareCents), euro(split.platformShareCents), split.hasAffiliate ? "Ja" : "Nein", euro(row.feeCents), euro(row.payoutCents), row.paymentStatus, row.payoutStatus, row.invoiceNumber, row.settlementReference, row.paidOutAt?.toISOString() ?? null];
     }),
   ]);
 }

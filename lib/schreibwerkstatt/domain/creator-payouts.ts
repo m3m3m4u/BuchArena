@@ -84,6 +84,7 @@ export type AdminCreatorPayoutRow = {
   paidSalesCount: number;
   affiliateSalesCount: number;
   grossCents: number;
+  taxCents: number;
   refundedCents: number;
   retainedCents: number;
   authorShareCents: number;

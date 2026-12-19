@@ -24,6 +24,8 @@ const duplicate = (error: unknown) => Boolean(error && typeof error === "object"
 
 export type SaleRevenueShare = {
   hasAffiliate: boolean;
+  netCents: number;
+  retainedTaxCents: number;
   authorShareCents: number;
   affiliateShareCents: number;
   platformShareCents: number;
@@ -49,6 +51,7 @@ export function saleShareStages(match: Document = {}): Document[] {
       $set: {
         referral: { $arrayElemAt: ["$referralDocs", 0] },
         refundSafe: { $ifNull: ["$refundedCents", 0] },
+        taxSafe: { $min: [{ $max: [{ $ifNull: ["$taxCents", 0] }, 0] }, "$amountCents"] },
       },
     },
     {
@@ -65,7 +68,7 @@ export function saleShareStages(match: Document = {}): Document[] {
     },
     {
       $set: {
-        retainedCents: {
+        retainedGrossCents: {
           $cond: [
             { $and: ["$validAmounts", { $eq: ["$paymentStatus", "paid"] }] },
             { $subtract: ["$amountCents", "$refundSafe"] },
@@ -83,6 +86,40 @@ export function saleShareStages(match: Document = {}): Document[] {
             { $not: [{ $in: ["$referral.affiliateId", "$sellerDocs.userId"] }] },
           ],
         },
+      },
+    },
+    {
+      $set: {
+        retainedCents: {
+          $cond: [
+            { $or: [{ $lte: ["$retainedGrossCents", 0] }, { $lte: ["$amountCents", 0] }] },
+            0,
+            {
+              $cond: [
+                { $eq: ["$refundSafe", 0] },
+                { $subtract: ["$amountCents", "$taxSafe"] },
+                {
+                  $floor: {
+                    $divide: [
+                      {
+                        $add: [
+                          { $multiply: [2, { $subtract: ["$amountCents", "$taxSafe"] }, "$retainedGrossCents"] },
+                          "$amountCents",
+                        ],
+                      },
+                      { $cond: [{ $gt: ["$amountCents", 0] }, { $multiply: [2, "$amountCents"] }, 1] },
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      },
+    },
+    {
+      $set: {
+        retainedTaxCents: { $subtract: ["$retainedGrossCents", "$retainedCents"] },
       },
     },
     {
@@ -122,16 +159,20 @@ export async function readSaleSplitsByIds(db: Db, saleIds: string[]): Promise<Ma
   const rows = await db.collection<AuthorSale>("sw_sales").aggregate<{
     _id: string;
     hasAffiliate: boolean;
+    retainedCents: number;
+    retainedTaxCents: number;
     authorShareCents: number;
     affiliateShareCents: number;
     platformShareCents: number;
   }>([
     ...saleShareStages({ _id: { $in: saleIds } }),
-    { $project: { hasAffiliate: 1, authorShareCents: 1, affiliateShareCents: 1, platformShareCents: 1 } },
+    { $project: { hasAffiliate: 1, retainedCents: 1, retainedTaxCents: 1, authorShareCents: 1, affiliateShareCents: 1, platformShareCents: 1 } },
   ]).toArray();
   for (const row of rows) {
     result.set(row._id, {
       hasAffiliate: Boolean(row.hasAffiliate),
+      netCents: row.retainedCents,
+      retainedTaxCents: row.retainedTaxCents,
       authorShareCents: row.authorShareCents,
       affiliateShareCents: row.affiliateShareCents,
       platformShareCents: row.platformShareCents,
@@ -219,6 +260,7 @@ export async function readCreatorPayoutsAdmin(
       paidSalesCount: number;
       affiliateSalesCount: number;
       grossCents: number;
+      taxCents: number;
       refundedCents: number;
       retainedCents: number;
       authorShareCents: number;
@@ -234,6 +276,7 @@ export async function readCreatorPayoutsAdmin(
           paidSalesCount: { $sum: 1 },
           affiliateSalesCount: { $sum: { $cond: ["$hasAffiliate", 1, 0] } },
           grossCents: { $sum: "$amountCents" },
+          taxCents: { $sum: "$retainedTaxCents" },
           refundedCents: { $sum: "$refundSafe" },
           retainedCents: { $sum: "$retainedCents" },
           authorShareCents: { $sum: "$authorShareCents" },
@@ -326,6 +369,7 @@ export async function readCreatorPayoutsAdmin(
       paidSalesCount: sales?.paidSalesCount ?? 0,
       affiliateSalesCount: sales?.affiliateSalesCount ?? 0,
       grossCents: sales?.grossCents ?? 0,
+      taxCents: sales?.taxCents ?? 0,
       refundedCents: sales?.refundedCents ?? 0,
       retainedCents: sales?.retainedCents ?? 0,
       authorShareCents,

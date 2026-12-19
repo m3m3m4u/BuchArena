@@ -165,11 +165,13 @@ export default function NutzungsbedingungenPage() {
             </li>
             <li>
               <strong>Umsatzbeteiligung &amp; Affiliate-Programm:</strong> Auf den Netto-Kaufbetrag
-              nach Erstattungen erhalten Kursersteller ohne Affiliate-Zuordnung <strong>80&nbsp;%</strong>{" "}
-              (Plattformanteil 20&nbsp;%). Bei einer gültigen Affiliate-Zuordnung (innerhalb von
-              30&nbsp;Tagen ab bestätigter Empfehlung bei Neuregistrierung) werden{" "}
-              <strong>50&nbsp;%</strong> an den Affiliate, <strong>40&nbsp;%</strong> an den
-              Kursersteller und <strong>10&nbsp;%</strong> an die Plattform aufgeteilt. Eigenkäufe
+              (nach Abzug gesetzlicher Umsatzsteuer und etwaiger Erstattungen) erhalten
+              Kursersteller ohne Affiliate-Zuordnung <strong>80&nbsp;%</strong> (Plattformanteil
+              20&nbsp;%). Bei einer gültigen Affiliate-Zuordnung (innerhalb von 30&nbsp;Tagen ab
+              bestätigter Empfehlung bei Neuregistrierung) werden zunächst{" "}
+              <strong>50&nbsp;%</strong> des Netto-Kaufbetrags an den Affiliate abgezogen und die
+              verbleibende Hälfte im Verhältnis 80/20 aufgeteilt (<strong>40&nbsp;%</strong>{" "}
+              Kursersteller, <strong>10&nbsp;%</strong> Plattform). Eigenkäufe
               und Provisionen auf eigene Kurse sind ausgeschlossen. Kursersteller und Affiliates
               sind für die ordnungsgemäße steuerliche Erklärung ihrer Einnahmen selbst verantwortlich.
             </li>

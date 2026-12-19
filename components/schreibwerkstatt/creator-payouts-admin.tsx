@@ -199,7 +199,7 @@ export function CreatorPayoutsAdmin() {
             <thead>
               <tr>
                 <th>Kursersteller</th>
-                <th>Nach Erstattungen</th>
+                <th>Netto-Basis</th>
                 <th>Kursersteller-Anteil</th>
                 <th>Bereits ausgezahlt</th>
                 <th>Offener Saldo</th>
@@ -222,7 +222,8 @@ export function CreatorPayoutsAdmin() {
                     {payoutEuro(row.retainedCents)}
                     <small>
                       Brutto {payoutEuro(row.grossCents)}
-                      {row.refundedCents > 0 ? ` · −${payoutEuro(row.refundedCents)}` : ""}
+                      {row.taxCents > 0 ? ` · USt −${payoutEuro(row.taxCents)}` : ""}
+                      {row.refundedCents > 0 ? ` · Erstattet −${payoutEuro(row.refundedCents)}` : ""}
                     </small>
                   </td>
                   <td>

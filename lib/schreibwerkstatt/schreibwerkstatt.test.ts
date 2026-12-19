@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { SW_COLLECTIONS } from "./db/collection-names";
 import { emptyDraft, localDraftSchema } from "./domain/local-draft";
 import { publicationIssues } from "./domain/publication";
-import { saleRevenueSplit, AFFILIATE_RATE_BPS } from "./domain/affiliates";
+import { retainedNetCents, saleRevenueSplit, AFFILIATE_RATE_BPS } from "./domain/affiliates";
 import { allocateCents, allocateRefund } from "./domain/payments";
 import { learningQuizDto, learningQuizState } from "./domain/learning-quiz";
 import { formatMoney } from "./i18n/config";
@@ -41,6 +41,53 @@ test("saleRevenueSplit preserves exact cent totals with and without affiliate", 
   assert.equal(withAffiliate.affiliateCents, 1000);
   assert.equal(withAffiliate.platformCents, 200);
   assert.equal(withAffiliate.authorCents, 799);
+});
+
+test("saleRevenueSplit deducts tax first, then affiliate, then 80/20", () => {
+  // 100.00 EUR gross with 20% AT VAT (16.67 EUR tax -> 83.33 EUR net)
+  const noAff = saleRevenueSplit(10000, 0, 0, 1667);
+  assert.equal(noAff.retainedCents, 8333);
+  assert.equal(noAff.taxCents, 1667);
+  assert.equal(noAff.affiliateCents, 0);
+  assert.equal(noAff.platformCents, 1667);
+  assert.equal(noAff.authorCents, 6666);
+  assert.equal(noAff.taxCents + noAff.affiliateCents + noAff.platformCents + noAff.authorCents, 10000);
+
+  const withAff = saleRevenueSplit(10000, 0, AFFILIATE_RATE_BPS, 1667);
+  assert.equal(withAff.retainedCents, 8333);
+  assert.equal(withAff.taxCents, 1667);
+  assert.equal(withAff.affiliateCents, 4167);
+  assert.equal(withAff.platformCents, 833);
+  assert.equal(withAff.authorCents, 3333);
+  assert.equal(withAff.taxCents + withAff.affiliateCents + withAff.platformCents + withAff.authorCents, 10000);
+
+  // 50% partial refund scales tax and net proportionally
+  assert.equal(retainedNetCents(10000, 5000, 1667), 4167);
+  const partialNoAff = saleRevenueSplit(10000, 5000, 0, 1667);
+  assert.equal(partialNoAff.retainedGrossCents, 5000);
+  assert.equal(partialNoAff.retainedCents, 4167);
+  assert.equal(partialNoAff.taxCents, 833);
+  assert.equal(
+    partialNoAff.taxCents + partialNoAff.affiliateCents + partialNoAff.platformCents + partialNoAff.authorCents,
+    5000,
+  );
+
+  const partialWithAff = saleRevenueSplit(10000, 5000, AFFILIATE_RATE_BPS, 1667);
+  assert.equal(
+    partialWithAff.taxCents + partialWithAff.affiliateCents + partialWithAff.platformCents + partialWithAff.authorCents,
+    5000,
+  );
+
+  // Full refund zeroes every share
+  const fullRefund = saleRevenueSplit(10000, 10000, AFFILIATE_RATE_BPS, 1667);
+  assert.deepEqual(fullRefund, {
+    retainedCents: 0,
+    retainedGrossCents: 0,
+    taxCents: 0,
+    affiliateCents: 0,
+    authorCents: 0,
+    platformCents: 0,
+  });
 });
 
 test("allocateCents and allocateRefund preserve exact totals", () => {

@@ -198,7 +198,7 @@ export function AffiliateAdmin() {
             <thead>
               <tr>
                 <th>Affiliate</th>
-                <th>Nach Erstattungen</th>
+                <th>Netto-Basis</th>
                 <th>Affiliate-Anteil</th>
                 <th>Bereits ausgezahlt</th>
                 <th>Offener Saldo</th>
@@ -220,7 +220,8 @@ export function AffiliateAdmin() {
                     {payoutEuro(row.retainedCents)}
                     <small>
                       Brutto {payoutEuro(row.grossCents)}
-                      {row.refundedCents > 0 ? ` · −${payoutEuro(row.refundedCents)}` : ""}
+                      {row.taxCents > 0 ? ` · USt −${payoutEuro(row.taxCents)}` : ""}
+                      {row.refundedCents > 0 ? ` · Erstattet −${payoutEuro(row.refundedCents)}` : ""}
                     </small>
                   </td>
                   <td>

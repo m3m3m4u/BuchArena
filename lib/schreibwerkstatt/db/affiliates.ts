@@ -114,9 +114,9 @@ export async function attributeAffiliateRegistration(db: Db, user: User, token: 
   await db.collection<AffiliateReferral>("sw_affiliate_referrals").updateOne({ _id: user._id }, { $setOnInsert: { affiliateId: visit.affiliateId, createdAt: user.createdAt, expiresAt: visit.expiresAt } }, { upsert: true });
 }
 
-/** Derive money exclusively from the authoritative sales ledger using the
- * program's fixed 50% rate for all referrals. Refunds reduce the
- * balance even after a manually recorded payment. No buyer data leaves here. */
+/** Derive money exclusively from the authoritative sales ledger using net
+ * (after tax and proportional refunds) and the program's fixed 50% rate.
+ * Refunds reduce the balance even after a manually recorded payment. No buyer data leaves here. */
 function saleStages(affiliateId?: string, saleId?: string): Document[] {
   return [
     { $match: { ...(saleId ? { _id: saleId } : {}), currency: "EUR", paymentStatus: { $in: ["paid", "refunded", "cancelled"] } } },
@@ -134,7 +134,38 @@ function saleStages(affiliateId?: string, saleId?: string): Document[] {
     { $match: { $or: [{ paymentStatus: { $in: ["paid", "refunded"] } }, { "payout.0": { $exists: true } }] } },
     { $set: {
       refundSafe: { $ifNull: ["$refundedCents", 0] },
-      retainedCents: { $cond: [{ $eq: ["$paymentStatus", "paid"] }, { $subtract: ["$amountCents", { $ifNull: ["$refundedCents", 0] }] }, 0] },
+      taxSafe: { $min: [{ $max: [{ $ifNull: ["$taxCents", 0] }, 0] }, "$amountCents"] },
+      retainedGrossCents: { $cond: [{ $eq: ["$paymentStatus", "paid"] }, { $subtract: ["$amountCents", { $ifNull: ["$refundedCents", 0] }] }, 0] },
+    } },
+    { $set: {
+      retainedCents: {
+        $cond: [
+          { $or: [{ $lte: ["$retainedGrossCents", 0] }, { $lte: ["$amountCents", 0] }] },
+          0,
+          {
+            $cond: [
+              { $eq: ["$refundSafe", 0] },
+              { $subtract: ["$amountCents", "$taxSafe"] },
+              {
+                $floor: {
+                  $divide: [
+                    {
+                      $add: [
+                        { $multiply: [2, { $subtract: ["$amountCents", "$taxSafe"] }, "$retainedGrossCents"] },
+                        "$amountCents",
+                      ],
+                    },
+                    { $cond: [{ $gt: ["$amountCents", 0] }, { $multiply: [2, "$amountCents"] }, 1] },
+                  ],
+                },
+              },
+            ],
+          },
+        ],
+      },
+    } },
+    { $set: {
+      retainedTaxCents: { $subtract: ["$retainedGrossCents", "$retainedCents"] },
     } },
     { $set: {
       commissionCents: { $floor: { $divide: [{ $add: [{ $multiply: ["$retainedCents", AFFILIATE_RATE_BPS] }, 5000] }, 10000] } },
@@ -158,7 +189,10 @@ type Sale = {
   courseTitle: string;
   purchasedAt: Date;
   amountCents: number;
+  taxCents?: number;
   refundedCents?: number;
+  retainedCents: number;
+  retainedTaxCents: number;
   paymentStatus: string;
   commissionCents: number;
   paidCents: number;
@@ -168,8 +202,13 @@ type Sale = {
 };
 
 function saleDto(row: Sale) {
-  const split = saleRevenueSplit(row.paymentStatus === "paid" ? row.amountCents : 0, row.paymentStatus === "paid" ? row.refundedCents ?? 0 : 0, AFFILIATE_RATE_BPS);
-  return { id: row._id, courseTitle: row.courseTitle, purchasedAt: row.purchasedAt.toISOString(), amountCents: row.amountCents, commissionCents: row.commissionCents, authorShareCents: split.authorCents, platformShareCents: split.platformCents, paidCents: row.paidCents, balanceCents: row.balanceCents, rateBps: AFFILIATE_RATE_BPS, reference: row.payout[0]?.reference ?? null };
+  const split = saleRevenueSplit(
+    row.paymentStatus === "paid" ? row.amountCents : 0,
+    row.paymentStatus === "paid" ? row.refundedCents ?? 0 : 0,
+    AFFILIATE_RATE_BPS,
+    row.paymentStatus === "paid" ? row.taxCents ?? 0 : 0,
+  );
+  return { id: row._id, courseTitle: row.courseTitle, purchasedAt: row.purchasedAt.toISOString(), amountCents: row.amountCents, taxCents: split.taxCents, netCents: split.retainedCents, commissionCents: row.commissionCents, authorShareCents: split.authorCents, platformShareCents: split.platformCents, paidCents: row.paidCents, balanceCents: row.balanceCents, rateBps: AFFILIATE_RATE_BPS, reference: row.payout[0]?.reference ?? null };
 }
 
 function payoutEntry(row: AffiliatePayout): AffiliatePayoutEntry {
@@ -263,6 +302,7 @@ export async function readAffiliatePayoutsAdmin(
       _id: string;
       salesCount: number;
       grossCents: number;
+      taxCents: number;
       refundedCents: number;
       retainedCents: number;
       commissionCents: number;
@@ -277,6 +317,7 @@ export async function readAffiliatePayoutsAdmin(
           _id: "$referral.affiliateId",
           salesCount: { $sum: 1 },
           grossCents: { $sum: "$amountCents" },
+          taxCents: { $sum: "$retainedTaxCents" },
           refundedCents: { $sum: "$refundSafe" },
           retainedCents: { $sum: "$retainedCents" },
           commissionCents: { $sum: "$commissionCents" },
@@ -363,6 +404,7 @@ export async function readAffiliatePayoutsAdmin(
       registrations: regMap.get(affiliateId) ?? 0,
       salesCount: sales?.salesCount ?? 0,
       grossCents: sales?.grossCents ?? 0,
+      taxCents: sales?.taxCents ?? 0,
       refundedCents: sales?.refundedCents ?? 0,
       retainedCents: sales?.retainedCents ?? 0,
       commissionCents,

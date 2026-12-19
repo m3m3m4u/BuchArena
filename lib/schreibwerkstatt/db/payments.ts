@@ -158,15 +158,17 @@ async function reconcileCheckout(db: Db, stripe: Gateway, sessionId: string, liv
   const current = await orders.findOne({ _id: order._id });
   if (!current) throw new PaymentError(503);
   const invoice = await issueInvoice(db, current, paidAt, session);
+  const orderTaxCents = Math.max(0, Math.min(order.amountCents, invoice.taxCents ?? 0));
+  const taxes = allocateCents(orderTaxCents, order.lines.map(line => line.amountCents));
   const refunds = allocateRefund(current.refundedCents, order.lines.map(line => line.amountCents));
   const userExists = Boolean(await db.collection<User>("sw_users").findOne({ _id: order.userId, deletedAt: { $exists: false } }, { projection: { _id: 1 } }));
   for (const [index, line] of order.lines.entries()) {
-    const sale = authorSaleSchema.parse({ _id: line.saleId, creatorId: line.creatorId, courseId: line.courseId, userId: order.userId, reference: session.id, purchasedAt: paidAt, currency: "EUR", courseTitle: line.title, amountCents: line.amountCents, paymentStatus: "paid", payoutStatus: "pending" });
+    const sale = authorSaleSchema.parse({ _id: line.saleId, creatorId: line.creatorId, courseId: line.courseId, userId: order.userId, reference: session.id, purchasedAt: paidAt, currency: "EUR", courseTitle: line.title, amountCents: line.amountCents, taxCents: taxes[index], paymentStatus: "paid", payoutStatus: "pending" });
     try { await db.collection<AuthorSale>("sw_sales").updateOne({ _id: sale._id }, { $setOnInsert: sale }, { upsert: true }); }
     catch (error) { if (!duplicate(error)) throw error; }
     // Absolute, monotonic refund totals prevent stale deliveries from undoing a refund.
     await db.collection<AuthorSale>("sw_sales").updateOne({ _id: sale._id }, [
-      { $set: { invoiceNumber: invoice.number, refundedCents: { $max: ["$refundedCents", refunds[index]] } } },
+      { $set: { invoiceNumber: invoice.number, taxCents: taxes[index], refundedCents: { $max: ["$refundedCents", refunds[index]] } } },
       { $set: { paymentStatus: { $cond: [{ $and: [{ $gt: ["$refundedCents", 0] }, { $eq: ["$refundedCents", "$amountCents"] }] }, "refunded", "paid"] } } },
     ]);
     if (userExists) {

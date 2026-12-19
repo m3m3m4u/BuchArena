@@ -72,6 +72,8 @@ export type AffiliateSaleRow = {
   courseTitle: string;
   purchasedAt: string;
   amountCents: number;
+  taxCents: number;
+  netCents: number;
   commissionCents: number;
   authorShareCents: number;
   platformShareCents: number;
@@ -101,6 +103,7 @@ export type AdminAffiliatePayoutRow = {
   registrations: number;
   salesCount: number;
   grossCents: number;
+  taxCents: number;
   refundedCents: number;
   retainedCents: number;
   commissionCents: number;
@@ -144,19 +147,31 @@ export type AdminAffiliatePayoutsReport = {
   salesTotal: number;
 };
 
-export function affiliateCommission(amountCents: number, refundedCents: number, rateBps: number) {
-  if (![amountCents, refundedCents, rateBps].every(Number.isSafeInteger) || amountCents < 0 || amountCents > 10_000_000 || refundedCents < 0 || refundedCents > amountCents || rateBps < 0 || rateBps > 10000) throw new AffiliateError(400, "Ungültige Provisionsbeträge.");
-  return Math.round((amountCents - refundedCents) * rateBps / 10000);
+export function retainedNetCents(amountCents: number, refundedCents = 0, taxCents = 0): number {
+  if (![amountCents, refundedCents, taxCents].every(Number.isSafeInteger) || amountCents < 0 || amountCents > 10_000_000 || refundedCents < 0 || refundedCents > amountCents || taxCents < 0 || taxCents > amountCents) {
+    throw new AffiliateError(400, "Ungültige Provisionsbeträge.");
+  }
+  const retainedGrossCents = amountCents - refundedCents;
+  if (amountCents === 0 || retainedGrossCents === 0) return 0;
+  if (refundedCents === 0) return amountCents - taxCents;
+  return Math.floor((2 * (amountCents - taxCents) * retainedGrossCents + amountCents) / (2 * amountCents));
 }
-/** No affiliate: 80/20. With the standard affiliate rate: 50/40/10.
- * Allocate whole cents once; the author receives the rounding remainder so
- * affiliate + author + platform always equals the retained purchase amount. */
-export function saleRevenueSplit(amountCents: number, refundedCents = 0, affiliateRateBps = 0) {
-  const affiliateCents = affiliateCommission(amountCents, refundedCents, affiliateRateBps);
-  const retainedCents = amountCents - refundedCents;
-  const platformCents = Math.round((retainedCents - affiliateCents) * STANDARD_PLATFORM_RATE_BPS / 10000);
-  const authorCents = retainedCents - affiliateCents - platformCents;
-  return { retainedCents, affiliateCents, authorCents, platformCents };
+export function affiliateCommission(amountCents: number, refundedCents: number, rateBps: number, taxCents = 0) {
+  if (!Number.isSafeInteger(rateBps) || rateBps < 0 || rateBps > 10000) throw new AffiliateError(400, "Ungültige Provisionsbeträge.");
+  const netCents = retainedNetCents(amountCents, refundedCents, taxCents);
+  return Math.floor((netCents * rateBps + 5000) / 10000);
+}
+/** Deduct tax (and proportional refunds) first, then affiliate (50% of net),
+ * then split the remainder 80/20 (author/platform). Author receives the rounding
+ * remainder so tax + affiliate + author + platform always equals retained gross. */
+export function saleRevenueSplit(amountCents: number, refundedCents = 0, affiliateRateBps = 0, taxCents = 0) {
+  const netCents = retainedNetCents(amountCents, refundedCents, taxCents);
+  const retainedGrossCents = amountCents - refundedCents;
+  const retainedTaxCents = retainedGrossCents - netCents;
+  const affiliateCents = affiliateCommission(amountCents, refundedCents, affiliateRateBps, taxCents);
+  const platformCents = Math.floor(((netCents - affiliateCents) * STANDARD_PLATFORM_RATE_BPS + 5000) / 10000);
+  const authorCents = netCents - affiliateCents - platformCents;
+  return { retainedCents: netCents, retainedGrossCents, taxCents: retainedTaxCents, affiliateCents, authorCents, platformCents };
 }
 export function referralToken(headers: Headers) {
   const value = (headers.get("cookie") ?? "").split(";").map(value => value.trim()).find(value => value.startsWith(`${AFFILIATE_COOKIE}=`))?.slice(AFFILIATE_COOKIE.length + 1);

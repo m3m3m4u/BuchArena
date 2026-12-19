@@ -25,6 +25,7 @@ export const authorSaleSchema = z.object({
   _id: z.uuid(), creatorId: z.uuid(), courseId: z.uuid(), userId: z.uuid(),
   reference: z.string().min(1).max(200), purchasedAt: z.date(), currency: z.literal("EUR"),
   courseTitle: z.string().min(1).max(200), amountCents: z.number().int().min(0).max(10_000_000),
+  taxCents: z.number().int().min(0).default(0),
   refundedCents: z.number().int().min(0).default(0),
   feeCents: z.number().int().nonnegative().nullable().default(null),
   payoutCents: z.number().int().nonnegative().nullable().default(null),
@@ -33,7 +34,7 @@ export const authorSaleSchema = z.object({
   invoiceNumber: z.string().max(200).nullable().default(null),
   settlementReference: z.string().max(200).nullable().default(null),
   paidOutAt: z.date().nullable().default(null),
-}).strict().refine(value => value.refundedCents <= value.amountCents && (value.paymentStatus !== "refunded" || value.refundedCents === value.amountCents));
+}).strict().refine(value => value.taxCents <= value.amountCents && value.refundedCents <= value.amountCents && (value.paymentStatus !== "refunded" || value.refundedCents === value.amountCents));
 export type AuthorSale = z.infer<typeof authorSaleSchema>;
 
 function viennaMidnight(day: string): Date {
@@ -62,5 +63,5 @@ export function csvDocument(rows: readonly (readonly (string | number | null)[])
 }
 export type AuthorCourse = { id: string; title: string; slug: string; archived: boolean; totalLessons: number };
 export type ParticipantRow = { id: string; courseId: string; courseTitle: string; name: string; email: string | null; enrolledAt: string; source: "free" | "purchase" | "assignment"; completed: number; totalLessons: number; percent: number; lastActiveAt: string | null };
-export type SaleRow = Omit<AuthorSale, "_id" | "creatorId" | "userId" | "purchasedAt" | "paidOutAt"> & { id: string; name: string; email: string | null; purchasedAt: string; paidOutAt: string | null; authorShareCents: number; affiliateShareCents: number; platformShareCents: number; hasAffiliate: boolean };
+export type SaleRow = Omit<AuthorSale, "_id" | "creatorId" | "userId" | "purchasedAt" | "paidOutAt"> & { id: string; name: string; email: string | null; purchasedAt: string; paidOutAt: string | null; netCents: number; retainedTaxCents: number; authorShareCents: number; affiliateShareCents: number; platformShareCents: number; hasAffiliate: boolean };
 export type AuthorSummary = { enrollments: number; paidSales: number; grossCents: number; refundedCents: number; authorShareCents: number; feeCents: number | null; pendingPayoutCents: number | null; paidOutCents: number | null; newFeedback: number; missingPaymentData: number };

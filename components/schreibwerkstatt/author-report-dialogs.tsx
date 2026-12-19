@@ -19,6 +19,8 @@ export function SaleDetails({ sale, onClose }: { sale: SaleRow; onClose: () => v
     [t.detailOrder, sale.reference],
     [t.detailAmount, amount(sale.amountCents)],
     [t.detailRefunded, amount(sale.refundedCents)],
+    [t.detailTax, amount(sale.retainedTaxCents)],
+    [t.detailNet, amount(sale.netCents)],
     [t.detailAuthorShare, amount(sale.authorShareCents)],
     [t.detailAffiliateShare, amount(sale.affiliateShareCents)],
     [t.detailPlatformShare, amount(sale.platformShareCents)],
