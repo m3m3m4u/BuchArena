@@ -104,11 +104,16 @@ export default function SiteFooter() {
     return null;
   }
 
+  const isSchreibwerkstatt = pathname === "/schreibwerkstatt" || pathname.startsWith("/schreibwerkstatt/");
+  const shellClass = isSchreibwerkstatt
+    ? "w-[min(1600px,100%)] mx-auto px-[0.65rem] sm:px-6 py-[0.6rem] sm:py-[0.9rem] box-border"
+    : "site-shell";
+
   return (
     <>
     <footer className="flex-shrink-0 border-t border-arena-border bg-white relative z-0">
-      {logoutError && <p role="alert" className="site-shell text-sm text-arena-danger">{logoutError}</p>}
-      <div className="site-shell flex flex-wrap items-center justify-between gap-2 lg:gap-4">
+      {logoutError && <p role="alert" className={`${shellClass} text-sm text-arena-danger`}>{logoutError}</p>}
+      <div className={`${shellClass} flex flex-wrap items-center justify-between gap-2 lg:gap-4`}>
         <div className="flex flex-wrap items-center gap-1.5 lg:gap-3 text-[0.82rem] lg:text-[0.95rem]">
           {/* Social media icons */}
           <div className="footer-social flex items-center gap-0 lg:gap-2">

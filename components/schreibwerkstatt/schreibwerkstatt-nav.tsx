@@ -161,7 +161,7 @@ export function SchreibwerkstattNav() {
         className="border-b border-[var(--color-arena-blue-light)]"
         style={{ background: "var(--color-arena-blue)", color: "#fff" }}
       >
-        <div className="site-shell flex items-center justify-between gap-3">
+        <div className="w-[min(1600px,100%)] mx-auto px-[0.65rem] sm:px-6 py-[0.6rem] sm:py-[0.9rem] box-border flex items-center justify-between gap-3">
           <Link href="/schreibwerkstatt" className="flex items-center gap-2 no-underline text-white shrink-0">
             <Image src="/logo.png" alt="BuchArena" width={32} height={32} className="rounded-full" />
             <strong>Schreibwerkstatt</strong>
