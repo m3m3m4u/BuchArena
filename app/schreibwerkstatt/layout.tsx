@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { ConfirmationProvider } from "@/components/schreibwerkstatt/confirmation-overlay";
-import { SchreibwerkstattNav } from "@/components/schreibwerkstatt/schreibwerkstatt-nav";
 import "./schreibwerkstatt.css";
 
 export const metadata: Metadata = {
@@ -15,11 +14,8 @@ export const metadata: Metadata = {
 
 export default function SchreibwerkstattLayout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <SchreibwerkstattNav />
-      <div className="sw-scope">
-        <ConfirmationProvider>{children}</ConfirmationProvider>
-      </div>
-    </>
+    <div className="sw-scope">
+      <ConfirmationProvider>{children}</ConfirmationProvider>
+    </div>
   );
 }
