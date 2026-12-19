@@ -8,6 +8,7 @@ import { allocateCents, allocateRefund } from "./domain/payments";
 import { learningQuizDto, learningQuizState } from "./domain/learning-quiz";
 import { formatMoney } from "./i18n/config";
 import { siteOrigin } from "./domain/site-url";
+import { resolveLegalDetails } from "./domain/legal";
 
 test("SW_COLLECTIONS uses unique sw_ prefix for every collection", () => {
   const values = Object.values(SW_COLLECTIONS);
@@ -81,4 +82,9 @@ test("siteOrigin uses NEXT_PUBLIC_APP_URL or SITE_URL", () => {
   assert.equal(siteOrigin({ SITE_URL: "https://bucharena.org/" }), "https://bucharena.org");
   assert.equal(siteOrigin({ NEXT_PUBLIC_APP_URL: "https://bucharena.org" }), "https://bucharena.org");
   assert.equal(siteOrigin({}), "http://localhost:3000");
+});
+
+test("resolveLegalDetails unescapes literal \\n in LEGAL_ADDRESS", () => {
+  const details = resolveLegalDetails({ LEGAL_ADDRESS: "Herrengutgasse 16b\\n6923 Lauterach" });
+  assert.equal(details.address, "Herrengutgasse 16b\n6923 Lauterach");
 });

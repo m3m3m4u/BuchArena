@@ -25,13 +25,14 @@ async function Invoice({ params }: { params: Promise<{ id: string }>; searchPara
   // Pre-invoice sandbox purchases have no historical billing-address snapshot.
   if (!order.invoice) await ensurePaymentIndexes(db);
   const invoice = order.invoice ?? await issueInvoice(db, order, order.paidAt);
+  const sellerAddress = invoice.sellerAddress.replace(/\\n/g, "\n");
   const withdrawal = getDictionary("de").withdrawal;
   return <main lang="de" className="container legal-page customer-invoice">
     <div className="invoice-actions"><Link href="/schreibwerkstatt/konto/rechnungen">Meine Rechnungen</Link><InvoicePrint />
-      <Link href={`/widerruf?vertrag=${encodeURIComponent(invoice.number)}`}>Vertrag widerrufen</Link></div>
+      <Link href={`/schreibwerkstatt/widerruf?vertrag=${encodeURIComponent(invoice.number)}`}>Vertrag widerrufen</Link></div>
     <h1>{order.livemode ? "Rechnung" : "Testrechnung"} {invoice.number}</h1>
     {!order.livemode && <p>Sandbox – keine echte Zahlung.</p>}
-    <p><strong>{invoice.seller}</strong><br/><span className="preserve-lines">{invoice.sellerAddress}</span><br/>UID: {invoice.sellerVatId}</p>
+    <p><strong>{invoice.seller}</strong><br/><span className="preserve-lines">{sellerAddress}</span><br/>UID: {invoice.sellerVatId}</p>
     {invoice.recipient && <p>Rechnung an: <strong>{invoice.recipient}</strong><br/><span className="preserve-lines">{invoice.address}</span>{invoice.recipientVatId && <><br/>UID: {invoice.recipientVatId}</>}</p>}
     <p>Rechnungsdatum: {date.format(invoice.issuedAt)}<br/>Leistungs- und Zahlungsdatum: {date.format(order.paidAt)}</p>
     <h2>{order.title}</h2>
@@ -47,7 +48,7 @@ async function Invoice({ params }: { params: Promise<{ id: string }>; searchPara
     <section aria-label={withdrawal.notice}>
       <h2>{withdrawal.notice}</h2>
       <p>{withdrawal.period}</p><p>{withdrawal.refund}</p>
-      <p>Widerruf an: {invoice.seller}, {invoice.sellerAddress}, {legalDetails().email}.</p>
+      <p>Widerruf an: {invoice.seller}, {sellerAddress.replace(/\n/g, ", ")}, {legalDetails().email}.</p>
       <p>{withdrawal.sample}</p>
     </section>
   </main>;

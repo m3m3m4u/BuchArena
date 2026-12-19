@@ -30,6 +30,6 @@ export function CheckoutButton({ kind, productId, returnPath }: { kind: "course"
     } catch { setError(t.startError); }
     finally { setPending(false); }
   }
-  return <div><p><Link className="underlined-link" href="/widerruf#belehrung">{dictionary.withdrawal.notice}</Link></p>
+  return <div><p><Link className="underlined-link" href="/schreibwerkstatt/widerruf#belehrung">{dictionary.withdrawal.notice}</Link></p>
     <button className="button button-primary" type="button" disabled={pending} onClick={() => void checkout()}>{pending ? t.preparing : t.buyNow}</button>{signIn && <p><Link className="underlined-link" href={`/auth?redirect=${encodeURIComponent(returnPath)}`}>{t.signInToBuy}</Link></p>}{error && <p className="form-error" role="alert">{error}</p>}</div>;
 }

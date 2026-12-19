@@ -42,11 +42,9 @@ export default async function AdminSchreibwerkstattLayout({ children }: { childr
             </Link>
           ))}
         </nav>
-        <ConfirmationProvider>
-          <div className="sw-scope" style={{ background: "transparent", padding: 0 }}>
-            {children}
-          </div>
-        </ConfirmationProvider>
+        <div className="sw-scope" style={{ background: "transparent", padding: 0 }}>
+          <ConfirmationProvider>{children}</ConfirmationProvider>
+        </div>
       </section>
     </main>
   );

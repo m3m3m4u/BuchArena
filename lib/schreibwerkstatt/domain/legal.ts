@@ -54,7 +54,7 @@ export function resolveLegalDetails(
   const email = text("LEGAL_EMAIL", DEFAULT_LEGAL_DETAILS.email);
   return {
     operator: text("LEGAL_OPERATOR", DEFAULT_LEGAL_DETAILS.operator),
-    address: text("LEGAL_ADDRESS", DEFAULT_LEGAL_DETAILS.address),
+    address: text("LEGAL_ADDRESS", DEFAULT_LEGAL_DETAILS.address).replace(/\\n/g, "\n"),
     country: text("LEGAL_COUNTRY", defaults.country),
     email,
     phone: text("LEGAL_PHONE", DEFAULT_LEGAL_DETAILS.phone),

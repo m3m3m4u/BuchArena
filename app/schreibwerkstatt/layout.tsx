@@ -15,9 +15,11 @@ export const metadata: Metadata = {
 
 export default function SchreibwerkstattLayout({ children }: { children: ReactNode }) {
   return (
-    <ConfirmationProvider>
+    <>
       <SchreibwerkstattNav />
-      <div className="sw-scope">{children}</div>
-    </ConfirmationProvider>
+      <div className="sw-scope">
+        <ConfirmationProvider>{children}</ConfirmationProvider>
+      </div>
+    </>
   );
 }
