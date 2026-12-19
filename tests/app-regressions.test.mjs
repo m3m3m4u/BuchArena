@@ -320,11 +320,15 @@ test("the sitemap lists canonical, active URLs and does not invent modification 
     "@/lib/genres": load("lib/genres.ts"),
     "@/lib/book-catalog-path": load("lib/book-catalog-path.ts"),
     "@/lib/blog": { getBlogCollection: async () => ({ find: () => ({ toArray: async () => [] }) }) },
+    "@/lib/schreibwerkstatt/catalog": { getCatalogIndex: async () => ({ courses: ["roman-schreiben"], creators: ["anna-autorin"] }) },
   });
   const pages = await sitemap();
   const paths = pages.map((page) => new URL(page.url).pathname);
   assert.ok(paths.includes("/buch/sichtbar"));
   assert.ok(paths.includes("/sprecher/Altes%20Profil"));
+  assert.ok(paths.includes("/schreibwerkstatt"));
+  assert.ok(paths.includes("/schreibwerkstatt/kurse/roman-schreiben"));
+  assert.ok(paths.includes("/schreibwerkstatt/creator/anna-autorin"));
   assert.ok(!paths.includes("/buch/inaktiv"));
   assert.ok(!paths.includes("/autor/abgeschaltet"));
   assert.ok(!paths.includes("/datenschutz"));
@@ -558,6 +562,7 @@ test("the sitemap includes eligible genre pages and excludes thin, Sonstiges, an
     "@/lib/genres": load("lib/genres.ts"),
     "@/lib/book-catalog-path": load("lib/book-catalog-path.ts"),
     "@/lib/blog": { getBlogCollection: async () => ({ find: () => ({ toArray: async () => [] }) }) },
+    "@/lib/schreibwerkstatt/catalog": { getCatalogIndex: async () => ({ courses: [], creators: [] }) },
   });
 
   const pages = await sitemap();
@@ -621,6 +626,7 @@ test("sitemap Stage 1 cleanup excludes legal pages, merged accounts, thin books,
     "@/lib/genres": load("lib/genres.ts"),
     "@/lib/book-catalog-path": load("lib/book-catalog-path.ts"),
     "@/lib/blog": { getBlogCollection: async () => ({ find: () => ({ toArray: async () => [] }) }) },
+    "@/lib/schreibwerkstatt/catalog": { getCatalogIndex: async () => ({ courses: [], creators: [] }) },
   });
 
   const pages = await sitemap();

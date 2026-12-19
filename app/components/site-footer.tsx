@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import {
   ACCOUNT_CHANGED_EVENT,
@@ -11,6 +12,7 @@ import {
 import { openCookieSettings } from "@/lib/cookie-consent";
 
 export default function SiteFooter() {
+  const pathname = usePathname();
   const [account, setAccount] = useState<LoggedInAccount | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoutError, setLogoutError] = useState("");
@@ -96,6 +98,10 @@ export default function SiteFooter() {
     } finally {
       setLoggingOut(false);
     }
+  }
+
+  if (pathname.startsWith("/schreibwerkstatt/lernen/")) {
+    return null;
   }
 
   return (

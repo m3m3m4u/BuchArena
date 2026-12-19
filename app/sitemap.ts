@@ -12,6 +12,7 @@ import {
   type Genre,
 } from "@/lib/genres";
 import { getActiveProfile, PROFILE_FIELDS, publicProfilePath, type ProfileRole } from "@/lib/public-profile";
+import { getCatalogIndex } from "@/lib/schreibwerkstatt/catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ const MIN_AUTHOR_BIO_LENGTH = 50;
 const STATIC_PATHS = [
   "/", "/buecher", "/autoren", "/blog", "/kalender", "/blogger", "/sprecher", "/lektoren",
   "/testleser", "/verlage", "/diskussionen", "/buchempfehlung", "/tauschboerse",
-  "/podcast", "/news", "/quiz", "/schnipsel", "/social-media", "/info",
+  "/podcast", "/news", "/quiz", "/schnipsel", "/social-media", "/info", "/schreibwerkstatt",
 ];
 const PROFILE_ROLES = Object.keys(PROFILE_FIELDS) as ProfileRole[];
 
@@ -96,10 +97,11 @@ function isProfileSitemapEligible(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [books, users, blog] = await Promise.all([
+  const [books, users, blog, swIndex] = await Promise.all([
     getBooksCollection(),
     getUsersCollection(),
     getBlogCollection(),
+    getCatalogIndex().catch(() => ({ courses: [] as string[], creators: [] as string[] })),
   ]);
 
   const [bookDocs, userDocs, blogDocs] = await Promise.all([
@@ -171,5 +173,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: post.updatedAt ?? post.createdAt,
     })),
     ...profiles,
+    ...swIndex.courses.map((slug) => ({
+      url: `${BASE_URL}/schreibwerkstatt/kurse/${encodeURIComponent(slug)}`,
+    })),
+    ...swIndex.creators.map((slug) => ({
+      url: `${BASE_URL}/schreibwerkstatt/creator/${encodeURIComponent(slug)}`,
+    })),
   ];
 }

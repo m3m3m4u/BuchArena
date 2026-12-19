@@ -114,6 +114,8 @@ export default function ImpressumPage() {
                 <tr><td className="p-2.5 max-sm:p-1.5">Support-Tickets</td><td className="p-2.5 max-sm:p-1.5">Nutzersupport</td><td className="p-2.5 max-sm:p-1.5">Berechtigtes Interesse (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO)</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">Social-Media-Einreichungen (Bilder, Videos)</td><td className="p-2.5 max-sm:p-1.5">Buchvorstellungen auf Social Media</td><td className="p-2.5 max-sm:p-1.5">Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO)</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">Social-Media-Planer (Meta / Instagram / Facebook API): verschlüsselte OAuth-Tokens, Konto-/Seiten-IDs, Profilname, Profilbild, geplante Beiträge &amp; Medien</td><td className="p-2.5 max-sm:p-1.5">Verbinden eigener Konten &amp; Planen/Veröffentlichen von Beiträgen und Reels</td><td className="p-2.5 max-sm:p-1.5">Einwilligung &amp; Vertragserfüllung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a, b DSGVO)</td></tr>
+                <tr><td className="p-2.5 max-sm:p-1.5">Schreibwerkstatt (Kursentwürfe, veröffentlichte Kurse, Medien, Lernfortschritt, Quiz-Antworten, Feedback, Evaluationen, Kurs-Nachrichten, PDF-Abschlussnachweise)</td><td className="p-2.5 max-sm:p-1.5">Erstellung, Bereitstellung &amp; Nutzung von Onlinekursen inkl. Abschlussnachweisen</td><td className="p-2.5 max-sm:p-1.5">Vertragserfüllung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO); öffentliche Prüfbarkeit von Abschlussnachweisen: Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO)</td></tr>
+                <tr><td className="p-2.5 max-sm:p-1.5">Schreibwerkstatt-Käufe, Rechnungen, Widerrufe &amp; Affiliate-Partnerprogramm</td><td className="p-2.5 max-sm:p-1.5">Zahlungsabwicklung, Rechnungsstellung, Widerrufsbearbeitung &amp; Provisionszuordnung</td><td className="p-2.5 max-sm:p-1.5">Vertragserfüllung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO), rechtliche Verpflichtung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c DSGVO), Empfehlungs-Cookie: Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO)</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">Technische Protokolldaten (IP, User-Agent)</td><td className="p-2.5 max-sm:p-1.5">Sicherheit &amp; Betrieb</td><td className="p-2.5 max-sm:p-1.5">Berechtigtes Interesse (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO)</td></tr>
               </tbody>
             </table>
@@ -181,6 +183,24 @@ export default function ImpressumPage() {
           </p>
         </div>
 
+        <div className="mb-8" id="schreibwerkstatt-datenschutz">
+          <h3 className="mb-3 text-xl text-arena-text">Schreibwerkstatt (Onlinekurse, Zahlungen, Widerruf &amp; Affiliate-Programm)</h3>
+          <p className="my-2 leading-relaxed text-[#444]">
+            In der BuchArena Schreibwerkstatt (<code>/schreibwerkstatt</code>) können Mitglieder Onlinekurse
+            erstellen, veröffentlichen und belegen. Dabei verarbeiten wir folgende Daten:
+          </p>
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+            <li><strong>Kurserstellung &amp; Medien:</strong> Kursentwürfe, veröffentlichte Kursinhalte, Glossare, Evaluationsformulare sowie hochgeladene Bilder, Videos und PDF-Dateien werden in unserem EU-WebDAV-Speicher abgelegt. Für Bildstabilität und schnelle Auslieferung speichern wir zusätzlich private Bildkopien und WebP-Varianten in unserer MongoDB-Datenbank.</li>
+            <li><strong>Lernen &amp; Kommunikation:</strong> Einschreibungen, Lektionsfortschritte (inkl. Videopositionen), Quiz-Antworten und Wiederholungsstände, privates Kursfeedback, Evaluationen sowie Kurs-Nachrichten werden kontogebunden gespeichert.</li>
+            <li><strong>Öffentliche PDF-Abschlussnachweise:</strong> Bei abgeschlossenem Kurs können Lernende optional einen PDF-Abschlussnachweis erstellen. Über den zufälligen Prüflink (<code>/schreibwerkstatt/nachweis/[token]</code>) sind ausschließlich Name, Kurstitel, Kursstand und Ausstellungsdatum sichtbar – keine E-Mail-Adresse. Nachweise können im Konto jederzeit widerrufen werden.</li>
+            <li><strong>Zahlungsabwicklung &amp; Rechnungen:</strong> Bei kostenpflichtigen Kursen und Kursbündeln erfolgt die Zahlung über <strong>Stripe Hosted Checkout</strong> (Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, Irland). Rechnungsdaten (Name/Firma, Anschrift, ggf. USt-IdNr., Betrag, Steuerdaten) werden zur Erfüllung gesetzlicher Buchführungspflichten zusammen mit dem Auftrag gespeichert. Zahlungs- und Kreditkartendaten werden ausschließlich durch Stripe verarbeitet.</li>
+            <li><strong>Widerrufsformular:</strong> Bei Nutzung des Formulars unter{" "}
+              <Link href="/schreibwerkstatt/widerruf" className="text-arena-link underline">Vertrag widerrufen</Link>{" "}
+              speichern wir Name, Vertragsangabe, Erklärung, serverseitigen Eingangszeitpunkt und Bearbeitungsstatus sowie bei gewünschter E-Mail-Bestätigung die angegebene E-Mail-Adresse.</li>
+            <li><strong>Affiliate-Programm:</strong> Auf Empfehlungsseiten wird der Empfehlungs-Cookie <code>bucharena_sw_referral</code> erst nach ausdrücklicher Einwilligung gesetzt (Laufzeit 30 Tage). Auf dem Server speichern wir ausschließlich einen kryptografischen Hash des Tokens; offene Besuchsdatensätze werden nach 30 Tagen automatisch gelöscht. Die Zuordnung gilt einmalig für eine Neuregistrierung und kann jederzeit widerrufen werden.</li>
+          </ul>
+        </div>
+
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">4. Speicherdauer</h3>
           <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
@@ -189,6 +209,9 @@ export default function ImpressumPage() {
             <li><strong>Social-Media-OAuth-Tokens &amp; Meta-Kontodaten</strong>: Nur solange die Verbindung aktiv ist; sofortige Löschung beim Trennen im Planer oder bei Meta-Deauthorize-/Datenlöschungs-Callback; automatische Löschung ungültiger oder inaktiver Verbindungen nach spätestens <strong>90 Tagen</strong>.</li>
             <li><strong>Social-Media-Beiträge, Zeitslots &amp; WebDAV-Medien</strong>: Bis zur Löschung durch den Nutzer, vollständiger Kontotrennung oder automatischer Bereinigung im Rahmen einer Meta-Datenlöschungsanfrage.</li>
             <li><strong>Datenlöschungs-Bestätigungsprotokolle</strong> (Bestätigungscode &amp; kryptografischer Hash ohne Klartext-Kontodaten): Automatische Löschung nach <strong>180 Tagen</strong>.</li>
+            <li><strong>Schreibwerkstatt-Kurse, Lernfortschritte &amp; Abschlussnachweise:</strong> Solange das Konto besteht bzw. bis zur Löschung oder zum Widerruf durch den Nutzer.</li>
+            <li><strong>Rechnungen, Verkaufs- &amp; Auszahlungsbelege sowie Widerrufe:</strong> Gemäß gesetzlicher Aufbewahrungspflichten (insbesondere 7 Jahre nach §&nbsp;132 BAO und §&nbsp;212 UGB).</li>
+            <li><strong>Offene Affiliate-Besuche (Schreibwerkstatt):</strong> Automatische Löschung nach <strong>30 Tagen</strong>.</li>
             <li><strong>Support-Tickets</strong>: Bis 12 Monate nach Abschluss des Anliegens.</li>
             <li><strong>Technische Protokolldaten</strong>: Maximal 30 Tage.</li>
             <li><strong>Cookie-Einwilligung</strong>: 6 Monate.</li>
@@ -214,6 +237,8 @@ export default function ImpressumPage() {
                 <tr><td className="p-2.5 max-sm:p-1.5">cookie_consent</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Speichert Cookie-Einwilligung</td><td className="p-2.5 max-sm:p-1.5">6 Monate</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">bucharena_account (localStorage)</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Login-Status</td><td className="p-2.5 max-sm:p-1.5">Session</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">social_ig_oauth_nonce / social_meta_oauth_nonce</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">CSRF-Schutz beim Verbinden von Instagram-/Meta-Konten</td><td className="p-2.5 max-sm:p-1.5">15 Minuten</td></tr>
+                <tr><td className="p-2.5 max-sm:p-1.5">bucharena_sw_* (localStorage / sessionStorage / IndexedDB)</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Lokaler Kursentwurf &amp; Versionsverlauf in der Schreibwerkstatt</td><td className="p-2.5 max-sm:p-1.5">Bis zur Löschung im Browser</td></tr>
+                <tr><td className="p-2.5 max-sm:p-1.5">bucharena_sw_referral</td><td className="p-2.5 max-sm:p-1.5">Optional</td><td className="p-2.5 max-sm:p-1.5">Affiliate-Empfehlungszuordnung in der Schreibwerkstatt (nur nach Einwilligung)</td><td className="p-2.5 max-sm:p-1.5">30 Tage</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">YouTube-Cookies (von Google LLC)</td><td className="p-2.5 max-sm:p-1.5">Optional</td><td className="p-2.5 max-sm:p-1.5">Video-Wiedergabe</td><td className="p-2.5 max-sm:p-1.5">Siehe Google-Datenschutz</td></tr>
               </tbody>
             </table>
@@ -234,6 +259,7 @@ export default function ImpressumPage() {
             <li><strong>WebDAV-Hosting</strong> – Speicherung von Profilbildern, Buchcovern, Audiodateien und Medien. Serverstandort: EU.</li>
             <li><strong>Google LLC</strong> (YouTube) – Einbettung von Videos, nur nach Einwilligung. Datenübertragung in die USA möglich. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
             <li><strong>Meta Platforms Ireland Ltd. / Meta Platforms, Inc.</strong> (Instagram / Facebook Graph API) – Authentifizierung und Veröffentlichung von Beiträgen/Reels nur nach aktiver Kontoverknüpfung durch den Nutzer. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
+            <li><strong>Stripe Payments Europe, Ltd. / Stripe, Inc.</strong> – Zahlungsabwicklung bei kostenpflichtigen Kursen und Kursbündeln in der Schreibwerkstatt. <a href="https://stripe.com/at/privacy" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
             <li><strong>Amazon Europe Core S.à r.l.</strong> – Teilnahme am Amazon EU-Partnerprogramm (Affiliate). Über Affiliate-Links können Provisionen verdient werden. Beim Klick auf einen solchen Link werden Daten an Amazon übermittelt (u.&nbsp;a. Referrer-URL, IP-Adresse, Zeitpunkt des Klicks). Amazon setzt ggf. Cookies, um die Zuordnung zum Partnerprogramm zu ermöglichen. <a href="https://www.amazon.de/gp/help/customer/display.html?nodeId=201909010" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
           </ul>
         </div>
@@ -266,6 +292,9 @@ export default function ImpressumPage() {
             Beim Abspielen von YouTube-Videos können Daten an Google LLC in den USA übermittelt werden.
             Bei aktiver Verbindung und Veröffentlichung über die Instagram-/Facebook-API können
             Kontodaten und veröffentlichte Inhalte an Meta Platforms, Inc. in den USA übermittelt werden.
+            Bei kostenpflichtigen Kurskäufen in der Schreibwerkstatt kann im Rahmen der Zahlungsabwicklung
+            eine Datenübermittlung an Stripe, Inc. in den USA erfolgen (gestützt auf das EU-US Data Privacy
+            Framework bzw. EU-Standardvertragsklauseln).
             Die Übermittlung erfolgt auf Basis Ihrer Einwilligung (Art.&nbsp;49 Abs.&nbsp;1 lit.&nbsp;a DSGVO) sowie des
             EU-US Data Privacy Frameworks. Weitere Informationen:{" "}
             <a href="https://www.dataprivacyframework.gov" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">
@@ -324,7 +353,7 @@ export default function ImpressumPage() {
             Rechtslagen oder Änderungen des Dienstes anzupassen. Die aktuelle Version gilt ab dem Datum
             des letzten Updates.
           </p>
-          <p className="my-2 text-sm text-arena-muted">Stand: 2. Dezember 2026</p>
+          <p className="my-2 text-sm text-arena-muted">Stand: 19. Dezember 2026</p>
         </div>
 
         <div className="mt-10 border-t border-gray-200 pt-6">

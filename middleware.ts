@@ -32,5 +32,8 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // The batch audio route validates its own streamed body (up to four 30 MB recordings).
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|logo.png|api/buchvideo/sprecher/[^/]+/audio/?$).*)"],
+  // Schreibwerkstatt media uploads stream up to 500 MB and Stripe webhooks require the unmodified raw body.
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|logo.png|api/buchvideo/sprecher/[^/]+/audio/?$|api/schreibwerkstatt/media/?$|api/schreibwerkstatt/payments/webhook/?$).*)",
+  ],
 };

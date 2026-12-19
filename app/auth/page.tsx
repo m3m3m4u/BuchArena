@@ -66,7 +66,12 @@ export default function AuthPage() {
         setStoredAccount(data.user);
         setAccount(data.user);
         if (data.lesezeichen) showLesezeichenToast(data.lesezeichen);
-        router.push("/");
+        const params = new URLSearchParams(window.location.search);
+        const rawRedirect = params.get("redirect") ?? "";
+        const safeRedirect = rawRedirect.startsWith("/") && !rawRedirect.startsWith("//") && !rawRedirect.includes("\\")
+          ? rawRedirect
+          : "/";
+        router.push(safeRedirect);
         return;
       }
 

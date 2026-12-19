@@ -1,0 +1,8 @@
+.invoice-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.customer-invoice table { border-collapse: collapse; width: 100%; }
+.customer-invoice th, .customer-invoice td { text-align: left; padding: .5rem; border-bottom: 1px solid #aaa; }
+.customer-invoice td:last-child, .customer-invoice th:last-child { text-align: right; }
+@media print {
+  body:has(.customer-invoice) :is(header, footer, nav, .invoice-actions, .skip-link) { display: none !important; }
+  .customer-invoice { color: black; background: white; width: 100%; padding: 0; }
+}

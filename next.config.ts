@@ -2,7 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ["@napi-rs/canvas"],
+  serverExternalPackages: ["@napi-rs/canvas", "sharp"],
+  async rewrites() {
+    return [
+      { source: "/schreibwerkstatt/r/:code", destination: "/schreibwerkstatt/empfehlung/:code" },
+    ];
+  },
+  outputFileTracingIncludes: {
+    "/api/schreibwerkstatt/certificates/*/pdf": ["./assets/schreibwerkstatt/fonts/*"],
+  },
   experimental: {
     proxyClientMaxBodySize: "50mb",
     webpackBuildWorker: false,

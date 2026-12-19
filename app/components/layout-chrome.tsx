@@ -12,7 +12,8 @@ type LayoutChromeProps = { children: ReactNode };
 
 export default function LayoutChrome({ children }: LayoutChromeProps) {
   const pathname = usePathname();
-  const showHeader = pathname !== "/auth";
+  const isLearningMode = pathname.startsWith("/schreibwerkstatt/lernen/");
+  const showHeader = pathname !== "/auth" && !isLearningMode;
 
   return (
     <>

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Nutzungsbedingungen – BuchArena",
   description:
-    "Nutzungsbedingungen der Plattform BuchArena einschließlich Community-Regeln, Nutzerinhalten und Social-Media-Anbindung.",
+    "Nutzungsbedingungen der Plattform BuchArena einschließlich Community-Regeln, Nutzerinhalten, Social-Media-Anbindung und Schreibwerkstatt.",
 };
 
 export default function NutzungsbedingungenPage() {
@@ -145,9 +145,56 @@ export default function NutzungsbedingungenPage() {
           </ul>
         </div>
 
+        <div className="mb-8" id="schreibwerkstatt">
+          <h2 className="mb-3 text-xl text-arena-text">
+            6. Schreibwerkstatt (Onlinekurse, Käufe, Widerruf &amp; Affiliate-Programm)
+          </h2>
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+            <li>
+              <strong>Kurserstellung &amp; Rechte:</strong> Alle registrierten Mitglieder können in
+              der Schreibwerkstatt ohne Monatsgebühr Onlinekurse erstellen und veröffentlichen.
+              Kostenlose Kurse bleiben dauerhaft gebührenfrei. Kursersteller sichern zu, dass sie
+              über sämtliche Rechte an Texten, Bildern, Videos, Audios, PDF-Dateien und Fragen
+              verfügen.
+            </li>
+            <li>
+              <strong>Kostenpflichtige Kurse, Kursbündel &amp; Direktverkauf:</strong> Bei
+              kostenpflichtigen Kursen und Kursbündeln kommen Kaufvertrag, Zahlungsabwicklung (über
+              Stripe Checkout in EUR) und Rechnungsstellung über den Plattformbetreiber (Matthias
+              Gmeiner) zustande.
+            </li>
+            <li>
+              <strong>Umsatzbeteiligung &amp; Affiliate-Programm:</strong> Auf den Netto-Kaufbetrag
+              nach Erstattungen erhalten Kursersteller ohne Affiliate-Zuordnung <strong>80&nbsp;%</strong>{" "}
+              (Plattformanteil 20&nbsp;%). Bei einer gültigen Affiliate-Zuordnung (innerhalb von
+              30&nbsp;Tagen ab bestätigter Empfehlung bei Neuregistrierung) werden{" "}
+              <strong>50&nbsp;%</strong> an den Affiliate, <strong>40&nbsp;%</strong> an den
+              Kursersteller und <strong>10&nbsp;%</strong> an die Plattform aufgeteilt. Eigenkäufe
+              und Provisionen auf eigene Kurse sind ausgeschlossen. Kursersteller und Affiliates
+              sind für die ordnungsgemäße steuerliche Erklärung ihrer Einnahmen selbst verantwortlich.
+            </li>
+            <li>
+              <strong>Widerrufsrecht:</strong> Verbraucher können kostenpflichtige Kurs- oder
+              Bündelkäufe innerhalb von 14&nbsp;Tagen ab Vertragsschluss ohne Angabe von Gründen
+              widerrufen. Das Online-Widerrufsformular sowie die vollständige Widerrufsbelehrung
+              sind unter{" "}
+              <Link href="/schreibwerkstatt/widerruf" className="text-arena-link underline">
+                /schreibwerkstatt/widerruf
+              </Link>{" "}
+              abrufbar.
+            </li>
+            <li>
+              <strong>Abschlussnachweise &amp; Moderation:</strong> PDF-Abschlussnachweise
+              dokumentieren ausschließlich den absolvierten Kursstand innerhalb der Schreibwerkstatt
+              und stellen keinen staatlichen oder akademischen Abschluss dar. BuchArena behält sich
+              vor, Kurse oder Konten bei Rechts- oder Richtlinienverstößen zu sperren.
+            </li>
+          </ul>
+        </div>
+
         <div className="mb-8">
           <h2 className="mb-3 text-xl text-arena-text">
-            6. Verfügbarkeit, Änderungen und Haftung
+            7. Verfügbarkeit, Änderungen und Haftung
           </h2>
           <p className="my-2 leading-relaxed text-[#444]">
             Die Nutzung der Grundfunktionen von BuchArena erfolgt unentgeltlich. Es besteht kein
@@ -164,7 +211,7 @@ export default function NutzungsbedingungenPage() {
         </div>
 
         <div className="mb-8">
-          <h2 className="mb-3 text-xl text-arena-text">7. Laufzeit, Sperrung und Beendigung</h2>
+          <h2 className="mb-3 text-xl text-arena-text">8. Laufzeit, Sperrung und Beendigung</h2>
           <p className="my-2 leading-relaxed text-[#444]">
             Sie können Ihr Konto und gespeicherte Inhalte jederzeit beenden bzw. deren Löschung über
             die Kontofunktionen oder per E-Mail an{" "}
@@ -178,7 +225,7 @@ export default function NutzungsbedingungenPage() {
         </div>
 
         <div className="mb-8">
-          <h2 className="mb-3 text-xl text-arena-text">8. Datenschutz &amp; Schlussbestimmungen</h2>
+          <h2 className="mb-3 text-xl text-arena-text">9. Datenschutz &amp; Schlussbestimmungen</h2>
           <p className="my-2 leading-relaxed text-[#444]">
             Informationen zur Verarbeitung personenbezogener Daten finden Sie in unserer{" "}
             <Link href="/impressum#datenschutz" className="text-arena-link underline">
@@ -188,7 +235,7 @@ export default function NutzungsbedingungenPage() {
             internationalen Privatrechts; zwingende Verbraucherschutzvorschriften des
             Wohnsitzstaates bleiben unberührt.
           </p>
-          <p className="my-2 text-sm text-arena-muted">Stand: 2. Dezember 2026</p>
+          <p className="my-2 text-sm text-arena-muted">Stand: 19. Dezember 2026</p>
         </div>
 
         <div className="mt-10 flex flex-wrap gap-4 border-t border-gray-200 pt-6">

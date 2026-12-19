@@ -277,6 +277,15 @@ export const ADMIN_TOOLS: AdminTool[] = [
     href: "/admin/buecher",
     icon: BookOpenIcon,
   },
+  {
+    id: "schreibwerkstatt",
+    title: "Schreibwerkstatt",
+    shortDesc: "Kurse, Auszahlungen, Affiliates & Widerrufe verwalten",
+    category: "actions",
+    type: "link",
+    href: "/admin/schreibwerkstatt",
+    icon: PencilSquareIcon,
+  },
 
   // Analyse
   {
@@ -393,6 +402,7 @@ export function AdminNav({
                 <option value="gewinnspiele">Gewinnspiele ↗</option>
                 <option value="katalog">Katalog & KI</option>
                 <option value="buecher">Bücherverwaltung ↗</option>
+                <option value="schreibwerkstatt">Schreibwerkstatt ↗</option>
               </optgroup>
               <optgroup label="Analyse">
                 <option value="analytics">Besucher-Analyse</option>

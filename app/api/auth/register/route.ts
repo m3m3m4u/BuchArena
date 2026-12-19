@@ -71,7 +71,7 @@ export async function POST(request: Request) {
 
     const passwordHash = await bcrypt.hash(password, 10);
 
-    await users.insertOne({
+    const insertResult = await users.insertOne({
       username,
       email,
       passwordHash,
@@ -79,6 +79,30 @@ export async function POST(request: Request) {
       createdAt: new Date(),
       newsletterOptIn: !!body.newsletterOptIn,
     });
+
+    // Optional affiliate attribution for Schreibwerkstatt referrals (never blocks registration).
+    try {
+      const cookieHeader = request.headers.get("cookie") ?? "";
+      const match = /(?:^|;\s*)bucharena_sw_referral=([^;]+)/.exec(cookieHeader);
+      const token = match ? decodeURIComponent(match[1]) : null;
+      if (token) {
+        const [{ getSwDatabase }, { ensureSwUser }, { attributeAffiliateRegistration }] = await Promise.all([
+          import("@/lib/schreibwerkstatt/db/client"),
+          import("@/lib/schreibwerkstatt/auth"),
+          import("@/lib/schreibwerkstatt/db/affiliates"),
+        ]);
+        const swDb = await getSwDatabase();
+        const swUser = await ensureSwUser(swDb, {
+          username,
+          email,
+          role: "USER",
+          userId: insertResult.insertedId.toString(),
+        });
+        await attributeAffiliateRegistration(swDb, swUser, token);
+      }
+    } catch {
+      // Non-fatal: registration always succeeds independently of affiliate tracking.
+    }
 
     return NextResponse.json(
       { message: "Registrierung erfolgreich. Du kannst dich jetzt einloggen." },
