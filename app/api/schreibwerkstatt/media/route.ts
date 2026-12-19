@@ -18,6 +18,7 @@ import { after } from "next/server";
 export async function GET(request: Request) {
   try {
     const user = await requireUser(request);
+    if (!hasPermission({ userId: user._id, roles: user.roles }, "course:create")) throw new RequestError(403);
     const collections = await getCollections();
     const creator = await collections.creators.findOne({ userId: user._id });
     if (!creator) throw new RequestError(403);

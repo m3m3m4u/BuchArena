@@ -8,7 +8,7 @@ export async function ensureUser(db: Db, identity: { id: string; name: string; e
     _id: identity.id,
     name: identity.name,
     email: identity.email,
-    roles: ["user", "creator"],
+    roles: ["user"],
     locale: "de",
     createdAt: now,
     updatedAt: now,
@@ -18,7 +18,7 @@ export async function ensureUser(db: Db, identity: { id: string; name: string; e
   return userSchema.parse(await users.findOne({ _id: user._id }));
 }
 
-/** Every registered BuchArena member may create courses; this never grants admin. */
+/** Grants creator role and creates a creator profile; only for admin approval, never self-service. */
 export async function activateCreator(db: Db, user: User) {
   const now = new Date();
   const creator = creatorSchema.parse({

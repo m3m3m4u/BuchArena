@@ -5,11 +5,13 @@ import { publicationSchema } from "@/lib/schreibwerkstatt/domain/publication";
 import type { DraftRecord } from "./drafts";
 import type { Creator } from "@/lib/schreibwerkstatt/domain/schemas";
 import { RequestError } from "@/lib/schreibwerkstatt/api";
+import { hasPermission, type Actor } from "@/lib/schreibwerkstatt/domain/access";
 import { activeCourseFilter, creatorIsActive } from "./moderation";
 import { paymentsAvailable } from "@/lib/schreibwerkstatt/domain/payments";
 export const offerDto = (row: Offer) => ({ id: row._id, version: row.version, title: row.title, priceCents: row.priceCents, courseIds: row.courseIds, status: row.status });
-export async function offerCreator(db: Db, userId: string) {
-  const creator = await db.collection<Creator>("sw_creators").findOne({ userId });
+export async function offerCreator(db: Db, actor: Actor) {
+  if (!hasPermission(actor, "course:create")) throw new RequestError(403);
+  const creator = await db.collection<Creator>("sw_creators").findOne({ userId: actor.userId });
   if (!creator) throw new RequestError(403);
   return creator._id;
 }

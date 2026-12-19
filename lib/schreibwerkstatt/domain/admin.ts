@@ -12,8 +12,10 @@ export const adminQuerySchema = z.object({
 }).strict().refine(value => !value.from || !value.to || value.from <= value.to);
 export type AdminQuery = z.infer<typeof adminQuerySchema>;
 export const moderationInputSchema = z.object({ disabled: z.boolean(), version: z.number().int().nonnegative(), reason: z.string().trim().min(3).max(500) }).strict();
+export const creatorAccessInputSchema = z.object({ creator: z.boolean(), version: z.number().int().nonnegative(), reason: z.string().trim().min(3).max(500) }).strict();
 export const impersonationInputSchema = z.object({ userId: z.uuid(), reason: z.string().trim().min(3).max(500) }).strict();
 export type ModerationInput = z.infer<typeof moderationInputSchema>;
+export type CreatorAccessInput = z.infer<typeof creatorAccessInputSchema>;
 export type AdminUserRow = { id: string; name: string; email: string; roles: Role[]; disabled: boolean; version: number; createdAt: string };
 export type AdminCourseRow = { id: string; source: "workshop" | "normalized"; title: string; ownerName: string; ownerEmail: string | null; status: string; disabled: boolean; version: number; slug: string | null };
 export type AdminSaleRow = { id: string; reference: string; courseTitle: string; buyerEmail: string | null; creatorName: string; purchasedAt: string; amountCents: number; refundedCents: number; feeCents: number | null; payoutCents: number | null; paymentStatus: string; payoutStatus: string };

@@ -105,7 +105,7 @@
     "conflict": "Auf einem anderen Gerät wurde bereits eine neuere Version gespeichert. Dein lokaler Stand bleibt erhalten. Sichere ihn als Datei oder als neuen Entwurf, bevor du die aktuelle Kontoversion öffnest.",
     "invalidDraft": "Der Entwurf konnte nicht verarbeitet werden. Prüfe die Datei und ihre Größe.",
     "activate": "Als Creator starten",
-    "activateNote": "Aktiviere deinen kostenlosen Creator-Zugang, um Kursentwürfe in deinem Konto zu speichern.",
+    "activateNote": "Für die Kurserstellung ist eine Freischaltung erforderlich. Kontaktiere uns auf Instagram (@bucharena365) oder per E-Mail an martina@kreativstudio.net.",
     "creatorReady": "Dein Creator-Zugang ist aktiv.",
     "signOut": "Abmelden",
     "drafts": "Zuletzt gespeicherte Entwürfe",
@@ -219,8 +219,8 @@
     "creatorEyebrow": "Die andere Seite des Lernens",
     "creatorTitleFirst": "Du weißt etwas,",
     "creatorTitleLast": "das andere weiterbringt.",
-    "creatorDescription": "Mach einen Kurs daraus. Mit deiner Erfahrung, deiner Perspektive und deinem Namen. Ohne Monatsgebühr.",
-    "creatorLink": "Einen Entwurf beginnen",
+    "creatorDescription": "Mach einen Kurs daraus. Mit deiner Erfahrung, deiner Perspektive und deinem Namen. Ohne Monatsgebühr – nach kurzer Freischaltung über Instagram (@bucharena365) oder martina@kreativstudio.net.",
+    "creatorLink": "Freischaltung & Kurswerkstatt",
     "creatorTerms": [
       {
         "title": "Dein Wissen, deine Marke.",
@@ -255,11 +255,11 @@
         },
         {
           "question": "Kann ich selbst einen Kurs erstellen?",
-          "answer": "Ja. Jedes registrierte BuchArena-Mitglied kann direkt eigene Kurse erstellen und kostenlos oder kostenpflichtig anbieten. In der Kurswerkstatt stellst du Lektionen mit Texten, Medien, Glossar, optionalem Abschluss-Feedback und vielfältigen Übungen zusammen und prüfst alles direkt in der Vorschau. Nach dem Anmelden werden deine Entwürfe automatisch im Konto gespeichert und lassen sich jederzeit veröffentlichen."
+          "answer": "Ja, nach einer kurzen Freischaltung. Kontaktiere uns dafür auf Instagram (@bucharena365) oder per E-Mail an martina@kreativstudio.net und nenne deinen BuchArena-Benutzernamen. Nach der Freischaltung kannst du eigene Kurse erstellen und kostenlos oder kostenpflichtig anbieten – mit Lektionen, Texten, Medien, Glossar, optionalem Abschluss-Feedback und vielfältigen Übungen."
         },
         {
           "question": "Wie sichere ich meinen Kursentwurf?",
-          "answer": "Beim Bearbeiten wird dein Entwurf laufend lokal im Browser gesichert. Als angemeldetes BuchArena-Mitglied wird er zusätzlich automatisch in deinem Konto gespeichert, sodass du ihn auf anderen Geräten weiterbearbeiten kannst. Über „Datei und weitere Aktionen“ kannst du Entwürfe außerdem jederzeit als JSON-Datei exportieren oder importieren."
+          "answer": "Sobald dein Konto für die Kurserstellung freigeschaltet ist, wird dein Entwurf beim Bearbeiten laufend lokal im Browser und automatisch in deinem BuchArena-Konto gespeichert, sodass du ihn auf anderen Geräten weiterbearbeiten kannst. Über „Datei und weitere Aktionen“ kannst du Entwürfe außerdem jederzeit als JSON-Datei exportieren oder importieren."
         }
       ]
     },

@@ -6,7 +6,7 @@ import type { AdminUserRow, AdminCourseRow, AdminSaleRow } from "@/lib/schreibwe
 export const adminEuro = (cents: number | null) => cents === null ? "Nicht erfasst" : new Intl.NumberFormat("de-AT", { style: "currency", currency: "EUR" }).format(cents / 100);
 const date = (value: string) => new Date(value).toLocaleString("de-AT");
 const statuses: Record<string, string> = { paid: "Bezahlt", pending: "Ausstehend", refunded: "Erstattet", cancelled: "Storniert", not_applicable: "Nicht zutreffend", published: "Veröffentlicht", draft: "Entwurf", archived: "Zurückgezogen" };
-export type AdminAction = { kind: "user" | "course"; id: string; name: string; disabled: boolean; version: number; source?: "workshop" | "normalized" };
+export type AdminAction = { kind: "user" | "creator" | "course"; id: string; name: string; disabled: boolean; version: number; creatorEnabled?: boolean; source?: "workshop" | "normalized" };
 
 export function AdminUsersTable({ users, busy, onAction }: { users: AdminUserRow[]; busy: boolean; onAction: (action: AdminAction) => void; }) {
   return (
@@ -24,6 +24,9 @@ export function AdminUsersTable({ users, busy, onAction }: { users: AdminUserRow
             <td>
               <div className="admin-row-actions">
                 {user.roles.includes("admin") ? <span className="muted">Geschütztes Adminkonto</span> : <>
+                  <button className="text-button" type="button" disabled={busy} onClick={() => onAction({ kind: "creator", id: user.id, name: user.name, disabled: user.disabled, version: user.version, creatorEnabled: user.roles.includes("creator") })}>
+                    {user.roles.includes("creator") ? "Kurserstellung entziehen" : "Kurserstellung freischalten"}
+                  </button>
                   <button className="text-button" type="button" disabled={busy} onClick={() => onAction({ kind: "user", ...user })}>
                     {user.disabled ? "Aktivieren" : "Deaktivieren"}
                   </button>

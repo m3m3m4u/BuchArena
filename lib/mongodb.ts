@@ -155,6 +155,7 @@ export type UserDocument = {
   blockedUsers?: string[];
   spamFlagged?: boolean;
   spamReportCount?: number;
+  schreibwerkstattCreator?: boolean;
 };
 
 const dbName = process.env.MONGODB_DB_NAME ?? "bucharena";

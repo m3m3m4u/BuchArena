@@ -151,9 +151,22 @@ export default function NutzungsbedingungenPage() {
           </h2>
           <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
             <li>
-              <strong>Kurserstellung &amp; Rechte:</strong> Alle registrierten Mitglieder können in
-              der Schreibwerkstatt ohne Monatsgebühr Onlinekurse erstellen und veröffentlichen.
-              Kostenlose Kurse bleiben dauerhaft gebührenfrei. Kursersteller sichern zu, dass sie
+              <strong>Kurserstellung &amp; Rechte:</strong> Freigeschaltete Mitglieder können in
+              der Schreibwerkstatt ohne Monatsgebühr Onlinekurse erstellen und veröffentlichen. Die
+              Freischaltung erfolgt auf Anfrage über Instagram (
+              <a
+                href="https://www.instagram.com/bucharena365/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-arena-link underline"
+              >
+                @bucharena365
+              </a>
+              ) oder per E-Mail an{" "}
+              <a href="mailto:martina@kreativstudio.net" className="text-arena-link underline">
+                martina@kreativstudio.net
+              </a>
+              . Kostenlose Kurse bleiben dauerhaft gebührenfrei. Kursersteller sichern zu, dass sie
               über sämtliche Rechte an Texten, Bildern, Videos, Audios, PDF-Dateien und Fragen
               verfügen.
             </li>

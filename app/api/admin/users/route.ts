@@ -65,6 +65,7 @@ export async function POST() {
             spamFlagged: 1,
             spamReportCount: 1,
             spamWhitelisted: 1,
+            schreibwerkstattCreator: 1,
           },
         }
       )
@@ -151,6 +152,10 @@ export async function POST() {
         spamWhitelisted,
         isSpamSuspect,
         newsletterOptIn: !!(u as Record<string, unknown>).newsletterOptIn,
+        schreibwerkstattCreator:
+          Boolean((u as Record<string, unknown>).schreibwerkstattCreator) ||
+          u.role === "ADMIN" ||
+          u.role === "SUPERADMIN",
       };
     });
 

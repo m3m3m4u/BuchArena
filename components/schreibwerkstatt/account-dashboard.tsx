@@ -11,6 +11,7 @@ import { AccountSections, visibleAccountSections, type AccountSection } from "./
 import { AuthorOverview } from "./author-overview";
 import { clearStoredAccount } from "@/lib/client-account";
 import { AffiliateDashboard } from "./affiliate-dashboard";
+import { CreatorAccessNotice } from "./creator-access-notice";
 
 import { MessageCenter } from "./message-center";
 export function AccountDashboard({ section = "overview", coursesOnly = false, labels, authLabels, roles, learningLabels, mediaLabels, certificateLabels }: { section?: AccountSection; coursesOnly?: boolean; labels: Dictionary["account"]; authLabels: Dictionary["auth"]; roles: Dictionary["roles"]; learningLabels: Dictionary["learning"]; mediaLabels: Dictionary["media"]; certificateLabels: Dictionary["certificates"] }) {
@@ -22,26 +23,11 @@ export function AccountDashboard({ section = "overview", coursesOnly = false, la
   const [pending, setPending] = useState(true);
   const [error, setError] = useState("");
   const router = useRouter();
-  async function load() {
-    setPending(true); setError("");
-    try {
-      const { user, drafts, counts } = await fetchAccountSnapshot({ drafts: section === "overview" ? "recent" : section === "profile" ? "published" : false }); setUser(user); setDrafts(drafts); setDraftCounts(counts);
-    } catch { setError(labels.unavailable); }
-    finally { setPending(false); }
-  }
   useEffect(() => {
     const controller = new AbortController();
     void fetchAccountSnapshot({ drafts: section === "overview" ? "recent" : section === "profile" ? "published" : false, signal: controller.signal }).then(({ user, drafts, counts }) => { if (!controller.signal.aborted) { setUser(user); setDrafts(drafts); setDraftCounts(counts); setPending(false); } }).catch(() => { if (!controller.signal.aborted) { setError(labels.unavailable); setPending(false); } });
     return () => controller.abort();
   }, [labels.unavailable, section]);
-  async function activate() {
-    setPending(true); setError("");
-    try {
-      const response = await fetch("/api/schreibwerkstatt/account/creator", { method: "POST" });
-      if (!response.ok) throw new Error();
-      await load();
-    } catch { setError(labels.unavailable); setPending(false); }
-  }
   async function signOut() {
     setPending(true);
     try {
@@ -69,7 +55,7 @@ export function AccountDashboard({ section = "overview", coursesOnly = false, la
       </>}
       {section === "learning" && <><LearningLibrary key={user.id} labels={learningLabels} /><CertificateLibrary labels={certificateLabels} /></>}
       {section === "messages" && <SuspendedMessages user={user} loadingLabel={ov.messagesLoading} />}
-      {(section === "profile" || section === "sales") && !creator && !user.managedStudent && <section><p>{labels.activateNote}</p><button className="button button-primary" type="button" disabled={pending} onClick={activate}>{labels.activate}</button></section>}
+      {(section === "profile" || section === "sales") && !creator && !user.managedStudent && <CreatorAccessNotice signedIn redirectPath={section === "profile" ? "/schreibwerkstatt/konto/profil" : "/schreibwerkstatt/konto/verkaeufe"} />}
       {section === "sales" && creator && <AuthorOverview />}
       {section === "profile" && creator && <CreatorProfileEditor key={user.id} labels={labels.profile} mediaLabels={mediaLabels} hasPublicCourses={drafts.some((draft) => draft.publication?.status === "published")} />}
     </>}

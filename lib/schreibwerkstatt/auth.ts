@@ -5,7 +5,8 @@ import { getServerAccount, getAccountFromToken, type ServerAccount } from "@/lib
 import { getUsersCollection, type UserDocument } from "@/lib/mongodb";
 import { getSwDatabase } from "./db/client";
 import { SW_COLLECTIONS } from "./db/collection-names";
-import { creatorSchema, userSchema, type Creator, type Role, type User } from "./domain/schemas";
+import { creatorSchema, userSchema, type Creator, type User } from "./domain/schemas";
+import { resolveSwAccountRoles } from "./domain/access";
 
 export type SwUser = User & {
   bucharenaUserId?: string;
@@ -24,17 +25,11 @@ function toSlugBase(input: string): string {
   return cleaned || "autor";
 }
 
-function rolesForAccount(role: ServerAccount["role"]): Role[] {
-  const roles: Role[] = ["user", "creator"];
-  if (role === "ADMIN" || role === "SUPERADMIN") roles.push("admin");
-  return roles;
-}
-
-/** Ensures a matching sw_users and sw_creators document exists for a BuchArena account. */
+/** Ensures a matching sw_users document exists for a BuchArena account; creates sw_creators only when approved or admin. */
 export async function ensureSwUser(
   db: Db,
   account: Pick<ServerAccount, "username" | "email" | "role" | "userId">,
-  sourceProfile?: Partial<Pick<UserDocument, "displayName" | "profileSlug" | "status">> & { bio?: string },
+  sourceProfile?: Partial<Pick<UserDocument, "displayName" | "profileSlug" | "status" | "schreibwerkstattCreator">> & { bio?: string },
 ): Promise<SwUser> {
   const users = db.collection<SwUser>(SW_COLLECTIONS.users);
   const creators = db.collection<Creator>(SW_COLLECTIONS.creators);
@@ -43,32 +38,37 @@ export async function ensureSwUser(
   let displayName = sourceProfile?.displayName;
   let profileSlug = sourceProfile?.profileSlug;
   let status = sourceProfile?.status;
+  let creatorApproved: boolean | undefined = sourceProfile?.schreibwerkstattCreator;
   let bio = sourceProfile?.bio ?? "";
 
-  if (!baUserId || displayName === undefined) {
+  if (!baUserId || displayName === undefined || sourceProfile?.schreibwerkstattCreator === undefined) {
     const baUsers = await getUsersCollection();
     const baDoc = baUserId && ObjectId.isValid(baUserId)
       ? await baUsers.findOne(
           { _id: new ObjectId(baUserId) },
-          { projection: { displayName: 1, profileSlug: 1, status: 1, "profile.ueberMich": 1 } },
+          { projection: { displayName: 1, profileSlug: 1, status: 1, schreibwerkstattCreator: 1, "profile.ueberMich": 1 } },
         )
       : await baUsers.findOne(
           { username: account.username },
-          { projection: { displayName: 1, profileSlug: 1, status: 1, "profile.ueberMich": 1 } },
+          { projection: { displayName: 1, profileSlug: 1, status: 1, schreibwerkstattCreator: 1, "profile.ueberMich": 1 } },
         );
     if (baDoc) {
       baUserId = baDoc._id.toString();
-      displayName = baDoc.displayName;
-      profileSlug = baDoc.profileSlug;
-      status = baDoc.status;
-      const rawBio = baDoc.profile?.ueberMich;
-      bio = typeof rawBio === "string" ? rawBio : (rawBio?.value ?? "");
+      if (displayName === undefined) displayName = baDoc.displayName;
+      if (profileSlug === undefined) profileSlug = baDoc.profileSlug;
+      if (status === undefined) status = baDoc.status;
+      if (sourceProfile?.schreibwerkstattCreator === undefined) {
+        creatorApproved = Boolean(baDoc.schreibwerkstattCreator);
+      }
+      if (sourceProfile?.bio === undefined) {
+        const rawBio = baDoc.profile?.ueberMich;
+        bio = typeof rawBio === "string" ? rawBio : (rawBio?.value ?? "");
+      }
     }
   }
 
   const email = account.email.trim().toLowerCase();
   const desiredName = (displayName?.trim() || account.username).slice(0, 120);
-  const desiredRoles = rolesForAccount(account.role);
   const now = new Date();
 
   let existing = baUserId
@@ -77,6 +77,8 @@ export async function ensureSwUser(
   if (!existing) {
     existing = await users.findOne({ email });
   }
+
+  const desiredRoles = resolveSwAccountRoles(account.role, creatorApproved, existing?.roles);
 
   if (!existing) {
     const id = randomUUID();
@@ -115,10 +117,7 @@ export async function ensureSwUser(
   if (existing.email !== email) setUpdates.email = email;
 
   const currentRoleSet = new Set(existing.roles);
-  const nextRoles: Role[] = desiredRoles.filter((r) => r !== "admin");
-  if (desiredRoles.includes("admin")) nextRoles.push("admin");
-  // Avoid dropping any manually granted sw_users role except syncing admin down only if BuchArena demoted
-  const mergedRoles = Array.from(new Set<Role>([...nextRoles]));
+  const mergedRoles = resolveSwAccountRoles(account.role, creatorApproved, existing.roles);
   const rolesChanged =
     mergedRoles.length !== currentRoleSet.size || mergedRoles.some((r) => !currentRoleSet.has(r));
   if (rolesChanged) setUpdates.roles = mergedRoles;
@@ -143,35 +142,38 @@ export async function ensureSwUser(
     }
   }
 
-  // Every BuchArena member may immediately create & publish courses in Schreibwerkstatt.
-  const existingCreator = await creators.findOne({ userId: existing._id }, { projection: { _id: 1 } });
-  if (!existingCreator) {
-    const baseSlug = toSlugBase(profileSlug || account.username);
-    let slug = baseSlug;
-    const slugTaken = await creators.findOne({ slug }, { projection: { _id: 1 } });
-    if (slugTaken) slug = `creator-${existing._id}`;
-    const creator = creatorSchema.parse({
-      _id: existing._id,
-      userId: existing._id,
-      slug,
-      name: existing.name,
-      bio: bio.slice(0, 4000),
-      socialLinks: {},
-      affiliateCode: existing._id,
-      createdAt: now,
-      updatedAt: now,
-    });
-    try {
-      await creators.insertOne(creator);
-    } catch (error) {
-      if (!(error && typeof error === "object" && "code" in error && error.code === 11000)) {
-        // Retry once with guaranteed-unique UUID slug
-        const fallbackCreator = { ...creator, slug: `creator-${existing._id}` };
-        try {
-          await creators.insertOne(fallbackCreator);
-        } catch (retryError) {
-          if (!(retryError && typeof retryError === "object" && "code" in retryError && retryError.code === 11000)) {
-            throw retryError;
+  // Only approved creators and admins receive a sw_creators profile.
+  const canCreateCourses = existing.roles.includes("creator") || existing.roles.includes("admin");
+  if (canCreateCourses) {
+    const existingCreator = await creators.findOne({ userId: existing._id }, { projection: { _id: 1 } });
+    if (!existingCreator) {
+      const baseSlug = toSlugBase(profileSlug || account.username);
+      let slug = baseSlug;
+      const slugTaken = await creators.findOne({ slug }, { projection: { _id: 1 } });
+      if (slugTaken) slug = `creator-${existing._id}`;
+      const creator = creatorSchema.parse({
+        _id: existing._id,
+        userId: existing._id,
+        slug,
+        name: existing.name,
+        bio: bio.slice(0, 4000),
+        socialLinks: {},
+        affiliateCode: existing._id,
+        createdAt: now,
+        updatedAt: now,
+      });
+      try {
+        await creators.insertOne(creator);
+      } catch (error) {
+        if (!(error && typeof error === "object" && "code" in error && error.code === 11000)) {
+          // Retry once with guaranteed-unique UUID slug
+          const fallbackCreator = { ...creator, slug: `creator-${existing._id}` };
+          try {
+            await creators.insertOne(fallbackCreator);
+          } catch (retryError) {
+            if (!(retryError && typeof retryError === "object" && "code" in retryError && retryError.code === 11000)) {
+              throw retryError;
+            }
           }
         }
       }

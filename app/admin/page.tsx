@@ -38,6 +38,7 @@ type UserListEntry = {
   createdAt?: string | null;
   lastOnline?: string | null;
   newsletterOptIn?: boolean;
+  schreibwerkstattCreator?: boolean;
 };
 
 function formatDate(iso: string | null | undefined): string {
@@ -793,6 +794,41 @@ export default function AdminPage() {
       );
     } catch (err) {
       setMessage(err instanceof Error ? err.message : "Rollenzuweisung fehlgeschlagen.");
+    } finally {
+      setBusyUser(null);
+    }
+  }
+
+  /* ── Schreibwerkstatt-Kurserstellung freischalten / entziehen ── */
+  async function handleToggleSchreibwerkstattCreator(targetUsername: string, currentEnabled: boolean) {
+    if (!account || (account.role !== "SUPERADMIN" && account.role !== "ADMIN")) return;
+    const enabled = !currentEnabled;
+    const label = enabled ? "für die Kurserstellung freischalten" : "die Kurserstellung entziehen";
+    if (!confirm(`„${targetUsername}“ wirklich ${label}?`)) return;
+
+    setBusyUser(targetUsername);
+    setMessage("");
+
+    try {
+      const res = await fetch("/api/admin/users/schreibwerkstatt-creator", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetUsername, enabled }),
+      });
+
+      const data = (await res.json()) as { message?: string; schreibwerkstattCreator?: boolean };
+      if (!res.ok) throw new Error(data.message ?? "Freischaltung fehlgeschlagen.");
+
+      setMessage(data.message ?? "Erfolgreich.");
+      setUsers((prev) =>
+        prev.map((u) =>
+          u.username === targetUsername
+            ? { ...u, schreibwerkstattCreator: data.schreibwerkstattCreator ?? enabled }
+            : u,
+        ),
+      );
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : "Freischaltung fehlgeschlagen.");
     } finally {
       setBusyUser(null);
     }
@@ -1644,6 +1680,20 @@ export default function AdminPage() {
                           >
                             <BookOpenIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /> {user.bookCount ?? 0} Bücher
                           </Link>
+                          <span
+                            className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                              user.schreibwerkstattCreator || isAdmin || isSuperAdmin
+                                ? "bg-amber-100 text-amber-900"
+                                : "bg-gray-100 text-gray-500"
+                            }`}
+                            title={
+                              user.schreibwerkstattCreator || isAdmin || isSuperAdmin
+                                ? "Schreibwerkstatt-Kurserstellung freigeschaltet"
+                                : "Schreibwerkstatt-Kurserstellung gesperrt"
+                            }
+                          >
+                            Kurse {user.schreibwerkstattCreator || isAdmin || isSuperAdmin ? "✓" : "✗"}
+                          </span>
                         </div>
                       </td>
                       <td className="p-2 border-b border-arena-border-light">
@@ -1669,6 +1719,23 @@ export default function AdminPage() {
                               onClick={() => handleToggleRole(user.username, user.role)}
                             >
                               {isAdmin ? "Admin ✕" : "→ Admin"}
+                            </button>
+                          )}
+                          {!isSuperAdmin && !isAdmin && (
+                            <button
+                              type="button"
+                              className={`btn btn-sm ${user.schreibwerkstattCreator ? "btn-danger" : ""}`}
+                              disabled={isBusy}
+                              title={
+                                user.schreibwerkstattCreator
+                                  ? "Kurserstellung in der Schreibwerkstatt entziehen"
+                                  : "Kurserstellung in der Schreibwerkstatt freischalten"
+                              }
+                              onClick={() =>
+                                handleToggleSchreibwerkstattCreator(user.username, Boolean(user.schreibwerkstattCreator))
+                              }
+                            >
+                              {user.schreibwerkstattCreator ? "Kurse ✕" : "Kurse freischalten"}
                             </button>
                           )}
                           {!isSuperAdmin && (
@@ -1858,6 +1925,15 @@ export default function AdminPage() {
                       >
                         <BookOpenIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /> {user.bookCount ?? 0} Bücher
                       </Link>
+                      <span
+                        className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                          user.schreibwerkstattCreator || isAdmin || isSuperAdmin
+                            ? "bg-amber-100 text-amber-900"
+                            : "bg-gray-100 text-gray-500"
+                        }`}
+                      >
+                        Kurse {user.schreibwerkstattCreator || isAdmin || isSuperAdmin ? "✓" : "✗"}
+                      </span>
                     </div>
                     <div className="flex gap-1.5 flex-wrap">
                       {/* SuperAdmin: Als Benutzer einloggen */}
@@ -1881,6 +1957,18 @@ export default function AdminPage() {
                           onClick={() => handleToggleRole(user.username, user.role)}
                         >
                           {isAdmin ? "Admin ✕" : "→ Admin"}
+                        </button>
+                      )}
+                      {!isSuperAdmin && !isAdmin && (
+                        <button
+                          type="button"
+                          className={`btn btn-sm ${user.schreibwerkstattCreator ? "btn-danger" : ""}`}
+                          disabled={isBusy}
+                          onClick={() =>
+                            handleToggleSchreibwerkstattCreator(user.username, Boolean(user.schreibwerkstattCreator))
+                          }
+                        >
+                          {user.schreibwerkstattCreator ? "Kurse ✕" : "Kurse freischalten"}
                         </button>
                       )}
                       {!isSuperAdmin && (

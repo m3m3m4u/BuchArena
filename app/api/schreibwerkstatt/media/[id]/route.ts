@@ -1,6 +1,7 @@
 export const runtime = "nodejs";
 import { z } from "zod";
 import { apiError, RequestError, requireOrigin, requireUser, readBody } from "@/lib/schreibwerkstatt/api";
+import { hasPermission } from "@/lib/schreibwerkstatt/domain/access";
 import { currentUser } from "@/lib/schreibwerkstatt/auth";
 import { getSwDatabase } from "@/lib/schreibwerkstatt/db/client";
 import { isPreviewMedia, isEnrolledMedia, isPublicBranding } from "@/lib/schreibwerkstatt/db/media";
@@ -19,6 +20,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   try {
     requireOrigin(request);
     const user = await requireUser(request);
+    if (!hasPermission({ userId: user._id, roles: user.roles }, "course:create")) throw new RequestError(403);
     const { id } = await context.params;
     if (!z.uuid().safeParse(id).success) throw new RequestError(404);
     const input = mediaPatchSchema.safeParse(await readBody(request));

@@ -6,6 +6,7 @@ import { z } from "zod";
 import { fetchAccountUser, type AccountUser } from "@/lib/schreibwerkstatt/account-client";
 import { getDictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { formatLocale } from "@/lib/schreibwerkstatt/i18n/config";
+import { CreatorAccessNotice } from "./creator-access-notice";
 
 const trashPageSchema = z.object({
   drafts: z.array(z.object({ id: z.uuid(), title: z.string(), revision: z.number().int().positive(), version: z.number().int().nonnegative(), deletedAt: z.iso.datetime() })),
@@ -66,7 +67,7 @@ export function CourseTrash() {
     <p>{trash.intro}</p>
     {restored && <p role="status">{trash.restoredStatus.replace("{title}", restored.title)} <Link className="underlined-link" href={`/schreibwerkstatt/werkstatt/bearbeiten?entwurf=${restored.id}`} prefetch={false}>{trash.editCourse}</Link></p>}
     {creator && <label className="field-label">{trash.searchLabel}<input type="search" maxLength={200} value={query} disabled={Boolean(pending)} onChange={event => { setLoading(true); setQuery(event.target.value); setOffset(0); }} /></label>}
-    {loading ? <p role="status">{trash.loading}</p> : !user && !error ? <p><Link className="underlined-link" href="/auth?redirect=%2Fwerkstatt%2Fpapierkorb">{trash.signInLink}</Link>{trash.signInSuffix}</p> : !creator && !error ? <p>{trash.creatorOnly} <Link className="underlined-link" href="/schreibwerkstatt/konto/kurse">{trash.creatorLink}</Link></p> : data && <>
+    {loading ? <p role="status">{trash.loading}</p> : !user && !error ? <p><Link className="underlined-link" href="/auth?redirect=%2Fschreibwerkstatt%2Fwerkstatt%2Fpapierkorb">{trash.signInLink}</Link>{trash.signInSuffix}</p> : !creator && !error ? <CreatorAccessNotice signedIn redirectPath="/schreibwerkstatt/werkstatt/papierkorb" /> : data && <>
       {data.drafts.length ? <ul className="account-draft-list">{data.drafts.map(course => <li key={course.id}><div><h2>{course.title || trash.untitled}</h2><p className="muted">{trash.deletedAt.replace("{date}", new Date(course.deletedAt).toLocaleString(formatLocale(locale)))}</p></div><button className="button button-secondary" type="button" disabled={Boolean(pending)} aria-label={trash.restoreAria.replace("{title}", course.title || trash.untitled)} onClick={() => void restore(course)}>{pending === course.id ? trash.restoring : trash.restore}</button></li>)}</ul> : <p>{query.trim() ? trash.emptyQuery : trash.emptyAll}</p>}
       <nav className="account-actions" aria-label={trash.paginationLabel}><button className="button button-secondary" type="button" disabled={Boolean(pending) || offset === 0} onClick={() => { setLoading(true); setOffset(Math.max(0, offset - 20)); }}>{ov.previous}</button><p>{ov.pageStatus.replace("{total}", String(data.total)).replace("{page}", String(offset / 20 + 1)).replace("{pages}", String(Math.max(1, Math.ceil(data.total / 20))))}</p><button className="button button-secondary" type="button" disabled={Boolean(pending) || data.nextOffset === null} onClick={() => { setLoading(true); setOffset(data.nextOffset!); }}>{ov.next}</button></nav>
     </>}

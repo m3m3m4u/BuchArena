@@ -47,16 +47,29 @@ export function AdminDashboard() {
     if (!action || saving) return;
     setSaving(true); setError("");
     try {
-      const path = action.kind === "user" ? `/api/schreibwerkstatt/admin/users/${action.id}` : `/api/schreibwerkstatt/admin/courses/${action.id}?source=${action.source}`;
-      const response = await fetch(path, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ disabled: !action.disabled, version: action.version, reason }) });
+      const path = action.kind === "creator"
+        ? `/api/schreibwerkstatt/admin/users/${action.id}/creator`
+        : action.kind === "user"
+          ? `/api/schreibwerkstatt/admin/users/${action.id}`
+          : `/api/schreibwerkstatt/admin/courses/${action.id}?source=${action.source}`;
+      const payload = action.kind === "creator"
+        ? { creator: !action.creatorEnabled, version: action.version, reason }
+        : { disabled: !action.disabled, version: action.version, reason };
+      const response = await fetch(path, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!response.ok) throw new Error(response.status === 409 ? "Der Eintrag wurde inzwischen geändert. Aktualisiere die Liste und versuche es erneut." : "Die Aktion konnte nicht ausgeführt werden. Prüfe deine Berechtigung und lade die Liste neu.");
       dialog.current?.close(); setAction(null); setEpoch(value => value + 1);
-      setMessage(`${action.name} wurde ${action.disabled ? "wieder aktiviert" : "deaktiviert"}.`);
+      setMessage(
+        action.kind === "creator"
+          ? `Kurserstellung für ${action.name} wurde ${action.creatorEnabled ? "entzogen" : "freigeschaltet"}.`
+          : `${action.name} wurde ${action.disabled ? "wieder aktiviert" : "deaktiviert"}.`,
+      );
     } catch (failure) { setError(failure instanceof Error ? failure.message : "Die Aktion ist fehlgeschlagen."); }
     finally { setSaving(false); }
   }
   const current = report?.view === view ? report : null;
-  const title = action?.disabled ? "Wieder aktivieren" : "Deaktivieren";
+  const title = action?.kind === "creator"
+    ? (action.creatorEnabled ? "Kurserstellung entziehen" : "Kurserstellung freischalten")
+    : action?.disabled ? "Wieder aktivieren" : "Deaktivieren";
   return <div className="admin-dashboard">
     <p>Verwalte alle Nutzer, Kurse und erfassten Verkäufe der Plattform.</p>
     <p><Link className="underlined-link" href="/schreibwerkstatt/konto/nachrichten">Nachrichten von Kurserstellern lesen und beantworten</Link></p>
@@ -72,6 +85,7 @@ export function AdminDashboard() {
       {view === "sales" && <><label className="field-label">Von<input type="date" value={from} max={to || undefined} onChange={event => { setFrom(event.target.value); setPage(1); }} /></label><label className="field-label">Bis<input type="date" value={to} min={from || undefined} onChange={event => { setTo(event.target.value); setPage(1); }} /></label></>}
       <button className="button button-secondary" type="submit" disabled={loading || saving}>Suchen / aktualisieren</button>
     </form>
+    {view === "users" && <p className="muted">Hier erscheinen alle Konten, die die Schreibwerkstatt bereits geöffnet haben. Weitere BuchArena-Konten kannst du direkt in der <Link className="underlined-link" href="/admin?tab=users">BuchArena-User-Übersicht</Link> freischalten.</p>}
     {view === "sales" && <p className="muted">Kennzahlen zählen bezahlte und erstattete Kurspositionen aller Anbieter im gewählten Zeitraum (Europe/Vienna). Bündel können mehrere Kurspositionen enthalten. Die Suche filtert die Liste. Fehlende Zahlungs- oder Abrechnungsdaten werden nicht geschätzt.</p>}
     {message && <p role="status">{message}</p>}{error && !action && <p className="form-error" role="alert">{error}</p>}
     {loading && <p role="status">Daten werden geladen …</p>}
@@ -87,7 +101,15 @@ export function AdminDashboard() {
     </>}
     <dialog ref={dialog} className="admin-dialog" aria-labelledby="admin-action-title" onCancel={event => { if (saving) event.preventDefault(); else setAction(null); }}>
       <form onSubmit={apply}><h2 id="admin-action-title">{title}</h2><p><strong>{action?.name}</strong></p>
-        <p>{action?.disabled ? "Der Zugang wird wieder freigegeben. Veröffentlichte Kurse sind anschließend wieder verfügbar, sofern das zugehörige Konto aktiv ist." : action?.kind === "user" ? "Das Schreibwerkstatt-Konto und seine Kurse werden bis zur Reaktivierung gesperrt." : "Der Kurs ist bis zur Reaktivierung im Katalog und für Lernende gesperrt. Inhalte und Lernfortschritte bleiben erhalten."}</p>
+        <p>{action?.kind === "creator"
+          ? (action.creatorEnabled
+            ? "Dieses Konto kann keine neuen Kurse oder Entwürfe mehr erstellen, bearbeiten oder veröffentlichen. Bereits veröffentlichte Kurse und Abrechnungen bleiben erhalten."
+            : "Dieses Konto darf ab sofort in der Schreibwerkstatt eigene Kurse erstellen, Medien hochladen, Entwürfe speichern und Kurse veröffentlichen.")
+          : action?.disabled
+            ? "Der Zugang wird wieder freigegeben. Veröffentlichte Kurse sind anschließend wieder verfügbar, sofern das zugehörige Konto aktiv ist."
+            : action?.kind === "user"
+              ? "Das Schreibwerkstatt-Konto und seine Kurse werden bis zur Reaktivierung gesperrt."
+              : "Der Kurs ist bis zur Reaktivierung im Katalog und für Lernende gesperrt. Inhalte und Lernfortschritte bleiben erhalten."}</p>
         <label className="field-label">Begründung<textarea value={reason} onChange={event => setReason(event.target.value)} minLength={3} maxLength={500} required disabled={saving} autoFocus /></label>
         {error && action && <p className="form-error" role="alert">{error}</p>}
         <div className="account-actions"><button className="button button-primary" type="submit" disabled={saving || reason.trim().length < 3}>{saving ? "Wird ausgeführt …" : title}</button><button className="button button-secondary" type="button" disabled={saving} onClick={closeAction}>Abbrechen</button></div>

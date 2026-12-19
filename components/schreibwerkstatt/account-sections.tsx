@@ -37,7 +37,7 @@ export function visibleAccountSectionIds(creator: boolean, managedStudent = fals
   return accountSectionIds.filter(id =>
     managedStudent
       ? id === "overview" || id === "learning" || id === "messages"
-      : creator || (id !== "media" && id !== "sales")
+      : creator || (id !== "media" && id !== "sales" && id !== "profile")
   );
 }
 

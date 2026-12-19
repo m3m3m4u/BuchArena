@@ -1,8 +1,10 @@
-import type { Db, Document, Filter } from "mongodb";
-import { AdminError, type AdminQuery, type AdminReport, type ModerationInput } from "../domain/admin";
+import { ObjectId, type Db, type Document, type Filter } from "mongodb";
+import { getUsersCollection } from "@/lib/mongodb";
+import { AdminError, type AdminQuery, type AdminReport, type CreatorAccessInput, type ModerationInput } from "../domain/admin";
 import { authorSaleSchema, reportDateRange, type AuthorSale } from "../domain/author-report";
 import { escapedSearch } from "../domain/list-query";
 import type { User } from "../domain/schemas";
+import { activateCreator } from "./accounts";
 import { adminTarget, auditAdmin, authorizeAdmin, type AdminIdentity } from "./admin-identity";
 
 const pageSize = 25;
@@ -72,6 +74,47 @@ export async function moderateUser(db: Db, identity: AdminIdentity, id: string, 
   if (!update.matchedCount) throw new AdminError(409);
   if (input.disabled) {
   }
+}
+
+export async function setUserCreatorAccess(db: Db, identity: AdminIdentity, id: string, input: CreatorAccessInput) {
+  const admin = authorizeAdmin(identity);
+  const target = await adminTarget(db, id);
+  if (target.roles.includes("admin")) throw new AdminError(403);
+  if ((target.adminVersion ?? 0) !== input.version) throw new AdminError(409);
+  await auditAdmin(
+    db,
+    admin._id,
+    input.creator ? "user.creator.grant" : "user.creator.revoke",
+    id,
+    input.reason,
+    { expectedVersion: input.version },
+  );
+  const versionFilter = input.version === 0
+    ? { $or: [{ adminVersion: 0 }, { adminVersion: { $exists: false } }] }
+    : { adminVersion: input.version };
+  const update = await db.collection<User>("sw_users").updateOne(
+    { _id: id, roles: { $ne: "admin" }, ...versionFilter },
+    {
+      $set: { updatedAt: new Date() },
+      $inc: { adminVersion: 1 },
+      ...(input.creator ? { $addToSet: { roles: "creator" } } : { $pull: { roles: "creator" } }),
+    },
+  );
+  if (!update.matchedCount) throw new AdminError(409);
+  if (input.creator) {
+    await activateCreator(db, target);
+  }
+  const linked = await db
+    .collection<{ _id: string; email: string; bucharenaUserId?: string; bucharenaUsername?: string }>("sw_users")
+    .findOne({ _id: id }, { projection: { email: 1, bucharenaUserId: 1, bucharenaUsername: 1 } });
+  const baUsers = await getUsersCollection();
+  const baFilter =
+    linked?.bucharenaUserId && ObjectId.isValid(linked.bucharenaUserId)
+      ? { _id: new ObjectId(linked.bucharenaUserId) }
+      : linked?.bucharenaUsername
+        ? { username: linked.bucharenaUsername }
+        : { email: (linked?.email ?? target.email).trim().toLowerCase() };
+  await baUsers.updateOne(baFilter, { $set: { schreibwerkstattCreator: input.creator } });
 }
 export async function moderateCourse(db: Db, identity: AdminIdentity, id: string, source: "workshop" | "normalized", input: ModerationInput) {
   const admin = authorizeAdmin(identity);
