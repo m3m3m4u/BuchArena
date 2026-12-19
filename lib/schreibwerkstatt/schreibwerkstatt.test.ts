@@ -10,6 +10,8 @@ import { formatMoney } from "./i18n/config";
 import { siteOrigin } from "./domain/site-url";
 import { resolveLegalDetails } from "./domain/legal";
 import { hasPermission, resolveSwAccountRoles } from "./domain/access";
+import { extractRichTextMediaIds, richTextDocumentSchema } from "./domain/rich-text";
+import { isLessonInputReady } from "./domain/lesson-input";
 
 test("SW_COLLECTIONS uses unique sw_ prefix for every collection", () => {
   const values = Object.values(SW_COLLECTIONS);
@@ -164,4 +166,142 @@ test("resolveSwAccountRoles and hasPermission enforce creator approval gate", ()
   const superAdminRoles = resolveSwAccountRoles("SUPERADMIN", false);
   assert.deepEqual(superAdminRoles, ["user", "creator", "admin"]);
   assert.equal(hasPermission({ userId, roles: superAdminRoles }, "course:create"), true);
+});
+
+test("richTextDocumentSchema accepts blog editor nodes, links, alignments, and images", () => {
+  const mediaId = "33333333-3333-4333-8333-333333333333";
+  const otherMediaId = "44444444-4444-4444-8444-444444444444";
+  const validDoc = {
+    type: "doc",
+    content: [
+      { type: "heading", attrs: { level: 1, textAlign: "center" }, content: [{ type: "text", text: "Titel" }] },
+      { type: "heading", attrs: { level: 2, textAlign: null }, content: [{ type: "text", text: "Untertitel" }] },
+      {
+        type: "paragraph",
+        attrs: { textAlign: "justify" },
+        content: [
+          {
+            type: "text",
+            text: "BuchArena",
+            marks: [{ type: "link", attrs: { href: "https://bucharena.org", target: "_blank", rel: "noopener noreferrer", class: null, title: null } }],
+          },
+        ],
+      },
+      { type: "horizontalRule" },
+      {
+        type: "image",
+        attrs: {
+          src: `/api/schreibwerkstatt/media/${mediaId}`,
+          alt: "Beispielbild",
+          title: null,
+          width: "400",
+          height: null,
+          align: "left",
+          mediaId,
+        },
+      },
+      {
+        type: "image",
+        attrs: {
+          src: "https://example.com/bild.jpg",
+          alt: "",
+          title: null,
+          width: "100%",
+          height: null,
+          align: "center",
+          mediaId: null,
+        },
+      },
+      {
+        type: "blockquote",
+        content: [
+          {
+            type: "image",
+            attrs: {
+              src: `/api/schreibwerkstatt/media/${otherMediaId}`,
+              alt: null,
+              title: null,
+              width: null,
+              height: null,
+              align: null,
+              mediaId: otherMediaId,
+            },
+          },
+          {
+            type: "image",
+            attrs: {
+              src: `/api/schreibwerkstatt/media/${mediaId}`,
+              alt: null,
+              title: null,
+              width: null,
+              height: null,
+              align: null,
+              mediaId,
+            },
+          },
+        ],
+      },
+    ],
+  };
+
+  assert.equal(richTextDocumentSchema.safeParse(validDoc).success, true);
+  assert.deepEqual(extractRichTextMediaIds(validDoc), [mediaId, otherMediaId]);
+
+  // Unsafe javascript: link rejected
+  assert.equal(
+    richTextDocumentSchema.safeParse({
+      type: "doc",
+      content: [{ type: "paragraph", content: [{ type: "text", text: "X", marks: [{ type: "link", attrs: { href: "javascript:alert(1)" } }] }] }],
+    }).success,
+    false,
+  );
+
+  // Base64 data: image rejected
+  assert.equal(
+    richTextDocumentSchema.safeParse({
+      type: "doc",
+      content: [{ type: "image", attrs: { src: "data:image/png;base64,abc", alt: "" } }],
+    }).success,
+    false,
+  );
+
+  // Mismatched mediaId and src rejected
+  assert.equal(
+    richTextDocumentSchema.safeParse({
+      type: "doc",
+      content: [{ type: "image", attrs: { src: `/api/schreibwerkstatt/media/${mediaId}`, mediaId: otherMediaId } }],
+    }).success,
+    false,
+  );
+
+  // Invalid width and alignment rejected
+  assert.equal(
+    richTextDocumentSchema.safeParse({
+      type: "doc",
+      content: [{ type: "image", attrs: { src: "https://example.com/a.png", width: "99999" } }],
+    }).success,
+    false,
+  );
+  assert.equal(
+    richTextDocumentSchema.safeParse({
+      type: "doc",
+      content: [{ type: "image", attrs: { src: "https://example.com/a.png", align: "justify" } }],
+    }).success,
+    false,
+  );
+
+  // Image-only richText block is considered ready
+  const imageOnlyDoc = richTextDocumentSchema.parse({
+    type: "doc",
+    content: [{ type: "image", attrs: { src: `/api/schreibwerkstatt/media/${mediaId}`, mediaId, alt: "" } }],
+  });
+  assert.equal(
+    isLessonInputReady({
+      id: "55555555-5555-4555-8555-555555555555",
+      type: "richText",
+      title: "",
+      document: imageOnlyDoc,
+    }),
+    true,
+  );
 });

@@ -1,14 +1,44 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { PreviewDocument } from "@/lib/schreibwerkstatt/domain/catalog";
 import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { LatexText, MathFormula } from "./latex-text";
 import { splitRichTextLatex } from "@/lib/schreibwerkstatt/domain/rich-text-latex";
+import { isSafeImageSrc, isSafeLinkHref, isValidImageWidth, parseInternalMediaId } from "@/lib/schreibwerkstatt/domain/rich-text";
+import { ExternalMedia } from "./external-media";
 
 type GlossaryTerm = { term: string; definition: string };
 type Json = PreviewDocument["content"][number];
 
 function isObject(value: Json): value is { [key: string]: Json } {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function textAlignAttr(attrs: { [key: string]: Json }): "left" | "center" | "right" | "justify" | undefined {
+  return typeof attrs.textAlign === "string" && ["left", "center", "right", "justify"].includes(attrs.textAlign)
+    ? (attrs.textAlign as "left" | "center" | "right" | "justify")
+    : undefined;
+}
+
+function buildImageStyle(width: Json | undefined, align: "left" | "center" | "right" | undefined): CSSProperties {
+  const style: CSSProperties = { maxWidth: "100%", height: "auto" };
+  if (width !== undefined && width !== null && isValidImageWidth(width)) {
+    const raw = String(width);
+    style.width = raw.endsWith("%") ? raw : `${parseInt(raw, 10)}px`;
+  }
+  if (align === "center") {
+    style.display = "block";
+    style.marginLeft = "auto";
+    style.marginRight = "auto";
+  } else if (align === "left") {
+    style.float = "left";
+    style.marginRight = "1rem";
+    style.marginBottom = "0.5rem";
+  } else if (align === "right") {
+    style.float = "right";
+    style.marginLeft = "1rem";
+    style.marginBottom = "0.5rem";
+  }
+  return style;
 }
 
 export function RichText({ document, glossary, labels, idPrefix }: {
@@ -43,6 +73,9 @@ export function RichText({ document, glossary, labels, idPrefix }: {
         if (mark.type === "strike") text = <s>{text}</s>;
         if (mark.type === "code") text = <code>{node.text}</code>;
         if (mark.type === "highlight") text = <mark>{text}</mark>;
+        if (mark.type === "link" && isObject(mark.attrs) && isSafeLinkHref(mark.attrs.href)) {
+          text = <a href={mark.attrs.href} target="_blank" rel="noopener noreferrer">{text}</a>;
+        }
       }
       return <Fragment key={key}>{text}</Fragment>;
     }
@@ -56,8 +89,25 @@ export function RichText({ document, glossary, labels, idPrefix }: {
     const span = (value: Json | undefined) => typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 100 ? value : undefined;
     const cellAttributes = { colSpan: span(attrs.colspan), rowSpan: span(attrs.rowspan), "data-align": typeof attrs.align === "string" && ["left", "center", "right", "justify"].includes(attrs.align) ? attrs.align : undefined };
     switch (node.type) {
-      case "paragraph": return <p key={key}>{children}</p>;
-      case "heading": return attrs.level === 3 ? <h3 key={key}>{children}</h3> : <h2 key={key}>{children}</h2>;
+      case "paragraph": return <p key={key} data-align={textAlignAttr(attrs)}>{children}</p>;
+      case "heading": {
+        const align = textAlignAttr(attrs);
+        if (attrs.level === 1) return <h1 key={key} data-align={align}>{children}</h1>;
+        if (attrs.level === 3) return <h3 key={key} data-align={align}>{children}</h3>;
+        return <h2 key={key} data-align={align}>{children}</h2>;
+      }
+      case "image": {
+        if (!isSafeImageSrc(attrs.src)) return null;
+        const src = attrs.src;
+        const alt = typeof attrs.alt === "string" ? attrs.alt : "";
+        const align = typeof attrs.align === "string" && ["left", "center", "right"].includes(attrs.align)
+          ? (attrs.align as "left" | "center" | "right")
+          : undefined;
+        const style = buildImageStyle(attrs.width, align);
+        // eslint-disable-next-line @next/next/no-img-element
+        const img = <img key={key} src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" className="prose-image" data-align={align} style={style} />;
+        return parseInternalMediaId(src) === null ? <ExternalMedia key={key} src={src}>{img}</ExternalMedia> : img;
+      }
       case "bulletList": return <ul key={key}>{children}</ul>;
       case "orderedList": return <ol key={key} start={typeof attrs.start === "number" && Number.isSafeInteger(attrs.start) && attrs.start > 0 ? attrs.start : undefined}>{children}</ol>;
       case "listItem": return <li key={key}>{children}</li>;

@@ -3,19 +3,21 @@ import type { LocalDraft } from "../domain/local-draft";
 import type { Creator, Media, Enrollment } from "../domain/schemas";
 import type { LessonInput } from "../domain/lesson-input";
 import { questionMediaItems } from "../domain/quiz";
+import { extractRichTextMediaIds } from "../domain/rich-text";
 import { publicationSchema } from "../domain/publication";
 import type { DraftRecord } from "./drafts";
 import { activeCourseFilter, creatorIsActive } from "./moderation";
 
 export async function ownsDraftMedia(db: Db, userId: string, draft: LocalDraft): Promise<boolean> {
   const references = draft.lessons.flatMap((lesson) => lesson.blocks.filter((block) => block.type !== "richText" && block.mediaId));
+  const richTextMediaIds = draft.lessons.flatMap((lesson) => lesson.blocks.flatMap((block) => block.type === "richText" ? extractRichTextMediaIds(block.document) : []));
   const questionMedia = draft.lessons.flatMap((lesson) => lesson.questions.flatMap((question) => questionMediaItems(question).filter((item) => item.mediaId)));
-  const ids = [...new Set([...questionMedia.flatMap((item) => item.mediaId ? [item.mediaId] : []), ...references.flatMap((block) => block.type !== "richText" && block.mediaId ? [block.mediaId] : []), ...(draft.coverMediaId ? [draft.coverMediaId] : [])])];
+  const ids = [...new Set([...questionMedia.flatMap((item) => item.mediaId ? [item.mediaId] : []), ...references.flatMap((block) => block.type !== "richText" && block.mediaId ? [block.mediaId] : []), ...richTextMediaIds, ...(draft.coverMediaId ? [draft.coverMediaId] : [])])];
   if (!ids.length) return true;
   const creator = await db.collection<Creator>("sw_creators").findOne({ userId }, { projection: { _id: 1 } });
   if (!creator) return false;
   const media = await db.collection<Media>("sw_media").find({ _id: { $in: ids }, creatorId: creator._id }).toArray();
-  return questionMedia.every((reference) => media.some((item) => matchesQuestionMedia(reference, item))) && references.every((block) => media.some((item) => matches(block, item))) && (!draft.coverMediaId || media.some((item) => item._id === draft.coverMediaId && item.kind === "image"));
+  return questionMedia.every((reference) => media.some((item) => matchesQuestionMedia(reference, item))) && references.every((block) => media.some((item) => matches(block, item))) && richTextMediaIds.every((id) => media.some((item) => item._id === id && item.kind === "image")) && (!draft.coverMediaId || media.some((item) => item._id === draft.coverMediaId && item.kind === "image"));
 }
 
 function matches(block: LessonInput, media: Media) {
@@ -45,11 +47,15 @@ async function isCourseMedia(db: Db, media: Media, userId?: string): Promise<boo
       { "publication.snapshot.chapters": { $elemMatch: { lessons: { $elemMatch: questionFilter } } } },
       // Published version-4 snapshots remain readable until explicitly republished.
       { "publication.snapshot.chapters": { $elemMatch: { lessons: { $elemMatch: { ...(userId ? {} : { isPreview: true }), blocks: { $elemMatch: { mediaId: media._id } } } } } } },
+      ...(media.kind === "image" ? [
+        { "publication.snapshot.lessons": { $elemMatch: { ...(userId ? {} : { isPreview: true }), blocks: { $elemMatch: { type: "richText" } } } } },
+        { "publication.snapshot.chapters": { $elemMatch: { lessons: { $elemMatch: { ...(userId ? {} : { isPreview: true }), blocks: { $elemMatch: { type: "richText" } } } } } } },
+      ] : []),
     ],
   }, { projection: { publication: 1 } });
   for await (const row of rows) {
     const result = publicationSchema.safeParse(row.publication);
-    if (!result.success || !result.data.snapshot.lessons.some((lesson) => (userId || lesson.isPreview) && (lesson.blocks.some((block) => matches(block, media)) || lesson.questions.some((question) => questionMediaItems(question).some((reference) => matchesQuestionMedia(reference, media)))))) continue;
+    if (!result.success || !result.data.snapshot.lessons.some((lesson) => (userId || lesson.isPreview) && (lesson.blocks.some((block) => matches(block, media) || (media.kind === "image" && block.type === "richText" && extractRichTextMediaIds(block.document).includes(media._id))) || lesson.questions.some((question) => questionMediaItems(question).some((reference) => matchesQuestionMedia(reference, media)))))) continue;
     if (!userId || await db.collection<Enrollment>("sw_enrollments").findOne({ userId, courseId: row._id })) return true;
   }
   return false;

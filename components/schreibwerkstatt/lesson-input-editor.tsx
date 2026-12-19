@@ -18,7 +18,7 @@ export function LessonInputFields({ block, onChange, labels, mediaLabels, onInva
   const t = labels.inputs;
   return <div className="quiz-question-fields input-block-fields" id={`input-${block.id}`} role="group" aria-label={t.edit}>
     <label className="field-label">{t.blockTitle}<input maxLength={200} value={block.title} onChange={(event) => onChange({ ...block, title: event.target.value })} /></label>
-    {block.type === "richText" ? <><p className="field-label editor-content-label">{labels.contentLabel}</p><RichTextEditor document={block.document} inputLabel={labels.contentLabel} labels={labels.format} onChange={(document) => onChange({ ...block, document })} onInvalid={onInvalid} /></> : <MediaInputFields block={block} onChange={onChange} labels={t} mediaLabels={mediaLabels} />}
+    {block.type === "richText" ? <><p className="field-label editor-content-label">{labels.contentLabel}</p><RichTextEditor document={block.document} inputLabel={labels.contentLabel} labels={labels.format} mediaLabels={mediaLabels} onChange={(document) => onChange({ ...block, document })} onInvalid={onInvalid} /></> : <MediaInputFields block={block} onChange={onChange} labels={t} mediaLabels={mediaLabels} />}
   </div>;
 }
 

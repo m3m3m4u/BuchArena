@@ -1,6 +1,6 @@
 import { randomId } from "../random-id";
 import { z } from "zod";
-import { emptyDocument, richTextDocumentSchema } from "./rich-text";
+import { emptyDocument, richTextDocumentSchema, richTextHasContent } from "./rich-text";
 import { videoSource } from "./video-source";
 
 export function isMediaUrl(value: string): boolean {
@@ -38,13 +38,7 @@ export function createLessonInput(type: LessonInput["type"]): LessonInput {
   }
 }
 
-function hasText(value: unknown): boolean {
-  if (!value || typeof value !== "object") return false;
-  const node = value as { text?: unknown; content?: unknown };
-  return (typeof node.text === "string" && Boolean(node.text.trim())) || (Array.isArray(node.content) && node.content.some(hasText));
-}
-
 export function isLessonInputReady(block: LessonInput): boolean {
-  if (block.type === "richText") return hasText(block.document);
+  if (block.type === "richText") return richTextHasContent(block.document);
   return Boolean(block.mediaId || (block.type === "video" ? isVideoUrl(block.url) : isMediaUrl(block.url))) && (block.type !== "image" || Boolean(block.alt.trim()));
 }
