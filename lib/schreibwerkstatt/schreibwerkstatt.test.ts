@@ -16,6 +16,7 @@ import {
   questionTypes,
 } from "./domain/quiz";
 import { EXAMPLE_COURSE_DRAFT } from "./domain/example-course";
+import { isFullscreenCourseStudyPath } from "./fullscreen-study";
 import { isBuiltinExampleAssetUrl, isLessonInputReady, lessonInputSchema } from "./domain/lesson-input";
 import { mergeGlossaryEntries, parseGlossaryText } from "./domain/glossary-import";
 import { formatMoney } from "./i18n/config";
@@ -650,4 +651,17 @@ test("EXAMPLE_COURSE_DRAFT is valid, publication-ready, and covers all block and
   assert.equal(isBuiltinExampleAssetUrl("/schreibwerkstatt/beispiel/../secret.png"), false);
   assert.equal(isBuiltinExampleAssetUrl("/schreibwerkstatt/beispiel/script.js"), false);
   assert.equal(isBuiltinExampleAssetUrl("/api/other/file.png"), false);
+});
+
+test("isFullscreenCourseStudyPath matches only distraction-free study, example, and preview routes", () => {
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/lernen/mein-kurs/123"), true);
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/lernen/mein-kurs"), true);
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/lernen"), true);
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/beispielkurs"), true);
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/kurse/mein-kurs/vorschau/abc"), true);
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt"), false);
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/kurse/mein-kurs"), false);
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/konto/lernen"), false);
+  assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/werkstatt/bearbeiten"), false);
+  assert.equal(isFullscreenCourseStudyPath(null), false);
 });

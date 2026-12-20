@@ -1857,8 +1857,8 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
   --color-focus: #0f3460;
   --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-lora), Georgia, serif;
-  --layout-max: 1600px;
-  --content-max: 50rem;
+  --layout-max: 1100px;
+  --content-max: 44rem;
   --page-gutter: clamp(0.75rem, 2.5vw, 1.25rem);
   --radius-small: 10px;
   background: var(--color-background);
@@ -1877,7 +1877,7 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
 }
 
 .sw-scope .container {
-  width: min(1600px, calc(100% - 3rem));
+  width: min(1100px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
@@ -1896,7 +1896,7 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
   color: #ffffff;
   border-radius: 16px;
   margin: 1rem auto 1.25rem;
-  width: min(1600px, calc(100% - 3rem));
+  width: min(1100px, calc(100% - 2rem));
   padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 3vw, 2.5rem);
   box-shadow: 0 4px 16px rgba(26, 26, 46, 0.14);
 }
@@ -1933,7 +1933,7 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.08);
   padding: clamp(1.25rem, 3vw, 2rem);
   margin: 1rem auto;
-  width: min(1600px, calc(100% - 3rem));
+  width: min(1100px, calc(100% - 2rem));
 }
 
 .sw-scope .creator-invitation .container,
@@ -2302,5 +2302,151 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
 
 .sw-scope .lesson-document audio {
   width: 100%;
+}
+
+/* Course, lesson & preview cards, alignment, and balanced heading hierarchy */
+.sw-scope .learning-focus {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.sw-scope .study-session .learning-lesson,
+.sw-scope .study-session .study-information,
+.sw-scope .study-session .study-question {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.sw-scope .study-session .detail-title,
+.sw-scope .study-session .quiz-attempt > h3 {
+  text-align: left;
+}
+
+.sw-scope .study-return {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+.sw-scope .study-session .learning-lesson,
+.sw-scope .preview-page .lesson-article {
+  background: var(--color-card);
+  border: 1px solid #e0e0e0;
+  border-radius: 14px;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.08);
+  min-height: 0;
+  max-width: none;
+}
+
+.sw-scope .draft-preview-sidebar,
+.sw-scope .preview-sidebar {
+  background: var(--color-card);
+  border: 1px solid #e0e0e0;
+  border-top: 3px solid var(--brand-navy);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.sw-scope .study-course-menu {
+  background: var(--color-card);
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding-inline: 1rem;
+  max-width: none;
+  margin: 0 0 1.25rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.sw-scope .study-course-menu .learning-sidebar {
+  border: 0;
+  border-top: 1px solid #e0e0e0;
+  padding: 1rem 0;
+}
+
+.sw-scope .creator-learning-preview {
+  grid-template-columns: minmax(0, 1fr) minmax(15.5rem, 19.5rem);
+  gap: var(--space-5);
+}
+
+.sw-scope .preview-layout {
+  gap: var(--space-5);
+}
+
+@media (max-width: 58rem) {
+  .sw-scope .creator-learning-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sw-scope .study-session .learning-lesson > h1 {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  line-height: 1.22;
+  margin-block: 0.35rem 1.25rem;
+}
+
+.sw-scope .lesson-input > h3 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  letter-spacing: 0.01em;
+  margin-bottom: 0.65rem;
+}
+
+.sw-scope .prose h1 {
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  line-height: 1.25;
+  margin-block: 1.5rem 0.75rem;
+}
+
+.sw-scope .prose h2 {
+  font-size: clamp(1.18rem, 1.7vw, 1.38rem);
+  line-height: 1.28;
+  margin-block: 1.5rem 0.65rem;
+}
+
+.sw-scope .prose h3 {
+  font-size: 1.06rem;
+  line-height: 1.32;
+  margin-block: 1.25rem 0.5rem;
+}
+
+/* Fullscreen distraction-free study mode (Lernen, Beispielkurs, Vorschau) */
+body:has(.sw-scope .workshop-page .draft-preview) > header,
+body:has(.sw-scope .workshop-page .draft-preview) > footer {
+  display: none;
+}
+
+.sw-scope:has(.learning-page),
+.sw-scope:has(.preview-page) {
+  min-height: 100dvh;
+}
+
+.sw-scope .learning-page,
+.sw-scope .preview-page {
+  padding-block: 1rem 2.5rem;
+}
+
+.sw-scope .admin-course-preview > .study-toolbar {
+  margin-bottom: 0;
+  align-items: center;
+}
+
+.sw-scope .admin-course-preview > .study-toolbar .study-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.sw-scope .admin-course-preview > .study-toolbar .workshop-view-switch {
+  padding: 0;
+}
+
+.sw-scope .admin-course-preview > .study-toolbar .workshop-view-switch button {
+  min-height: 2.15rem;
+  padding: 0.3rem 0.8rem;
+  font-size: var(--text-small);
 }
 

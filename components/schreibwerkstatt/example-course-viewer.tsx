@@ -44,43 +44,21 @@ export function ExampleCourseViewer({
 
   return (
     <div className="admin-course-preview">
-      <div className="account-actions">
-        <Link className="underlined-link" href="/schreibwerkstatt/werkstatt">
-          ← Zur Kurswerkstatt
-        </Link>
-        <Link className="underlined-link" href="/schreibwerkstatt">
-          Zur Schreibwerkstatt
-        </Link>
-      </div>
-
-      <header className="admin-preview-header">
-        <div className="admin-preview-meta">
-          <h1>{draft.title}</h1>
-          <div className="admin-preview-badges">
-            <span className="admin-status-badge is-draft">Beispielkurs · Nicht buchbar</span>
-            <span className="admin-status-badge is-published">Alle 4 Block- &amp; 13 Übungsformate</span>
-          </div>
-          <p className="muted">{draft.summary}</p>
+      <div className="study-toolbar">
+        <div className="study-toolbar-actions">
+          <Link className="back-link" href="/schreibwerkstatt/werkstatt">
+            ← Zur Kurswerkstatt
+          </Link>
+          <span className="admin-status-badge is-draft">Beispielkurs · Nicht buchbar</span>
         </div>
-        <Link className="button button-secondary" href="/schreibwerkstatt/werkstatt">
-          Zur Kurserstellung →
-        </Link>
-      </header>
-
-      <p className="admin-preview-notice" role="note">
-        <strong>Format-Vorschau (nicht buchbar):</strong> Dieser Beispielkurs erscheint nicht im
-        öffentlichen Kursverzeichnis und kann nicht gekauft oder gebucht werden. Du kannst alle
-        Lektionen, Glossar-Begriffe, Hinweise und Übungen frei ausprobieren – Antworten und
-        Fortschritt bleiben nur lokal in diesem Browser-Tab.
-      </p>
-
-      <div className="workshop-view-switch" role="group" aria-label="Ansicht wählen">
-        <button type="button" aria-pressed={tab === "preview"} onClick={() => setTab("preview")}>
-          Lektionen &amp; Übungen ({draft.lessons.length})
-        </button>
-        <button type="button" aria-pressed={tab === "details"} onClick={() => setTab("details")}>
-          Alle Formate &amp; Kursdetails ({formats.length})
-        </button>
+        <div className="workshop-view-switch" role="group" aria-label="Ansicht wählen">
+          <button type="button" aria-pressed={tab === "preview"} onClick={() => setTab("preview")}>
+            Lektionen &amp; Übungen ({draft.lessons.length})
+          </button>
+          <button type="button" aria-pressed={tab === "details"} onClick={() => setTab("details")}>
+            Alle Formate &amp; Details ({formats.length})
+          </button>
+        </div>
       </div>
 
       {tab === "preview" ? (
@@ -93,6 +71,12 @@ export function ExampleCourseViewer({
         />
       ) : (
         <section className="admin-preview-details" aria-label="Enthaltene Formate und Kursdetails">
+          <p className="admin-preview-notice" role="note">
+            <strong>Format-Vorschau (nicht buchbar):</strong> Dieser Beispielkurs erscheint nicht im
+            öffentlichen Kursverzeichnis und kann nicht gekauft oder gebucht werden. Du kannst alle
+            Lektionen, Glossar-Begriffe, Hinweise und Übungen frei ausprobieren – Antworten und
+            Fortschritt bleiben nur lokal in diesem Browser-Tab.
+          </p>
           <div>
             <h2>Alle enthaltenen Formate im Überblick</h2>
             <p className="muted">

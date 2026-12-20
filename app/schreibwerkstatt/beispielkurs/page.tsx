@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function ExampleCoursePage() {
   const dict = getDictionary("de");
   return (
-    <main tabIndex={-1} className="container workshop-overview-page" lang="de">
+    <main tabIndex={-1} className="container learning-page" lang="de">
       <ExampleCourseViewer
         draft={EXAMPLE_COURSE_DRAFT}
         formats={EXAMPLE_FORMAT_CATALOG}
