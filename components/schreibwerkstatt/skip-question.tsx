@@ -11,10 +11,14 @@ import { LatexText } from "./latex-text";
 export function SkipQuestion({ disabled, preview = false, onConfirm }: { disabled?: boolean; preview?: boolean; onConfirm: (problem: QuestionProblem) => void | Promise<void> }) {
   const locale = ("de" as const);
   const t = getDictionary(locale).feedbackUi.skipAndDeferred;
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const portalTarget = open && typeof document !== "undefined"
+    ? (triggerRef.current?.closest(".sw-scope") ?? document.querySelector(".sw-scope") ?? document.body)
+    : null;
   return <>
-    <button type="button" className="text-button" disabled={disabled} onClick={() => setOpen(true)}>{t.stuckButton}</button>
-    {open && createPortal(<ProblemDialog disabled={disabled} preview={preview} onClose={() => setOpen(false)} onConfirm={onConfirm} />, document.body)}
+    <button ref={triggerRef} type="button" className="text-button" disabled={disabled} onClick={() => setOpen(true)}>{t.stuckButton}</button>
+    {portalTarget && createPortal(<ProblemDialog disabled={disabled} preview={preview} onClose={() => setOpen(false)} onConfirm={onConfirm} />, portalTarget)}
   </>;
 }
 
@@ -26,7 +30,9 @@ function ProblemDialog({ disabled, preview, onClose, onConfirm }: { disabled?: b
   const [saving, setSaving] = useState(false);
   const [kind, setKind] = useState<QuestionProblem["kind"]>("technical");
   const [reason, setReason] = useState("");
-  useEffect(() => { dialog.current?.showModal(); }, []);
+  useEffect(() => {
+    if (dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, []);
   const problem = questionProblemSchema.safeParse({ kind, reason });
   async function confirm() {
     if (!problem.success || disabled || pending.current) return;
@@ -34,7 +40,7 @@ function ProblemDialog({ disabled, preview, onClose, onConfirm }: { disabled?: b
     try { await onConfirm(problem.data); onClose(); }
     finally { pending.current = false; setSaving(false); }
   }
-  return <dialog className="course-feedback-dialog" ref={dialog} aria-label={t.dialogAria} onClose={onClose} onCancel={event => { if (saving) event.preventDefault(); }}>
+  return <dialog className="course-feedback-dialog" ref={dialog} aria-label={t.dialogAria} onClose={onClose} onCancel={event => { if (saving) event.preventDefault(); }} onClick={event => { if (event.target === dialog.current && !saving) onClose(); }}>
     <header className="editor-overlay-header"><h2>{t.dialogTitle}</h2><button type="button" className="text-button" disabled={saving} onClick={onClose}>{t.cancel}</button></header>
     <div className="editor-overlay-body feedback-form">
       <p>{t.intro1}</p>

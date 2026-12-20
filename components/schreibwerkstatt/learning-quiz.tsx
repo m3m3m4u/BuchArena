@@ -62,7 +62,22 @@ function LearningQuestionAttempt({ question, quiz, labels, learningLabels, disab
   const [choiceOptions] = useState(() => question.type === "singleChoice" || question.type === "multipleChoice" ? question.options : []);
   const [formatAnswer, setFormatAnswer] = useState<FormatAnswerState>(() => isFormatQuestion(question) ? formatAnswerState(question, saved) : { answer: [], complete: false });
   const [selected, setSelected] = useState<string[]>(() => savedStrings ?? []);
-  const [clozeAnswer, setClozeAnswer] = useState<string[]>(() => question.type === "cloze" && savedStrings ? savedStrings : []);
+  const multiFreeText = question.type === "freeText" && Boolean(question.subQuestions?.length);
+  const clozeItems = question.type === "cloze" && question.items?.length ? (() => {
+    let offset = 0;
+    return question.items.map((entry) => {
+      const count = entry.segments.length - 1;
+      const start = offset;
+      offset += count;
+      return { ...entry, offset: start, count };
+    });
+  })() : null;
+  const totalClozeSlots = clozeItems ? clozeItems.reduce((sum, entry) => sum + entry.count, 0) : 0;
+  const [clozeAnswer, setClozeAnswer] = useState<string[]>(() =>
+    question.type === "cloze"
+      ? (savedStrings ?? (clozeItems ? Array.from({ length: totalClozeSlots }, () => "") : []))
+      : [],
+  );
   const [matchOrder, setMatchOrder] = useState(() => question.type === "match" ? (saved && typeof saved === "object" && !Array.isArray(saved) && question.left.every((item) => question.right.some((right) => right.id === saved[item.id])) ? question.left.map((item) => question.right.find((right) => right.id === saved[item.id])!) : question.right) : []);
   const matches = question.type === "match" ? Object.fromEntries(question.left.map((item, index) => [item.id, matchOrder[index]?.id])) : {};
   const externalHosts = useGrantedExternalHosts(
@@ -73,20 +88,48 @@ function LearningQuestionAttempt({ question, quiz, labels, learningLabels, disab
         : [],
   );
   const [text, setText] = useState(() => typeof saved === "string" ? saved : quiz.retryHelp?.previousAnswer ?? "");
+  const [subTexts, setSubTexts] = useState<Record<string, string>>(() => {
+    if (!multiFreeText || question.type !== "freeText") return {};
+    const savedRecord = saved && typeof saved === "object" && !Array.isArray(saved) ? saved as Record<string, string> : undefined;
+    const retryRecord = quiz.retryHelp?.previousAnswers;
+    return Object.fromEntries(question.subQuestions!.map((sub) => [sub.id, savedRecord?.[sub.id] ?? retryRecord?.[sub.id] ?? ""]));
+  });
   const [order, setOrder] = useState(() => question.type === "sort" ? (Array.isArray(saved) ? saved.flatMap((id) => question.items.filter((item) => item.id === id)) : question.items) : []);
   const feedback = quiz.state.result;
-  const compare = question.type === "freeText" && quiz.feedback?.sampleAnswer !== undefined;
+  const compare = question.type === "freeText" && (quiz.feedback?.sampleAnswer !== undefined || Boolean(quiz.feedback?.subQuestions?.length));
   const assessment = previous?.round === quiz.state.round ? previous.assessment : undefined;
   const locked = disabled || Boolean(feedback) || compare;
-  const clozeCount = question.type === "cloze" ? question.segments.length - 1 : 0;
-  const canSubmit = isFormatQuestion(question) ? formatAnswer.complete : question.type === "cloze" ? clozeAnswer.length === clozeCount && clozeAnswer.every((word) => Boolean(word?.trim())) : question.type === "freeText" ? Boolean(text.trim()) : question.type === "match" ? question.left.every((item) => Boolean(matches[item.id])) && new Set(Object.values(matches)).size === question.left.length : question.type === "sort" ? order.length === question.items.length : selected.length > 0;
+  const clozeCount = clozeItems ? totalClozeSlots : question.type === "cloze" ? question.segments.length - 1 : 0;
+  const canSubmit = isFormatQuestion(question)
+    ? formatAnswer.complete
+    : question.type === "cloze"
+      ? clozeCount > 0 && clozeAnswer.length === clozeCount && clozeAnswer.every((word) => Boolean(word?.trim()))
+      : question.type === "freeText"
+        ? multiFreeText
+          ? question.subQuestions!.every((sub) => Boolean(subTexts[sub.id]?.trim()))
+          : Boolean(text.trim())
+        : question.type === "match"
+          ? question.left.every((item) => Boolean(matches[item.id])) && new Set(Object.values(matches)).size === question.left.length
+          : question.type === "sort"
+            ? order.length === question.items.length
+            : selected.length > 0;
   function choose(id: string) {
     if (locked) return;
     setSelected((selected) => question.type === "singleChoice" ? [id] : selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id]);
   }
   function check() {
     if (locked || !canSubmit) return;
-    const answer: LearningAnswer = isFormatQuestion(question) ? formatAnswer.answer : question.type === "cloze" ? clozeAnswer : question.type === "freeText" ? text : question.type === "match" ? matches : question.type === "sort" ? order.map((item) => item.id) : selected;
+    const answer: LearningAnswer = isFormatQuestion(question)
+      ? formatAnswer.answer
+      : question.type === "cloze"
+        ? clozeAnswer
+        : question.type === "freeText"
+          ? (multiFreeText ? subTexts : text)
+          : question.type === "match"
+            ? matches
+            : question.type === "sort"
+              ? order.map((item) => item.id)
+              : selected;
     void onAction({ action: "answer", questionId: question.id, answer });
   }
   useEffect(() => {
@@ -111,8 +154,20 @@ function LearningQuestionAttempt({ question, quiz, labels, learningLabels, disab
     : question.type === "cloze" && question.inputMode === "text"
       ? labels.cloze.typeTitle
       : labels.types[question.type];
+  const hideTopHeading = !question.prompt.trim() && (
+    question.type === "imageHotspot" || multiFreeText || Boolean(clozeItems?.length)
+  );
+  const clozeSlotStatesFor = (offset: number, count: number) => {
+    if (!parts?.states) return undefined;
+    const sliced: Record<string, "correct" | "incorrect"> = {};
+    for (let i = 0; i < count; i++) {
+      const value = parts.states[String(offset + i)];
+      if (value) sliced[String(i)] = value;
+    }
+    return sliced;
+  };
   return <form className="quiz-attempt" ref={attempt} tabIndex={-1} onSubmit={(event) => { event.preventDefault(); check(); }}>
-    <p className="small-label">{typeLabel}</p>{(question.type !== "imageHotspot" || Boolean(question.prompt.trim())) && <h3><LatexText>{question.prompt}</LatexText></h3>}
+    <p className="small-label">{typeLabel}</p>{!hideTopHeading && <h3><LatexText>{question.prompt}</LatexText></h3>}
     {question.type !== "imageLabel" && question.type !== "imageHotspot" && <QuestionMediaView media={question.media} />}
     {!feedback && !compare && <QuestionHint key={question.id} hint={question.hint} showLabel={labels.showHint} hideLabel={labels.hideHint} />}
     {question.type === "freeText" && <FreeTextAssessmentInfo mode={quiz.aiAvailable ? "ai" : "manual"} labels={labels} />}
@@ -123,8 +178,17 @@ function LearningQuestionAttempt({ question, quiz, labels, learningLabels, disab
       {(question.type === "singleChoice" || question.type === "multipleChoice") && <ChoiceOptionsList options={choiceOptions} selected={selected} onChoose={choose} partStates={parts?.states} optionLabelTemplate={labels.option} itemMediaLabels={labels.itemMedia} isMediaAllowed={externalHosts.isAllowed} />}
       {question.type === "match" && <MoveFields left={question.left} items={matchOrder} disabled={locked} onChange={setMatchOrder} rowStates={parts?.states} allowExternalMedia={externalHosts.isAllowed} itemLabels={labels.itemMedia} />}
       {question.type === "sort" && <MoveFields items={order} disabled={locked} onChange={setOrder} rowStates={parts?.states} />}
-      {question.type === "cloze" && <ClozeFields segments={question.segments} words={question.words} initialAnswer={savedStrings} disabled={locked} onChange={setClozeAnswer} labels={labels.cloze} inputMode={question.inputMode} slotStates={parts?.states} />}
-      {question.type === "freeText" && <label className="field-label">{labels.yourAnswer}<textarea aria-label={labels.yourAnswer} rows={5} maxLength={8000} value={text} onChange={(event) => setText(event.target.value)} /></label>}
+      {question.type === "cloze" && (clozeItems ? clozeItems.map((entry, index) => <div className="quiz-subquestion" key={entry.id}>
+        {entry.prompt.trim() && <p className="quiz-subquestion-prompt">{index + 1}. <LatexText>{entry.prompt}</LatexText></p>}
+        <ClozeFields key={entry.id} segments={entry.segments} words={entry.words} initialAnswer={savedStrings?.slice(entry.offset, entry.offset + entry.count)} disabled={locked} onChange={(slice) => setClozeAnswer((current) => {
+          const next = current.length === totalClozeSlots ? [...current] : Array.from({ length: totalClozeSlots }, () => "");
+          for (let i = 0; i < entry.count; i++) next[entry.offset + i] = slice[i] ?? "";
+          return next;
+        })} labels={labels.cloze} inputMode={question.inputMode} slotStates={clozeSlotStatesFor(entry.offset, entry.count)} />
+      </div>) : <ClozeFields segments={question.segments} words={question.words} initialAnswer={savedStrings} disabled={locked} onChange={setClozeAnswer} labels={labels.cloze} inputMode={question.inputMode} slotStates={parts?.states} />)}
+      {question.type === "freeText" && (multiFreeText ? question.subQuestions!.map((sub, index) => <div className="quiz-subquestion" key={sub.id}>
+        <label className="field-label"><span>{index + 1}. <LatexText>{sub.prompt}</LatexText></span><textarea aria-label={`${index + 1}. ${sub.prompt}`} rows={4} maxLength={8000} value={subTexts[sub.id] ?? ""} onChange={(event) => setSubTexts((current) => ({ ...current, [sub.id]: event.target.value }))} /></label>
+      </div>) : <label className="field-label">{labels.yourAnswer}<textarea aria-label={labels.yourAnswer} rows={5} maxLength={8000} value={text} onChange={(event) => setText(event.target.value)} /></label>)}
     </fieldset>
     <div className="quiz-action-row">
     {!feedback && !compare && <button type="submit" className="button button-primary" disabled={disabled || !canSubmit}>{question.type === "freeText" ? quiz.aiAvailable ? learningLabels.aiCheck : labels.compare : labels.check}</button>}
@@ -132,7 +196,7 @@ function LearningQuestionAttempt({ question, quiz, labels, learningLabels, disab
     {aiError && <p className="form-error" role="alert">{aiError}</p>}
     {assessment && <div className="quiz-feedback ai-assessment"><h4>{learningLabels.aiTitle}</h4><p className="preserve-lines"><LatexText>{assessment.feedback}</LatexText></p>{assessment.strengths.length > 0 && <><h4>{learningLabels.aiStrengths}</h4><ul>{assessment.strengths.map((text, index) => <li key={index}><LatexText>{text}</LatexText></li>)}</ul></>}{assessment.improvements.length > 0 && <><h4>{learningLabels.aiImprovements}</h4><ul>{assessment.improvements.map((text, index) => <li key={index}><LatexText>{text}</LatexText></li>)}</ul></>}{assessment.verdict === "uncertain" && <p>{learningLabels.aiUncertain}</p>}</div>}
     {compare && !feedback && quiz.aiAvailable && !assessment && <button type="button" className="button button-secondary" disabled={disabled} onClick={() => void onAction({ action: "aiGrade", questionId: question.id })}>{aiError ? learningLabels.aiRetry : learningLabels.aiResume}</button>}
-    {compare && !feedback && <div className="quiz-feedback" role="status"><p className="small-label">{learningLabels.manual}</p><h4>{labels.sampleAnswer}</h4><p className="preserve-lines"><LatexText>{quiz.feedback?.sampleAnswer}</LatexText></p><h4>{labels.criteria}</h4><p className="preserve-lines"><LatexText>{quiz.feedback?.criteria}</LatexText></p><div className="quiz-feedback-actions"><button type="button" className="button button-primary" disabled={disabled} onClick={() => void onAction({ action: "selfAssess", questionId: question.id, correct: true })}>{learningLabels.selfCorrect}</button><button type="button" className="button button-secondary" disabled={disabled} onClick={() => void onAction({ action: "selfAssess", questionId: question.id, correct: false })}>{learningLabels.selfIncorrect}</button></div></div>}
+    {compare && !feedback && <div className="quiz-feedback" role="status"><p className="small-label">{learningLabels.manual}</p>{quiz.feedback?.subQuestions?.length ? quiz.feedback.subQuestions.map((sub, index) => <div className="quiz-subquestion" key={sub.id}><h4>{index + 1}. <LatexText>{sub.prompt}</LatexText></h4><p className="small-label">{labels.sampleAnswer}</p><p className="preserve-lines"><LatexText>{sub.sampleAnswer}</LatexText></p>{sub.criteria.trim() && <><p className="small-label">{labels.criteria}</p><p className="preserve-lines"><LatexText>{sub.criteria}</LatexText></p></>}</div>) : <><h4>{labels.sampleAnswer}</h4><p className="preserve-lines"><LatexText>{quiz.feedback?.sampleAnswer}</LatexText></p><h4>{labels.criteria}</h4><p className="preserve-lines"><LatexText>{quiz.feedback?.criteria}</LatexText></p></>}<div className="quiz-feedback-actions"><button type="button" className="button button-primary" disabled={disabled} onClick={() => void onAction({ action: "selfAssess", questionId: question.id, correct: true })}>{learningLabels.selfCorrect}</button><button type="button" className="button button-secondary" disabled={disabled} onClick={() => void onAction({ action: "selfAssess", questionId: question.id, correct: false })}>{learningLabels.selfIncorrect}</button></div></div>}
     {!feedback && <SkipQuestion disabled={disabled} preview={preview} onConfirm={problem => onAction({ action: "skip", questionId: question.id, ...problem })} />}
     {!feedback && hasInformation && <StudyJump targetId={contentId}>{labels.backToContent}</StudyJump>}
     </div>
@@ -144,24 +208,37 @@ function FreeTextRetryHelp({ help, labels, learningLabels, id }: {
   help: NonNullable<Quiz["retryHelp"]>; labels: Labels; learningLabels: LearningLabels; id: string;
 }) {
   const t = learningLabels.retryHelp;
-  const solution = help.sampleAnswer !== undefined;
+  const solution = help.sampleAnswer !== undefined || Boolean(help.subQuestions?.some((sub) => sub.sampleAnswer !== undefined));
   const criteria = help.criteria.split(/\r?\n/).map((line) => line.trim().replace(/^(?:[-*•]\s+|\d+[.)]\s+)/, "")).filter(Boolean);
   return <section className="free-text-retry-help" aria-labelledby={id}>
     <p className="small-label">{t.attempt.replace("{number}", String(help.attempt))}</p>
     <h4 id={id}>{solution ? t.solutionTitle : t.guidedTitle}</h4>
     <p>{solution ? t.solutionIntro : t.guidedIntro}</p>
     <h5>{t.previousAnswer}</h5>
-    <p className="preserve-lines"><LatexText>{help.previousAnswer}</LatexText></p>
+    {help.subQuestions?.length ? help.subQuestions.map((sub, index) => <div className="quiz-subquestion" key={sub.id}>
+      <p className="quiz-subquestion-prompt">{index + 1}. <LatexText>{sub.prompt}</LatexText></p>
+      <p className="preserve-lines"><LatexText>{help.previousAnswers?.[sub.id] ?? ""}</LatexText></p>
+      {sub.criteria.trim() && <><h5>{t.checklist}</h5><p className="preserve-lines"><LatexText>{sub.criteria}</LatexText></p></>}
+      {sub.sampleAnswer !== undefined && <><h5>{labels.sampleAnswer}</h5><p className="preserve-lines"><LatexText>{sub.sampleAnswer}</LatexText></p></>}
+    </div>) : <>
+      <p className="preserve-lines"><LatexText>{help.previousAnswer}</LatexText></p>
+    </>}
     {help.assessment && <>
       <h5>{t.previousFeedback}</h5>
       <p className="preserve-lines"><LatexText>{help.assessment.feedback}</LatexText></p>
       {help.assessment.improvements.length > 0 && <ul>{help.assessment.improvements.map((text, index) => <li key={index}><LatexText>{text}</LatexText></li>)}</ul>}
     </>}
-    <h5>{t.checklist}</h5>
-    <ul>{criteria.map((text, index) => <li key={index}><LatexText>{text}</LatexText></li>)}</ul>
-    {solution && <>
-      <h5>{labels.sampleAnswer}</h5>
-      <p className="preserve-lines"><LatexText>{help.sampleAnswer}</LatexText></p>
+    {!help.subQuestions?.length && <>
+      <h5>{t.checklist}</h5>
+      <ul>{criteria.map((text, index) => <li key={index}><LatexText>{text}</LatexText></li>)}</ul>
+      {solution && <>
+        <h5>{labels.sampleAnswer}</h5>
+        <p className="preserve-lines"><LatexText>{help.sampleAnswer}</LatexText></p>
+        {help.explanation?.trim() && <p className="preserve-lines"><LatexText>{help.explanation}</LatexText></p>}
+        <ol><li>{t.stepCompare}</li><li>{t.stepRewrite}</li><li>{t.stepCheck}</li></ol>
+      </>}
+    </>}
+    {help.subQuestions?.length && solution && <>
       {help.explanation?.trim() && <p className="preserve-lines"><LatexText>{help.explanation}</LatexText></p>}
       <ol><li>{t.stepCompare}</li><li>{t.stepRewrite}</li><li>{t.stepCheck}</li></ol>
     </>}

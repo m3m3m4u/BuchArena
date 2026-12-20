@@ -21,7 +21,7 @@ export async function ownsDraftMedia(db: Db, userId: string, draft: LocalDraft):
 }
 
 function matches(block: LessonInput, media: Media) {
-  return block.type !== "richText" && block.mediaId === media._id && (block.type === "pdf" ? media.kind === "download" && media.mimeType === "application/pdf" : block.type === media.kind);
+  return block.type !== "richText" && block.mediaId === media._id && (block.type === "pdf" ? media.kind === "download" : block.type === media.kind);
 }
 
 function matchesQuestionMedia(reference: NonNullable<LocalDraft["lessons"][number]["questions"][number]["media"]>, media: Media) {

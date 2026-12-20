@@ -175,6 +175,6 @@ export function MoveFields({ items, left, disabled, onChange, rowStates, allowEx
         <div className="quiz-move-controls move-fields-controls"><button type="button" disabled={disabled || isDragging || index === 0} aria-label={ui.moveUpAria.replace("{label}", label)} onClick={() => move(item.id, items[index - 1].id)}>↑</button><button type="button" disabled={disabled || isDragging || index === items.length - 1} aria-label={ui.moveDownAria.replace("{label}", label)} onClick={() => move(item.id, items[index + 1].id)}>↓</button></div>
       </div>
     </div>; })}
-    {isDragging && floating && activeItem && createPortal(<div className="move-fields-drag-preview" aria-hidden="true" style={{ left: floating.x, top: floating.y, width: floating.width }}>{activeItem.text ? <LatexText>{activeItem.text}</LatexText> : itemLabel(activeItem, activeIndex, labelFallbacks)}</div>, document.body)}
+    {isDragging && floating && activeItem && createPortal(<div className="move-fields-drag-preview" aria-hidden="true" style={{ left: floating.x, top: floating.y, width: floating.width }}>{activeItem.text ? <LatexText>{activeItem.text}</LatexText> : itemLabel(activeItem, activeIndex, labelFallbacks)}</div>, root.current?.closest(".sw-scope") ?? document.querySelector(".sw-scope") ?? document.body)}
   </div>;
 }

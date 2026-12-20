@@ -9,7 +9,7 @@ import { mediaSchema, type Creator, type Media } from "@/lib/schreibwerkstatt/do
 import { webdavRequest } from "@/lib/schreibwerkstatt/webdav";
 import { mediaPatchSchema } from "@/lib/schreibwerkstatt/domain/media-library";
 import { imageCacheKey, imageFileCache, imageResponse, readImageBody } from "@/lib/schreibwerkstatt/image-cache";
-import { hasMediaSignature, type UploadMime } from "@/lib/schreibwerkstatt/domain/media-upload";
+import { hasMediaSignature, isInlineSafeDownload, uploadTypes, type UploadMime } from "@/lib/schreibwerkstatt/domain/media-upload";
 import { MediaStorageError } from "@/lib/schreibwerkstatt/domain/media-storage";
 import { readImageReplica, storeImageReplica } from "@/lib/schreibwerkstatt/db/image-replicas";
 import { optimizedImage } from "@/lib/schreibwerkstatt/db/image-variants";
@@ -45,7 +45,7 @@ async function serve(request: Request, context: { params: Promise<{ id: string }
     const media = mediaSchema.parse(record);
     if (!(await isPublicBranding(db, media)) && !(await isPreviewMedia(db, media))) {
       const user = await currentUser(request.headers);
-      if (!user || (!(await db.collection<Creator>("sw_creators").findOne({ _id: media.creatorId, userId: user._id })) && !(await isEnrolledMedia(db, media, user._id)))) throw new RequestError(404);
+      if (!user || (!user.roles.includes("admin") && !(await db.collection<Creator>("sw_creators").findOne({ _id: media.creatorId, userId: user._id })) && !(await isEnrolledMedia(db, media, user._id)))) throw new RequestError(404);
     }
     const range = request.headers.get("range");
     if (range && (range.length > 100 || !/^bytes=(?:\d+-\d*|-\d+)$/.test(range))) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${media.sizeBytes}`, "Cache-Control": "no-store" } });
@@ -92,8 +92,11 @@ async function serve(request: Request, context: { params: Promise<{ id: string }
     if (![200, 206, 416].includes(upstream.status)) { await upstream.body?.cancel(); throw new RequestError(upstream.status === 404 ? 404 : 503); }
     const headers = new Headers({ "Content-Type": media.mimeType, "Cache-Control": "private, no-store", "Accept-Ranges": "bytes", "X-Content-Type-Options": "nosniff" });
     if (media.kind === "download") {
-      const disposition = new URL(request.url).searchParams.get("download") === "1" ? "attachment" : "inline";
-      headers.set("Content-Disposition", `${disposition}; filename="${media.mimeType === "audio/mpeg" ? "audio.mp3" : "document.pdf"}"; filename*=UTF-8''${encodeURIComponent(media.originalName).replace(/['()*]/g, (char) => `%${char.charCodeAt(0).toString(16)}`)}`);
+      const forceDownload = new URL(request.url).searchParams.get("download") === "1";
+      const disposition = forceDownload || !isInlineSafeDownload(media.mimeType) ? "attachment" : "inline";
+      const fallbackExt = Object.hasOwn(uploadTypes, media.mimeType) ? uploadTypes[media.mimeType as UploadMime].extension : "bin";
+      const asciiFallback = media.originalName.replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/^[._]+|[._]+$/g, "").slice(0, 120) || `download.${fallbackExt}`;
+      headers.set("Content-Disposition", `${disposition}; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(media.originalName).replace(/['()*]/g, (char) => `%${char.charCodeAt(0).toString(16)}`)}`);
       headers.set("Content-Security-Policy", "sandbox");
     }
     for (const name of ["content-length", "content-range"]) { const value = upstream.headers.get(name); if (value) headers.set(name, value); }

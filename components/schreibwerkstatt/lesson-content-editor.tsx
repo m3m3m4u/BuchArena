@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { createLessonInput, isLessonInputReady, type LessonInput } from "@/lib/schreibwerkstatt/domain/lesson-input";
-import { createDraftQuestion, duplicateDraftQuestion, isQuestionReady, questionTypes, type QuestionType } from "@/lib/schreibwerkstatt/domain/quiz";
+import { createDraftQuestion, duplicateDraftQuestion, isQuestionReady, questionSummaryPrompt, questionTypes, type QuestionType } from "@/lib/schreibwerkstatt/domain/quiz";
 import type { DraftLesson } from "@/lib/schreibwerkstatt/domain/local-draft";
 import { entryKey, lessonEntries, withLessonEntries, type LessonEntry } from "@/lib/schreibwerkstatt/domain/lesson-sequence";
 import { getDictionary, type Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
@@ -49,12 +49,12 @@ export function LessonContentEditor({ lesson, onChange, labels, mediaLabels, onI
     ...questionTypes.map((value) => ({ value: value as LessonInput["type"] | QuestionType, label: labels.quiz.types[value], group: ui.groupQuestions, disabled: lesson.questions.length >= 100 })),
   ];
   return <section className="lesson-content-editor" aria-label={labels.content.title}>
-    <div className="input-section-heading"><h3>{labels.content.title}</h3><div className="editor-heading-actions"><ContentTypePicker label={labels.content.add} prompt={labels.content.choose} cancel={labels.cancelAdd} choices={choices} disabled={lesson.blocks.length >= 100 && lesson.questions.length >= 100} onSelect={add} /></div></div>
+    <div className="input-section-heading"><h3>{labels.content.title}</h3><div className="editor-heading-actions"><ContentTypePicker label={labels.content.add} prompt={labels.content.choose} cancel={labels.cancelAdd} choices={choices} disabled={lesson.blocks.length >= 100 && lesson.questions.length >= 100} onSelect={add} triggerClassName="button button-add-block" /></div></div>
     {!entries.length && <p className="draft-empty">{labels.content.empty}</p>}
     <ol className="quiz-question-list input-block-list lesson-content-list">{entries.map((entry, index) => {
       const key = entryKey(entry); const open = selected === key;
       const type = entry.kind === "input" ? labels.inputs.types[entry.value.type] : entry.value.type === "cloze" && entry.value.inputMode === "text" ? labels.quiz.cloze.typeTitle : labels.quiz.types[entry.value.type];
-      const title = entry.kind === "input" ? entry.value.title || type : entry.value.prompt || (entry.value.type === "imageHotspot" ? entry.value.areas.find((area) => area.prompt.trim())?.prompt.trim() : undefined) || labels.quiz.untitled;
+      const title = entry.kind === "input" ? entry.value.title || type : entry.value.prompt || (entry.value.type === "imageHotspot" ? entry.value.areas.find((area) => area.prompt.trim())?.prompt.trim() : questionSummaryPrompt(entry.value, "")) || labels.quiz.untitled;
       const ready = entry.kind === "input" ? isLessonInputReady(entry.value) : isQuestionReady(entry.value);
       return <li key={key} data-kind={entry.kind}>
         <div className="quiz-question-header">

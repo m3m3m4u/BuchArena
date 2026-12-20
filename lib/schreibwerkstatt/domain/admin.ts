@@ -9,6 +9,7 @@ export class AdminError extends Error {
 export const adminQuerySchema = z.object({
   from: authorReportQuerySchema.shape.from, to: authorReportQuerySchema.shape.to, page: authorReportQuerySchema.shape.page,
   view: z.enum(["users", "courses", "sales"]).default("users"), q: z.string().trim().max(200).default(""),
+  courseStatus: z.enum(["all", "published", "draft", "archived", "disabled"]).default("all"),
 }).strict().refine(value => !value.from || !value.to || value.from <= value.to);
 export type AdminQuery = z.infer<typeof adminQuerySchema>;
 export const moderationInputSchema = z.object({ disabled: z.boolean(), version: z.number().int().nonnegative(), reason: z.string().trim().min(3).max(500) }).strict();
@@ -17,7 +18,7 @@ export const impersonationInputSchema = z.object({ userId: z.uuid(), reason: z.s
 export type ModerationInput = z.infer<typeof moderationInputSchema>;
 export type CreatorAccessInput = z.infer<typeof creatorAccessInputSchema>;
 export type AdminUserRow = { id: string; name: string; email: string; roles: Role[]; disabled: boolean; version: number; createdAt: string };
-export type AdminCourseRow = { id: string; source: "workshop" | "normalized"; title: string; ownerName: string; ownerEmail: string | null; status: string; disabled: boolean; version: number; slug: string | null };
+export type AdminCourseRow = { id: string; source: "workshop" | "normalized"; title: string; ownerName: string; ownerEmail: string | null; status: string; disabled: boolean; deleted?: boolean; updatedAt?: string; version: number; slug: string | null };
 export type AdminSaleRow = { id: string; reference: string; courseTitle: string; buyerEmail: string | null; creatorName: string; purchasedAt: string; amountCents: number; refundedCents: number; feeCents: number | null; payoutCents: number | null; paymentStatus: string; payoutStatus: string };
 export type AdminReport = {
   view: AdminQuery["view"]; page: number; pageSize: number; total: number;

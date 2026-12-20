@@ -74,9 +74,32 @@ function QuestionAttempt({ question, labels, feedback, onGrade, onNext, onSkip, 
   const [submittedAnswer, setSubmittedAnswer] = useState<unknown>(null);
   const [formatQuestion] = useState(() => extendedLearningQuestion(question));
   const [formatAnswer, setFormatAnswer] = useState<FormatAnswerState>(() => formatQuestion ? formatAnswerState(formatQuestion) : { answer: [], complete: false });
-  const [clozeAnswer, setClozeAnswer] = useState<string[]>([]);
-  const [cloze] = useState(() => question.type === "cloze" ? clozeParts(question.text) : null);
-  const [clozeWords] = useState(() => question.type === "cloze" && question.inputMode !== "text" ? shuffled([...(cloze?.words ?? []), ...(question.distractors ?? [])]) : []);
+  const [clozeItems] = useState(() => {
+    if (question.type !== "cloze" || !question.items?.length) return null;
+    let offset = 0;
+    return question.items.map((entry) => {
+      const parsed = clozeParts(entry.text);
+      const count = parsed.segments.length - 1;
+      const start = offset;
+      offset += count;
+      return {
+        id: entry.id,
+        prompt: entry.prompt,
+        segments: parsed.segments,
+        words: question.inputMode !== "text" ? shuffled([...parsed.words, ...(entry.distractors ?? [])]) : [],
+        offset: start,
+        count,
+      };
+    });
+  });
+  const totalClozeSlots = clozeItems
+    ? clozeItems.reduce((sum, entry) => sum + entry.count, 0)
+    : 0;
+  const [clozeAnswer, setClozeAnswer] = useState<string[]>(() =>
+    clozeItems ? Array.from({ length: totalClozeSlots }, () => "") : [],
+  );
+  const [cloze] = useState(() => question.type === "cloze" && !question.items?.length ? clozeParts(question.text) : null);
+  const [clozeWords] = useState(() => question.type === "cloze" && !question.items?.length && question.inputMode !== "text" ? shuffled([...(cloze?.words ?? []), ...(question.distractors ?? [])]) : []);
   const [matchOrder, setMatchOrder] = useState(() => question.type === "match" ? [...question.pairs.slice(1), question.pairs[0]].map((pair) => ({ id: pair.id, text: pair.right, ...(pair.rightMedia ? { media: pair.rightMedia } : {}) })) : []);
   const matches = question.type === "match" ? Object.fromEntries(question.pairs.map((pair, index) => [pair.id, matchOrder[index]?.id])) : {};
   const externalHosts = useGrantedExternalHosts(
@@ -87,14 +110,32 @@ function QuestionAttempt({ question, labels, feedback, onGrade, onNext, onSkip, 
         : [],
   );
   const [text, setText] = useState("");
+  const [subTexts, setSubTexts] = useState<Record<string, string>>(() =>
+    question.type === "freeText" && question.subQuestions?.length
+      ? Object.fromEntries(question.subQuestions.map((sub) => [sub.id, ""]))
+      : {},
+  );
   const [compare, setCompare] = useState(false);
   const [order, setOrder] = useState(() => {
     if (question.type !== "sort") return [];
     const items = shuffled(question.items);
     return items.every((item, index) => item.id === question.items[index].id) ? [...items.slice(1), items[0]] : items;
   });
-  const clozeCount = cloze ? cloze.segments.length - 1 : 0;
-  const canSubmit = formatQuestion ? formatAnswer.complete : question.type === "cloze" ? clozeAnswer.length === clozeCount && clozeAnswer.every((word) => Boolean(word?.trim())) : question.type === "freeText" ? Boolean(text.trim()) : question.type === "match" ? question.pairs.every((pair) => Boolean(matches[pair.id])) : question.type === "sort" ? order.length === question.items.length : selected.length > 0;
+  const multiFreeText = question.type === "freeText" && Boolean(question.subQuestions?.length);
+  const clozeCount = clozeItems ? totalClozeSlots : cloze ? cloze.segments.length - 1 : 0;
+  const canSubmit = formatQuestion
+    ? formatAnswer.complete
+    : question.type === "cloze"
+      ? clozeCount > 0 && clozeAnswer.length === clozeCount && clozeAnswer.every((word) => Boolean(word?.trim()))
+      : question.type === "freeText"
+        ? multiFreeText
+          ? question.subQuestions!.every((sub) => Boolean(subTexts[sub.id]?.trim()))
+          : Boolean(text.trim())
+        : question.type === "match"
+          ? question.pairs.every((pair) => Boolean(matches[pair.id]))
+          : question.type === "sort"
+            ? order.length === question.items.length
+            : selected.length > 0;
   function choose(id: string) {
     if (!ready || feedback) return;
     setSelected((selected) => question.type === "singleChoice" ? [id] : selected.includes(id) ? selected.filter((item) => item !== id) : [...selected, id]);
@@ -132,8 +173,20 @@ function QuestionAttempt({ question, labels, feedback, onGrade, onNext, onSkip, 
       ? labels.cloze.typeTitle
       : labels.types[question.type];
 
+  const hideTopHeading = !question.prompt.trim() && (
+    question.type === "imageHotspot" || multiFreeText || Boolean(clozeItems?.length)
+  );
+  const clozeSlotStatesFor = (offset: number, count: number) => {
+    if (!parts?.states) return undefined;
+    const sliced: Record<string, "correct" | "incorrect"> = {};
+    for (let i = 0; i < count; i++) {
+      const value = parts.states[String(offset + i)];
+      if (value) sliced[String(i)] = value;
+    }
+    return sliced;
+  };
   return <form className="quiz-attempt" ref={attempt} tabIndex={-1} onSubmit={(event) => { event.preventDefault(); check(); }}>
-    <p className="small-label">{typeLabel}</p>{(question.type !== "imageHotspot" || Boolean(question.prompt.trim())) && <h3 tabIndex={-1}><LatexText>{question.prompt.trim() || labels.missingPrompt}</LatexText></h3>}
+    <p className="small-label">{typeLabel}</p>{!hideTopHeading && <h3 tabIndex={-1}><LatexText>{question.prompt.trim() || labels.missingPrompt}</LatexText></h3>}
     {question.type !== "imageLabel" && question.type !== "imageHotspot" && <QuestionMediaView media={question.media} />}
     {!feedback && !compare && <QuestionHint key={question.id} hint={question.hint} showLabel={labels.showHint} hideLabel={labels.hideHint} />}
     {!ready && !canTryImage && <div className="quiz-notice" role="status"><p>{labels.incompletePreview}</p><ul>{issues.map((issue) => <li key={issue}>{labels.readinessIssues[issue]}</li>)}</ul></div>}
@@ -145,13 +198,23 @@ function QuestionAttempt({ question, labels, feedback, onGrade, onNext, onSkip, 
       {(question.type === "singleChoice" || question.type === "multipleChoice") && <ChoiceOptionsList options={choiceOptions} selected={selected} onChoose={choose} partStates={parts?.states} optionLabelTemplate={labels.option} itemMediaLabels={labels.itemMedia} isMediaAllowed={externalHosts.isAllowed} />}
       {question.type === "match" && <MoveFields left={question.pairs.map((pair) => ({ id: pair.id, text: pair.left, ...(pair.leftMedia ? { media: pair.leftMedia } : {}) }))} items={matchOrder} disabled={!ready || Boolean(feedback) || compare} onChange={setMatchOrder} rowStates={parts?.states} allowExternalMedia={externalHosts.isAllowed} itemLabels={labels.itemMedia} />}
       {question.type === "sort" && <MoveFields items={order} disabled={!ready || Boolean(feedback) || compare} onChange={setOrder} rowStates={parts?.states} />}
+      {clozeItems && clozeItems.map((entry, index) => <div className="quiz-subquestion" key={entry.id}>
+        {entry.prompt.trim() && <p className="quiz-subquestion-prompt">{index + 1}. <LatexText>{entry.prompt}</LatexText></p>}
+        <ClozeFields key={entry.id} segments={entry.segments} words={entry.words} disabled={!ready || Boolean(feedback) || compare} onChange={(slice) => setClozeAnswer((current) => {
+          const next = current.length === totalClozeSlots ? [...current] : Array.from({ length: totalClozeSlots }, () => "");
+          for (let i = 0; i < entry.count; i++) next[entry.offset + i] = slice[i] ?? "";
+          return next;
+        })} labels={labels.cloze} inputMode={question.type === "cloze" ? question.inputMode : "bank"} slotStates={clozeSlotStatesFor(entry.offset, entry.count)} />
+      </div>)}
       {cloze && <ClozeFields segments={cloze.segments} words={clozeWords} disabled={!ready || Boolean(feedback) || compare} onChange={setClozeAnswer} labels={labels.cloze} inputMode={question.type === "cloze" ? question.inputMode : "bank"} slotStates={parts?.states} />}
-      {question.type === "freeText" && <label className="field-label">{labels.yourAnswer}<textarea aria-label={labels.yourAnswer} rows={5} maxLength={8000} value={text} onChange={(event) => setText(event.target.value)} /></label>}
+      {question.type === "freeText" && (multiFreeText ? question.subQuestions!.map((sub, index) => <div className="quiz-subquestion" key={sub.id}>
+        <label className="field-label"><span>{index + 1}. <LatexText>{sub.prompt}</LatexText></span><textarea aria-label={`${index + 1}. ${sub.prompt}`} rows={4} maxLength={8000} value={subTexts[sub.id] ?? ""} onChange={(event) => setSubTexts((current) => ({ ...current, [sub.id]: event.target.value }))} /></label>
+      </div>) : <label className="field-label">{labels.yourAnswer}<textarea aria-label={labels.yourAnswer} rows={5} maxLength={8000} value={text} onChange={(event) => setText(event.target.value)} /></label>)}
     </fieldset>
     <div className="quiz-action-row">
     {!feedback && !compare && <button type="submit" className="button button-primary" disabled={!ready || !canSubmit}>{question.type === "freeText" ? labels.compare : labels.check}</button>}
     {!ready && <button type="button" className="button button-secondary" onClick={onSkip}>{labels.skipIncomplete}</button>}
-    {compare && question.type === "freeText" && !feedback && <div className="quiz-feedback" role="status"><p className="small-label">{labels.manual}</p><h4>{labels.sampleAnswer}</h4><p className="preserve-lines"><LatexText>{question.sampleAnswer}</LatexText></p><h4>{labels.criteria}</h4><p className="preserve-lines"><LatexText>{question.criteria}</LatexText></p><div className="quiz-feedback-actions"><button type="button" className="button button-primary" onClick={() => onGrade(true)}>{labels.selfCorrect}</button><button type="button" className="button button-secondary" onClick={() => onGrade(false)}>{labels.selfIncorrect}</button></div></div>}
+    {compare && question.type === "freeText" && !feedback && <div className="quiz-feedback" role="status"><p className="small-label">{labels.manual}</p>{multiFreeText ? question.subQuestions!.map((sub, index) => <div className="quiz-subquestion" key={sub.id}><h4>{index + 1}. <LatexText>{sub.prompt}</LatexText></h4><p className="small-label">{labels.sampleAnswer}</p><p className="preserve-lines"><LatexText>{sub.sampleAnswer}</LatexText></p>{sub.criteria.trim() && <><p className="small-label">{labels.criteria}</p><p className="preserve-lines"><LatexText>{sub.criteria}</LatexText></p></>}</div>) : <><h4>{labels.sampleAnswer}</h4><p className="preserve-lines"><LatexText>{question.sampleAnswer}</LatexText></p><h4>{labels.criteria}</h4><p className="preserve-lines"><LatexText>{question.criteria}</LatexText></p></>}<div className="quiz-feedback-actions"><button type="button" className="button button-primary" onClick={() => onGrade(true)}>{labels.selfCorrect}</button><button type="button" className="button button-secondary" onClick={() => onGrade(false)}>{labels.selfIncorrect}</button></div></div>}
     {!feedback && ready && <SkipQuestion preview onConfirm={onDefer} />}
     {!feedback && hasInformation && <StudyJump targetId={contentId}>{labels.backToContent}</StudyJump>}
     </div>

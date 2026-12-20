@@ -5,13 +5,23 @@ import { emptyDraft, localDraftSchema } from "./domain/local-draft";
 import { publicationIssues } from "./domain/publication";
 import { retainedNetCents, saleRevenueSplit, AFFILIATE_RATE_BPS } from "./domain/affiliates";
 import { allocateCents, allocateRefund } from "./domain/payments";
-import { learningQuizDto, learningQuizState } from "./domain/learning-quiz";
+import { applyQuizAction, learningQuizDto, learningQuizState } from "./domain/learning-quiz";
+import {
+  draftQuestionSchema,
+  duplicateDraftQuestion,
+  gradeAnswer,
+  isClozeAttemptValid,
+  questionFeedbackParts,
+  questionReadinessIssues,
+} from "./domain/quiz";
+import { mergeGlossaryEntries, parseGlossaryText } from "./domain/glossary-import";
 import { formatMoney } from "./i18n/config";
 import { siteOrigin } from "./domain/site-url";
 import { resolveLegalDetails } from "./domain/legal";
 import { hasPermission, resolveSwAccountRoles } from "./domain/access";
 import { extractRichTextMediaIds, richTextDocumentSchema } from "./domain/rich-text";
-import { isLessonInputReady } from "./domain/lesson-input";
+import { isLessonInputReady, lessonInputSchema } from "./domain/lesson-input";
+import { hasMediaSignature, isInlineSafeDownload, resolveUploadMime } from "./domain/media-upload";
 
 test("SW_COLLECTIONS uses unique sw_ prefix for every collection", () => {
   const values = Object.values(SW_COLLECTIONS);
@@ -302,6 +312,299 @@ test("richTextDocumentSchema accepts blog editor nodes, links, alignments, and i
       title: "",
       document: imageOnlyDoc,
     }),
+    true,
+  );
+});
+
+test("multi-question freeText validates, hides solutions, duplicates IDs, and accepts record answers", () => {
+  const qId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+  const sub1 = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+  const sub2 = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+  const multi = draftQuestionSchema.parse({
+    id: qId,
+    type: "freeText",
+    prompt: "",
+    explanation: "Vergleiche beide Antworten.",
+    sampleAnswer: "",
+    criteria: "",
+    subQuestions: [
+      { id: sub1, prompt: "Was ist ein Glaubenssatz?", sampleAnswer: "MUSTER_1", criteria: "Kernbegriff" },
+      { id: sub2, prompt: "Nenne ein Beispiel.", sampleAnswer: "MUSTER_2", criteria: "" },
+    ],
+  });
+
+  // Optional overarching prompt & optional per-sub-question criteria
+  assert.deepEqual(questionReadinessIssues(multi), []);
+
+  // Duplicate IDs rejected
+  assert.equal(
+    draftQuestionSchema.safeParse({
+      ...multi,
+      subQuestions: [
+        { id: sub1, prompt: "A", sampleAnswer: "1", criteria: "" },
+        { id: sub1, prompt: "B", sampleAnswer: "2", criteria: "" },
+      ],
+    }).success,
+    false,
+  );
+
+  // Duplicate produces fresh IDs
+  const copy = duplicateDraftQuestion(multi);
+  assert.equal(copy.type, "freeText");
+  assert.notEqual(copy.id, multi.id);
+  if (copy.type === "freeText") {
+    assert.equal(copy.subQuestions?.length, 2);
+    assert.notEqual(copy.subQuestions![0].id, sub1);
+    assert.notEqual(copy.subQuestions![1].id, sub2);
+  }
+
+  // Solutions hidden before submission
+  const state = learningQuizState([multi], 1, undefined);
+  const dtoBefore = learningQuizDto([multi], state, false, false);
+  assert.ok(dtoBefore);
+  assert.equal(dtoBefore.feedback, null);
+  assert.equal(JSON.stringify(dtoBefore).includes("MUSTER_1"), false);
+  assert.equal(JSON.stringify(dtoBefore).includes("MUSTER_2"), false);
+
+  // Rejects plain string or missing sub-question answer
+  assert.throws(() =>
+    applyQuizAction([multi], state, { action: "answer", questionId: qId, answer: "nur eins" }),
+  );
+  assert.throws(() =>
+    applyQuizAction([multi], state, { action: "answer", questionId: qId, answer: { [sub1]: "ok" } }),
+  );
+
+  // Accepts complete record and reveals solutions for self-comparison
+  const answered = applyQuizAction([multi], state, {
+    action: "answer",
+    questionId: qId,
+    answer: { [sub1]: "Meine erste Antwort", [sub2]: "Meine zweite Antwort" },
+  });
+  const dtoCompare = learningQuizDto([multi], answered, false, false);
+  assert.ok(dtoCompare?.feedback?.subQuestions);
+  assert.equal(dtoCompare.feedback.subQuestions.length, 2);
+  assert.equal(dtoCompare.feedback.subQuestions[0].sampleAnswer, "MUSTER_1");
+  assert.equal(dtoCompare.feedback.subQuestions[1].sampleAnswer, "MUSTER_2");
+
+  // Self-assessment completes the question
+  const graded = applyQuizAction([multi], answered, { action: "selfAssess", questionId: qId, correct: true });
+  assert.equal(graded.state.result, "correct");
+  assert.deepEqual(graded.state.passed, [qId]);
+
+  // Single-question freeText remains backwards compatible
+  const single = draftQuestionSchema.parse({
+    id: qId,
+    type: "freeText",
+    prompt: "Einzelfrage",
+    explanation: "",
+    sampleAnswer: "Muster",
+    criteria: "Kriterium",
+  });
+  assert.deepEqual(questionReadinessIssues(single), []);
+});
+
+test("multi-item cloze isolates word banks, grades accurately, and preserves single-item compatibility", () => {
+  const qId = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+  const i1 = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+  const i2 = "ffffffff-ffff-4fff-8fff-ffffffffffff";
+  const multi = draftQuestionSchema.parse({
+    id: qId,
+    type: "cloze",
+    prompt: "",
+    explanation: "",
+    text: "",
+    items: [
+      { id: i1, prompt: "Astronomie", text: "Die [[Sonne]] ist ein [[Stern]].", distractors: ["Mond"] },
+      { id: i2, prompt: "Biologie", text: "Pflanzen betreiben [[Fotosynthese]]." },
+    ],
+  });
+
+  assert.deepEqual(questionReadinessIssues(multi), []);
+
+  // Duplicate IDs rejected
+  assert.equal(
+    draftQuestionSchema.safeParse({
+      ...multi,
+      items: [
+        { id: i1, prompt: "A", text: "[[x]]" },
+        { id: i1, prompt: "B", text: "[[y]]" },
+      ],
+    }).success,
+    false,
+  );
+
+  // Duplicate creates fresh IDs
+  const copy = duplicateDraftQuestion(multi);
+  assert.notEqual(copy.id, multi.id);
+  if (copy.type === "cloze") {
+    assert.notEqual(copy.items![0].id, i1);
+    assert.notEqual(copy.items![1].id, i2);
+  }
+
+  // Word bank isolation: cannot put item 2's word into item 1
+  assert.equal(multi.type, "cloze");
+  if (multi.type !== "cloze") throw new Error("expected cloze");
+  assert.equal(isClozeAttemptValid(multi, ["Fotosynthese", "Stern", "Sonne"]), false);
+  assert.equal(isClozeAttemptValid(multi, ["Sonne", "Stern", "Fotosynthese"]), true);
+  assert.equal(gradeAnswer(multi, ["Sonne", "Stern", "Fotosynthese"]), "correct");
+  assert.equal(gradeAnswer(multi, ["Mond", "Stern", "Fotosynthese"]), "incorrect");
+
+  const parts = questionFeedbackParts(multi, ["Mond", "Stern", "Fotosynthese"]);
+  assert.ok(parts);
+  assert.equal(parts.totalCount, 3);
+  assert.equal(parts.correctCount, 2);
+  assert.deepEqual(parts.states, { "0": "incorrect", "1": "correct", "2": "correct" });
+
+  // DTO keeps separate shuffled word banks per item
+  const state = learningQuizState([multi], 1, undefined);
+  const dto = learningQuizDto([multi], state, false, false);
+  assert.ok(dto);
+  const q = dto.items[0];
+  assert.equal(q.type, "cloze");
+  if (q.type === "cloze") {
+    assert.equal(q.items?.length, 2);
+    assert.deepEqual([...q.items![0].words].sort(), ["Mond", "Sonne", "Stern"]);
+    assert.deepEqual(q.items![1].words, ["Fotosynthese"]);
+  }
+});
+
+test("parseGlossaryText and mergeGlossaryEntries handle formats, duplicates, invalid lines, and cap", () => {
+  const input = [
+    "Begriff: Erklärung",
+    "- Glaubenssatz: Tief verankerte Überzeugung: wichtig im Coaching.",
+    "1. Mentaltraining; Gezieltes Üben mentaler Stärke.",
+    "Fokus\tBewusste Ausrichtung der Aufmerksamkeit",
+    "Resilienz – Innere Widerstandskraft",
+    "Glaubenssatz: Aktualisierte Definition.",
+    "Zeile ohne Trennzeichen",
+    `${"A".repeat(121)}: Zu lang`,
+  ].join("\n");
+
+  const parsed = parseGlossaryText(input);
+  assert.equal(parsed.duplicateCountInInput, 1);
+  assert.equal(parsed.entries.length, 4);
+  assert.equal(parsed.entries[0].term, "Glaubenssatz");
+  assert.equal(parsed.entries[0].definition, "Aktualisierte Definition.");
+  assert.equal(parsed.entries[1].term, "Mentaltraining");
+  assert.equal(parsed.entries[2].term, "Fokus");
+  assert.equal(parsed.entries[3].term, "Resilienz");
+  assert.equal(parsed.invalidLines.length, 2);
+  assert.equal(parsed.invalidLines[0].reason, "missing_separator");
+  assert.equal(parsed.invalidLines[1].reason, "term_too_long");
+
+  const existing = [
+    { id: "11111111-1111-4111-8111-111111111111", term: "Glaubenssatz", definition: "Alt" },
+  ];
+  let seq = 0;
+  const skip = mergeGlossaryEntries(existing, parsed.entries, {
+    overwriteExisting: false,
+    createId: () => `id-${++seq}`,
+  });
+  assert.equal(skip.added, 3);
+  assert.equal(skip.updated, 0);
+  assert.equal(skip.skippedExisting, 1);
+  assert.equal(skip.next[0].definition, "Alt");
+
+  const overwrite = mergeGlossaryEntries(existing, parsed.entries, {
+    overwriteExisting: true,
+    createId: () => `id-${++seq}`,
+  });
+  assert.equal(overwrite.added, 3);
+  assert.equal(overwrite.updated, 1);
+  assert.equal(overwrite.next[0].definition, "Aktualisierte Definition.");
+
+  const capped = mergeGlossaryEntries(existing, parsed.entries, {
+    overwriteExisting: false,
+    maxEntries: 2,
+    createId: () => `id-${++seq}`,
+  });
+  assert.equal(capped.overflow, 2);
+  assert.equal(capped.next.length, 2);
+});
+
+test("resolveUploadMime, hasMediaSignature, isInlineSafeDownload, and lessonInputSchema support multi-format downloads", () => {
+  // MIME resolution across OS/browser quirks
+  assert.equal(resolveUploadMime("workbook.pdf", "application/pdf"), "application/pdf");
+  assert.equal(
+    resolveUploadMime("vorlage.docx", "application/octet-stream"),
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  );
+  assert.equal(
+    resolveUploadMime("vorlage.docx", "application/zip"),
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  );
+  assert.equal(
+    resolveUploadMime("tabelle.xlsx", ""),
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  );
+  assert.equal(resolveUploadMime("daten.csv", "application/vnd.ms-excel"), "text/csv");
+  assert.equal(resolveUploadMime("notizen.md", "text/plain"), "text/markdown");
+  assert.equal(resolveUploadMime("buch.epub", "application/octet-stream"), "application/epub+zip");
+  assert.equal(resolveUploadMime("bonus.zip", "application/x-zip-compressed"), "application/zip");
+  assert.equal(resolveUploadMime("meditation.m4a", "audio/x-m4a"), "audio/mp4");
+  assert.equal(resolveUploadMime("sound.wav", "audio/x-wav"), "audio/wav");
+
+  // Unsafe formats rejected even with spoofed MIME
+  assert.equal(resolveUploadMime("seite.html", "text/plain"), null);
+  assert.equal(resolveUploadMime("grafik.svg", "image/png"), null);
+  assert.equal(resolveUploadMime("makro.docm", "application/zip"), null);
+  assert.equal(resolveUploadMime("app.exe", "application/octet-stream"), null);
+  assert.equal(resolveUploadMime("script.js", "text/plain"), null);
+
+  // Magic byte / content signature checks
+  const zipHeader = new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0, 0, 0, 0]);
+  assert.equal(hasMediaSignature(zipHeader, "application/zip"), true);
+  assert.equal(
+    hasMediaSignature(zipHeader, "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+    true,
+  );
+  assert.equal(hasMediaSignature(zipHeader, "application/epub+zip"), true);
+  assert.equal(hasMediaSignature(new Uint8Array([0x25, 0x50, 0x44, 0x46]), "application/zip"), false);
+
+  const oleHeader = new Uint8Array([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+  assert.equal(hasMediaSignature(oleHeader, "application/msword"), true);
+  assert.equal(hasMediaSignature(oleHeader, "application/vnd.ms-excel"), true);
+
+  assert.equal(hasMediaSignature(new TextEncoder().encode("{\\rtf1"), "application/rtf"), true);
+  assert.equal(hasMediaSignature(new TextEncoder().encode("RIFFxxxxWAVE"), "audio/wav"), true);
+  assert.equal(hasMediaSignature(new TextEncoder().encode("xxxxftypM4A "), "audio/mp4"), true);
+
+  // Tiny plain text / csv / md (< 12 bytes) accepted; NUL bytes rejected
+  assert.equal(hasMediaSignature(new TextEncoder().encode("a;b\n"), "text/csv"), true);
+  assert.equal(hasMediaSignature(new TextEncoder().encode("# Hi"), "text/markdown"), true);
+  assert.equal(hasMediaSignature(new Uint8Array([0x41, 0x00, 0x42]), "text/plain"), false);
+
+  // Inline safety: only PDF and native audio
+  assert.equal(isInlineSafeDownload("application/pdf"), true);
+  assert.equal(isInlineSafeDownload("audio/mpeg"), true);
+  assert.equal(isInlineSafeDownload("audio/wav"), true);
+  assert.equal(isInlineSafeDownload("audio/mp4"), true);
+  assert.equal(isInlineSafeDownload("application/zip"), false);
+  assert.equal(isInlineSafeDownload("text/plain"), false);
+  assert.equal(isInlineSafeDownload("application/epub+zip"), false);
+  assert.equal(
+    isInlineSafeDownload("application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+    false,
+  );
+
+  // Backwards compatibility for legacy & new download blocks
+  const blockId = "66666666-6666-4666-8666-666666666666";
+  const mediaId = "77777777-7777-4777-8777-777777777777";
+  assert.equal(
+    lessonInputSchema.safeParse({ id: blockId, type: "pdf", title: "Skript", url: "", mediaId, description: "" }).success,
+    true,
+  );
+  assert.equal(
+    lessonInputSchema.safeParse({
+      id: blockId,
+      type: "pdf",
+      title: "Workbook",
+      url: "",
+      mediaId,
+      description: "Zum Ausfüllen",
+      fileName: "workbook.docx",
+      mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    }).success,
     true,
   );
 });

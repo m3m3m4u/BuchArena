@@ -49,6 +49,10 @@ export const questionMediaSchema = z.object({ type: z.enum(["image", "audio"]), 
 export type QuestionMedia = z.infer<typeof questionMediaSchema>;
 const choiceOptionSchema = z.object({ id: z.uuid(), text: z.string().max(1000), media: questionMediaSchema.optional() });
 const matchPairSchema = z.object({ id: z.uuid(), left: z.string().max(1000), right: z.string().max(1000), leftMedia: questionMediaSchema.optional(), rightMedia: questionMediaSchema.optional() });
+const freeTextSubQuestionSchema = z.object({ id: z.uuid(), prompt: z.string().max(4000), sampleAnswer: z.string().max(8000), criteria: z.string().max(4000).default("") });
+const clozeItemSchema = z.object({ id: z.uuid(), prompt: z.string().max(4000).default(""), text: z.string().max(12000), distractors: z.array(z.string().trim().min(1).max(1000)).max(10).optional() });
+export type FreeTextSubQuestion = z.infer<typeof freeTextSubQuestionSchema>;
+export type ClozeItem = z.infer<typeof clozeItemSchema>;
 
 export function isValidMediaSource(media: QuestionMedia): boolean {
   if (media.mediaId) return true;
@@ -95,8 +99,9 @@ export const draftQuestionSchema = z.discriminatedUnion("type", [
     inputMode: z.enum(["bank", "text"]).optional(),
     distractors: z.array(z.string().trim().min(1).max(1000)).max(10).optional(),
     caseSensitive: z.boolean().optional(),
+    items: z.array(clozeItemSchema).max(20).optional(),
   }),
-  z.object({ ...base, type: z.literal("freeText"), sampleAnswer: z.string().max(8000), criteria: z.string().max(4000) }),
+  z.object({ ...base, type: z.literal("freeText"), sampleAnswer: z.string().max(8000), criteria: z.string().max(4000), subQuestions: z.array(freeTextSubQuestionSchema).max(20).optional() }),
   z.object({ ...base, type: z.literal("numeric"), ...numericFields, ...numericRangeFields }),
   z.object({ ...base, type: z.literal("errorCorrection"), ...correctionFields }),
   z.object({ ...base, type: z.literal("categorize"), ...categoryFields }),
@@ -105,7 +110,7 @@ export const draftQuestionSchema = z.discriminatedUnion("type", [
   z.object({ ...base, type: z.literal("trueFalse"), ...trueFalseFields }),
   z.object({ ...base, type: z.literal("imageHotspot"), ...imageHotspotFields }),
 ]).superRefine((question, context) => {
-  const items = "options" in question ? question.options : "pairs" in question ? question.pairs : "items" in question ? question.items : [];
+  const items = ("options" in question ? question.options : "pairs" in question ? question.pairs : "items" in question ? question.items : []) ?? [];
   if (new Set(items.map((item) => item.id)).size !== items.length || items.some((item) => item.id === question.id)) context.addIssue({ code: "custom", message: "duplicate_question_item_ids" });
   if ("correctOptionIds" in question && (new Set(question.correctOptionIds).size !== question.correctOptionIds.length || question.correctOptionIds.some((id) => !items.some((item) => item.id === id)))) context.addIssue({ code: "custom", message: "invalid_correct_options" });
   if (question.type === "categorize") {
@@ -118,16 +123,42 @@ export const draftQuestionSchema = z.discriminatedUnion("type", [
     const ids = [...question.statements.map(statement => statement.id), question.id];
     if (new Set(ids).size !== ids.length) context.addIssue({ code: "custom", message: "duplicate_question_item_ids" });
   }
+  if (question.type === "freeText" && question.subQuestions?.length) {
+    const ids = [question.id, ...question.subQuestions.map((sub) => sub.id)];
+    if (new Set(ids).size !== ids.length) context.addIssue({ code: "custom", message: "duplicate_question_item_ids" });
+  }
+  if (question.type === "cloze" && question.items?.length) {
+    const ids = [question.id, ...question.items.map((entry) => entry.id)];
+    if (new Set(ids).size !== ids.length) context.addIssue({ code: "custom", message: "duplicate_question_item_ids" });
+  }
 });
 export type DraftQuestion = z.infer<typeof draftQuestionSchema>;
 export type QuestionType = DraftQuestion["type"];
 
+/** Normalize single-text and multi-item cloze questions into a uniform list of items. */
+export function clozeEffectiveItems(question: Extract<DraftQuestion, { type: "cloze" }>): ClozeItem[] {
+  if (question.items?.length) return question.items;
+  return [{ id: question.id, prompt: "", text: question.text, ...(question.distractors ? { distractors: question.distractors } : {}) }];
+}
+
 export function isClozeAttemptValid(question: Extract<DraftQuestion, { type: "cloze" }>, answer: unknown): answer is string[] {
-  if (question.inputMode === "text") {
-    const { solutions } = clozeSolutions(question.text);
-    return Array.isArray(answer) && answer.length === solutions.length && answer.every((word) => typeof word === "string" && word.trim().length > 0 && word.length <= 1000);
+  if (!Array.isArray(answer)) return false;
+  const effectiveItems = clozeEffectiveItems(question);
+  const perItem = effectiveItems.map((entry) => clozeSolutions(entry.text));
+  const totalGaps = perItem.reduce((sum, entry) => sum + entry.solutions.length, 0);
+  if (answer.length !== totalGaps) return false;
+  let offset = 0;
+  for (let index = 0; index < effectiveItems.length; index++) {
+    const count = perItem[index].solutions.length;
+    const slice = answer.slice(offset, offset + count);
+    offset += count;
+    if (question.inputMode === "text") {
+      if (!slice.every((word) => typeof word === "string" && word.trim().length > 0 && word.length <= 1000)) return false;
+    } else if (!isClozeAnswer(perItem[index].solutions.map((s) => s[0] ?? ""), slice, effectiveItems[index].distractors ?? [])) {
+      return false;
+    }
   }
-  return isClozeAnswer(clozeParts(question.text).words, answer, question.distractors ?? []);
+  return true;
 }
 
 export function createDraftQuestion(type: QuestionType): DraftQuestion {
@@ -168,7 +199,16 @@ export function duplicateDraftQuestion(question: DraftQuestion): DraftQuestion {
     case "sort":
       return { ...base, items: base.items.map((entry) => ({ ...entry, id: randomId() })) };
     case "cloze":
-      return { ...base, ...(base.distractors ? { distractors: [...base.distractors] } : {}) };
+      return {
+        ...base,
+        ...(base.distractors ? { distractors: [...base.distractors] } : {}),
+        ...(base.items ? { items: base.items.map((entry) => ({ ...entry, id: randomId(), ...(entry.distractors ? { distractors: [...entry.distractors] } : {}) })) } : {}),
+      };
+    case "freeText":
+      return {
+        ...base,
+        ...(base.subQuestions ? { subQuestions: base.subQuestions.map((sub) => ({ ...sub, id: randomId() })) } : {}),
+      };
     case "numeric":
       return { ...base, unitAliases: [...base.unitAliases] };
     case "categorize": {
@@ -192,13 +232,19 @@ export function duplicateDraftQuestion(question: DraftQuestion): DraftQuestion {
   }
 }
 
-export function questionSummaryPrompt(question: { prompt: string; areas?: readonly { prompt: string }[]; prompts?: readonly { prompt: string }[] }): string {
+export function questionSummaryPrompt(
+  question: { prompt: string; areas?: readonly { prompt: string }[]; prompts?: readonly { prompt: string }[]; subQuestions?: readonly { prompt: string }[]; items?: readonly { prompt?: string; text?: string }[] },
+  fallback = "Bildbereich markieren",
+): string {
   const direct = question.prompt.trim();
   if (direct) return direct;
-  const entries = (question.areas ?? question.prompts ?? [])
-    .map((item, index) => item.prompt.trim() ? `${index + 1}. ${item.prompt.trim()}` : "")
+  const entries = (question.areas ?? question.prompts ?? question.subQuestions ?? question.items ?? [])
+    .map((item, index) => {
+      const text = ("prompt" in item && typeof item.prompt === "string" ? item.prompt : "").trim();
+      return text ? `${index + 1}. ${text}` : "";
+    })
     .filter(Boolean);
-  return entries.join(" · ") || "Bildbereich markieren";
+  return entries.join(" · ") || fallback;
 }
 
 export function isQuestionReady(question: DraftQuestion): boolean {
@@ -209,7 +255,9 @@ export function isQuestionReady(question: DraftQuestion): boolean {
 export function questionReadinessIssues(question: DraftQuestion) {
   const issues: ("prompt" | "mediaSource" | "imageAlt" | "choiceOptions" | "correctOptions" | "pairs" | "sortItems" | "clozeText" | "sampleAnswer" | "criteria" | "numericAnswer" | "correctionText" | "categories" | "imageMarkers" | "shortAnswer" | "trueFalseAnswer" | "imageHotspots")[] = [];
   const pushIssue = (issue: (typeof issues)[number]) => { if (!issues.includes(issue)) issues.push(issue); };
-  if (question.type !== "imageHotspot" && !question.prompt.trim()) issues.push("prompt");
+  const hasSubPrompts = (question.type === "freeText" && Boolean(question.subQuestions?.length))
+    || (question.type === "cloze" && Boolean(question.items?.length) && question.items!.some((entry) => entry.prompt.trim()));
+  if (question.type !== "imageHotspot" && !hasSubPrompts && !question.prompt.trim()) issues.push("prompt");
   if (question.media && !isValidMediaSource(question.media)) pushIssue("mediaSource");
   const checkItemMedia = (_text: string, media?: QuestionMedia) => {
     if (!media) return;
@@ -235,10 +283,28 @@ export function questionReadinessIssues(question: DraftQuestion) {
       if (!distinctEntries(question.pairs.map((pair) => ({ text: pair.left, media: pair.leftMedia }))) || !distinctEntries(question.pairs.map((pair) => ({ text: pair.right, media: pair.rightMedia })))) issues.push("pairs");
       break;
     case "sort": if (!distinctText(question.items.map((item) => item.text))) issues.push("sortItems"); break;
-    case "cloze": if (!isClozeTextReady(question.text)) issues.push("clozeText"); break;
+    case "cloze": {
+      if (question.items?.length) {
+        let totalGaps = 0;
+        const valid = question.items.every((entry) => {
+          totalGaps += clozeSolutions(entry.text).solutions.length;
+          return isClozeTextReady(entry.text);
+        });
+        if (!valid || totalGaps > 100) issues.push("clozeText");
+      } else if (!isClozeTextReady(question.text)) {
+        issues.push("clozeText");
+      }
+      break;
+    }
     case "freeText":
-      if (!question.sampleAnswer.trim()) issues.push("sampleAnswer");
-      if (!question.criteria.trim()) issues.push("criteria");
+      if (question.subQuestions?.length) {
+        if (question.subQuestions.some((sub) => !sub.prompt.trim())) pushIssue("prompt");
+        if (question.subQuestions.some((sub) => !sub.sampleAnswer.trim())) pushIssue("sampleAnswer");
+      } else {
+        if (!question.sampleAnswer.trim()) issues.push("sampleAnswer");
+        if (!question.criteria.trim()) issues.push("criteria");
+      }
+      break;
   }
   return issues;
 }
@@ -259,8 +325,8 @@ export function gradeAnswer(question: DraftQuestion, answer: unknown): Grade {
   if (isExtendedQuestion(question)) return gradeExtendedAnswer(question, answer);
   if (question.type === "cloze") {
     if (!isClozeAttemptValid(question, answer)) return "incorrect";
-    const { solutions } = clozeSolutions(question.text);
-    return solutions.every((items, index) => clozeEntryMatches(items, answer[index], question.inputMode, question.caseSensitive)) ? "correct" : "incorrect";
+    const allSolutions = clozeEffectiveItems(question).flatMap((entry) => clozeSolutions(entry.text).solutions);
+    return allSolutions.every((items, index) => clozeEntryMatches(items, answer[index], question.inputMode, question.caseSensitive)) ? "correct" : "incorrect";
   }
   if (question.type === "match") {
     if (answer === null || typeof answer !== "object" || Array.isArray(answer)) return "incorrect";
@@ -313,15 +379,15 @@ export function questionFeedbackParts(question: DraftQuestion, answer: unknown):
     }
     case "cloze": {
       if (!Array.isArray(answer)) return null;
-      const { solutions } = clozeSolutions(question.text);
+      const allSolutions = clozeEffectiveItems(question).flatMap((entry) => clozeSolutions(entry.text).solutions);
       const states: Record<string, QuestionPartState> = {};
       let correctCount = 0;
-      for (const [index, items] of solutions.entries()) {
+      for (const [index, items] of allSolutions.entries()) {
         const ok = typeof answer[index] === "string" && clozeEntryMatches(items, answer[index], question.inputMode, question.caseSensitive);
         states[String(index)] = ok ? "correct" : "incorrect";
         if (ok) correctCount++;
       }
-      return { correctCount, totalCount: solutions.length, states };
+      return { correctCount, totalCount: allSolutions.length, states };
     }
     case "categorize": {
       if (!answer || typeof answer !== "object" || Array.isArray(answer)) return null;

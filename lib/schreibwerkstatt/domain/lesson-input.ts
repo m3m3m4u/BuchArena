@@ -22,7 +22,7 @@ export const lessonInputSchema = z.discriminatedUnion("type", [
     durationSeconds: z.number().finite().positive().max(604800).optional(),
   }).refine((block) => !block.mediaId || !block.url, "ambiguous_video_source"),
   z.object({ ...mediaSource, type: z.literal("image"), alt: z.string().max(1000), caption: z.string().max(2000) }).refine((block) => !block.mediaId || !block.url, "ambiguous_image_source"),
-  z.object({ ...mediaSource, type: z.literal("pdf"), description: z.string().max(2000) }).refine((block) => !block.mediaId || !block.url, "ambiguous_pdf_source"),
+  z.object({ ...mediaSource, type: z.literal("pdf"), description: z.string().max(2000), fileName: z.string().max(255).optional(), mimeType: z.string().max(120).optional() }).refine((block) => !block.mediaId || !block.url, "ambiguous_pdf_source"),
 ]);
 export type LessonInput = z.infer<typeof lessonInputSchema>;
 export type VideoInput = Extract<LessonInput, { type: "video" }>;

@@ -141,7 +141,7 @@ export function DraftWorkshop({ labels, playerLabels, accountLabels, mediaLabels
         <details className="draft-section workshop-editor-section" ref={lessonSectionRef}>
           <summary><Icon name="chevron" /><h2>{labels.sections.lessons}</h2></summary>
           <div className="workshop-editor-section-body">
-          <div className="editor-heading-actions"><button type="button" className="button button-secondary" onClick={addLesson} disabled={draft.lessons.length >= 4000}>{labels.addLesson}</button></div>
+          <div className="editor-heading-actions"><button type="button" className="button button-add-lesson" onClick={addLesson} disabled={draft.lessons.length >= 4000}>{labels.addLesson}</button></div>
           {!draft.lessons.length && <p className="draft-empty">{labels.emptyLessons}</p>}
             <ul className="editor-lesson-list">
               {draft.lessons.map((lesson, lessonIndex) => <li key={lesson.id} className={selectedLesson?.id === lesson.id && isLessonExpanded ? "is-editing" : ""}>

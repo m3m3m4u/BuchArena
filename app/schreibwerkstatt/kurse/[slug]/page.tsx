@@ -19,6 +19,9 @@ import { stripePaymentsAvailable } from "@/lib/schreibwerkstatt/stripe";
 import { StructuredData } from "@/components/schreibwerkstatt/structured-data";
 import { courseStructuredData } from "@/lib/schreibwerkstatt/domain/structured-data";
 import { siteOrigin } from "@/lib/schreibwerkstatt/domain/site-url";
+import { requireSwAdmin } from "@/lib/schreibwerkstatt/auth";
+import { getSwDatabase } from "@/lib/schreibwerkstatt/db/client";
+import { SW_COLLECTIONS } from "@/lib/schreibwerkstatt/db/collection-names";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +41,15 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const { slug: segment } = await params;
   const catalog = requireAvailableCatalog(await getCourseCatalog(segment));
   const course = catalog.courses[0];
-  if (!course) notFound();
+  if (!course) {
+    const admin = await requireSwAdmin();
+    if (admin) {
+      const db = await getSwDatabase();
+      const draft = await db.collection<{ _id: string }>(SW_COLLECTIONS.courseDrafts).findOne({ "publication.slug": segment }, { projection: { _id: 1 } });
+      if (draft) redirect(`/admin/schreibwerkstatt/kurse/${draft._id}`);
+    }
+    notFound();
+  }
   const canonical = publicCourseSlug(course);
   if (segment !== canonical) redirect(`/schreibwerkstatt/kurse/${canonical}`);
   const locale = await getRequestLocale();

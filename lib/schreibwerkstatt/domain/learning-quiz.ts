@@ -6,7 +6,7 @@ import { correctionParts, extendedSolution, isExtendedAnswer, isExtendedQuestion
 import { questionProblemSchema } from "./question-problem";
 
 const pointAnswerSchema = z.object({ x: z.number().finite().min(0).max(100), y: z.number().finite().min(0).max(100) }).strict();
-const answerSchema = z.union([z.string().max(8000), z.array(z.string().max(1000)).max(100), z.array(pointAnswerSchema).min(1).max(9), z.record(z.uuid(), pointAnswerSchema).refine((value) => Object.keys(value).length <= 9), z.record(z.uuid(), z.string().max(1000)).refine((value) => Object.keys(value).length <= 20), z.record(z.uuid(), z.array(z.uuid()).max(9)).refine(value => Object.keys(value).length <= 20)]);
+const answerSchema = z.union([z.string().max(8000), z.array(z.string().max(1000)).max(100), z.array(pointAnswerSchema).min(1).max(9), z.record(z.uuid(), pointAnswerSchema).refine((value) => Object.keys(value).length <= 9), z.record(z.uuid(), z.string().max(8000)).refine((value) => Object.keys(value).length <= 20), z.record(z.uuid(), z.array(z.uuid()).max(9)).refine(value => Object.keys(value).length <= 20)]);
 export type LearningAnswer = z.infer<typeof answerSchema>;
 const revision = { version: z.number().int().nonnegative(), publicationVersion: z.number().int().positive() };
 export const quizActionSchema = z.discriminatedUnion("action", [
@@ -41,8 +41,8 @@ export type LearningQuestion = QuestionBase & (
   { type: "singleChoice" | "multipleChoice"; options: LearningMediaItem[] } |
   { type: "match"; left: LearningMediaItem[]; right: LearningMediaItem[] } |
   { type: "sort"; items: Item[] } |
-  { type: "cloze"; segments: string[]; words: string[]; inputMode?: "bank" | "text" } |
-  { type: "freeText" }
+  { type: "cloze"; segments: string[]; words: string[]; inputMode?: "bank" | "text"; items?: { id: string; prompt: string; segments: string[]; words: string[] }[] } |
+  { type: "freeText"; subQuestions?: { id: string; prompt: string }[] }
   | { type: "numeric"; unitRequired: boolean }
   | { type: "errorCorrection"; segments: string[]; tokens: string[]; requireCorrection: boolean; errorCount?: number }
   | { type: "categorize"; categories: Item[]; items: Item[] }
@@ -53,8 +53,8 @@ export type LearningQuestion = QuestionBase & (
 );
 export type LearningQuiz = {
   items: LearningQuestion[]; state: StoredLearningQuiz["state"]; answers: StoredLearningQuiz["answers"];
-  feedback: { explanation: string; sampleAnswer?: string; criteria?: string; solution?: string; parts?: QuestionFeedbackParts; hotspotAreas?: HotspotArea[] } | null;
-  retryHelp: { attempt: number; previousAnswer: string; assessment?: AiAssessment; criteria: string; sampleAnswer?: string; explanation?: string } | null;
+  feedback: { explanation: string; sampleAnswer?: string; criteria?: string; subQuestions?: { id: string; prompt: string; sampleAnswer: string; criteria: string }[]; solution?: string; parts?: QuestionFeedbackParts; hotspotAreas?: HotspotArea[] } | null;
+  retryHelp: { attempt: number; previousAnswer: string; previousAnswers?: Record<string, string>; subQuestions?: { id: string; prompt: string; sampleAnswer?: string; criteria: string }[]; assessment?: AiAssessment; criteria: string; sampleAnswer?: string; explanation?: string } | null;
   reset: boolean;
   aiAvailable: boolean;
   review: ReturnType<typeof reviewSummary>;
@@ -88,10 +88,29 @@ export function learningQuizDto(questions: DraftQuestion[], value: StoredLearnin
   const current = questions.find((question) => question.id === value.state.active[0]);
   const previous = current ? value.answers[current.id] : undefined;
   const comparison = current?.type === "freeText" && previous?.round === value.state.round;
-  const retryHelp = current?.type === "freeText" && value.state.phase === "answer" && previous && previous.round < value.state.round && previous.grade === "incorrect" && previous.attempts > 0 && typeof previous.answer === "string" ? {
-    attempt: previous.attempts + 1, previousAnswer: previous.answer, assessment: previous.assessment, criteria: current.criteria,
-    ...(previous.attempts >= 2 ? { sampleAnswer: current.sampleAnswer, ...(current.explanation.trim() ? { explanation: current.explanation } : {}) } : {}),
-  } : null;
+  const retryHelp = current?.type === "freeText" && value.state.phase === "answer" && previous && previous.round < value.state.round && previous.grade === "incorrect" && previous.attempts > 0
+    ? current.subQuestions?.length && previous.answer && typeof previous.answer === "object" && !Array.isArray(previous.answer)
+      ? {
+          attempt: previous.attempts + 1,
+          previousAnswer: "",
+          previousAnswers: previous.answer as Record<string, string>,
+          subQuestions: current.subQuestions.map((sub) => ({
+            id: sub.id,
+            prompt: sub.prompt,
+            criteria: sub.criteria,
+            ...(previous.attempts >= 2 ? { sampleAnswer: sub.sampleAnswer } : {}),
+          })),
+          assessment: previous.assessment,
+          criteria: current.criteria,
+          ...(previous.attempts >= 2 && current.explanation.trim() ? { explanation: current.explanation } : {}),
+        }
+      : typeof previous.answer === "string"
+        ? {
+            attempt: previous.attempts + 1, previousAnswer: previous.answer, assessment: previous.assessment, criteria: current.criteria,
+            ...(previous.attempts >= 2 ? { sampleAnswer: current.sampleAnswer, ...(current.explanation.trim() ? { explanation: current.explanation } : {}) } : {}),
+          }
+        : null
+    : null;
   return {
     items: questions.filter((question) => !value.selection || value.selection.includes(question.id)).map((question): LearningQuestion => {
       const hint = question.hint?.trim();
@@ -105,12 +124,26 @@ export function learningQuizDto(questions: DraftQuestion[], value: StoredLearnin
         };
         case "sort": return { ...base, type: "sort", items: shuffled(question.items) };
         case "cloze": {
+          if (question.items?.length) {
+            const items = question.items.map((entry) => {
+              const { segments, words } = clozeParts(entry.text);
+              return {
+                id: entry.id,
+                prompt: entry.prompt,
+                segments,
+                words: question.inputMode === "text" ? [] : shuffled([...words, ...(entry.distractors ?? [])]),
+              };
+            });
+            return { ...base, type: "cloze", segments: [], words: [], ...(question.inputMode === "text" ? { inputMode: "text" as const } : {}), items };
+          }
           const { segments, words } = clozeParts(question.text);
           return question.inputMode === "text"
             ? { ...base, type: "cloze", segments, words: [], inputMode: "text" }
             : { ...base, type: "cloze", segments, words: shuffled([...words, ...(question.distractors ?? [])]) };
         }
-        case "freeText": return { ...base, type: "freeText" };
+        case "freeText": return question.subQuestions?.length
+          ? { ...base, type: "freeText", subQuestions: question.subQuestions.map(({ id, prompt }) => ({ id, prompt })) }
+          : { ...base, type: "freeText" };
         case "numeric": case "errorCorrection": case "categorize": case "imageLabel": case "shortAnswer": case "trueFalse": case "imageHotspot": return extendedLearningQuestion(question)!;
       }
     }),
@@ -122,7 +155,11 @@ export function learningQuizDto(questions: DraftQuestion[], value: StoredLearnin
         ...(value.state.phase === "feedback" && isExtendedQuestion(current) ? { solution: extendedSolution(current) } : {}),
         ...(value.state.phase === "feedback" && current.type === "imageHotspot" ? { hotspotAreas: current.areas } : {}),
         ...(parts ? { parts } : {}),
-        ...(comparison && current.type === "freeText" ? { sampleAnswer: current.sampleAnswer, criteria: current.criteria } : {}),
+        ...(comparison && current.type === "freeText" ? {
+          sampleAnswer: current.sampleAnswer,
+          criteria: current.criteria,
+          ...(current.subQuestions?.length ? { subQuestions: current.subQuestions.map(({ id, prompt, sampleAnswer, criteria }) => ({ id, prompt, sampleAnswer, criteria })) } : {}),
+        } : {}),
       };
     })() : null,
   };
@@ -174,7 +211,17 @@ export function applyQuizAction(questions: DraftQuestion[], value: StoredLearnin
   let grade: "correct" | "incorrect" | "ungraded";
   const answer = action.answer;
   if (question.type === "freeText") {
-    if (typeof answer !== "string" || !answer.trim() || (previous?.round === value.state.round && previous.grade === "ungraded")) throw new QuizAnswerError();
+    if (previous?.round === value.state.round && previous.grade === "ungraded") throw new QuizAnswerError();
+    if (question.subQuestions?.length) {
+      if (!answer || typeof answer !== "object" || Array.isArray(answer)) throw new QuizAnswerError();
+      const map = answer as Record<string, unknown>;
+      const expectedIds = question.subQuestions.map((sub) => sub.id);
+      if (Object.keys(map).length !== expectedIds.length || !expectedIds.every((id) => Object.hasOwn(map, id) && typeof map[id] === "string" && map[id].trim().length > 0 && map[id].length <= 8000)) {
+        throw new QuizAnswerError();
+      }
+    } else {
+      if (typeof answer !== "string" || !answer.trim()) throw new QuizAnswerError();
+    }
     grade = "ungraded";
   } else if (isExtendedQuestion(question)) {
     if (!isExtendedAnswer(question, answer)) throw new QuizAnswerError();

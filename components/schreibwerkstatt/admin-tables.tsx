@@ -51,15 +51,20 @@ export function AdminCoursesTable({ courses, busy, onAction }: { courses: AdminC
           <tr key={`${course.source}:${course.id}`}>
             <th scope="row">{course.title}</th>
             <td>{course.ownerName}<small>{course.ownerEmail}</small></td>
-            <td>{statuses[course.status] ?? course.status}</td>
+            <td>{statuses[course.status] ?? course.status}{course.deleted && <small>Im Papierkorb</small>}</td>
             <td>{course.disabled ? "Deaktiviert" : "Aktiv"}</td>
             <td>
               <div className="admin-row-actions">
                 <button className="text-button" type="button" disabled={busy} onClick={() => onAction({ kind: "course", ...course, name: course.title })}>
                   {course.disabled ? "Aktivieren" : "Deaktivieren"}
                 </button>
+                {course.source === "workshop" && (
+                  <Link className="underlined-link" href={`/admin/schreibwerkstatt/kurse/${course.id}`} prefetch={false}>
+                    {course.status === "published" && !course.disabled ? "Vorschau / Entwurf" : "Kurs ansehen"}
+                  </Link>
+                )}
                 {course.slug && course.status === "published" && !course.disabled && (
-                  <Link className="underlined-link" href={`/schreibwerkstatt/kurse/${course.slug}`} prefetch={false}>Kurs ansehen</Link>
+                  <Link className="underlined-link" href={`/schreibwerkstatt/kurse/${course.slug}`} prefetch={false}>Öffentliche Seite</Link>
                 )}
               </div>
             </td>

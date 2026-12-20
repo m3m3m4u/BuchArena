@@ -2,7 +2,7 @@ export const runtime = "nodejs";
 import { apiError, RequestError, requireOrigin, requireUser } from "@/lib/schreibwerkstatt/api";
 import { hasPermission } from "@/lib/schreibwerkstatt/domain/access";
 import { mediaSchema } from "@/lib/schreibwerkstatt/domain/schemas";
-import { hasMediaSignature, uploadTypes, type UploadMime } from "@/lib/schreibwerkstatt/domain/media-upload";
+import { hasMediaSignature, resolveUploadMime, uploadTypes, type UploadMime } from "@/lib/schreibwerkstatt/domain/media-upload";
 import { MediaStorageError } from "@/lib/schreibwerkstatt/domain/media-storage";
 import { getCollections } from "@/lib/schreibwerkstatt/db/collections";
 import { ensureMediaDirectory, webdavRequest } from "@/lib/schreibwerkstatt/webdav";
@@ -42,16 +42,16 @@ export async function POST(request: Request) {
     requireOrigin(request);
     const user = await requireUser(request);
     if (!hasPermission({ userId: user._id, roles: user.roles }, "course:create")) throw new RequestError(403);
-    const mime = request.headers.get("content-type") || "";
-    if (!Object.hasOwn(uploadTypes, mime)) throw new RequestError(415);
-    const mimeType = mime as UploadMime;
+    const rawMime = request.headers.get("content-type") || "";
+    let name: string;
+    try { name = decodeURIComponent(request.headers.get("x-file-name") || ""); } catch { throw new RequestError(400); }
+    if (!name || name.length > 255 || [...name].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)) throw new RequestError(400);
+    const mimeType = resolveUploadMime(name, rawMime);
+    if (!mimeType) throw new RequestError(415);
     const spec = uploadTypes[mimeType];
     const length = request.headers.get("content-length");
     if (length && (!/^\d+$/.test(length) || Number(length) > spec.maxBytes)) throw new RequestError(413);
     if (!request.body) throw new RequestError(400);
-    let name: string;
-    try { name = decodeURIComponent(request.headers.get("x-file-name") || ""); } catch { throw new RequestError(400); }
-    if (!name || name.length > 255 || [...name].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)) throw new RequestError(400);
     const collections = await getCollections();
     const creator = await collections.creators.findOne({ userId: user._id });
     if (!creator) throw new RequestError(403);
@@ -79,7 +79,12 @@ export async function POST(request: Request) {
         controller.enqueue(prefix);
         if (chunk.length > needed) controller.enqueue(chunk.subarray(needed));
       },
-      flush() {
+      flush(controller) {
+        if (!checked && prefix.length > 0) {
+          if (!hasMediaSignature(prefix, mimeType)) { validationError = new RequestError(415); throw validationError; }
+          checked = true;
+          controller.enqueue(prefix);
+        }
         if (!checked || (length !== null && sizeBytes !== Number(length))) { validationError = new RequestError(400); throw validationError; }
       },
     }));

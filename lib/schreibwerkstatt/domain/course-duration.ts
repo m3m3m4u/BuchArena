@@ -13,6 +13,8 @@ export function estimateQuestionSeconds(question: DraftLesson["questions"][numbe
     case "imageHotspot": return 60 + Math.max(0, question.areas.length - 1) * 30;
     case "categorize": return 90 + Math.max(0, question.items.length - 2) * 20;
     case "imageLabel": return 60 + Math.max(0, question.markers.length - 1) * 30;
+    case "freeText": return 180 + Math.max(0, (question.subQuestions?.length ?? 1) - 1) * 120;
+    case "cloze": return 90 + Math.max(0, (question.items?.length ?? 1) - 1) * 60;
     default: return questionSeconds[question.type];
   }
 }

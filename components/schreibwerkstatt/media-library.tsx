@@ -3,7 +3,7 @@ import { MediaImage } from "./media-image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mediaListSchema, type MediaItem } from "@/lib/schreibwerkstatt/domain/media-library";
-import { uploadTypes, type UploadMime } from "@/lib/schreibwerkstatt/domain/media-upload";
+import { acceptAttributeForKind, resolveUploadMime, uploadTypes, type UploadMime } from "@/lib/schreibwerkstatt/domain/media-upload";
 import { mediaUploadFailure } from "@/lib/schreibwerkstatt/domain/media-storage";
 import { formatLocale } from "@/lib/schreibwerkstatt/i18n/config";
 import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
@@ -55,24 +55,28 @@ export function MediaLibrary({ labels, fixedKind, onSelect, allowUpload = true }
   }
   async function upload(file?: File) {
     if (!file || pending) return;
-    const spec = Object.hasOwn(uploadTypes, file.type) ? uploadTypes[file.type as UploadMime] : undefined;
-    if (!spec || (fixedKind && (spec.kind !== fixedKind || (fixedKind === "download" && file.type !== "application/pdf"))) || file.size === 0 || file.size > spec.maxBytes) { setError(labels.invalidFile); return; }
+    const mime = resolveUploadMime(file.name, file.type);
+    const spec = mime ? uploadTypes[mime] : undefined;
+    if (!mime || !spec || (fixedKind && spec.kind !== fixedKind) || file.size === 0 || file.size > spec.maxBytes) { setError(labels.invalidFile); return; }
     setPending(true); setError("");
-    try { const response = await fetch("/api/schreibwerkstatt/media", { method: "POST", headers: { "Content-Type": file.type, "X-File-Name": encodeURIComponent(file.name) }, body: file }); if (!response.ok) throw mediaUploadFailure(response.status, await response.json().catch(() => null), response.status === 401 || response.status === 403 ? labels.signIn : labels.uploadFailed); setArchived(false); setQuery(""); setSearch(""); setRefresh((value) => value + 1); }
+    try { const response = await fetch("/api/schreibwerkstatt/media", { method: "POST", headers: { "Content-Type": mime, "X-File-Name": encodeURIComponent(file.name) }, body: file }); if (!response.ok) throw mediaUploadFailure(response.status, await response.json().catch(() => null), response.status === 401 || response.status === 403 ? labels.signIn : labels.uploadFailed); setArchived(false); setQuery(""); setSearch(""); setRefresh((value) => value + 1); }
     catch (failure) { setError(failure instanceof Error ? failure.message : labels.uploadFailed); setPending(false); }
   }
   return <section className="media-library" aria-label={labels.title}>
     {!onSelect && <p className="muted">{labels.note}</p>}
     <div className="media-library-controls"><label className="field-label">{labels.search}<input type="search" value={query} maxLength={100} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); setSearch(query.trim()); } }} /></label><button type="button" className="button button-secondary" disabled={pending} onClick={() => setSearch(query.trim())}>{labels.search}</button>{!fixedKind && <label className="field-label">{labels.kind}<select value={kind} onChange={(event) => setKind(event.target.value as typeof kind)}><option value="">{labels.all}</option>{Object.entries(labels.kinds).map(([value, text]) => <option key={value} value={value}>{text}</option>)}</select></label>}{!onSelect && <label className="checkbox-label"><input type="checkbox" checked={archived} onChange={(event) => setArchived(event.target.checked)} />{labels.archived}</label>}</div>
-    {allowUpload && <label className="field-label">{labels.upload}<input type="file" disabled={pending} accept={Object.entries(uploadTypes).filter(([, spec]) => !fixedKind || spec.kind === fixedKind).map(([mime]) => mime).join(",")} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; void upload(file); }} /></label>}
+    {allowUpload && <label className="field-label">{labels.upload}<input type="file" disabled={pending} accept={acceptAttributeForKind(fixedKind)} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; void upload(file); }} /></label>}
     {signIn && <p><Link href="/auth?redirect=/schreibwerkstatt" className="underlined-link">{labels.signIn}</Link></p>}{error && <p className="form-error" role="alert">{error}</p>}{pending && <p role="status">{labels.loading}</p>}
     {!pending && !signIn && !items.length && <p>{labels.empty}</p>}
-    <ul className="media-library-grid">{items.filter((item) => !fixedKind || fixedKind !== "download" || item.mimeType === "application/pdf").map((item) => <li key={item.id}>
+    <ul className="media-library-grid">{items.map((item) => {
+      const formatTag = (Object.hasOwn(uploadTypes, item.mimeType) ? uploadTypes[item.mimeType as UploadMime].extension : item.name.includes(".") ? item.name.slice(item.name.lastIndexOf(".") + 1) : "").toUpperCase();
+      return <li key={item.id}>
       {item.kind === "image" && <MediaImage src={`/api/schreibwerkstatt/media/${item.id}`} width={240} height={160} sizes="(max-width: 40rem) calc(100vw - 4rem), 400px" alt="" />}
-      <p className="media-name">{item.name}</p><p className="muted">{labels.kinds[item.kind]} · {(item.sizeBytes / 1024 / 1024).toLocaleString(formatLocale(locale), { maximumFractionDigits: 1 })} MB</p>
+      <p className="media-name">{item.name}</p><p className="muted">{formatTag ? `${labels.kinds[item.kind]} (${formatTag})` : labels.kinds[item.kind]} · {(item.sizeBytes / 1024 / 1024).toLocaleString(formatLocale(locale), { maximumFractionDigits: 1 })} MB</p>
       <div className="media-item-actions">{onSelect ? !item.archived && <button className="button button-secondary" type="button" disabled={pending} onClick={() => onSelect(item)}>{labels.use}</button> : <><a href={`/api/schreibwerkstatt/media/${item.id}`} className="underlined-link" target="_blank" rel="noopener noreferrer">{labels.open}</a><button className="text-button" type="button" disabled={pending} onClick={() => { setRenaming(item); setName(item.name); }}>{labels.rename}</button><button className="text-button" type="button" disabled={pending} onClick={() => void patch(item, { archived: !item.archived })}>{item.archived ? labels.restore : labels.archive}</button></>}</div>
       {renaming?.id === item.id && <div className="media-rename"><label className="field-label">{labels.name}<input value={name} maxLength={255} onChange={(event) => setName(event.target.value)} /></label><button className="button button-secondary" disabled={pending || !name.trim()} type="button" onClick={() => void patch(item, { name: name.trim() })}>{labels.save}</button><button className="text-button" type="button" onClick={() => setRenaming(null)}>{labels.cancel}</button></div>}
-    </li>)}</ul>
+    </li>;
+    })}</ul>
     {next && <button className="button button-secondary" type="button" disabled={pending} onClick={() => void load(next)}>{labels.more}</button>}
   </section>;
 }

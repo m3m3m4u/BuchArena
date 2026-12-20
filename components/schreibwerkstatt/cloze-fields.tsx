@@ -146,6 +146,6 @@ export function ClozeFields({ segments, words, initialAnswer, disabled, onChange
       {slots.every((token) => token !== null) && <p className="muted">{labels.allPlaced}</p>}
     </div>
     <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</p>
-    {floating && active !== null && !disabled && createPortal(<div className="cloze-floating cloze-token" aria-hidden="true" style={{ left: floating.x, top: floating.y }}><LatexText>{bank[active]}</LatexText></div>, document.body)}
+    {floating && active !== null && !disabled && createPortal(<div className="cloze-floating cloze-token" aria-hidden="true" style={{ left: floating.x, top: floating.y }}><LatexText>{bank[active]}</LatexText></div>, root.current?.closest(".sw-scope") ?? document.querySelector(".sw-scope") ?? document.body)}
   </div>;
 }

@@ -560,7 +560,7 @@
     "kinds": {
       "image": "Bild",
       "video": "Video",
-      "download": "PDF"
+      "download": "Datei / Download"
     },
     "upload": "Datei hochladen",
     "signIn": "Als Creator anmelden",
@@ -568,7 +568,7 @@
     "empty": "Hier sind noch keine Dateien.",
     "unavailable": "Deine Medien konnten nicht geladen werden.",
     "changeFailed": "Die Änderung konnte nicht gespeichert werden. Lade die Liste neu, falls die Datei inzwischen geändert wurde.",
-    "invalidFile": "Bitte wähle ein unterstütztes Bild, Video oder PDF innerhalb der erlaubten Dateigröße.",
+    "invalidFile": "Bitte wähle eine unterstützte Bild-, Video- oder Download-Datei innerhalb der erlaubten Dateigröße.",
     "uploadFailed": "Die Datei konnte nicht hochgeladen werden.",
     "open": "Öffnen",
     "rename": "Umbenennen",
@@ -607,8 +607,8 @@
       "open": "Auf YouTube ansehen",
       "unavailable": "Das Video lässt sich hier gerade nicht abspielen. Du kannst es direkt auf YouTube öffnen."
     },
-    "openPdf": "PDF ansehen",
-    "downloadPdf": "PDF herunterladen",
+    "openPdf": "Datei ansehen",
+    "downloadPdf": "Datei herunterladen",
     "video": "Lektionsvideo",
     "videoFallback": "Dein Browser kann dieses Video nicht abspielen.",
     "transcript": "Transkript anzeigen",
@@ -688,6 +688,29 @@
     "definitionLabel": "Erklärung",
     "removeTerm": "Begriff entfernen",
     "emptyGlossary": "Dein Glossar ist noch leer.",
+    "glossaryImport": {
+      "open": "Als Text einfügen",
+      "title": "Glossar aus Text einfügen",
+      "formatHint": "Ein Eintrag pro Zeile im Format Begriff: Erklärung (alternativ gehen auch Tabulator aus Word/Excel, Semikolon ; oder „ – “ als Trennzeichen).",
+      "exampleLabel": "Beispielformat:",
+      "exampleText": "Glaubenssatz: Tief verankerte innere Überzeugung, die Denken und Handeln prägt.\nMentaltraining: Gezielte Übungen zur Stärkung mentaler Fähigkeiten.",
+      "textareaLabel": "Glossareinträge einfügen",
+      "placeholder": "Begriff: Erklärung\nNächster Begriff: Nächste Erklärung",
+      "overwriteExisting": "Bereits vorhandene Begriffe mit neuer Erklärung aktualisieren",
+      "apply": "Begriffe übernehmen",
+      "cancel": "Abbrechen",
+      "summaryAdded": "{count} neu",
+      "summaryUpdated": "{count} aktualisiert",
+      "summarySkipped": "{count} bereits vorhanden (übersprungen)",
+      "summaryDuplicatesInInput": "{count} doppelte Zeile(n) im eingefügten Text zusammengefasst",
+      "summaryOverflow": "Zu viele Einträge: Es werden maximal {max} Glossarbegriffe unterstützt ({overflow} zu viel). Bitte kürze die Liste.",
+      "invalidTitle": "Nicht erkannte oder ungültige Zeilen ({count}):",
+      "invalidMissingSeparator": "Kein Trennzeichen gefunden (z. B. Begriff: Erklärung)",
+      "invalidTermTooLong": "Begriff zu lang (max. 120 Zeichen)",
+      "invalidDefinitionTooLong": "Erklärung zu lang (max. 4.000 Zeichen)",
+      "appliedStatus": "Glossar aktualisiert: {added} hinzugefügt, {updated} aktualisiert.",
+      "appliedStatusAddedOnly": "{added} Glossarbegriff(e) hinzugefügt."
+    },
     "contentTooLarge": "Dieser Inhalt konnte nicht gespeichert werden. Unterstützt sind bis zu 100.000 Zeichen und 5.000 Dokumentknoten pro Lektion. Entferne bitte zuletzt eingefügte Inhalte und sichere deinen Entwurf.",
     "recover": "Unveränderte Sicherung herunterladen",
     "recoverFilename": "kurs-entwurf-sicherung.txt",
@@ -698,11 +721,11 @@
         "richText": "Text",
         "video": "Video",
         "image": "Bild",
-        "pdf": "PDF"
+        "pdf": "Datei / Download"
       },
       "add": "Inhalt hinzufügen",
       "chooseType": "Was möchtest du zur Lektion hinzufügen?",
-      "empty": "Füge Text, Video, Bilder oder PDFs hinzu. Du kannst mehrere Inputs hintereinander anordnen.",
+      "empty": "Füge Text, Video, Bilder oder Dateien zum Download hinzu. Du kannst mehrere Bausteine hintereinander anordnen.",
       "remove": "Input entfernen",
       "confirmRemove": "Diesen Input mit seinem Inhalt wirklich aus der Lektion entfernen?",
       "edit": "Input bearbeiten",
@@ -718,31 +741,31 @@
       "urlLabels": {
         "video": "Video-Link",
         "image": "Bild-Link",
-        "pdf": "PDF-Link"
+        "pdf": "Datei-Link"
       },
       "uploadLabels": {
         "video": "Videodatei hochladen",
         "image": "Bilddatei hochladen",
-        "pdf": "PDF hochladen"
+        "pdf": "Datei hochladen (PDF, Word, Excel, EPUB, MP3, ZIP …)"
       },
       "uploadedLabels": {
         "video": "Video hochgeladen: {name}",
         "image": "Bild hochgeladen: {name}",
-        "pdf": "PDF hochgeladen: {name}"
+        "pdf": "Datei hochgeladen: {name}"
       },
       "fileHints": {
         "video": "MP4 oder WebM, maximal 500 MB.",
         "image": "JPEG, PNG, WebP oder GIF, maximal 20 MB.",
-        "pdf": "PDF-Datei, maximal 50 MB."
+        "pdf": "PDF, Word (DOC/DOCX/ODT/RTF), Excel (XLS/XLSX/ODS/CSV), PowerPoint (PPTX/ODP), TXT/MD, EPUB, Audio (MP3/WAV/M4A) oder ZIP – maximal 50 MB."
       },
       "uploadSignIn": "Zum Hochladen als Creator anmelden.",
       "linkHint": "Direkter HTTPS-Link zur Datei. Alternativ kannst du eine Datei hochladen.",
       "alt": "Alternativtext des Bildes",
       "caption": "Bildunterschrift (optional)",
-      "pdfDescription": "Beschreibung der PDF (optional)",
+      "pdfDescription": "Beschreibung zur Datei (optional)",
       "storedMedia": "Eine hochgeladene Datei ist mit diesem Input verbunden.",
-      "openPdf": "PDF ansehen",
-      "downloadPdf": "PDF herunterladen",
+      "openPdf": "Datei ansehen",
+      "downloadPdf": "Datei herunterladen",
       "videoFallback": "Dein Browser kann dieses Video nicht abspielen.",
       "upload": "Videodatei hochladen",
       "uploadHint": "MP4 oder WebM, maximal 500 MB. Zum Hochladen als Creator anmelden.",
@@ -822,7 +845,16 @@
       "removeItem": "Schritt {number} entfernen",
       "sortHint": "Die Reihenfolge hier ist die Musterlösung. Lernende erhalten die Schritte gemischt.",
       "partSummary": "{correct} von {total} Teilantworten stimmen bereits.",
+      "addSubQuestion": "Weitere Frage hinzufügen",
+      "subQuestionTitle": "Frage {number}",
+      "removeSubQuestion": "Frage {number} entfernen",
+      "optionalOverarchingPrompt": "Übergeordnete Aufgabenstellung (optional)",
+      "optionalCriteria": "Bewertungskriterien (optional)",
       "cloze": {
+        "addItem": "Weiteren Lückentext hinzufügen",
+        "itemTitle": "Aufgabe {number}",
+        "itemPrompt": "Teilfrage / Überschrift (optional)",
+        "removeItem": "Aufgabe {number} entfernen",
         "text": "Text mit Lücken",
         "typeTitle": "Lückentext (Eintippen)",
         "modeLabel": "Beantwortung",
@@ -1074,7 +1106,7 @@
     "emptyLessons": "Füge die erste Lektion hinzu. Darin kannst du Inhalte und Fragen ergänzen.",
     "content": {
       "title": "Ablauf der Lektion",
-      "add": "Hinzufügen",
+      "add": "Baustein hinzufügen",
       "choose": "Was möchtest du hinzufügen?",
       "empty": "Füge Texte, Medien und Fragen in beliebiger Reihenfolge hinzu.",
       "remove": "Element entfernen",

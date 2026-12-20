@@ -4,6 +4,9 @@ import { AdminError, type AdminQuery, type AdminReport, type CreatorAccessInput,
 import { authorSaleSchema, reportDateRange, type AuthorSale } from "../domain/author-report";
 import { escapedSearch } from "../domain/list-query";
 import type { User } from "../domain/schemas";
+import { localDraftSchema, type LocalDraft } from "../domain/local-draft";
+import { publicationSchema } from "../domain/publication";
+import { SW_COLLECTIONS } from "./collection-names";
 import { activateCreator } from "./accounts";
 import { adminTarget, auditAdmin, authorizeAdmin, type AdminIdentity } from "./admin-identity";
 
@@ -13,10 +16,10 @@ const userStages: Document[] = [
   { $project: { _id: 1, name: 1, email: 1, roles: 1, disabledAt: 1, adminVersion: 1, createdAt: 1 } },
   ];
 const courseStages: Document[] = [
-  { $project: { _id: 1, source: { $literal: "workshop" }, title: "$draft.title", ownerUserId: 1, disabledAt: 1, adminVersion: 1, status: { $ifNull: ["$publication.status", "draft"] }, slug: "$publication.slug", createdAt: 1 } },
+  { $project: { _id: 1, source: { $literal: "workshop" }, title: "$draft.title", ownerUserId: 1, disabledAt: 1, deletedAt: 1, adminVersion: 1, status: { $ifNull: ["$publication.status", "draft"] }, slug: "$publication.slug", createdAt: 1, updatedAt: 1 } },
   { $unionWith: { coll: "sw_courses", pipeline: [
     { $lookup: { from: "sw_creators", localField: "creatorId", foreignField: "_id", as: "creator" } },
-    { $project: { _id: 1, source: { $literal: "normalized" }, title: 1, ownerUserId: { $arrayElemAt: ["$creator.userId", 0] }, disabledAt: 1, adminVersion: 1, status: 1, slug: 1, createdAt: 1 } },
+    { $project: { _id: 1, source: { $literal: "normalized" }, title: 1, ownerUserId: { $arrayElemAt: ["$creator.userId", 0] }, disabledAt: 1, deletedAt: { $literal: null }, adminVersion: 1, status: 1, slug: 1, createdAt: 1, updatedAt: 1 } },
   ] } },
   { $lookup: { from: "sw_users", localField: "ownerUserId", foreignField: "_id", as: "owner" } },
 ];
@@ -47,9 +50,31 @@ export async function readAdminReport(db: Db, identity: AdminIdentity, query: Ad
     result.total = page?.total[0]?.value ?? 0;
     result.users = (page?.rows ?? []).map((row: Document) => ({ id: String(row._id), name: row.name, email: row.email, roles: row.roles ?? ["user"], disabled: Boolean(row.disabledAt), version: row.adminVersion ?? 0, createdAt: new Date(row.createdAt).toISOString() }));
   } else if (query.view === "courses") {
-    const [page] = await db.collection("sw_course_drafts").aggregate([...courseStages, ...(search ? [{ $match: { $or: ["title", "owner.name", "owner.email"].map(field => ({ [field]: { $regex: search, $options: "i" } })) } }] : []), facet]).toArray();
+    const statusFilter: Document[] = query.courseStatus === "disabled"
+      ? [{ $match: { disabledAt: { $exists: true, $ne: null } } }]
+      : query.courseStatus && query.courseStatus !== "all"
+        ? [{ $match: { status: query.courseStatus } }]
+        : [];
+    const [page] = await db.collection(SW_COLLECTIONS.courseDrafts).aggregate([
+      ...courseStages,
+      ...statusFilter,
+      ...(search ? [{ $match: { $or: ["title", "owner.name", "owner.email"].map(field => ({ [field]: { $regex: search, $options: "i" } })) } }] : []),
+      facet,
+    ]).toArray();
     result.total = page?.total[0]?.value ?? 0;
-    result.courses = (page?.rows ?? []).map((row: Document) => ({ id: String(row._id), source: row.source, title: row.title || "Unbenannter Kurs", ownerName: row.owner[0]?.name ?? "Unbekanntes Konto", ownerEmail: row.owner[0]?.email ?? null, status: row.status, disabled: Boolean(row.disabledAt), version: row.adminVersion ?? 0, slug: row.slug ?? null }));
+    result.courses = (page?.rows ?? []).map((row: Document) => ({
+      id: String(row._id),
+      source: row.source,
+      title: row.title || "Unbenannter Kurs",
+      ownerName: row.owner[0]?.name ?? "Unbekanntes Konto",
+      ownerEmail: row.owner[0]?.email ?? null,
+      status: row.status,
+      disabled: Boolean(row.disabledAt),
+      deleted: Boolean(row.deletedAt),
+      updatedAt: new Date(row.updatedAt ?? row.createdAt).toISOString(),
+      version: row.adminVersion ?? 0,
+      slug: row.slug ?? null,
+    }));
   } else {
     const filter = { ...saleFilter, ...(search ? { $or: ["reference", "courseTitle", "invoiceNumber"].map(field => ({ [field]: { $regex: search, $options: "i" } })) } : {}) };
     result.total = await db.collection<AuthorSale>("sw_sales").countDocuments(filter);
@@ -118,7 +143,7 @@ export async function setUserCreatorAccess(db: Db, identity: AdminIdentity, id: 
 }
 export async function moderateCourse(db: Db, identity: AdminIdentity, id: string, source: "workshop" | "normalized", input: ModerationInput) {
   const admin = authorizeAdmin(identity);
-  const collection = db.collection<{ _id: string; adminVersion?: number; disabledAt?: Date }>(source === "workshop" ? "courseDrafts" : "courses");
+  const collection = db.collection<{ _id: string; adminVersion?: number; disabledAt?: Date }>(source === "workshop" ? SW_COLLECTIONS.courseDrafts : SW_COLLECTIONS.courses);
   const row = await collection.findOne({ _id: id }, { projection: { adminVersion: 1 } });
   if (!row) throw new AdminError(404);
   if ((row.adminVersion ?? 0) !== input.version) throw new AdminError(409);
@@ -127,4 +152,64 @@ export async function moderateCourse(db: Db, identity: AdminIdentity, id: string
     ...(input.disabled ? { $set: { disabledAt: new Date() } } : { $unset: { disabledAt: "" as const } }), $inc: { adminVersion: 1 },
   });
   if (!result.matchedCount) throw new AdminError(409);
+}
+
+export type AdminCoursePreviewData = {
+  id: string;
+  revision: number;
+  draft: LocalDraft;
+  status: "published" | "archived" | "draft";
+  disabled: boolean;
+  deleted: boolean;
+  slug: string | null;
+  category: string | null;
+  publishedAt: string | null;
+  updatedAt: string;
+  createdAt: string;
+  ownerName: string;
+  ownerEmail: string | null;
+  creatorSlug: string | null;
+  hasUnpublishedChanges: boolean;
+};
+
+/** Read any course draft (including unpublished, archived, disabled, or trashed) for admin review. */
+export async function readAdminCoursePreview(db: Db, identity: AdminIdentity, id: string): Promise<AdminCoursePreviewData> {
+  authorizeAdmin(identity);
+  const record = await db.collection<{
+    _id: string;
+    draft: unknown;
+    publication?: unknown;
+    ownerUserId?: string;
+    revision?: number;
+    disabledAt?: Date;
+    deletedAt?: Date;
+    createdAt?: Date;
+    updatedAt?: Date;
+  }>(SW_COLLECTIONS.courseDrafts).findOne({ _id: id });
+  if (!record) throw new AdminError(404);
+  const draft = localDraftSchema.parse(record.draft);
+  const publication = record.publication ? publicationSchema.parse(record.publication) : null;
+  const [owner, creator] = await Promise.all([
+    record.ownerUserId ? db.collection<User>(SW_COLLECTIONS.users).findOne({ _id: String(record.ownerUserId) }, { projection: { name: 1, email: 1 } }) : null,
+    record.ownerUserId ? db.collection<{ name: string; slug: string }>(SW_COLLECTIONS.creators).findOne({ userId: String(record.ownerUserId) }, { projection: { name: 1, slug: 1 } }) : null,
+  ]);
+  const revision = typeof record.revision === "number" ? record.revision : 1;
+  const status = publication?.status ?? "draft";
+  return {
+    id: String(record._id),
+    revision,
+    draft,
+    status,
+    disabled: Boolean(record.disabledAt),
+    deleted: Boolean(record.deletedAt),
+    slug: publication?.slug ?? null,
+    category: publication?.category ?? null,
+    publishedAt: publication?.publishedAt ?? null,
+    updatedAt: new Date(record.updatedAt ?? record.createdAt ?? Date.now()).toISOString(),
+    createdAt: new Date(record.createdAt ?? Date.now()).toISOString(),
+    ownerName: creator?.name ?? owner?.name ?? "Unbekanntes Konto",
+    ownerEmail: owner?.email ?? null,
+    creatorSlug: creator?.slug ?? null,
+    hasUnpublishedChanges: Boolean(publication && publication.status === "published" && publication.sourceRevision !== revision),
+  };
 }

@@ -11,6 +11,7 @@ export function AdminDashboard() {
   const [q, setQuery] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [courseStatus, setCourseStatus] = useState<AdminQuery["courseStatus"]>("all");
   const [page, setPage] = useState(1);
   const [epoch, setEpoch] = useState(0);
   const [report, setReport] = useState<AdminReport | null>(null);
@@ -24,7 +25,14 @@ export function AdminDashboard() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const query = new URLSearchParams({ view, q, page: String(page), ...(view === "sales" && from ? { from } : {}), ...(view === "sales" && to ? { to } : {}) });
+    const query = new URLSearchParams({
+      view,
+      q,
+      page: String(page),
+      ...(view === "courses" && courseStatus !== "all" ? { courseStatus } : {}),
+      ...(view === "sales" && from ? { from } : {}),
+      ...(view === "sales" && to ? { to } : {}),
+    });
     async function load() {
       setLoading(true); setError("");
       try {
@@ -37,9 +45,9 @@ export function AdminDashboard() {
     }
     void load();
     return () => controller.abort();
-  }, [view, q, from, to, page, epoch]);
+  }, [view, q, courseStatus, from, to, page, epoch]);
 
-  function selectView(next: AdminQuery["view"]) { setView(next); setPage(1); setSearch(""); setQuery(""); setMessage(""); }
+  function selectView(next: AdminQuery["view"]) { setView(next); setPage(1); setSearch(""); setQuery(""); setCourseStatus("all"); setMessage(""); }
   function openAction(next: Action) { setAction(next); setReason(""); setError(""); dialog.current?.showModal(); }
   function closeAction() { if (!saving) { dialog.current?.close(); setAction(null); } }
   async function apply(event: FormEvent<HTMLFormElement>) {
@@ -82,6 +90,7 @@ export function AdminDashboard() {
     </dl>}
     <form className="admin-filters" onSubmit={event => { event.preventDefault(); setPage(1); setQuery(search.trim()); setEpoch(value => value + 1); }}>
       <label className="field-label">{view === "users" ? "Name oder E-Mail suchen" : view === "courses" ? "Kurs oder Anbieter suchen" : "Kurs, Bestellung oder Rechnung suchen"}<input type="search" value={search} maxLength={200} onChange={event => setSearch(event.target.value)} /></label>
+      {view === "courses" && <label className="field-label">Status<select value={courseStatus} onChange={event => { setCourseStatus(event.target.value as AdminQuery["courseStatus"]); setPage(1); }}><option value="all">Alle Status</option><option value="draft">Nur Entwürfe</option><option value="published">Veröffentlicht</option><option value="archived">Zurückgezogen</option><option value="disabled">Deaktiviert</option></select></label>}
       {view === "sales" && <><label className="field-label">Von<input type="date" value={from} max={to || undefined} onChange={event => { setFrom(event.target.value); setPage(1); }} /></label><label className="field-label">Bis<input type="date" value={to} min={from || undefined} onChange={event => { setTo(event.target.value); setPage(1); }} /></label></>}
       <button className="button button-secondary" type="submit" disabled={loading || saving}>Suchen / aktualisieren</button>
     </form>

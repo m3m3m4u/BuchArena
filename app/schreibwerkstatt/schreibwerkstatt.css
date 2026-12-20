@@ -442,7 +442,14 @@
 .sw-scope .prose h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.2; margin-block: var(--space-7) var(--space-5); }
 .sw-scope .prose h2 { font-size: var(--text-heading); margin-block: var(--space-7) var(--space-5); }
 .sw-scope .prose h3 { margin-block: var(--space-6) var(--space-4); }
-.sw-scope .prose ul, .sw-scope .prose ol { padding-left: var(--space-5); }
+.sw-scope .prose ul, .sw-scope .richtext-body ul { list-style-type: disc; padding-left: var(--space-5); margin-block: var(--space-3); }
+.sw-scope .prose ul ul, .sw-scope .richtext-body ul ul { list-style-type: circle; }
+.sw-scope .prose ul ul ul, .sw-scope .richtext-body ul ul ul { list-style-type: square; }
+.sw-scope .prose ol, .sw-scope .richtext-body ol { list-style-type: decimal; padding-left: var(--space-5); margin-block: var(--space-3); }
+.sw-scope .prose li, .sw-scope .richtext-body li { margin-block: var(--space-2); }
+.sw-scope .prose li > p, .sw-scope .richtext-body li > p { margin-block: var(--space-1); }
+.sw-scope .quiz-notice ul, .sw-scope .publication-review ul, .sw-scope .free-text-retry-help ul, .sw-scope .ai-assessment ul { list-style-type: disc; padding-left: var(--space-5); }
+.sw-scope .free-text-retry-help ol { list-style-type: decimal; padding-left: var(--space-5); }
 .sw-scope .prose li { margin-block: var(--space-2); }
 .sw-scope .prose a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
 .sw-scope .prose hr { border: 0; border-top: var(--border-width) solid var(--color-border); margin-block: var(--space-6); }
@@ -636,7 +643,7 @@
 .sw-scope .creator-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 .sw-scope .ai-author-trigger { justify-self: start; }
-.sw-scope html:has(.ai-author[open], .content-type-dialog[open], .cover-picker-dialog[open], .media-picker-dialog[open], .course-feedback-dialog[open], .author-detail-dialog[open]) { overflow: hidden; }
+html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-scope .cover-picker-dialog[open], .sw-scope .media-picker-dialog[open], .sw-scope .course-feedback-dialog[open], .sw-scope .author-detail-dialog[open]) { overflow: hidden; }
 .sw-scope .ai-author, .sw-scope .content-type-dialog, .sw-scope .cover-picker-dialog, .sw-scope .media-picker-dialog, .sw-scope .course-feedback-dialog, .sw-scope .author-detail-dialog { width: min(52rem, calc(100% - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--color-card); color: var(--color-text); border: var(--control-border-width) solid var(--color-strong-border); }
 .sw-scope .ai-author::backdrop, .sw-scope .content-type-dialog::backdrop, .sw-scope .cover-picker-dialog::backdrop, .sw-scope .media-picker-dialog::backdrop, .sw-scope .course-feedback-dialog::backdrop, .sw-scope .author-detail-dialog::backdrop { background: #0009; }
 .sw-scope .editor-overlay-header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-4); background: var(--color-surface); border-bottom: var(--border-width) solid var(--color-strong-border); }
@@ -691,7 +698,7 @@
 .sw-scope .study-session .learning-lesson { padding-block: 1rem 3rem; min-height: 65svh; }
 .sw-scope .study-session .detail-title, .sw-scope .study-session .quiz-attempt > h3 { text-align: center; }
 .sw-scope .study-information, .sw-scope .study-question { scroll-margin-top: 2rem; }
-.sw-scope .study-return { display: flex; justify-content: center; margin-bottom: 1.5rem; }
+.sw-scope .study-return { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); margin-bottom: 1.5rem; }
 .sw-scope .quiz-attempt > .study-jump { margin-bottom: 1.5rem; }
 .sw-scope .quiz-next-locked { margin-left: .75rem; }
 @media (max-width: 58rem) {
@@ -1984,5 +1991,291 @@
 .sw-scope .rich-text,
 .sw-scope .richtext-body {
   font-family: var(--font-display);
+}
+
+/* Distinct action buttons for adding lessons and lesson blocks */
+.sw-scope .button-add-lesson,
+.sw-scope .editor-heading-actions > .button.button-add-lesson {
+  min-height: 2.85rem;
+  padding: 0.65rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #1a1a2e;
+  color: #ffffff;
+  border: 1px solid #1a1a2e;
+}
+
+.sw-scope .button-add-lesson:hover:not(:disabled),
+.sw-scope .editor-heading-actions > .button.button-add-lesson:hover:not(:disabled) {
+  background: #0f3460;
+  border-color: #0f3460;
+}
+
+.sw-scope .button-add-block,
+.sw-scope .editor-heading-actions > .button.button-add-block {
+  background: #e2b714;
+  color: #1a1a2e;
+  border: 1px solid #cfa70e;
+  padding: 0.45rem 1rem;
+  font-weight: 600;
+}
+
+.sw-scope .button-add-block:hover:not(:disabled),
+.sw-scope .editor-heading-actions > .button.button-add-block:hover:not(:disabled) {
+  background: #cfa70e;
+  border-color: #b8940c;
+}
+
+.sw-scope .button-add-lesson:disabled,
+.sw-scope .button-add-block:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Dialog polish & explicit form control borders inside modals */
+.sw-scope .course-feedback-dialog {
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.sw-scope .feedback-form textarea,
+.sw-scope .feedback-form select {
+  border: 1px solid var(--color-strong-border);
+  padding: var(--space-2) var(--space-3);
+}
+
+/* Multi-question sub-cards for Freitext & Lückentext */
+.sw-scope .quiz-subquestion-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sw-scope .quiz-subquestion-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.sw-scope .quiz-subquestion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sw-scope .quiz-subquestion-header > strong {
+  font-size: var(--text-small);
+}
+
+.sw-scope .quiz-subquestion + .quiz-subquestion {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.sw-scope .quiz-subquestion > .quiz-subquestion-prompt {
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+}
+
+/* Glossary text import panel */
+.sw-scope .glossary-import-panel {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.sw-scope .glossary-import-panel h3 {
+  font-size: var(--text-lead);
+  margin: 0;
+}
+
+.sw-scope .glossary-import-example {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-card);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+.sw-scope .glossary-import-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-small);
+}
+
+.sw-scope .glossary-import-invalid {
+  margin: 0;
+  padding-left: var(--space-5);
+  list-style-type: disc;
+  font-size: var(--text-small);
+  color: var(--color-error);
+}
+
+.sw-scope .glossary-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Admin course preview banner and status pills */
+.sw-scope .admin-course-preview {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sw-scope .admin-preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+}
+
+.sw-scope .admin-preview-meta {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sw-scope .admin-preview-meta h1 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin: 0;
+}
+
+.sw-scope .admin-preview-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sw-scope .admin-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.sw-scope .admin-status-badge.is-draft {
+  background: #faf3d8;
+  border-color: #e2b714;
+  color: #1a1a2e;
+}
+
+.sw-scope .admin-status-badge.is-published {
+  background: #ecfdf3;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.sw-scope .admin-status-badge.is-archived,
+.sw-scope .admin-status-badge.is-disabled {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b42318;
+}
+
+.sw-scope .admin-preview-notice {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid #e2b714;
+  border-radius: 8px;
+  background: #faf3d8;
+  font-size: var(--text-small);
+}
+
+.sw-scope .admin-preview-details {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+}
+
+.sw-scope .admin-preview-details ul {
+  list-style-type: disc;
+  padding-left: var(--space-5);
+}
+
+.sw-scope .admin-preview-details dl {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.sw-scope .admin-preview-details dt {
+  font-weight: 700;
+  margin-top: var(--space-2);
+}
+
+.sw-scope .admin-preview-details dd {
+  margin: 0;
+}
+
+.sw-scope .admin-preview-cover {
+  max-width: 28rem;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+}
+
+/* Downloadable course material cards */
+.sw-scope .lesson-document {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.sw-scope .lesson-document p {
+  margin: 0;
+}
+
+.sw-scope .lesson-document-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.sw-scope .lesson-document-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+
+.sw-scope .lesson-document audio {
+  width: 100%;
 }
 
