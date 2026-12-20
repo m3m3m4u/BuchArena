@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { QuestionMedia } from "@/lib/schreibwerkstatt/domain/quiz";
+import { isBuiltinExampleAssetUrl } from "@/lib/schreibwerkstatt/domain/lesson-input";
 import { mediaUploadFailure } from "@/lib/schreibwerkstatt/domain/media-storage";
 import { getDictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { ExternalMedia } from "./external-media";
@@ -10,6 +11,7 @@ import { Icon } from "./icon";
 export function resolveQuestionMediaSrc(media?: QuestionMedia): { src: string; external: boolean } | null {
   if (!media) return null;
   if (media.mediaId) return { src: `/api/schreibwerkstatt/media/${media.mediaId}`, external: false };
+  if (isBuiltinExampleAssetUrl(media.url)) return { src: media.url, external: false };
   try {
     const url = new URL(media.url);
     if (url.protocol === "https:" && !url.username && !url.password) return { src: url.href, external: true };

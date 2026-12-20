@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LessonInput } from "@/lib/schreibwerkstatt/domain/lesson-input";
+import { extractRichTextMediaIds } from "@/lib/schreibwerkstatt/domain/rich-text";
 import type { LessonReference } from "@/lib/schreibwerkstatt/domain/lesson-sequence";
 import { getDictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { useImagePrefetch } from "./use-image-prefetch";
@@ -32,7 +33,12 @@ export function OrderedLessonStudy({ blocks, sequence, activeQuestionId, complet
   const currentPosition = Math.min(position, currentBlocks.length - 1);
   const nextEntry = sequence[activeIndex + 1];
   const nextBlock = showingInput ? currentBlocks[currentPosition + 1] : nextEntry?.kind === "input" ? blocks.find(block => block.id === nextEntry.id) : undefined;
-  useImagePrefetch([nextBlock?.type === "image" && nextBlock.mediaId ? `/api/schreibwerkstatt/media/${nextBlock.mediaId}` : undefined], "(max-width: 46rem) calc(100vw - 2.5rem), 672px", 1200, 800);
+  const prefetchSources = nextBlock?.type === "image" && nextBlock.mediaId
+    ? [`/api/schreibwerkstatt/media/${nextBlock.mediaId}`]
+    : nextBlock?.type === "richText"
+      ? extractRichTextMediaIds(nextBlock.document).slice(0, 2).map(id => `/api/schreibwerkstatt/media/${id}`)
+      : [];
+  useImagePrefetch(prefetchSources, "(max-width: 46rem) calc(100vw - 2.5rem), 800px", 1200, 800);
   useEffect(() => { onContentComplete?.(!needsRead); }, [needsRead, onContentComplete]);
   function advance() {
     if (currentPosition < currentBlocks.length - 1) { setPosition(currentPosition + 1); return; }

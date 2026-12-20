@@ -2,6 +2,7 @@
 
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import type { QuestionMedia } from "@/lib/schreibwerkstatt/domain/quiz";
+import { isBuiltinExampleAssetUrl } from "@/lib/schreibwerkstatt/domain/lesson-input";
 import { getDictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { MediaImage } from "./media-image";
 import { ExternalMedia } from "./external-media";
@@ -23,7 +24,7 @@ export function MarkedQuestionImage({ media, markers, onPlace, selectedId, onMar
   const root = useRef<HTMLDivElement>(null);
   const drag = useRef<{ pointerId: number; markerId: string; startX: number; startY: number; x: number; y: number; moved: boolean } | null>(null);
   if (media?.type !== "image") return null;
-  let source = media.mediaId ? `/api/schreibwerkstatt/media/${media.mediaId}` : "";
+  let source = media.mediaId ? `/api/schreibwerkstatt/media/${media.mediaId}` : isBuiltinExampleAssetUrl(media.url) ? media.url : "";
   if (!source) { try { const url = new URL(media.url); if (url.protocol === "https:" && !url.username && !url.password) source = url.href; } catch {} }
   if (!source) return null;
   const place = (event: MouseEvent<HTMLButtonElement>) => {
@@ -80,5 +81,5 @@ export function MarkedQuestionImage({ media, markers, onPlace, selectedId, onMar
       onMarkerMove(marker.id, clampPosition(marker.x + direction[0] * step), clampPosition(marker.y + direction[1] * step));
     }}>{index + 1}</button> : <span className={`image-marker${selectedId === marker.id ? " is-selected" : ""}`} key={marker.id} style={{ left: `${marker.x}%`, top: `${marker.y}%` }}>{index + 1}</span>)}</div>}
   </div>;
-  return media.mediaId ? content : <ExternalMedia src={source}>{content}</ExternalMedia>;
+  return media.mediaId || isBuiltinExampleAssetUrl(source) ? content : <ExternalMedia src={source}>{content}</ExternalMedia>;
 }

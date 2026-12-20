@@ -34,20 +34,34 @@ export function CreatorAccessNotice({
         </a>
         .
       </p>
-      <p className="muted">
-        Bitte gib dabei deinen BuchArena-Benutzernamen oder die E-Mail-Adresse deines Kontos an,
-        damit wir dich schnell freischalten können.
+      <p>
+        <strong>Konditionen:</strong> Es gibt keine monatliche Grundgebühr. Vom
+        Netto-Verkaufspreis (nach Umsatzsteuer) erhältst du <strong>80 %</strong>, die
+        Plattform 20 %. Kommt ein Kauf über einen Empfehlungslink (Affiliate) zustande,
+        gehen 50 % an den Affiliate, <strong>40 % an dich</strong> und 10 % an die
+        Plattform. Auszahlungen erfolgen monatlich ab 100 € Guthaben sowie zum
+        Jahresende.
       </p>
-      {!signedIn && (
-        <div className="account-actions">
+      <p className="muted">
+        Bitte gib bei deiner Anfrage deinen BuchArena-Benutzernamen oder die
+        E-Mail-Adresse deines Kontos an, damit wir dich schnell freischalten können.
+      </p>
+      <div className="account-actions">
+        {!signedIn && (
           <Link
             className="button button-primary"
             href={`/auth?redirect=${encodeURIComponent(redirectPath)}`}
           >
             Anmelden
           </Link>
-        </div>
-      )}
+        )}
+        <Link
+          className="button button-secondary"
+          href="/schreibwerkstatt/beispielkurs"
+        >
+          Beispielkurs mit allen Formaten ansehen
+        </Link>
+      </div>
     </section>
   );
 }

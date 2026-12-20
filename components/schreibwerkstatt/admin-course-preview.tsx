@@ -6,6 +6,7 @@ import type { AdminCoursePreviewData } from "@/lib/schreibwerkstatt/db/admin";
 import { publicationIssues, type PublicationIssue } from "@/lib/schreibwerkstatt/domain/publication";
 import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { formatMoney } from "@/lib/schreibwerkstatt/i18n/config";
+import { coverImageLoader } from "@/lib/schreibwerkstatt/domain/image-variant";
 import { DraftPreview } from "./draft-preview";
 
 const STATUS_LABELS: Record<AdminCoursePreviewData["status"], string> = {
@@ -127,17 +128,24 @@ export function AdminCoursePreview({
             )}
           </div>
 
-          {course.draft.coverMediaId && (
-            <div>
-              <h2>Titelbild</h2>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="admin-preview-cover"
-                src={`/api/schreibwerkstatt/media/${course.draft.coverMediaId}`}
-                alt={course.draft.title || "Kurstitelbild"}
-              />
-            </div>
-          )}
+          {course.draft.coverMediaId && (() => {
+            const coverSrc = `/api/schreibwerkstatt/media/${course.draft.coverMediaId}`;
+            return (
+              <div>
+                <h2>Titelbild</h2>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="admin-preview-cover"
+                  src={coverImageLoader({ src: coverSrc, width: 960 })}
+                  srcSet={[480, 800, 960, 1280].map((w) => `${coverImageLoader({ src: coverSrc, width: w })} ${w}w`).join(", ")}
+                  sizes="(max-width: 46rem) calc(100vw - 2.5rem), 448px"
+                  loading="lazy"
+                  decoding="async"
+                  alt={course.draft.title || "Kurstitelbild"}
+                />
+              </div>
+            );
+          })()}
 
           <div>
             <h2>Stammdaten</h2>

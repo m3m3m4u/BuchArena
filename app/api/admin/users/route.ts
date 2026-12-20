@@ -70,7 +70,7 @@ export async function POST() {
         }
       )
       .sort({ username: 1 })
-      .limit(2000)
+      .limit(10000)
       .toArray();
 
     // Bücher pro User zählen

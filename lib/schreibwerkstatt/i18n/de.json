@@ -219,8 +219,8 @@
     "creatorEyebrow": "Die andere Seite des Lernens",
     "creatorTitleFirst": "Du weißt etwas,",
     "creatorTitleLast": "das andere weiterbringt.",
-    "creatorDescription": "Mach einen Kurs daraus. Mit deiner Erfahrung, deiner Perspektive und deinem Namen. Ohne Monatsgebühr – nach kurzer Freischaltung über Instagram (@bucharena365) oder martina@kreativstudio.net.",
-    "creatorLink": "Freischaltung & Kurswerkstatt",
+    "creatorDescription": "Mach einen Kurs daraus. Mit deiner Erfahrung, deiner Perspektive und deinem Namen. Ohne Monatsgebühr. Kurse buchen und lernen kann jeder. Zum Anbieten eigener Kurse schalten wir dich auf Anfrage frei – melde dich dafür auf Instagram (@bucharena365) oder per E-Mail an martina@kreativstudio.net.",
+    "creatorLink": "Selbst einen Kurs anbieten",
     "creatorTerms": [
       {
         "title": "Dein Wissen, deine Marke.",
@@ -229,6 +229,10 @@
       {
         "title": "Kostenlos starten und verkaufen.",
         "description": "Erstelle und veröffentliche kostenlose oder kostenpflichtige Kurse sowie Kursbündel — ohne monatliche Grundgebühr."
+      },
+      {
+        "title": "80 % Erlösanteil für dich.",
+        "description": "Vom Netto-Verkaufspreis (nach Umsatzsteuer) erhältst du 80 %, die Plattform 20 %. Kommt ein Kauf über einen Empfehlungslink (Affiliate) zustande, gehen 50 % an den Affiliate, 40 % an dich und 10 % an die Plattform. Auszahlung monatlich ab 100 € Guthaben sowie zum Jahresende."
       }
     ],
     "faq": {
@@ -255,7 +259,7 @@
         },
         {
           "question": "Kann ich selbst einen Kurs erstellen?",
-          "answer": "Ja, nach einer kurzen Freischaltung. Kontaktiere uns dafür auf Instagram (@bucharena365) oder per E-Mail an martina@kreativstudio.net und nenne deinen BuchArena-Benutzernamen. Nach der Freischaltung kannst du eigene Kurse erstellen und kostenlos oder kostenpflichtig anbieten – mit Lektionen, Texten, Medien, Glossar, optionalem Abschluss-Feedback und vielfältigen Übungen."
+          "answer": "Ja, nach einer kurzen Freischaltung. Kontaktiere uns dafür auf Instagram (@bucharena365) oder per E-Mail an martina@kreativstudio.net und nenne deinen BuchArena-Benutzernamen. Es gibt keine Monatsgebühr: Vom Netto-Verkaufspreis erhältst du 80 % (bei Affiliate-Verkäufen 40 %, der Affiliate 50 %, die Plattform 10 %). Nach der Freischaltung kannst du eigene Kurse erstellen und kostenlos oder kostenpflichtig anbieten – mit Lektionen, Texten, Medien, Glossar, optionalem Abschluss-Feedback und vielfältigen Übungen. Alle Formate kannst du dir vorab im Beispielkurs ansehen (/schreibwerkstatt/beispielkurs)."
         },
         {
           "question": "Wie sichere ich meinen Kursentwurf?",

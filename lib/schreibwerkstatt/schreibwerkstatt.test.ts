@@ -13,14 +13,16 @@ import {
   isClozeAttemptValid,
   questionFeedbackParts,
   questionReadinessIssues,
+  questionTypes,
 } from "./domain/quiz";
+import { EXAMPLE_COURSE_DRAFT } from "./domain/example-course";
+import { isBuiltinExampleAssetUrl, isLessonInputReady, lessonInputSchema } from "./domain/lesson-input";
 import { mergeGlossaryEntries, parseGlossaryText } from "./domain/glossary-import";
 import { formatMoney } from "./i18n/config";
 import { siteOrigin } from "./domain/site-url";
 import { resolveLegalDetails } from "./domain/legal";
 import { hasPermission, resolveSwAccountRoles } from "./domain/access";
 import { extractRichTextMediaIds, richTextDocumentSchema } from "./domain/rich-text";
-import { isLessonInputReady, lessonInputSchema } from "./domain/lesson-input";
 import { hasMediaSignature, isInlineSafeDownload, resolveUploadMime } from "./domain/media-upload";
 
 test("SW_COLLECTIONS uses unique sw_ prefix for every collection", () => {
@@ -607,4 +609,45 @@ test("resolveUploadMime, hasMediaSignature, isInlineSafeDownload, and lessonInpu
     }).success,
     true,
   );
+});
+
+test("EXAMPLE_COURSE_DRAFT is valid, publication-ready, and covers all block and question formats", () => {
+  const parsed = localDraftSchema.safeParse(EXAMPLE_COURSE_DRAFT);
+  assert.equal(parsed.success, true);
+  assert.deepEqual(publicationIssues(EXAMPLE_COURSE_DRAFT), []);
+
+  const blockTypes = new Set(EXAMPLE_COURSE_DRAFT.lessons.flatMap((lesson) => lesson.blocks.map((block) => block.type)));
+  for (const required of ["richText", "image", "video", "pdf"] as const) {
+    assert.ok(blockTypes.has(required), `Missing lesson block format: ${required}`);
+  }
+
+  const foundQuestionTypes = new Set(EXAMPLE_COURSE_DRAFT.lessons.flatMap((lesson) => lesson.questions.map((q) => q.type)));
+  for (const required of questionTypes) {
+    assert.ok(foundQuestionTypes.has(required), `Missing question format: ${required}`);
+  }
+
+  // Both cloze modes (bank + text) and both numeric modes (exact + range) are represented.
+  const clozeModes = new Set(
+    EXAMPLE_COURSE_DRAFT.lessons
+      .flatMap((lesson) => lesson.questions)
+      .filter((q): q is Extract<typeof q, { type: "cloze" }> => q.type === "cloze")
+      .map((q) => q.inputMode ?? "bank"),
+  );
+  assert.ok(clozeModes.has("bank"));
+  assert.ok(clozeModes.has("text"));
+
+  const numericModes = new Set(
+    EXAMPLE_COURSE_DRAFT.lessons
+      .flatMap((lesson) => lesson.questions)
+      .filter((q): q is Extract<typeof q, { type: "numeric" }> => q.type === "numeric")
+      .map((q) => q.mode ?? "exact"),
+  );
+  assert.ok(numericModes.has("exact"));
+  assert.ok(numericModes.has("range"));
+
+  // Built-in example asset allowlist rejects traversal/external/other paths.
+  assert.equal(isBuiltinExampleAssetUrl("/schreibwerkstatt/beispiel/dramaturgie-spannungskurve.png"), true);
+  assert.equal(isBuiltinExampleAssetUrl("/schreibwerkstatt/beispiel/../secret.png"), false);
+  assert.equal(isBuiltinExampleAssetUrl("/schreibwerkstatt/beispiel/script.js"), false);
+  assert.equal(isBuiltinExampleAssetUrl("/api/other/file.png"), false);
 });

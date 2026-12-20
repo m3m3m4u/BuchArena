@@ -92,6 +92,28 @@ export function WorkshopOverview({ labels }: { labels: Dictionary["account"] }) 
     ) : <>
       <div className="draft-list-heading"><h2>{ov.title}</h2><button className="button button-primary" type="button" disabled={loading || busy || Boolean(error)} onClick={() => void newCourse()}>{busy ? ov.preparing : ov.newCourse}</button></div>
       <p><Link className="underlined-link" href="/schreibwerkstatt/werkstatt/papierkorb">{ov.trash}</Link></p>
+      <ul className="account-draft-list workshop-course-list" aria-label="Beispielkurs mit allen Formaten">
+        <li>
+          <div>
+            <div className="workshop-course-status">
+              <span className="course-status-badge status-working">Vorlage · nicht buchbar</span>
+            </div>
+            <h3>
+              <Link href="/schreibwerkstatt/beispielkurs" prefetch={false}>
+                Beispielkurs: Alle Formate der Schreibwerkstatt entdecken
+              </Link>
+            </h3>
+            <p className="muted">
+              Zeigt alle 4 Inhaltsblöcke, Rich-Text, Glossar, alle 13 Übungsformate sowie das Abschluss-Feedback zum direkten Ausprobieren.
+            </p>
+          </div>
+          <div className="account-actions">
+            <Link className="button button-secondary" href="/schreibwerkstatt/beispielkurs" prefetch={false}>
+              Beispielkurs ansehen
+            </Link>
+          </div>
+        </li>
+      </ul>
       <label className="field-label">{ov.searchLabel}<input type="search" maxLength={200} value={query} onChange={event => { setQuery(event.target.value); setPage(0); }} /></label>
       <div className="workshop-filters" role="group" aria-label={ov.filterLabel}><button type="button" aria-pressed={filter === "all"} onClick={() => { setFilter("all"); setPage(0); }}>{ov.filterAll.replace("{count}", String(counts.all))}</button>{(["working", "published", "archived"] as const).map(status => <button key={status} type="button" aria-pressed={filter === status} onClick={() => { setFilter(status); setPage(0); }}>{ov.status[status]} ({counts[status]})</button>)}</div>
       {drafts.length ? <ul className="account-draft-list workshop-course-list">{drafts.map(draft => <li key={draft.id}><div><div className="workshop-course-status"><span className={`course-status-badge status-${statusOf(draft)}`}>{statusOf(draft) === "working" ? ov.status.workingBadge : ov.status[statusOf(draft)]}</span>{hasUnpublishedChanges(draft) && <span className="course-status-badge status-working" title={ov.status.changesPendingTitle}>{ov.status.changesPending}</span>}</div><h3><Link href={`/schreibwerkstatt/werkstatt/bearbeiten?entwurf=${draft.id}`} prefetch={false}>{draft.title || labels.untitled}</Link></h3><p className="muted">{labels.savedAt.replace("{date}", new Date(draft.updatedAt).toLocaleString(formatLocale(locale)))}</p></div><div className="account-actions"><Link className="button button-secondary" href={`/schreibwerkstatt/werkstatt/bearbeiten?entwurf=${draft.id}`} prefetch={false}>{ov.edit}</Link>{draft.publication?.status === "published" && <Link className="underlined-link" href={`/schreibwerkstatt/kurse/${draft.publication.slug}`} prefetch={false}>{ov.viewCourse}</Link>}<DeleteCourseButton course={draft} ownerId={user.id} ov={ov} untitledLabel={labels.untitled} onDeleted={() => { setLoading(true); setRetry(value => value + 1); }} onReload={() => { setLoading(true); setRetry(value => value + 1); }} /></div></li>)}</ul> : !error && <p className="draft-empty">{counts.all ? ov.emptyFiltered : ov.emptyAll}</p>}

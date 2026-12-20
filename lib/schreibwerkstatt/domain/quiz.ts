@@ -1,5 +1,6 @@
 import { randomId } from "../random-id";
 import { z } from "zod";
+import { isBuiltinExampleAssetUrl } from "./lesson-input";
 import { correctionParts, numericFields, numericRangeFields, correctionFields, categoryFields, imageLabelFields, shortAnswerFields, trueFalseFields, imageHotspotFields, pointInHotspot, isExtendedQuestion, extendedQuestionIssues, gradeExtendedAnswer } from "./question-formats";
 
 export const questionTypes = ["singleChoice", "multipleChoice", "match", "sort", "cloze", "shortAnswer", "trueFalse", "freeText", "numeric", "errorCorrection", "categorize", "imageLabel", "imageHotspot"] as const;
@@ -55,7 +56,7 @@ export type FreeTextSubQuestion = z.infer<typeof freeTextSubQuestionSchema>;
 export type ClozeItem = z.infer<typeof clozeItemSchema>;
 
 export function isValidMediaSource(media: QuestionMedia): boolean {
-  if (media.mediaId) return true;
+  if (media.mediaId || isBuiltinExampleAssetUrl(media.url)) return true;
   try {
     const parsed = new URL(media.url);
     return parsed.protocol === "https:" && !parsed.username && !parsed.password;

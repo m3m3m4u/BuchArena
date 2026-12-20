@@ -1972,6 +1972,31 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
+.sw-scope .course-card {
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  gap: 0;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.sw-scope .course-card:hover {
+  border-color: #c5cbd6;
+  box-shadow: 0 4px 12px rgba(26, 26, 46, 0.08);
+}
+
+.sw-scope .course-card-copy {
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+
+.sw-scope .course-card-bottom {
+  padding: var(--space-1) var(--space-4) var(--space-4);
+}
+
+.sw-scope .catalog-empty {
+  padding-inline: var(--space-5);
+  border: 1px solid #e0e0e0;
+}
+
 .sw-scope input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 .sw-scope select,
 .sw-scope textarea {

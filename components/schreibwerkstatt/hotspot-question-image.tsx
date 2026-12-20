@@ -2,6 +2,7 @@
 
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import type { QuestionMedia } from "@/lib/schreibwerkstatt/domain/quiz";
+import { isBuiltinExampleAssetUrl } from "@/lib/schreibwerkstatt/domain/lesson-input";
 import type { HotspotArea } from "@/lib/schreibwerkstatt/domain/question-formats";
 import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { randomId } from "@/lib/schreibwerkstatt/random-id";
@@ -63,7 +64,7 @@ export function HotspotQuestionImage({
   const drag = useRef<DragState | null>(null);
 
   if (media?.type !== "image") return null;
-  let source = media.mediaId ? `/api/schreibwerkstatt/media/${media.mediaId}` : "";
+  let source = media.mediaId ? `/api/schreibwerkstatt/media/${media.mediaId}` : isBuiltinExampleAssetUrl(media.url) ? media.url : "";
   if (!source) {
     try {
       const url = new URL(media.url);
@@ -329,7 +330,7 @@ export function HotspotQuestionImage({
     </div>}
   </div>;
 
-  const body = media.mediaId ? surface : <ExternalMedia src={source}>{surface}</ExternalMedia>;
+  const body = media.mediaId || isBuiltinExampleAssetUrl(source) ? surface : <ExternalMedia src={source}>{surface}</ExternalMedia>;
 
   if (!editable) {
     return <div className="hotspot-answer">

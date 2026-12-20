@@ -178,6 +178,11 @@ export function DraftWorkshop({ labels, playerLabels, accountLabels, mediaLabels
           <button type="button" className="text-button" onClick={() => inputRef.current?.click()}>{labels.import}</button>
           <input ref={inputRef} type="file" accept=".json,.jsonc,application/json" hidden aria-label={labels.import} onChange={(event) => void importDraft(event.target.files?.[0])} />
         </CloudDraftControls>
+        <p style={{ marginTop: "0.75rem" }}>
+          <a className="underlined-link" href="/schreibwerkstatt/beispielkurs" target="_blank" rel="noopener noreferrer">
+            Beispielkurs (alle Formate) ↗
+          </a>
+        </p>
       </aside>}
     </div>
   </>;

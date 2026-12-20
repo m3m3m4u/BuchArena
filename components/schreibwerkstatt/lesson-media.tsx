@@ -1,5 +1,5 @@
 import { MediaImage } from "./media-image";
-import { isMediaUrl, type MediaInput } from "@/lib/schreibwerkstatt/domain/lesson-input";
+import { isBuiltinExampleAssetUrl, isMediaUrl, type MediaInput } from "@/lib/schreibwerkstatt/domain/lesson-input";
 import { uploadTypes, type UploadMime } from "@/lib/schreibwerkstatt/domain/media-upload";
 import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { LessonVideo } from "./lesson-video";
@@ -37,9 +37,10 @@ export function LessonMedia({ block, labels, position, onPosition, onDuration }:
 }) {
   const src = block.mediaId ? `/api/schreibwerkstatt/media/${block.mediaId}` : isMediaUrl(block.url) ? block.url : "";
   if (!src) return null;
+  const isInternalAsset = Boolean(block.mediaId) || isBuiltinExampleAssetUrl(src);
   if (block.type === "image") {
     const image = <figure className="lesson-image"><MediaImage src={src} width={1200} height={800} sizes="(max-width: 46rem) calc(100vw - 2.5rem), 672px" alt={block.alt} referrerPolicy="no-referrer" />{block.caption && <figcaption><LatexText>{block.caption}</LatexText></figcaption>}</figure>;
-    return block.mediaId ? image : <ExternalMedia src={src}>{image}</ExternalMedia>;
+    return isInternalAsset ? image : <ExternalMedia src={src}>{image}</ExternalMedia>;
   }
   if (block.type === "pdf") {
     const displayName = inferFileName(block);
@@ -48,7 +49,7 @@ export function LessonMedia({ block, labels, position, onPosition, onDuration }:
     const isAudio = normalizedMime === "audio/mpeg" || normalizedMime === "audio/wav" || normalizedMime === "audio/mp4" || ["MP3", "WAV", "M4A"].includes(ext);
     const isPdf = normalizedMime === "application/pdf" || ext === "PDF" || (Boolean(block.mediaId) && !normalizedMime && !ext);
     const downloadHref = block.mediaId ? `${src}?download=1` : src;
-    const externalProps = block.mediaId ? {} : { target: "_blank" as const, rel: "noopener noreferrer" };
+    const externalProps = isInternalAsset ? {} : { target: "_blank" as const, rel: "noopener noreferrer" };
 
     return (
       <div className="lesson-document">

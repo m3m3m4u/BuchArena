@@ -4,6 +4,8 @@ import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { LatexText, MathFormula } from "./latex-text";
 import { splitRichTextLatex } from "@/lib/schreibwerkstatt/domain/rich-text-latex";
 import { isSafeImageSrc, isSafeLinkHref, isValidImageWidth, parseInternalMediaId } from "@/lib/schreibwerkstatt/domain/rich-text";
+import { isBuiltinExampleAssetUrl } from "@/lib/schreibwerkstatt/domain/lesson-input";
+import { coverImageLoader, imageDeviceSizes } from "@/lib/schreibwerkstatt/domain/image-variant";
 import { ExternalMedia } from "./external-media";
 
 type GlossaryTerm = { term: string; definition: string };
@@ -104,9 +106,18 @@ export function RichText({ document, glossary, labels, idPrefix }: {
           ? (attrs.align as "left" | "center" | "right")
           : undefined;
         const style = buildImageStyle(attrs.width, align);
+        const internalMediaId = parseInternalMediaId(src);
+        if (internalMediaId !== null) {
+          const widthAttr = attrs.width !== undefined && attrs.width !== null && isValidImageWidth(attrs.width) ? String(attrs.width) : null;
+          const desktopSize = widthAttr && !widthAttr.endsWith("%") ? `${Math.min(1600, Math.max(64, parseInt(widthAttr, 10)))}px` : "800px";
+          const sizes = `(max-width: 46rem) calc(100vw - 2.5rem), ${desktopSize}`;
+          const srcSet = imageDeviceSizes.map((w) => `${coverImageLoader({ src, width: w })} ${w}w`).join(", ");
+          // eslint-disable-next-line @next/next/no-img-element
+          return <img key={key} src={coverImageLoader({ src, width: 960 })} srcSet={srcSet} sizes={sizes} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="prose-image" data-align={align} style={style} />;
+        }
         // eslint-disable-next-line @next/next/no-img-element
-        const img = <img key={key} src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" className="prose-image" data-align={align} style={style} />;
-        return parseInternalMediaId(src) === null ? <ExternalMedia key={key} src={src}>{img}</ExternalMedia> : img;
+        const img = <img key={key} src={src} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="prose-image" data-align={align} style={style} />;
+        return isBuiltinExampleAssetUrl(src) ? img : <ExternalMedia key={key} src={src}>{img}</ExternalMedia>;
       }
       case "bulletList": return <ul key={key}>{children}</ul>;
       case "orderedList": return <ol key={key} start={typeof attrs.start === "number" && Number.isSafeInteger(attrs.start) && attrs.start > 0 ? attrs.start : undefined}>{children}</ol>;

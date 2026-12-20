@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+export const BUILTIN_EXAMPLE_ASSET_PATTERN = /^\/schreibwerkstatt\/beispiel\/[a-z0-9-]+\.(?:png|pdf|mp3)$/;
+export function isBuiltinExampleAssetUrl(value: string): boolean {
+  return BUILTIN_EXAMPLE_ASSET_PATTERN.test(value);
+}
+
 type Json = z.infer<ReturnType<typeof z.json>>;
 const inline = new Set(["text", "hardBreak"]);
 const blocks = new Set(["paragraph", "heading", "bulletList", "orderedList", "blockquote", "codeBlock", "horizontalRule", "table", "image"]);
@@ -40,7 +45,7 @@ export function isSafeLinkHref(value: unknown): value is string {
 
 export function isSafeImageSrc(value: unknown): value is string {
   if (typeof value !== "string" || value.length === 0 || value.length > 2048) return false;
-  if (parseInternalMediaId(value) !== null) return true;
+  if (parseInternalMediaId(value) !== null || isBuiltinExampleAssetUrl(value)) return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password;

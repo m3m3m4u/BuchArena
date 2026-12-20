@@ -1,9 +1,12 @@
 import { randomId } from "../random-id";
 import { z } from "zod";
-import { emptyDocument, richTextDocumentSchema, richTextHasContent } from "./rich-text";
+import { emptyDocument, isBuiltinExampleAssetUrl, richTextDocumentSchema, richTextHasContent } from "./rich-text";
 import { videoSource } from "./video-source";
 
+export { isBuiltinExampleAssetUrl };
+
 export function isMediaUrl(value: string): boolean {
+  if (isBuiltinExampleAssetUrl(value)) return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password;
