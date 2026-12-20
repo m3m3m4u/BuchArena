@@ -29,89 +29,87 @@ const L4 = id(1, 4);
 const rawExampleDraft = {
   version: 5 as const,
   language: "de" as const,
-  title: "Beispielkurs: Alle Formate der Schreibwerkstatt entdecken",
+  title: "Beispielkurs: So einfach baust du deinen eigenen Kurs",
   summary:
-    "Dieser unveröffentlichte Demo-Kurs zeigt alle Inhaltsblöcke, Rich-Text-Funktionen, Glossar-Popovers, alle 13 Übungsformate sowie das Abschluss-Feedback – direkt zum Ausprobieren, ohne Buchung.",
+    "Schau dir ganz entspannt an, was dein Kurs alles enthalten kann: Texte, Bilder, Videos, Dateien zum Herunterladen, 13 kleine Mitmach-Übungen und ein Rückmeldebogen am Ende.",
   description:
-    "Willkommen in der Format-Vorschau der BuchArena Schreibwerkstatt!\n\nDieser Beispielkurs ist bewusst nicht buchbar und erscheint nicht im öffentlichen Kursverzeichnis. Er richtet sich an Autorinnen, Autoren und künftige Kursersteller, die alle Möglichkeiten der Plattform einmal in Aktion erleben möchten.\n\nIn vier kompakten Lektionen findest du sämtliche Inhaltsblöcke (formatierter Text mit Tabelle, Zitat, Code, Formel, Bild, YouTube-Video mit Transkript, PDF-Download und MP3-Audio) sowie alle 13 interaktiven Übungsformate – inklusive Hinweisen, Erklärungen, Musterlösungen und Selbstvergleich.",
+    "Schön, dass du vorbeischaust!\n\nDieser Beispielkurs ist nur zum Anschauen und Ausprobieren da – niemand kann ihn kaufen oder buchen, und er taucht auch nicht im Kursverzeichnis auf.\n\nDu musst kein Technik-Profi sein, um hier einen eigenen Kurs zu bauen. Klick dich einfach durch die vier kurzen Lektionen und sieh dir an, wie deine Texte, Bilder, Videos, Dateien zum Herunterladen und alle 13 Übungsarten für deine Teilnehmenden später aussehen.",
   targetAudience:
-    "Autorinnen, Autoren und Kursersteller, die einen eigenen Onlinekurs in der BuchArena Schreibwerkstatt planen und vorab alle verfügbaren Formate testen möchten.",
+    "Autorinnen und Autoren, die ihr Wissen rund ums Schreiben oder Veröffentlichen teilen möchten – ganz ohne Vorkenntnisse in Technik oder Kursbau.",
   prerequisites:
-    "Keine Vorkenntnisse nötig. Du kannst jede Lektion und Übung direkt im Browser ausprobieren – nichts wird gespeichert oder gebucht.",
+    "Überhaupt keine. Probier einfach alles aus – deine Antworten bleiben nur in diesem Fenster und werden nirgendwo gespeichert.",
   outcomes: [
-    "Alle vier Inhaltsblöcke (Text, Bild, Video mit Transkript, Dokument/Audio) kennenlernen",
-    "Alle 13 interaktiven Übungsformate inklusive Untervarianten selbst ausprobieren",
-    "Glossar-Begriffe, optionale Hinweise und Erklärungen in Aktion sehen",
-    "Den Aufbau des freiwilligen Abschluss-Feedbacks am Kursende prüfen",
+    "Sehen, wie einfach Texte, Bilder, Videos, PDFs und Audio-Dateien in einer Lektion aussehen",
+    "Alle 13 Übungsarten ganz entspannt selbst einmal durchklicken",
+    "Entdecken, wie kleine Worterklärungen und freundliche Tipps beim Lernen helfen",
+    "Einen Blick auf den freiwilligen Rückmeldebogen am Ende eines Kurses werfen",
   ],
   priceCents: 2900,
   feedbackForm: defaultEvaluationForm("de"),
   glossary: [
     {
       id: id(90, 1),
-      term: "Exposition",
+      term: "Klappentext",
       definition:
-        "Der Einstieg einer Geschichte oder Szene, in dem Figuren, Ort, Ausgangssituation und das erste Spannungsfeld eingeführt werden.",
+        "Der kurze Text auf der Rückseite eines Buches, der neugierig macht und Lust aufs Lesen weckt.",
     },
     {
       id: id(90, 2),
-      term: "Spannungsbogen",
+      term: "Testleser",
       definition:
-        "Der dramaturgische Verlauf einer Erzählung: vom ruhigen Beginn über steigende Konflikte bis zum Höhepunkt und der anschließenden Auflösung.",
+        "Menschen, die dein Buch noch vor dem Druck lesen und dir ehrlich sagen, was ihnen gefällt und wo es noch hakt.",
     },
     {
       id: id(90, 3),
-      term: "Klimax",
+      term: "Roter Faden",
       definition:
-        "Der emotionale oder handlungstragende Höhepunkt (Wendepunkt), an dem der zentrale Konflikt kulminiert.",
+        "Die Hauptidee, die deine Geschichte zusammenhält, damit sich Lesende beim Lesen nicht verlieren.",
     },
     {
       id: id(90, 4),
-      term: "Show, don't tell",
+      term: "Schreibroutine",
       definition:
-        "Schreibprinzip, bei dem Gefühle und Eigenschaften durch Handlungen, Körpersprache und Sinnesdetails gezeigt statt bloß benannt werden.",
+        "Eine feste kleine Gewohnheit – zum Beispiel jeden Morgen zehn Minuten schreiben, damit dein Buch Stück für Stück wächst.",
     },
   ],
   lessons: [
     // =========================================================================
-    // LEKTION 1: Alle Inhaltsblöcke & Rich-Text-Elemente
+    // LEKTION 1: Texte, Bilder, Videos & Downloads zeigen
     // =========================================================================
     {
       id: L1,
-      title: "1. Inhalte vermitteln: Text, Glossar, Medien & Downloads",
+      title: "1. Texte, Bilder, Videos & Downloads zeigen",
       isPreview: true,
       blocks: [
         {
           id: id(10, 1),
           type: "richText" as const,
-          title: "Formatierter Lehrtext (Rich Text, Glossar, Tabelle & Formel)",
+          title: "Texte übersichtlich gestalten",
           document: {
             type: "doc" as const,
             content: [
               {
                 type: "heading",
                 attrs: { level: 2 },
-                content: [{ type: "text", text: "Alles, was der Text-Editor kann" }],
+                content: [{ type: "text", text: "Genauso einfach wie in einem normalen Schreibprogramm" }],
               },
               {
                 type: "paragraph",
                 content: [
-                  { type: "text", text: "In einem Textblock kombinierst du " },
-                  { type: "text", text: "Fettdruck", marks: [{ type: "bold" }] },
+                  { type: "text", text: "Deine Texte kannst du ganz vertraut gestalten – mit " },
+                  { type: "text", text: "fetter Schrift", marks: [{ type: "bold" }] },
                   { type: "text", text: ", " },
-                  { type: "text", text: "Kursivschrift", marks: [{ type: "italic" }] },
+                  { type: "text", text: "kursiven Wörtern", marks: [{ type: "italic" }] },
                   { type: "text", text: ", " },
                   { type: "text", text: "Unterstreichung", marks: [{ type: "underline" }] },
                   { type: "text", text: ", " },
-                  { type: "text", text: "Durchstreichung", marks: [{ type: "strike" }] },
+                  { type: "text", text: "durchgestrichenem Text", marks: [{ type: "strike" }] },
                   { type: "text", text: ", " },
-                  { type: "text", text: "Textmarkierung", marks: [{ type: "highlight" }] },
-                  { type: "text", text: ", " },
-                  { type: "text", text: "Inline-Code", marks: [{ type: "code" }] },
-                  { type: "text", text: " sowie " },
+                  { type: "text", text: "Textmarker", marks: [{ type: "highlight" }] },
+                  { type: "text", text: " und " },
                   {
                     type: "text",
-                    text: "externe Links",
+                    text: "anklickbaren Links",
                     marks: [{ type: "link", attrs: { href: "https://bucharena.org" } }],
                   },
                   { type: "text", text: "." },
@@ -122,7 +120,7 @@ const rawExampleDraft = {
                 content: [
                   {
                     type: "text",
-                    text: "Klickbare Glossar-Begriffe werden automatisch erkannt: Tippe oder klicke zum Beispiel auf Exposition, Spannungsbogen, Klimax oder Show, don't tell, um die Erklärung direkt als Popover zu öffnen.",
+                    text: "Wenn du schwierige oder besondere Begriffe erklären möchtest, legst du sie einmal in deiner Wortliste an. Danach werden sie im Text automatisch anklickbar – probier es gleich mal bei Klappentext, Testleser, Roter Faden oder Schreibroutine aus.",
                   },
                 ],
               },
@@ -134,7 +132,7 @@ const rawExampleDraft = {
                     content: [
                       {
                         type: "text",
-                        text: "„Eine gute Szene beginnt so spät wie möglich und endet so früh wie nötig – und dazwischen verändert sich etwas.“",
+                        text: "„Du musst kein Technik-Profi sein, um einen tollen Kurs zu geben. Deine Erfahrung und deine eigenen Worte sind das Wichtigste.“",
                       },
                     ],
                   },
@@ -143,7 +141,7 @@ const rawExampleDraft = {
               {
                 type: "heading",
                 attrs: { level: 3 },
-                content: [{ type: "text", text: "Aufzählung & nummerierte Schritte" }],
+                content: [{ type: "text", text: "Listen und Schritt-für-Schritt-Anleitungen" }],
               },
               {
                 type: "bulletList",
@@ -153,7 +151,7 @@ const rawExampleDraft = {
                     content: [
                       {
                         type: "paragraph",
-                        content: [{ type: "text", text: "Aufzählungspunkt: Konkretes Szenenziel festlegen" }],
+                        content: [{ type: "text", text: "Kurze Absätze machen das Lesen auf Handy und Computer angenehm." }],
                       },
                     ],
                   },
@@ -162,7 +160,7 @@ const rawExampleDraft = {
                     content: [
                       {
                         type: "paragraph",
-                        content: [{ type: "text", text: "Aufzählungspunkt: Glaubwürdiges Hindernis einbauen" }],
+                        content: [{ type: "text", text: "Mit Stichpunkten behalten deine Teilnehmenden leicht den Überblick." }],
                       },
                     ],
                   },
@@ -177,7 +175,7 @@ const rawExampleDraft = {
                     content: [
                       {
                         type: "paragraph",
-                        content: [{ type: "text", text: "Erster Schritt: Rohfassung ohne Perfektionismus schreiben" }],
+                        content: [{ type: "text", text: "Schritt 1: Schreib zuerst einfach auf, was dir am Herzen liegt." }],
                       },
                     ],
                   },
@@ -186,7 +184,7 @@ const rawExampleDraft = {
                     content: [
                       {
                         type: "paragraph",
-                        content: [{ type: "text", text: "Zweiter Schritt: Text auf Tempo, Dialog und Rhythmus prüfen" }],
+                        content: [{ type: "text", text: "Schritt 2: Ergänze ein Bild oder eine kleine Frage, wenn es gut passt." }],
                       },
                     ],
                   },
@@ -195,7 +193,7 @@ const rawExampleDraft = {
               {
                 type: "heading",
                 attrs: { level: 3 },
-                content: [{ type: "text", text: "Tabellen-Beispiel: Erzählperspektiven im Vergleich" }],
+                content: [{ type: "text", text: "Kleine Übersichtstabelle: Wann schreibe ich am besten?" }],
               },
               {
                 type: "table",
@@ -205,15 +203,15 @@ const rawExampleDraft = {
                     content: [
                       {
                         type: "tableHeader",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Perspektive" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Tageszeit" }] }],
                       },
                       {
                         type: "tableHeader",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Stärke" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Was oft gut klappt" }] }],
                       },
                       {
                         type: "tableHeader",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Typischer Stolperstein" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Kleiner Tipp" }] }],
                       },
                     ],
                   },
@@ -222,15 +220,15 @@ const rawExampleDraft = {
                     content: [
                       {
                         type: "tableCell",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Ich-Erzähler" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Morgens" }] }],
                       },
                       {
                         type: "tableCell",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Hohe Nähe & subjektive Stimme" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Neue Seiten schreiben, bevor der Alltag losgeht" }] }],
                       },
                       {
                         type: "tableCell",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Eingeschränkter Wissenshorizont" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Eine Tasse Tee und 15 Minuten reichen schon" }] }],
                       },
                     ],
                   },
@@ -239,50 +237,17 @@ const rawExampleDraft = {
                     content: [
                       {
                         type: "tableCell",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Personaler Erzähler" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Abends" }] }],
                       },
                       {
                         type: "tableCell",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Flexibler Perspektivwechsel je Kapitel" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Ideen sammeln oder Szenen in Ruhe überarbeiten" }] }],
                       },
                       {
                         type: "tableCell",
-                        content: [{ type: "paragraph", content: [{ type: "text", text: "Head-Hopping innerhalb einer Szene" }] }],
+                        content: [{ type: "paragraph", content: [{ type: "text", text: "Handy stummschalten und leise Musik anmachen" }] }],
                       },
                     ],
-                  },
-                ],
-              },
-              {
-                type: "heading",
-                attrs: { level: 3 },
-                content: [{ type: "text", text: "Code-Block & LaTeX-Formel" }],
-              },
-              {
-                type: "codeBlock",
-                attrs: { language: "text" },
-                content: [
-                  {
-                    type: "text",
-                    text: "Szene = Figur + Ziel + Hindernis + Veränderung",
-                  },
-                ],
-              },
-              {
-                type: "paragraph",
-                content: [
-                  {
-                    type: "text",
-                    text: "Mathematische Formeln werden automatisch über LaTeX gesetzt – zum Beispiel für die geschätzte Lesezeit einer Szene:",
-                  },
-                ],
-              },
-              {
-                type: "paragraph",
-                content: [
-                  {
-                    type: "text",
-                    text: "$$\\text{Lesezeit (Min)} = \\frac{\\text{Wörter}}{200}$$",
                   },
                 ],
               },
@@ -290,13 +255,22 @@ const rawExampleDraft = {
               {
                 type: "heading",
                 attrs: { level: 3 },
-                content: [{ type: "text", text: "Eingebettetes Bild direkt im Textblock" }],
+                content: [{ type: "text", text: "Ein Bild mitten im Text" }],
+              },
+              {
+                type: "paragraph",
+                content: [
+                  {
+                    type: "text",
+                    text: "Du kannst auch ganz leicht ein Foto oder eine Grafik direkt zwischen zwei Absätze setzen – so wie hier:",
+                  },
+                ],
               },
               {
                 type: "image",
                 attrs: {
                   src: EXAMPLE_DIAGRAM_URL,
-                  alt: "Diagramm des klassischen Spannungsbogens mit vier markierten Phasen A bis D",
+                  alt: "Einfache Zeichnung eines Spannungsbogens mit den vier Bereichen A, B, C und D",
                   width: "100%",
                   align: "center",
                 },
@@ -307,56 +281,56 @@ const rawExampleDraft = {
         {
           id: id(10, 2),
           type: "image" as const,
-          title: "Eigenständiger Bild-Block mit Bildunterschrift",
+          title: "Ein einzelnes Bild mit kurzer Erklärung darunter",
           url: EXAMPLE_DIAGRAM_URL,
-          alt: "Klassischer Spannungsbogen mit den vier markierten Abschnitten A, B, C und D",
-          caption: "Bild-Block: Der klassische Spannungsbogen – wir nutzen dasselbe Diagramm in Lektion 4 für Bildzuordnung und Hotspot-Aufgaben.",
+          alt: "Einfache Zeichnung eines Spannungsbogens mit den vier Bereichen A, B, C und D",
+          caption: "Hier passt zum Beispiel ein Foto von deinem Schreibtisch, eine kleine Skizze oder dein Buchcover hin – mit einem kurzen Satz darunter.",
         },
         {
           id: id(10, 3),
           type: "video" as const,
-          title: "Video-Block (YouTube mit Datenschutz-Klick & Transkript)",
+          title: "Ein Video zeigen (eigenes Video oder YouTube)",
           url: EXAMPLE_YOUTUBE_URL,
           transcript:
-            "Dies ist das aufklappbare Video-Transkript. Hier können Kursersteller den gesprochenen Inhalt, Kapitelmarken oder eine barrierefreie Zusammenfassung hinterlegen. Bei YouTube-Links lädt das Video erst nach aktiver Zustimmung (Zwei-Klick-Lösung). Alternativ lassen sich auch eigene MP4- oder WebM-Videos direkt hochladen.",
+            "Unter jedem Video kannst du den Inhalt noch einmal kurz zum Nachlesen aufschreiben. Das ist toll für alle, die lieber lesen oder gerade keinen Ton anmachen können. YouTube-Videos starten aus Datenschutzgründen erst nach einem Klick – oder du lädst einfach dein eigenes Video direkt hoch.",
           durationSeconds: 596,
         },
         {
           id: id(10, 4),
           type: "pdf" as const,
-          title: "Dokument-Block (PDF mit Direktansicht & Download)",
+          title: "Eine Checkliste oder ein Arbeitsblatt zum Herunterladen",
           url: EXAMPLE_PDF_URL,
           fileName: "szenen-checkliste.pdf",
           mimeType: "application/pdf",
           description:
-            "Arbeitsblätter, Checklisten und Handouts lassen sich als PDF einbinden – Lernende können sie direkt im neuen Tab öffnen oder herunterladen. Auch DOCX, XLSX, PPTX, EPUB, ZIP, CSV oder TXT werden unterstützt.",
+            "Arbeitsblätter, Checklisten oder Vorlagen lassen sich direkt zum Öffnen und Ausdrucken anhängen – egal ob als PDF, Word-Datei oder Excel-Tabelle.",
         },
         {
           id: id(10, 5),
           type: "pdf" as const,
-          title: "Audio-Datei im Dokument-Block (MP3-Player integriert)",
+          title: "Eine kurze Sprachnachricht oder Hörprobe",
           url: EXAMPLE_AUDIO_URL,
           fileName: "hoerprobe-satzrhythmus.mp3",
           mimeType: "audio/mpeg",
           description:
-            "Audio-Dateien (MP3, WAV, M4A) erhalten automatisch einen integrierten Player direkt in der Lektion plus Download-Link. Ideal für Hörübungen, Aussprachebeispiele oder geführte Schreibimpulse.",
+            "Perfekt für eine kurze Begrüßung mit deiner Stimme, ein vorgelesenes Textbeispiel oder eine kleine Entspannungsübung zwischendurch.",
         },
       ],
       questions: [],
     },
 
     // =========================================================================
-    // LEKTION 2: Auswahl-, Wahr/Falsch-, Sortier-, Zuordnungs- & Matrix-Übungen
+    // LEKTION 2: Spielerische Quiz-Fragen zum Anklicken & Sortieren
     // =========================================================================
     {
       id: L2,
-      title: "2. Auswahl-, Reihenfolge- & Zuordnungsübungen",
+      title: "2. Spielerische Quiz-Fragen zum Anklicken & Sortieren",
       isPreview: false,
       blocks: [
         {
           id: id(20, 1),
           type: "richText" as const,
-          title: "Überblick über diese Lektion",
+          title: "Was dich in dieser Lektion erwartet",
           document: {
             type: "doc" as const,
             content: [
@@ -365,7 +339,7 @@ const rawExampleDraft = {
                 content: [
                   {
                     type: "text",
-                    text: "In dieser Lektion probierst du sechs interaktive Übungstypen aus: Einzelauswahl, Mehrfachauswahl (mit Medienkarten), Wahr/Falsch-Aussagentabelle, Sortieren, Paare zuordnen und Kategorisierungsmatrix. Fast alle Fragen enthalten zusätzlich einen optionalen Tipp sowie eine Erklärung nach dem Prüfen.",
+                    text: "Übungen machen deinen Kurs lebendig – und keine Sorge: Es ist überhaupt nicht schlimm, mal danebenzuliegen. Hier kannst du sechs verschiedene Frage-Arten einfach durchklicken. Wenn du möchtest, kannst du jeder Frage auch einen kleinen Tipp und eine nette Erklärung dazuschreiben.",
                   },
                 ],
               },
@@ -378,46 +352,46 @@ const rawExampleDraft = {
         {
           id: id(21, 1),
           type: "singleChoice" as const,
-          prompt: "Einzelauswahl: Welche Aussage beschreibt das Prinzip „Show, don't tell“ am treffendsten?",
-          hint: "Denke an den Unterschied zwischen einer reinen Behauptung und einer sichtbaren Handlung.",
+          prompt: "Eine Antwort wählen: Wofür ist der Klappentext auf der Rückseite deines Buches da?",
+          hint: "Stell dir jemanden in der Buchhandlung vor, der dein Buch kurz umdreht.",
           explanation:
-            "Bei „Show, don't tell“ erleben Lesende Gefühle und Eigenschaften über Handlungen, Dialoge und Sinnesdetails, statt sie nur als Adjektiv vorgesetzt zu bekommen.",
+            "Genau! Ein guter Klappentext macht neugierig auf deine Geschichte, ohne schon das Ende zu verraten.",
           shuffleOptions: true,
           options: [
-            { id: id(22, 1), text: "Gefühle werden durch Handlungen, Körpersprache und Details erlebbar gemacht." },
-            { id: id(22, 2), text: "Jede Szene muss mindestens drei Adjektive pro Absatz enthalten." },
-            { id: id(22, 3), text: "Dialoge sollten komplett durch indirekte Rede ersetzt werden." },
-            { id: id(22, 4), text: "Der Erzähler erklärt am Kapitelende stets die Moral der Geschichte." },
+            { id: id(22, 1), text: "Er macht neugierig und gibt einen kurzen Einblick ins Buch." },
+            { id: id(22, 2), text: "Er verrät gleich die allerletzte Seite." },
+            { id: id(22, 3), text: "Dort stehen nur die Seitenzahlen aller Kapitel." },
+            { id: id(22, 4), text: "Er ersetzt das Inhaltsverzeichnis." },
           ],
           correctOptionIds: [id(22, 1)],
         },
-        // 2. multipleChoice (inkl. Bild- & Audio-Medienoptionen)
+        // 2. multipleChoice (inkl. Audio & Bildkarte)
         {
           id: id(21, 2),
           type: "multipleChoice" as const,
-          prompt: "Mehrfachauswahl (mit optionalen Bild- & Audiokarten): Welche Elemente gehören zu einer starken Szene?",
-          hint: "Mehrere Antworten sind richtig. Auch Antwortoptionen selbst können Bilder oder MP3-Hörproben tragen!",
+          prompt: "Mehrere Antworten wählen: Was hilft dir wirklich, wenn es beim Schreiben mal stockt?",
+          hint: "Hier stimmen gleich drei Dinge. Du kannst zu Fragen oder einzelnen Antworten auch ein Bild oder eine kleine Tonaufnahme dazu hängen.",
           explanation:
-            "Ein konkretes Ziel, ein glaubwürdiges Hindernis und eine spürbare Veränderung treiben eine Szene voran. Seitenlange Wetterberichte ohne Bezug zur Figur bremsen meist.",
+            "Eine kurze Pause, ein kleiner Spaziergang oder einfach drauflosschreiben ohne Perfektionsdruck helfen fast immer weiter.",
           media: {
             type: "audio" as const,
             url: EXAMPLE_AUDIO_URL,
-            alt: "Kurze Hörprobe als Beispiel für Frage-Audio",
+            alt: "Kurzer Klang als Beispiel für eine kleine Tonaufnahme an einer Frage",
           },
           shuffleOptions: false,
           options: [
             {
               id: id(23, 1),
-              text: "Ein klares Ziel der Perspektivfigur",
+              text: "Ein kleiner Spaziergang an der frischen Luft",
               media: {
                 type: "image" as const,
                 url: EXAMPLE_DIAGRAM_URL,
-                alt: "Beispieldiagramm als Bildkarte an einer Antwortoption",
+                alt: "Beispielbild an einer Antwortmöglichkeit",
               },
             },
-            { id: id(23, 2), text: "Ein inneres oder äußeres Hindernis" },
-            { id: id(23, 3), text: "Eine Veränderung zwischen Anfang und Ende der Szene" },
-            { id: id(23, 4), text: "Möglichst viele Füllwörter wie „eigentlich“ und „irgendwie“" },
+            { id: id(23, 2), text: "Sich selbst erlauben, erst mal unperfekt zu schreiben" },
+            { id: id(23, 3), text: "Kurz an einer leichteren Stelle weiterschreiben" },
+            { id: id(23, 4), text: "Sich selbst unter Druck setzen und ärgern" },
           ],
           correctOptionIds: [id(23, 1), id(23, 2), id(23, 3)],
         },
@@ -425,64 +399,63 @@ const rawExampleDraft = {
         {
           id: id(21, 3),
           type: "trueFalse" as const,
-          prompt: "Wahr/Falsch-Aussagentabelle: Entscheide für jede Aussage zur Romandramaturgie, ob sie stimmt.",
-          hint: "Prüfe jede Zeile einzeln – erst wenn alle Aussagen gewählt sind, lässt sich die Aufgabe abgeben.",
+          prompt: "Wahr oder falsch: Stimmst du diesen Aussagen rund ums Bücherschreiben zu?",
+          hint: "Lies einfach jede Zeile in Ruhe durch und entscheide dich für „Wahr“ oder „Falsch“.",
           explanation:
-            "Die Exposition führt Ausgangssituation und Figuren ein; ein Konflikt muss nicht immer laut sein, er kann auch innerlich stattfinden; und die Auflösung rundet den Bogen nach dem Wendepunkt ab.",
+            "Niemand schreibt beim ersten Versuch ein fertiges Buch – und Pausen gehören genauso dazu wie das Schreiben selbst.",
           statements: [
-            { id: id(24, 1), text: "In der Exposition lernen Lesende Ausgangssituation und Figuren kennen.", answer: true },
-            { id: id(24, 2), text: "Ein glaubwürdiger Konflikt muss immer aus einer Verfolgungsjagd bestehen.", answer: false },
-            { id: id(24, 3), text: "Die Klimax bildet den Höhe- und Wendepunkt der Spannungskurve.", answer: true },
-            { id: id(24, 4), text: "Kurze, prägnante Sätze können in Action-Szenen das Lesetempo erhöhen.", answer: true },
+            { id: id(24, 1), text: "Die allererste Fassung darf ruhig noch unperfekt sein.", answer: true },
+            { id: id(24, 2), text: "Man muss mindestens acht Stunden am Stück schreiben, sonst zählt es nicht.", answer: false },
+            { id: id(24, 3), text: "Testleser können helfen, kleine Unklarheiten früh zu entdecken.", answer: true },
           ],
         },
         // 4. sort
         {
           id: id(21, 4),
           type: "sort" as const,
-          prompt: "Sortieraufgabe: Bringe die vier Phasen des klassischen Spannungsbogens in die richtige Reihenfolge.",
-          hint: "Starte mit der Einführung der Figuren und ende nach dem Höhepunkt.",
+          prompt: "In die richtige Reihenfolge bringen: Wie entsteht ein Buch Schritt für Schritt?",
+          hint: "Fang ganz am Anfang bei der Idee an und hör beim fertigen Buch auf.",
           explanation:
-            "Klassischer Ablauf: Exposition → Konflikt & steigende Spannung → Klimax (Wendepunkt) → Auflösung.",
+            "Erst kommt die Idee, dann das Schreiben, danach das Überarbeiten mit Feedback – und schließlich die Veröffentlichung.",
           items: [
-            { id: id(25, 1), text: "Exposition (Ausgangssituation & Figuren einführen)" },
-            { id: id(25, 2), text: "Konflikt & steigende Handlung" },
-            { id: id(25, 3), text: "Klimax (Höhe- und Wendepunkt)" },
-            { id: id(25, 4), text: "Auflösung (neue Situation nach der Entscheidung)" },
+            { id: id(25, 1), text: "Eine erste Idee sammeln" },
+            { id: id(25, 2), text: "Die erste Fassung schreiben" },
+            { id: id(25, 3), text: "Überarbeiten und Probe lesen lassen" },
+            { id: id(25, 4), text: "Das fertige Buch veröffentlichen" },
           ],
         },
         // 5. match
         {
           id: id(21, 5),
           type: "match" as const,
-          prompt: "Paare zuordnen: Verbinde jedes Stilmittel mit dem passenden Beispiel.",
-          hint: "Achte auf Vergleichswörter wie „wie“ bei einem Vergleich und auf Vermenschlichung bei einer Personifikation.",
+          prompt: "Zusammenpassende Paare finden: Was gehört wozu?",
+          hint: "Schau kurz auf die Begriffe links und such rechts die passende Beschreibung.",
           explanation:
-            "Ein Vergleich nutzt „wie“; eine Metapher setzt Bilder direkt gleich; die Personifikation verleiht Dingen menschliche Eigenschaften; die Alliteration wiederholt denselben Anlaut.",
+            "Buchcover, Klappentext, Kapitel und Danksagung hat fast jedes Buch – jetzt passen alle vier Paare perfekt zusammen.",
           pairs: [
-            { id: id(26, 1), left: "Vergleich", right: "Sie lief so schnell wie der Wind." },
-            { id: id(26, 2), left: "Metapher", right: "Ein Meer aus Lichtern lag unter ihnen." },
-            { id: id(26, 3), left: "Personifikation", right: "Der Wind flüsterte durch die Gassen." },
-            { id: id(26, 4), left: "Alliteration", right: "Milch macht müde Männer munter." },
+            { id: id(26, 1), left: "Buchcover", right: "Das Gesicht des Buches auf der Vorderseite" },
+            { id: id(26, 2), left: "Klappentext", right: "Kurzer Text auf der Rückseite, der Lust aufs Lesen macht" },
+            { id: id(26, 3), left: "Kapitel", right: "Die Abschnitte, in die eine Geschichte unterteilt ist" },
+            { id: id(26, 4), left: "Danksagung", right: "Ein liebes Dankeschön an alle, die geholfen haben" },
           ],
         },
         // 6. categorize
         {
           id: id(21, 6),
           type: "categorize" as const,
-          prompt: "Kategorisierungsmatrix: Ordne jedes Hindernis dem passenden Konflikttyp zu (Mehrfachzuordnung möglich).",
-          hint: "Manche Hindernisse wirken sowohl von außen als auch von innen auf die Figur.",
+          prompt: "In Spalten einordnen: Was machst du beim Schreiben – und was eher vor der Veröffentlichung?",
+          hint: "Bei einer Zeile passen sogar beide Spalten! Du darfst dort beide ankreuzen.",
           explanation:
-            "Versagensangst ist ein rein innerer Konflikt; Sturm oder verschlossene Tür sind äußere Hindernisse. Ein Ultimatum des Chefs erzeugt äußeren Zeitdruck und häufig zugleich inneren Gewissenskonflikt.",
+            "Neue Szenen schreibt man natürlich während des Entstehens; Buchcover aussuchen und Klappentext prüfen kommen vor dem Erscheinen. Pausen machen und durchatmen hilft in beiden Phasen!",
           categories: [
-            { id: id(27, 1), text: "Innerer Konflikt" },
-            { id: id(27, 2), text: "Äußerer Konflikt" },
+            { id: id(27, 1), text: "Beim Schreiben" },
+            { id: id(27, 2), text: "Vor der Veröffentlichung" },
           ],
           items: [
-            { id: id(28, 1), text: "Selbstzweifel und Angst vor Ablehnung", categoryIds: [id(27, 1)] },
-            { id: id(28, 2), text: "Ein plötzlicher Schneesturm auf dem Pass", categoryIds: [id(27, 2)] },
-            { id: id(28, 3), text: "Eine verschlossene Archivtür ohne Schlüssel", categoryIds: [id(27, 2)] },
-            { id: id(28, 4), text: "Verrat durch die beste Freundin (beide Ebenen)", categoryIds: [id(27, 1), id(27, 2)] },
+            { id: id(28, 1), text: "Die erste Rohfassung eines Kapitels tippen", categoryIds: [id(27, 1)] },
+            { id: id(28, 2), text: "Das fertige Buchcover aussuchen", categoryIds: [id(27, 2)] },
+            { id: id(28, 3), text: "Den Klappentext noch einmal Korrektur lesen", categoryIds: [id(27, 2)] },
+            { id: id(28, 4), text: "Zwischendurch eine Pause machen (passt zu beidem)", categoryIds: [id(27, 1), id(27, 2)] },
           ],
         },
       ],
@@ -498,17 +471,17 @@ const rawExampleDraft = {
     },
 
     // =========================================================================
-    // LEKTION 3: Text-, Lücken-, Fehlerkorrektur- & Zahlenübungen
+    // LEKTION 3: Lückentexte, kurze Antworten & kleine Schätzfragen
     // =========================================================================
     {
       id: L3,
-      title: "3. Text-, Lücken-, Korrektur- & Zahlenübungen",
+      title: "3. Lückentexte, kurze Antworten & kleine Schätzfragen",
       isPreview: false,
       blocks: [
         {
           id: id(30, 1),
           type: "richText" as const,
-          title: "Hinweise zu den Text- und Zahlenformaten",
+          title: "Kurz hineingeschaut",
           document: {
             type: "doc" as const,
             content: [
@@ -517,7 +490,7 @@ const rawExampleDraft = {
                 content: [
                   {
                     type: "text",
-                    text: "Hier findest du fünf weitere Aufgabentypen (zwei davon gleich in je zwei Varianten): Lückentext mit Wortbank und Ablenkern, Lückentext zum freien Eintippen mit mehreren Teilaufgaben, Kurzantwort mit Alternativen, Fehlerkorrektur direkt im Satz sowie Zahlenantworten (exakter Wert mit Toleranz und Zahlenbereich).",
+                    text: "Hier kannst du noch fünf weitere Übungsarten testen: zwei Lückentexte (einmal zum Anklicken aus einer Wortliste und einmal zum Selbst-Eintippen), eine kurze Textantwort, einen Satz mit zwei kleinen Tippfehlern und zwei einfache Zahlenfragen.",
                   },
                 ],
               },
@@ -530,35 +503,35 @@ const rawExampleDraft = {
         {
           id: id(31, 1),
           type: "cloze" as const,
-          prompt: "Lückentext (Wortbank mit Ablenkern): Ergänze die fehlenden Fachbegriffe.",
-          hint: "Zwei Wörter in der Wortbank werden nicht gebraucht (Ablenker).",
+          prompt: "Lückentext zum Anklicken: Such die passenden Wörter aus der Liste heraus.",
+          hint: "Zwei Wörter in der Liste passen überhaupt nicht hinein – lass dich davon nicht ärgern.",
           explanation:
-            "Eine Szene baut auf einem Ziel und einem Hindernis auf; der stärkste Moment heißt Klimax.",
+            "Richtig! Erst zieht das Buchcover den Blick an, dann überzeugt der Klappentext – und schon fängt man an zu lesen.",
           inputMode: "bank" as const,
-          text: "Am Anfang jeder Szene verfolgt die Figur ein [[Ziel]], dem sich ein [[Hindernis]] entgegenstellt. Am Höhepunkt, der sogenannten [[Klimax]], spitzt sich alles zu.",
-          distractors: ["Fußnote", "Verlag"],
+          text: "Im Buchladen fällt zuerst das [[Buchcover]] ins Auge. Danach dreht man das Buch um, überfliegt den [[Klappentext]] – und möchte es sofort [[lesen]].",
+          distractors: ["weglegen", "Kassenbon"],
         },
         // 7b. cloze (text input + multiple items + alternatives)
         {
           id: id(31, 2),
           type: "cloze" as const,
-          prompt: "Lückentext (freies Eintippen mit Alternativlösungen):",
-          hint: "Groß- und Kleinschreibung spielt hier keine Rolle.",
+          prompt: "Lückentext zum Selbst-Eintippen: Ergänze das fehlende Wort in beiden Sätzen.",
+          hint: "Groß- und Kleinschreibung ist egal – auch passende andere Wörter zählen als richtig.",
           explanation:
-            "Du kannst im Editor mehrere gültige Schreibweisen mit | trennen, z. B. [[Präteritum|Vergangenheit]].",
+            "Wenn du solche Fragen selbst baust, kannst du ganz einfach mehrere gültige Wörter erlauben (zum Beispiel „Ende“ und „Schluss“).",
           inputMode: "text" as const,
           caseSensitive: false,
           text: "",
           items: [
             {
               id: id(32, 1),
-              prompt: "Zeitform in Romanen",
-              text: "Die meisten deutschsprachigen Romane sind im [[Präteritum|Vergangenheit]] geschrieben.",
+              prompt: "Satz 1",
+              text: "Ein guter Klappentext verrät noch nicht das [[Ende|Schluss]] der Geschichte.",
             },
             {
               id: id(32, 2),
-              prompt: "Erzählperspektive",
-              text: "Spricht eine Figur durchgehend von „ich“, nennt man das den [[Ich-Erzähler|Ich Erzähler]].",
+              prompt: "Satz 2",
+              text: "Bevor ein Buch erscheint, lesen es oft liebe [[Testleser|Probeleser]] einmal durch.",
             },
           ],
         },
@@ -566,22 +539,22 @@ const rawExampleDraft = {
         {
           id: id(31, 3),
           type: "shortAnswer" as const,
-          prompt: "Kurzantwort: Wie nennt man den Fachbegriff für den kurzen Verkaufstext auf der Rückseite eines Buches?",
-          hint: "Er steht auf dem Buchrücken / der Umschlagseite U4 und soll Lust aufs Lesen machen.",
+          prompt: "Kurze Antwort eintippen: Wie heißt unsere Buch-Gemeinschaft, auf der du gerade bist?",
+          hint: "Schau einfach ganz leicht nach oben – der Name fängt mit „Buch“ an.",
           explanation:
-            "Gesucht war „Klappentext“ (auch „Umschlagtext“ oder „Rückentext“ werden hier als Alternativen akzeptiert).",
-          answer: "Klappentext",
-          alternatives: ["Umschlagtext", "Rückentext", "Buchrückentext"],
+            "Richtig, BuchArena! Bei solchen Fragen kannst du auch verschiedene Schreibweisen gelten lassen.",
+          answer: "BuchArena",
+          alternatives: ["Buch Arena", "bucharena.org"],
           caseSensitive: false,
         },
         // 9. errorCorrection
         {
           id: id(31, 4),
           type: "errorCorrection" as const,
-          prompt: "Fehlerkorrektur im Text: Klicke die beiden falsch geschriebenen Wörter im Satz an und korrigiere sie.",
-          hint: "Achte auf Großschreibung bei Nomen und auf die richtige Schreibweise des langen i-Lauts.",
+          prompt: "Tippfehler finden: Klick die beiden falsch geschriebenen Wörter an und verbessere sie.",
+          hint: "Schau einmal auf die Großschreibung beim „Tagebuch“ und auf das doppelte „n“ bei „begann“.",
           explanation:
-            "Richtig heißt es: „Sie öffnete das Tagebuch und begann zu schreiben.“",
+            "So sieht der Satz richtig aus: „Sie öffnete das Tagebuch und begann sofort zu schreiben.“",
           text: "Sie öffnete das [[tagebuch|Tagebuch]] und [[began|begann]] sofort zu schreiben.",
           caseSensitive: true,
           requireCorrection: true,
@@ -592,29 +565,29 @@ const rawExampleDraft = {
           id: id(31, 5),
           type: "numeric" as const,
           mode: "exact" as const,
-          prompt: "Zahlenantwort (exakt mit Toleranz & Einheit): Ein Kapitel hat 2.400 Wörter. Bei 300 Wörtern pro Normseite – wie viele Normseiten umfasst es?",
-          hint: "Teile 2.400 durch 300. Als Einheit wird „Seiten“ (oder „Normseiten“) akzeptiert.",
-          explanation: "2.400 / 300 = 8 Normseiten (hier mit einer Toleranz von ±0,5).",
-          answer: 8,
-          tolerance: 0.5,
+          prompt: "Kleine Rechenfrage: Du schreibst an 5 Tagen jeweils 2 Seiten. Wie viele Seiten hast du am Ende der Woche?",
+          hint: "5 mal 2 – und schreib die Einheit „Seiten“ dazu.",
+          explanation: "5 × 2 = 10 Seiten. Kleine Schritte summieren sich schneller, als man denkt!",
+          answer: 10,
+          tolerance: 0,
           unit: "Seiten",
-          unitAliases: ["Seite", "Normseiten", "Normseite"],
+          unitAliases: ["Seite"],
         },
         // 10b. numeric (range)
         {
           id: id(31, 6),
           type: "numeric" as const,
           mode: "range" as const,
-          prompt: "Zahlenantwort (Bereich): Nenne eine typische Wortanzahl für eine mittellange Kurzszene zwischen 800 und 1.500 Wörtern.",
-          hint: "Jede Zahl zwischen 800 und 1500 mit der Einheit „Wörter“ gilt als richtig.",
+          prompt: "Kleine Schätzfrage: Wie viele Minuten am Tag sind ein schöner Start für eine kleine Schreibroutine? (Zwischen 10 und 30 Minuten)",
+          hint: "Gib einfach irgendeine Zahl zwischen 10 und 30 mit „Minuten“ ein.",
           explanation:
-            "Bei Bereichsaufgaben akzeptiert das System jede Eingabe zwischen dem festgelegten Minimum (800) und Maximum (1.500).",
+            "Hier gilt jede Antwort zwischen 10 und 30 Minuten als richtig – praktisch für Schätzfragen oder Empfehlungen.",
           answer: null,
           tolerance: 0,
-          min: 800,
-          max: 1500,
-          unit: "Wörter",
-          unitAliases: ["Wort", "Wörtern"],
+          min: 10,
+          max: 30,
+          unit: "Minuten",
+          unitAliases: ["Minute", "Min"],
         },
       ],
       sequence: [
@@ -629,17 +602,17 @@ const rawExampleDraft = {
     },
 
     // =========================================================================
-    // LEKTION 4: Bildübungen & Freitext mit Teilfragen & Selbstvergleich
+    // LEKTION 4: Bilder zum Mitmachen & freie Schreibübungen
     // =========================================================================
     {
       id: L4,
-      title: "4. Bildübungen & Freitext mit Selbstvergleich",
+      title: "4. Bilder zum Mitmachen & freie Schreibübungen",
       isPreview: false,
       blocks: [
         {
           id: id(40, 1),
           type: "richText" as const,
-          title: "Visuelle Übungen & offene Schreibaufgaben",
+          title: "Zum Abschluss noch drei schöne Übungsarten",
           document: {
             type: "doc" as const,
             content: [
@@ -648,7 +621,7 @@ const rawExampleDraft = {
                 content: [
                   {
                     type: "text",
-                    text: "Zum Abschluss warten die beiden interaktiven Bildformate (Bildzuordnung mit Pfeilen und anklickbare Bildbereiche / Hotspots) sowie eine mehrteilige Freitextaufgabe mit Musterlösung und Bewertungskriterien zum Selbstvergleich.",
+                    text: "Hier verbinden deine Teilnehmenden Wörter mit einem Bild, klicken direkt die richtige Stelle auf einer Grafik an und schreiben am Ende ein paar eigene Sätze. Danach können sie ihre eigene Idee ganz entspannt mit deinem Beispiel vergleichen.",
                   },
                 ],
               },
@@ -661,34 +634,34 @@ const rawExampleDraft = {
         {
           id: id(41, 1),
           type: "imageLabel" as const,
-          prompt: "Bildzuordnung mit Pfeilen: Ordne die vier Begriffe den markierten Punkten 1–4 auf dem Spannungsbogen zu.",
-          hint: "Du kannst Begriffe anklicken und anschließend auf den passenden Marker tippen – oder direkt mit der Maus ziehen.",
+          prompt: "Wörter auf einem Bild zuordnen: Verbinde die vier Begriffe mit den passenden Punkten 1 bis 4.",
+          hint: "Klick einfach rechts auf einen Begriff und danach auf die passende Zahl im Bild – oder zieh ihn mit der Maus hin.",
           explanation:
-            "Punkt 1 (A): Exposition · Punkt 2 (B): Konflikt & Steigung · Punkt 3 (C): Klimax (Wendepunkt) · Punkt 4 (D): Auflösung.",
+            "Punkt 1 (A): Anfang & Einstieg · Punkt 2 (B): Spannung baut sich auf · Punkt 3 (C): Höhepunkt · Punkt 4 (D): Ausklang & Ende.",
           media: {
             type: "image" as const,
             url: EXAMPLE_DIAGRAM_URL,
-            alt: "Spannungsbogen mit den vier Zonen A bis D zum Zuordnen",
+            alt: "Einfache Kurve einer Geschichte mit den vier Bereichen A, B, C und D",
           },
           markers: [
-            { id: id(42, 1), x: 15, y: 66.1, label: "Exposition" },
-            { id: id(42, 2), x: 41, y: 46.8, label: "Konflikt & Steigung" },
-            { id: id(42, 3), x: 66, y: 28.2, label: "Klimax (Wendepunkt)" },
-            { id: id(42, 4), x: 85.5, y: 60.5, label: "Auflösung" },
+            { id: id(42, 1), x: 15, y: 66.1, label: "Anfang & Einstieg" },
+            { id: id(42, 2), x: 41, y: 46.8, label: "Spannung baut sich auf" },
+            { id: id(42, 3), x: 66, y: 28.2, label: "Höhepunkt" },
+            { id: id(42, 4), x: 85.5, y: 60.5, label: "Ausklang & Ende" },
           ],
         },
         // 12. imageHotspot
         {
           id: id(41, 2),
           type: "imageHotspot" as const,
-          prompt: "Bildbereich markieren (Hotspots): Klicke nacheinander die gesuchten Bereiche direkt im Diagramm an.",
-          hint: "Es werden rechteckige und kreisförmige Zielbereiche unterstützt.",
+          prompt: "Stellen auf einem Bild anklicken: Tippe oder klicke nacheinander auf die gesuchten Felder.",
+          hint: "Folge einfach dem kleinen Satz über dem Bild – du kannst nichts falsch machen.",
           explanation:
-            "Der Höhepunkt (Klimax) liegt oben in Bereich C; die Exposition liegt links unten in Bereich A; die Auflösung rechts in Bereich D.",
+            "Der Anfang liegt links in Feld A, der Höhepunkt ganz oben in Feld C und das Ende rechts in Feld D.",
           media: {
             type: "image" as const,
             url: EXAMPLE_DIAGRAM_URL,
-            alt: "Spannungsbogen-Diagramm zum Anklicken von Bereichen",
+            alt: "Einfache Kurve einer Geschichte mit den vier Bereichen A, B, C und D zum Anklicken",
           },
           areas: [
             {
@@ -698,7 +671,7 @@ const rawExampleDraft = {
               y: 66.1,
               width: 16,
               height: 16,
-              prompt: "Klicke auf die Exposition (Startbereich links).",
+              prompt: "Klicke auf Feld A: Hier fängt die Geschichte an.",
             },
             {
               id: id(43, 2),
@@ -707,7 +680,7 @@ const rawExampleDraft = {
               y: 28.2,
               width: 18,
               height: 18,
-              prompt: "Klicke auf den Höhepunkt der Kurve (Klimax).",
+              prompt: "Klicke auf Feld C: Hier ist es am spannendsten (Höhepunkt).",
             },
             {
               id: id(43, 3),
@@ -716,36 +689,36 @@ const rawExampleDraft = {
               y: 60.5,
               width: 16,
               height: 16,
-              prompt: "Klicke auf die Auflösung (Endbereich rechts).",
+              prompt: "Klicke auf Feld D: Hier klingt die Geschichte aus.",
             },
           ],
         },
-        // 13. freeText (mit Teilfragen, Musterlösung & Bewertungskriterien)
+        // 13. freeText (mit Teilfragen, Beispieltext & einfachen Hinweisen)
         {
           id: id(41, 3),
           type: "freeText" as const,
-          prompt: "Freitextaufgabe mit Selbstvergleich: Wandle eine abstrakte Gefühlsbehauptung in eine lebendige Szene um.",
-          hint: "Zeige das Gefühl über Atmung, Haltung, Umgebung oder einen knappen Dialog – ohne das Wort „nervös“ oder „wütend“ zu benutzen.",
+          prompt: "Eigene Sätze schreiben: Probier aus, wie schön offene Schreibaufgaben mit kleinem Beispiel zum Vergleichen sind.",
+          hint: "Es gibt hier kein „richtig“ oder „falsch“ – schreib einfach drauf los, so wie es sich für dich stimmig anfühlt.",
           explanation:
-            "Bei Freitextfragen schreiben Lernende zuerst eine eigene Antwort und vergleichen sie anschließend anhand von Musterlösung und klaren Kriterien selbst.",
+            "Nach dem Klick auf „Vergleichen“ zeigst du deinen Teilnehmenden deinen eigenen Beispielsatz und ein paar freundliche Hinweise, worauf sie achten können.",
           sampleAnswer:
-            "Er strich sich zum dritten Mal über das Revers, obwohl die Jacke längst glatt saß. Als der Türgriff klickte, zog er den Atem ein – und ließ ihn erst wieder los, als der Kellner den Raum betrat.",
+            "Schon morgens vor dem ersten Kaffee lag das kleine Notizbuch neben der Tasse. Ein einziger Satz stand schon da – und plötzlich wollte sie unbedingt wissen, wie es weitergeht.",
           criteria:
-            "Enthält mindestens eine konkrete körperliche Handlung, verzichtet auf direkte Gefühlsadjektive und vermittelt die Anspannung unmittelbar.",
+            "Klingt es nach dir? Macht dein eigener Satz neugierig auf mehr? Mehr braucht es gar nicht.",
           subQuestions: [
             {
               id: id(44, 1),
-              prompt: "Aufgabe A: Zeige in 1–2 Sätzen, dass eine Figur nervös vor einem Gespräch wartet.",
+              prompt: "Kleine Übung A: Schreib in ein oder zwei Sätzen, wo du dich beim Schreiben am wohlsten fühlst.",
               sampleAnswer:
-                "Lea drehte den Kaffeebecher so lange zwischen den Fingern, bis der Pappdeckel nachgab. Jedes Mal, wenn im Flur Schritte hallten, hob sie den Kopf.",
-              criteria: "Körpersprache oder Bewegung sichtbar · kein direktes Wort wie „nervös“ oder „aufgeregt“.",
+                "Am liebsten sitze ich mit einer warmen Tasse Tee am Küchentisch, wenn es draußen noch still ist und das Licht langsam ins Zimmer fällt.",
+              criteria: "Ein kleines Detail aus deiner Umgebung (z. B. Geräusch, Licht oder Getränk) macht die Beschreibung lebendig.",
             },
             {
               id: id(44, 2),
-              prompt: "Aufgabe B: Formuliere einen kurzen ersten Satz, der sofort eine Frage im Kopf der Lesenden weckt.",
+              prompt: "Kleine Übung B: Wovon könnte dein allererstes Buch- oder Kurskapitel handeln?",
               sampleAnswer:
-                "Der Brief lag seit sieben Jahren ungeöffnet in meiner Jackentasche – und heute war der Absender wieder in der Stadt.",
-              criteria: "Macht neugierig auf das Warum/Was passiert jetzt · konkreter Gegenstand oder klare Ausgangslage.",
+                "Im ersten Kapitel erzähle ich kurz, warum ich selbst mit dem Schreiben angefangen habe – und wie du heute einfach loslegst.",
+              criteria: "Kurz und verständlich auf den Punkt gebracht: Was nehmen deine Lesenden daraus mit?",
             },
           ],
         },
@@ -763,153 +736,153 @@ const rawExampleDraft = {
 export const EXAMPLE_COURSE_DRAFT: LocalDraft = localDraftSchema.parse(rawExampleDraft);
 
 export const EXAMPLE_FORMAT_CATALOG: ExampleFormatEntry[] = [
-  // Inhaltsblöcke
+  // Inhalte zeigen (4 Möglichkeiten)
   {
     id: "block-richText",
     group: "content",
-    label: "Formatierter Text (Rich Text)",
-    description: "Überschriften, Fett/Kursiv/Markierung, Zitat, Listen, Tabelle, Code, LaTeX-Formel, Inline-Bild und Links.",
+    label: "Texte gestalten",
+    description: "Überschriften, fett oder kursiv, Markierungen, Listen, kleine Tabellen, Zitate, Bilder mitten im Text und Links – so einfach wie in Word.",
     lessonId: L1,
   },
   {
     id: "block-image",
     group: "content",
-    label: "Bild-Block",
-    description: "Eigenständige Abbildung mit Alternativtext und optionaler Bildunterschrift.",
+    label: "Einzelnes Bild zeigen",
+    description: "Ein Foto, eine Zeichnung oder dein Buchcover mit einer kurzen Erklärung darunter.",
     lessonId: L1,
   },
   {
     id: "block-video",
     group: "content",
-    label: "Video-Block (MP4 / WebM / YouTube)",
-    description: "Eigene Uploads oder YouTube-Links mit datenschutzkonformer Zwei-Klick-Lösung und aufklappbarem Transkript.",
+    label: "Video einbauen",
+    description: "Ein eigenes Video hochladen oder einen YouTube-Link einfügen – inklusive Text zum Nachlesen darunter.",
     lessonId: L1,
   },
   {
     id: "block-pdf",
     group: "content",
-    label: "Dokument- & Audio-Block",
-    description: "PDF-Direktansicht, Downloads (DOCX, XLSX, PPTX, EPUB, ZIP, CSV, TXT) sowie integrierter MP3/WAV/M4A-Audioplayer.",
+    label: "Downloads & Hörproben",
+    description: "Checklisten und Arbeitsblätter (PDF, Word usw.) zum Herunterladen oder eine kleine Sprachnachricht zum Anhören.",
     lessonId: L1,
   },
-  // Übungsformate (alle 13 questionTypes)
+  // Übungen zum Mitmachen (alle 13 Arten)
   {
     id: "q-singleChoice",
     group: "exercise",
-    label: "Einzelauswahl (Single Choice)",
-    description: "Eine richtige Antwortoption, optional gemischt, mit Bild- oder Audio-Optionen.",
+    label: "Auswahlfrage (eine richtige Antwort)",
+    description: "Eine Antwort anklicken – auf Wunsch auch mit gemischter Reihenfolge, Bild oder Ton.",
     lessonId: L2,
   },
   {
     id: "q-multipleChoice",
     group: "exercise",
-    label: "Mehrfachauswahl (Multiple Choice)",
-    description: "Mehrere richtige Optionen – hier inkl. Frage-Audio und Bildkarte an einer Antwortoption.",
+    label: "Auswahlfrage (mehrere richtige Antworten)",
+    description: "Mehrere passende Antworten ankreuzen – hier mit kleiner Hörprobe und Beispielbild.",
     lessonId: L2,
   },
   {
     id: "q-trueFalse",
     group: "exercise",
-    label: "Wahr/Falsch-Aussagentabelle",
-    description: "Mehrere Aussagen tabellarisch mit „Wahr“ oder „Falsch“ bewerten.",
+    label: "Wahr oder falsch",
+    description: "Mehrere kurze Aussagen Zeile für Zeile mit „Wahr“ oder „Falsch“ bewerten.",
     lessonId: L2,
   },
   {
     id: "q-sort",
     group: "exercise",
-    label: "Sortieraufgabe",
-    description: "Einträge per Ziehen oder Pfeiltasten in die richtige Reihenfolge bringen.",
+    label: "In die richtige Reihenfolge bringen",
+    description: "Kärtchen ganz einfach in die passende Abfolge verschieben.",
     lessonId: L2,
   },
   {
     id: "q-match",
     group: "exercise",
-    label: "Paare zuordnen (Match)",
-    description: "Zwei Spalten passend einander zuordnen (auch mit Bild- oder Audiokarten möglich).",
+    label: "Zusammenpassende Paare finden",
+    description: "Je zwei Begriffe oder kurze Sätze einander zuordnen.",
     lessonId: L2,
   },
   {
     id: "q-categorize",
     group: "exercise",
-    label: "Kategorisierungsmatrix",
-    description: "Elemente in eine oder mehrere Kategorien gleichzeitig einsortieren.",
+    label: "In Spalten einordnen",
+    description: "Einträge in die passende Spalte einsortieren – auf Wunsch auch in mehrere gleichzeitig.",
     lessonId: L2,
   },
   {
     id: "q-cloze",
     group: "exercise",
-    label: "Lückentext (Wortbank & Eintippen)",
-    description: "Beide Modi enthalten: Auswahl aus Wortbank mit Ablenkern sowie freies Eintippen mit Alternativlösungen und Teilaufgaben.",
+    label: "Lückentext (anklicken oder eintippen)",
+    description: "Beide Varianten sind dabei: Wörter aus einer Liste auswählen oder selbst in die Lücke tippen.",
     lessonId: L3,
   },
   {
     id: "q-shortAnswer",
     group: "exercise",
-    label: "Kurzantwort",
-    description: "Kurze Texteingabe mit akzeptierten Alternativbegriffen und optionaler Groß-/Kleinschreibung.",
+    label: "Kurze Antwort eintippen",
+    description: "Ein kurzes Wort oder einen Namen eingeben – du kannst auch ähnliche richtige Antworten erlauben.",
     lessonId: L3,
   },
   {
     id: "q-errorCorrection",
     group: "exercise",
-    label: "Fehlerkorrektur im Text",
-    description: "Fehlerhafte Wörter im Satz anklicken und direkt korrigieren (optional mit Fehleranzahl-Hinweis).",
+    label: "Tippfehler im Satz finden",
+    description: "Das falsche Wort im Satz anklicken und gleich richtig eintippen.",
     lessonId: L3,
   },
   {
     id: "q-numeric",
     group: "exercise",
-    label: "Zahlenantwort (exakt & Bereich)",
-    description: "Beide Modi enthalten: exakter Wert mit Toleranz/Einheit sowie gültiger Zahlenbereich.",
+    label: "Kleine Rechen- oder Schätzfrage",
+    description: "Entweder eine genaue Zahl oder ein passender Bereich – zum Beispiel „zwischen 10 und 30 Minuten“.",
     lessonId: L3,
   },
   {
     id: "q-imageLabel",
     group: "exercise",
-    label: "Bildzuordnung mit Pfeilen",
-    description: "Begriffe per Klick oder Drag & Drop mit nummerierten Markern auf einem Bild verbinden.",
+    label: "Wörter auf einem Bild zuordnen",
+    description: "Begriffe anklicken oder ziehen und mit den passenden Punkten auf einem Bild verbinden.",
     lessonId: L4,
   },
   {
     id: "q-imageHotspot",
     group: "exercise",
-    label: "Bildbereich markieren (Hotspots)",
-    description: "Rechteckige und kreisförmige Zielbereiche direkt im Bild anklicken.",
+    label: "Stellen auf einem Bild anklicken",
+    description: "Einfach direkt auf die gesuchte Stelle im Bild tippen oder klicken.",
     lessonId: L4,
   },
   {
     id: "q-freeText",
     group: "exercise",
-    label: "Freitext mit Selbstvergleich",
-    description: "Mehrteilige offene Aufgabe mit Musterlösung und Bewertungskriterien zum eigenständigen Abgleich.",
+    label: "Eigene Sätze schreiben (mit Beispiel)",
+    description: "Offene Schreibübung, bei der Teilnehmende ihre Idee am Ende mit deinem Beispiel vergleichen können.",
     lessonId: L4,
   },
-  // Übergreifende Kursfunktionen
+  // Praktische Extras
   {
     id: "feat-glossary",
     group: "feature",
-    label: "Glossar mit Auto-Popover",
-    description: "Definierte Fachbegriffe werden automatisch im Lehrtext klickbar hervorgehoben.",
+    label: "Worterklärungen zum Anklicken",
+    description: "Einmal kurz erklärt, tauchen die Begriffe automatisch anklickbar in deinen Texten auf.",
     lessonId: L1,
   },
   {
     id: "feat-hints",
     group: "feature",
-    label: "Tipps & Erklärungen",
-    description: "Optionale Hilfestellung vor dem Prüfen und verständliche Auflösung nach der Abgabe.",
+    label: "Freundliche Tipps & Erklärungen",
+    description: "Wenn du möchtest, kannst du jeder Frage einen kleinen Hinweis vorab und eine liebe Erklärung danach mitgeben.",
     lessonId: L2,
   },
   {
     id: "feat-sequence",
     group: "feature",
-    label: "Gemischte Reihenfolge (Sequenz)",
-    description: "Info-Blöcke und Übungsfragen können in einer Lektion beliebig abgewechselt werden.",
+    label: "Text und Übungen frei mischen",
+    description: "Du kannst kleine Erklärungen und Fragen in genau der Reihenfolge anordnen, die zu deinem Kurs passt.",
     lessonId: L2,
   },
   {
     id: "feat-feedback",
     group: "feature",
-    label: "Abschluss-Feedback (Evaluation)",
-    description: "Freiwilliger Rückmeldebogen am Kursende mit 4-stufiger Skala und Freitextfeldern.",
+    label: "Rückmeldebogen am Kursende",
+    description: "Am Schluss können dir deine Teilnehmenden ganz freiwillig schreiben, wie ihnen der Kurs gefallen hat.",
   },
 ];

@@ -9,9 +9,9 @@ import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { DraftPreview } from "./draft-preview";
 
 const GROUP_HEADINGS: Record<ExampleFormatEntry["group"], string> = {
-  content: "Inhaltsblöcke (4 Formate)",
-  exercise: "Interaktive Übungsformate (alle 13 Typen)",
-  feature: "Übergreifende Kursfunktionen",
+  content: "Inhalte zeigen (4 Möglichkeiten)",
+  exercise: "Übungen zum Mitmachen (alle 13 Arten)",
+  feature: "Praktische Extras",
 };
 
 export function ExampleCourseViewer({
@@ -72,15 +72,15 @@ export function ExampleCourseViewer({
       ) : (
         <section className="admin-preview-details" aria-label="Enthaltene Formate und Kursdetails">
           <p className="admin-preview-notice" role="note">
-            <strong>Format-Vorschau (nicht buchbar):</strong> Dieser Beispielkurs erscheint nicht im
-            öffentlichen Kursverzeichnis und kann nicht gekauft oder gebucht werden. Du kannst alle
-            Lektionen, Glossar-Begriffe, Hinweise und Übungen frei ausprobieren – Antworten und
-            Fortschritt bleiben nur lokal in diesem Browser-Tab.
+            <strong>Nur zum Anschauen (nicht buchbar):</strong> Dieser Beispielkurs erscheint nicht im
+            Kursverzeichnis und kann nicht gekauft werden. Probier hier ganz entspannt alle
+            Lektionen, Worterklärungen, Tipps und Übungen aus – deine Antworten bleiben nur in diesem
+            Fenster.
           </p>
           <div>
-            <h2>Alle enthaltenen Formate im Überblick</h2>
+            <h2>Alles, was du in deinen Kurs einbauen kannst</h2>
             <p className="muted">
-              Klicke bei einem Eintrag auf „Zur Lektion“, um das Format direkt interaktiv auszuprobieren.
+              Klick bei einem Eintrag auf „Zur Lektion“, um es gleich selbst auszuprobieren.
             </p>
             {groupedFormats.map(({ group, title, items }) => (
               <div key={group} style={{ marginTop: "1.25rem" }}>
@@ -106,13 +106,13 @@ export function ExampleCourseViewer({
           </div>
 
           <div>
-            <h2>Kurs-Stammdaten (Beispielwerte)</h2>
+            <h2>Beispiel-Angaben für die Kursseite</h2>
             <dl>
               <dt>Preis-Beispiel</dt>
-              <dd>29,00 € (nur Darstellung – dieser Beispielkurs ist nicht buchbar)</dd>
+              <dd>29,00 € (nur als Beispiel – dieser Kurs kann nicht gebucht werden)</dd>
               <dt>Sprache</dt>
               <dd>{courseLabels.languages[draft.language] ?? draft.language}</dd>
-              <dt>Ausführliche Beschreibung</dt>
+              <dt>Beschreibung</dt>
               <dd className="preserve-lines">{draft.description || "–"}</dd>
               {draft.targetAudience && (
                 <>
@@ -142,7 +142,7 @@ export function ExampleCourseViewer({
           </div>
 
           <div>
-            <h2>Glossar ({draft.glossary.length} Begriffe)</h2>
+            <h2>Worterklärungen ({draft.glossary.length} Begriffe)</h2>
             <dl>
               {draft.glossary.map((entry) => (
                 <div key={entry.id} style={{ marginBottom: "0.75rem" }}>
@@ -157,10 +157,10 @@ export function ExampleCourseViewer({
 
           {draft.feedbackForm?.enabled && (
             <div>
-              <h2>Abschluss-Feedback (Vorschau: {draft.feedbackForm.title})</h2>
+              <h2>Rückmeldebogen am Kursende (Vorschau: {draft.feedbackForm.title})</h2>
               <p className="muted">{draft.feedbackForm.description}</p>
               <p className="muted" style={{ marginTop: "0.5rem" }}>
-                Skalenfragen nutzen die 4-stufige Antwortskala:{" "}
+                Bei den Bewertungsfragen gibt es diese vier Stufen:{" "}
                 {agreementOptions.map((option) => option.label).join(" · ")}.
               </p>
               <ol style={{ marginTop: "0.75rem" }}>
@@ -168,7 +168,7 @@ export function ExampleCourseViewer({
                   <li key={question.id} style={{ marginBottom: "0.5rem" }}>
                     <strong>{question.label}</strong>{" "}
                     <span className="muted">
-                      ({question.type === "scale" ? "4-stufige Skala" : "Freitext"})
+                      ({question.type === "scale" ? "zum Ankreuzen" : "eigene Antwort"})
                     </span>
                   </li>
                 ))}

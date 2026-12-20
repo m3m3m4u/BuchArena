@@ -100,11 +100,11 @@ export function WorkshopOverview({ labels }: { labels: Dictionary["account"] }) 
             </div>
             <h3>
               <Link href="/schreibwerkstatt/beispielkurs" prefetch={false}>
-                Beispielkurs: Alle Formate der Schreibwerkstatt entdecken
+                Beispielkurs: So einfach baust du deinen eigenen Kurs
               </Link>
             </h3>
             <p className="muted">
-              Zeigt alle 4 Inhaltsblöcke, Rich-Text, Glossar, alle 13 Übungsformate sowie das Abschluss-Feedback zum direkten Ausprobieren.
+              Schau dir in Ruhe an, wie Texte, Bilder, Videos, Downloads und alle 13 Übungsarten für deine Teilnehmenden aussehen.
             </p>
           </div>
           <div className="account-actions">
