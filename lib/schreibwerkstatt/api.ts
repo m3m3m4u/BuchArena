@@ -13,6 +13,7 @@ import { MessageError } from "./domain/messages";
 import { EvaluationError } from "./domain/course-evaluation";
 import { AffiliateError } from "./domain/affiliates";
 import { CreatorPayoutError } from "./domain/creator-payouts";
+import { VoucherError } from "./domain/vouchers";
 import { PaymentError } from "./domain/payments";
 
 export class RequestError extends Error {
@@ -79,7 +80,8 @@ export function apiError(error: unknown) {
     error instanceof MessageError ||
     error instanceof EvaluationError ||
     error instanceof AffiliateError ||
-    error instanceof CreatorPayoutError
+    error instanceof CreatorPayoutError ||
+    error instanceof VoucherError
   ) {
     return Response.json({ error: error.message }, { status: error.status, headers: { "Cache-Control": "no-store" } });
   }

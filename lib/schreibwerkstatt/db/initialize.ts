@@ -64,6 +64,16 @@ export const swCollectionIndexes: Record<string, IndexDescription[]> = {
     { key: { creatorId: 1, updatedAt: -1 } },
     { key: { status: 1, courseIds: 1, updatedAt: -1 } },
   ],
+  [SW_COLLECTIONS.vouchers]: [
+    { key: { creatorId: 1, code: 1 }, unique: true },
+    { key: { creatorId: 1, createdAt: -1 } },
+    { key: { courseIds: 1, active: 1 } },
+  ],
+  [SW_COLLECTIONS.voucherRedemptions]: [
+    { key: { voucherId: 1, userId: 1, courseId: 1 }, unique: true },
+    { key: { voucherId: 1, createdAt: -1 } },
+    { key: { userId: 1, createdAt: -1 } },
+  ],
   [SW_COLLECTIONS.affiliates]: [{ key: { code: 1 }, unique: true }],
   [SW_COLLECTIONS.affiliateAliases]: [],
   [SW_COLLECTIONS.affiliateVisits]: [{ key: { expiresAt: 1 }, expireAfterSeconds: 0 }],

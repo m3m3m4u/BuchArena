@@ -11,6 +11,7 @@ import { getTabSnapshot } from "@/lib/schreibwerkstatt/draft-session";
 import { DeleteCourseButton } from "./delete-course-button";
 import { AccountSections } from "./account-sections";
 import { OfferManager } from "./offers";
+import { VoucherManager } from "./voucher-manager";
 import { CreatorAccessNotice } from "./creator-access-notice";
 import { getDictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { formatLocale } from "@/lib/schreibwerkstatt/i18n/config";
@@ -41,6 +42,7 @@ export function WorkshopOverview({ labels }: { labels: Dictionary["account"] }) 
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [offersOpen, setOffersOpen] = useState(false);
+  const [vouchersOpen, setVouchersOpen] = useState(false);
   const creator = Boolean(user?.roles.some(role => role === "creator" || role === "admin"));
   const ownerId = user?.id;
 
@@ -120,6 +122,7 @@ export function WorkshopOverview({ labels }: { labels: Dictionary["account"] }) 
       {local && <section className="workshop-local-draft"><h3>{ov.localDraft}</h3><p>{local}</p><Link className="underlined-link" href="/schreibwerkstatt/werkstatt/bearbeiten">{ov.continueDraft}</Link></section>}
       <nav className="account-actions" aria-label={ov.paginationLabel}><button className="button button-secondary" type="button" disabled={page === 0} onClick={() => setPage(page - 1)}>{ov.previous}</button><p role="status">{ov.pageStatus.replace("{total}", String(total)).replace("{page}", String(page + 1)).replace("{pages}", String(Math.max(1, Math.ceil(total / 20))))}</p><button className="button button-secondary" type="button" disabled={(page + 1) * 20 >= total} onClick={() => setPage(page + 1)}>{ov.next}</button></nav>
       <details className="workshop-bundles" open={offersOpen} onToggle={event => setOffersOpen(event.currentTarget.open)}><summary>{ov.manageBundles}</summary>{offersOpen && <OfferManager labels={getDictionary(locale).sales} />}</details>
+      <details className="workshop-bundles" open={vouchersOpen} onToggle={event => setVouchersOpen(event.currentTarget.open)}><summary>Geschenk- &amp; Gutscheincodes verwalten</summary>{vouchersOpen && <VoucherManager />}</details>
     </>}
     {error && <div className="form-error" role="alert"><p>{error}</p><div className="account-actions"><button className="text-button" type="button" disabled={busy} onClick={() => { setLoading(true); setRetry(value => value + 1); }}>{ov.reload}</button>{creator && <Link className="underlined-link" href="/schreibwerkstatt/werkstatt/bearbeiten">{ov.openLocalDraft}</Link>}</div></div>}
   </section>;

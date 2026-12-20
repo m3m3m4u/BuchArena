@@ -17,6 +17,15 @@ import {
 } from "./domain/quiz";
 import { EXAMPLE_COURSE_DRAFT } from "./domain/example-course";
 import { isFullscreenCourseStudyPath } from "./fullscreen-study";
+import { enrollmentSchema } from "./domain/schemas";
+import {
+  calculateVoucherPricing,
+  checkVoucherEligibility,
+  generateRandomVoucherCode,
+  normalizeVoucherCode,
+  viennaEndOfDay,
+  voucherCodeSchema,
+} from "./domain/vouchers";
 import { isBuiltinExampleAssetUrl, isLessonInputReady, lessonInputSchema } from "./domain/lesson-input";
 import { mergeGlossaryEntries, parseGlossaryText } from "./domain/glossary-import";
 import { formatMoney } from "./i18n/config";
@@ -664,4 +673,95 @@ test("isFullscreenCourseStudyPath matches only distraction-free study, example, 
   assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/konto/lernen"), false);
   assert.equal(isFullscreenCourseStudyPath("/schreibwerkstatt/werkstatt/bearbeiten"), false);
   assert.equal(isFullscreenCourseStudyPath(null), false);
+});
+
+test("voucher domain validates codes, pricing, Stripe minimum, eligibility, and enrollment schema", () => {
+  assert.equal(normalizeVoucherCode("  leser-2026 "), "LESER-2026");
+  assert.equal(voucherCodeSchema.safeParse("  leser-2026 ").success, true);
+  assert.equal(voucherCodeSchema.safeParse("ab").success, false);
+  assert.equal(voucherCodeSchema.safeParse("bad code!").success, false);
+
+  const generated = generateRandomVoucherCode(() => Uint8Array.from([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]));
+  assert.match(generated, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{2}$/);
+
+  // Free gift voucher
+  assert.deepEqual(calculateVoucherPricing({ kind: "free", percentOff: null, amountOffCents: null }, 2900), {
+    ok: true,
+    originalCents: 2900,
+    discountCents: 2900,
+    finalCents: 0,
+    isFree: true,
+  });
+
+  // Percent discounts (partial & 100%)
+  assert.deepEqual(calculateVoucherPricing({ kind: "percent", percentOff: 20, amountOffCents: null }, 2900), {
+    ok: true,
+    originalCents: 2900,
+    discountCents: 580,
+    finalCents: 2320,
+    isFree: false,
+  });
+  assert.deepEqual(calculateVoucherPricing({ kind: "percent", percentOff: 100, amountOffCents: null }, 2900), {
+    ok: true,
+    originalCents: 2900,
+    discountCents: 2900,
+    finalCents: 0,
+    isFree: true,
+  });
+
+  // Fixed amount discounts (partial, capped free, and below Stripe minimum 0.50 EUR)
+  assert.deepEqual(calculateVoucherPricing({ kind: "amount", percentOff: null, amountOffCents: 500 }, 2900), {
+    ok: true,
+    originalCents: 2900,
+    discountCents: 500,
+    finalCents: 2400,
+    isFree: false,
+  });
+  assert.deepEqual(calculateVoucherPricing({ kind: "amount", percentOff: null, amountOffCents: 5000 }, 2900), {
+    ok: true,
+    originalCents: 2900,
+    discountCents: 2900,
+    finalCents: 0,
+    isFree: true,
+  });
+  assert.deepEqual(calculateVoucherPricing({ kind: "amount", percentOff: null, amountOffCents: 2860 }, 2900), {
+    ok: false,
+    reason: "below_stripe_minimum",
+    finalCents: 40,
+  });
+  assert.deepEqual(calculateVoucherPricing({ kind: "free", percentOff: null, amountOffCents: null }, 0), {
+    ok: false,
+    reason: "free_course",
+  });
+
+  // Eligibility checks including Europe/Vienna end-of-day expiry
+  const courseA = "11111111-1111-4111-8111-111111111111";
+  const courseB = "22222222-2222-4222-8222-222222222222";
+  const expiry = viennaEndOfDay("2026-12-31");
+  const base = { active: true, courseIds: [courseA], expiresAt: expiry, maxRedemptions: 2, redeemedCount: 1 };
+  assert.equal(checkVoucherEligibility(base, courseA, new Date("2026-12-31T22:00:00Z")).ok, true);
+  assert.equal(checkVoucherEligibility(base, courseA, new Date("2026-12-31T23:00:00Z")).ok, false);
+  assert.equal(checkVoucherEligibility(base, courseB, new Date("2026-12-20T12:00:00Z")).ok, false);
+  assert.equal(checkVoucherEligibility({ ...base, active: false }, courseA, new Date("2026-12-20T12:00:00Z")).ok, false);
+  assert.equal(checkVoucherEligibility({ ...base, redeemedCount: 2 }, courseA, new Date("2026-12-20T12:00:00Z")).ok, false);
+
+  // Enrollment schema enforces voucherId strictly for source === "voucher"
+  const now = new Date();
+  const baseEnrollment = {
+    _id: "33333333-3333-4333-8333-333333333333",
+    userId: "44444444-4444-4444-8444-444444444444",
+    courseId: courseA,
+    completedLessonIds: [],
+    createdAt: now,
+    updatedAt: now,
+  };
+  assert.equal(
+    enrollmentSchema.safeParse({ ...baseEnrollment, source: "voucher", voucherId: "55555555-5555-4555-8555-555555555555" }).success,
+    true,
+  );
+  assert.equal(enrollmentSchema.safeParse({ ...baseEnrollment, source: "voucher" }).success, false);
+  assert.equal(
+    enrollmentSchema.safeParse({ ...baseEnrollment, source: "free", voucherId: "55555555-5555-4555-8555-555555555555" }).success,
+    false,
+  );
 });

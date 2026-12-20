@@ -62,6 +62,6 @@ export function csvDocument(rows: readonly (readonly (string | number | null)[])
   return "\uFEFF" + rows.map(row => row.map(cell).join(";")).join("\r\n") + "\r\n";
 }
 export type AuthorCourse = { id: string; title: string; slug: string; archived: boolean; totalLessons: number };
-export type ParticipantRow = { id: string; courseId: string; courseTitle: string; name: string; email: string | null; enrolledAt: string; source: "free" | "purchase" | "assignment"; completed: number; totalLessons: number; percent: number; lastActiveAt: string | null };
+export type ParticipantRow = { id: string; courseId: string; courseTitle: string; name: string; email: string | null; enrolledAt: string; source: "free" | "purchase" | "assignment" | "voucher"; completed: number; totalLessons: number; percent: number; lastActiveAt: string | null };
 export type SaleRow = Omit<AuthorSale, "_id" | "creatorId" | "userId" | "purchasedAt" | "paidOutAt"> & { id: string; name: string; email: string | null; purchasedAt: string; paidOutAt: string | null; netCents: number; retainedTaxCents: number; authorShareCents: number; affiliateShareCents: number; platformShareCents: number; hasAffiliate: boolean };
 export type AuthorSummary = { enrollments: number; paidSales: number; grossCents: number; refundedCents: number; authorShareCents: number; feeCents: number | null; pendingPayoutCents: number | null; paidOutCents: number | null; newFeedback: number; missingPaymentData: number };

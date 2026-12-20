@@ -9,6 +9,12 @@ import { offerSchema, type Offer } from "../domain/offers";
 import type { DraftRecord } from "./drafts";
 import { activeCourseFilter, creatorIsActive } from "./moderation";
 import { issueInvoice, type CustomerInvoice } from "./invoices";
+import { normalizeVoucherCode, VoucherError } from "../domain/vouchers";
+import {
+  recordPaidOrderVoucherRedemption,
+  releaseOrderVoucherReservation,
+  reserveDiscountVoucherForCheckout,
+} from "./vouchers";
 
 type Gateway = Pick<Stripe, "checkout" | "paymentIntents" | "refunds" | "charges">;
 type OrderLine = { saleId: string; enrollmentId: string; courseId: string; creatorId: string; title: string; slug: string; amountCents: number };
@@ -19,6 +25,13 @@ export type PaymentOrder = CheckoutInput & {
   collectBusinessTaxId?: boolean; buyerEmail?: string; invoiceTaxCode?: string; invoiceTaxNote?: string; invoice?: CustomerInvoice;
   stripeSessionId?: string; stripeUrl?: string; paymentIntentId?: string;
   paidAt?: Date; fulfilledAt?: Date; refundedCents: number; terminalState?: "failed" | "expired";
+  voucherReservation?: {
+    voucherId: string;
+    code: string;
+    originalCents: number;
+    discountCents: number;
+    slotHeld: boolean;
+  };
 };
 type ProcessedEvent = { _id: string; processedAt: Date };
 const duplicate = (error: unknown) => Boolean(error && typeof error === "object" && "code" in error && error.code === 11000);
@@ -93,21 +106,59 @@ export async function createCheckout(db: Db, userId: string, input: CheckoutInpu
     if (product.amountCents < 50) throw new PaymentError(400);
     const existing = await db.collection<Enrollment>("sw_enrollments").countDocuments({ userId, courseId: { $in: product.courses.map(course => course.courseId) } });
     if (existing === product.courses.length) throw new PaymentError(409);
-    const amounts = allocateCents(product.amountCents, product.courses.map(course => course.priceCents));
+
+    let title = product.title;
+    let amountCents = product.amountCents;
+    let voucherReservation: PaymentOrder["voucherReservation"] | undefined;
+    if (input.voucherCode) {
+      if (input.kind !== "course") {
+        throw new VoucherError(400, "Gutscheincodes gelten für einzelne Kurse, nicht für Kursbündel.");
+      }
+      const reserved = await reserveDiscountVoucherForCheckout(db, userId, product.courses[0], input.voucherCode);
+      amountCents = reserved.finalCents;
+      title = `${product.title} (Gutschein ${reserved.code})`;
+      voucherReservation = {
+        voucherId: reserved.voucherId,
+        code: reserved.code,
+        originalCents: reserved.originalCents,
+        discountCents: reserved.discountCents,
+        slotHeld: true,
+      };
+    }
+
+    const amounts = allocateCents(amountCents, product.courses.map(course => course.priceCents));
     const now = new Date();
     const candidate: PaymentOrder = {
-      ...input, _id: randomUUID(), userId, title: product.title, amountCents: product.amountCents, currency: "EUR", origin, livemode,
+      ...input, _id: randomUUID(), userId, title, amountCents, currency: "EUR", origin, livemode,
       buyerEmail: purchaser.email,
       collectBusinessTaxId: true,
       invoiceTaxCode, invoiceTaxNote,
+      ...(voucherReservation ? { voucherReservation } : {}),
       lines: product.courses.map((course, index) => ({ saleId: randomUUID(), enrollmentId: randomUUID(), courseId: course.courseId, creatorId: course.creatorId, title: course.title, slug: course.slug, amountCents: amounts[index] })),
       createdAt: now, expiresAt: new Date(now.getTime() + 60 * 60_000), refundedCents: 0,
       integrationIdentifier: `bucharena_sw_${Array.from(randomBytes(8), byte => String.fromCharCode(97 + byte % 26)).join("")}`,
     };
     try { await orders.insertOne(candidate); order = candidate; }
-    catch (error) { if (!duplicate(error)) throw error; order = await orders.findOne({ userId, requestId: input.requestId }); }
+    catch (error) {
+      if (voucherReservation) {
+        await db.collection("sw_vouchers").updateOne(
+          { _id: voucherReservation.voucherId, redeemedCount: { $gt: 0 } } as never,
+          { $inc: { redeemedCount: -1 } },
+        );
+      }
+      if (!duplicate(error)) throw error;
+      order = await orders.findOne({ userId, requestId: input.requestId });
+    }
   }
-  if (!order || order.kind !== input.kind || order.productId !== input.productId || order.paidAt || order.expiresAt.getTime() <= Date.now() + 60_000) throw new PaymentError(409);
+  const requestedCode = input.voucherCode ? normalizeVoucherCode(input.voucherCode) : undefined;
+  if (
+    !order ||
+    order.kind !== input.kind ||
+    order.productId !== input.productId ||
+    order.voucherReservation?.code !== requestedCode ||
+    order.paidAt ||
+    order.expiresAt.getTime() <= Date.now() + 60_000
+  ) throw new PaymentError(409);
   if ((order.livemode ?? false) !== livemode) throw new PaymentError(409);
   if (order.stripeUrl) return { orderId: order._id, url: checkoutUrl(order.stripeUrl) };
   const session = await stripe.checkout.sessions.create({
@@ -142,7 +193,10 @@ async function reconcileCheckout(db: Db, stripe: Gateway, sessionId: string, liv
   // A webhook may arrive before the session-creation response has been saved.
   await orders.updateOne({ _id: order._id }, { $set: { stripeSessionId: session.id } });
   if (session.payment_status !== "paid") {
-    if (failed || session.status === "expired") await orders.updateOne({ _id: order._id, paidAt: { $exists: false } }, { $set: { terminalState: failed ? "failed" : "expired" } });
+    if (failed || session.status === "expired") {
+      await orders.updateOne({ _id: order._id, paidAt: { $exists: false } }, { $set: { terminalState: failed ? "failed" : "expired" } });
+      await releaseOrderVoucherReservation(db, order._id);
+    }
     return;
   }
   const intent = session.payment_intent;
@@ -178,6 +232,9 @@ async function reconcileCheckout(db: Db, stripe: Gateway, sessionId: string, liv
     }
   }
   // Refunds never delete enrollments or progress: access changes require review.
+  if (current.voucherReservation) {
+    await recordPaidOrderVoucherRedemption(db, current, paidAt);
+  }
   await orders.updateOne({ _id: order._id }, { $set: { fulfilledAt: new Date() } });
 }
 

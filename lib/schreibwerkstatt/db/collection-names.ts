@@ -16,6 +16,8 @@ export const SW_COLLECTIONS = {
   questions: "sw_questions",
   products: "sw_products",
   offers: "sw_offers",
+  vouchers: "sw_vouchers",
+  voucherRedemptions: "sw_voucher_redemptions",
   enrollments: "sw_enrollments",
   lessonProgress: "sw_lesson_progress",
   certificates: "sw_certificates",

@@ -37,8 +37,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function CoursePage({ params }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const { slug: segment } = await params;
+export default async function CoursePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ slug: segment }, sp] = await Promise.all([params, searchParams]);
+  const initialVoucherCode = typeof sp.code === "string" && sp.code.trim() ? sp.code.trim() : undefined;
   const catalog = requireAvailableCatalog(await getCourseCatalog(segment));
   const course = catalog.courses[0];
   if (!course) {
@@ -51,7 +52,14 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
     notFound();
   }
   const canonical = publicCourseSlug(course);
-  if (segment !== canonical) redirect(`/schreibwerkstatt/kurse/${canonical}`);
+  if (segment !== canonical) {
+    const qs = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) {
+      if (typeof v === "string") qs.set(k, v);
+    }
+    const suffix = qs.toString();
+    redirect(`/schreibwerkstatt/kurse/${canonical}${suffix ? `?${suffix}` : ""}`);
+  }
   const locale = await getRequestLocale();
   const dictionary = getDictionary(locale);
   const creator = catalog.creators.find((item) => item.id === course.creatorId);
@@ -82,7 +90,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
         <CourseCover course={course} creator={creator} labels={dictionary.artwork} />
         <div className="purchase-copy"><p className="purchase-price">{course.priceCents === null ? dictionary.catalog.pricePending : course.priceCents === 0 ? dictionary.catalog.free : formatMoney(course.priceCents, locale)}</p><p className="muted">{course.priceCents === 0 ? t.freeNote : t.priceNote}</p>
           {preview ? <Link className={`button ${course.priceCents === 0 ? "button-secondary" : "button-primary"}`} href={`/schreibwerkstatt/kurse/${course.slug}/vorschau/${preview.id}`}><Icon name="play" />{t.previewAction}</Link> : course.priceCents !== 0 && <p>{t.previewPending}</p>}
-          {course.learningAvailable ? <EnrollmentControls id={course.id} slug={course.slug} labels={dictionary.learning} paid={course.priceCents !== 0} checkoutAvailable={course.priceCents !== null && course.priceCents >= 50 && stripePaymentsAvailable()} paymentNote={dictionary.sales.paymentPending} /> : <p className="purchase-notice">{t.purchasePending}</p>}
+          {course.learningAvailable ? <EnrollmentControls id={course.id} slug={course.slug} labels={dictionary.learning} paid={course.priceCents !== 0} checkoutAvailable={course.priceCents !== null && course.priceCents >= 50 && stripePaymentsAvailable()} paymentNote={dictionary.sales.paymentPending} initialVoucherCode={initialVoucherCode} /> : <p className="purchase-notice">{t.purchasePending}</p>}
         </div>
       </aside>
     </div>

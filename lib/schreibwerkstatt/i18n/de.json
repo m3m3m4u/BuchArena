@@ -1536,6 +1536,7 @@
       "accessAssigned": "Zugewiesen",
       "accessFree": "Kostenlos",
       "accessPurchased": "Gekauft",
+      "accessVoucher": "Gutschein",
       "revenueWithoutAffiliate": "Ohne Affiliate:",
       "revenueWithoutAffiliateText": "{author} % für den Autor, {platform} % für die Plattform.",
       "revenueWithAffiliate": "Mit Affiliate:",

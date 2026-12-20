@@ -7,6 +7,7 @@ export class PaymentError extends Error {
 
 export const checkoutInputSchema = z.object({
   kind: z.enum(["course", "offer"]), productId: z.uuid(), requestId: z.uuid(),
+  voucherCode: z.string().trim().min(1).max(80).optional(),
 }).strict();
 export type CheckoutInput = z.infer<typeof checkoutInputSchema>;
 export type PaymentState = "pending" | "paid" | "refunded" | "failed" | "expired";

@@ -12,12 +12,13 @@ import { AuthorParticipants } from "./author-participants";
 import { AuthorSales } from "./author-sales";
 import { AuthorEvaluations } from "./author-evaluations";
 import { AuthorFeedback } from "./author-feedback";
+import { VoucherManager } from "./voucher-manager";
 
 export function AuthorOverview() {
   const locale = ("de" as const);
   const ui = getDictionary(locale).feedbackUi;
   const t = ui.authorOverview;
-  const [view, setView] = useState<AuthorReportQuery["view"]>("participants");
+  const [view, setView] = useState<AuthorReportQuery["view"] | "vouchers">("participants");
   const [courseId, setCourseId] = useState("");
   const [from, setFrom] = useState(""); const [to, setTo] = useState("");
   const [status, setStatus] = useState(""); const [page, setPage] = useState(1);
@@ -27,9 +28,11 @@ export function AuthorOverview() {
   const [refresh, setRefresh] = useState(0);
   const [sale, setSale] = useState<SaleRow | null>(null);
   const [feedback, setFeedback] = useState<AuthorFeedbackRow | null>(null);
-  const params = new URLSearchParams({ view, page: String(page), ...(courseId ? { courseId } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}), ...(view === "feedback" && status ? { status } : {}) });
+  const reportView: AuthorReportQuery["view"] = view === "vouchers" ? "participants" : view;
+  const params = new URLSearchParams({ view: reportView, page: String(page), ...(courseId ? { courseId } : {}), ...(from ? { from } : {}), ...(to ? { to } : {}), ...(reportView === "feedback" && status ? { status } : {}) });
   const query = params.toString();
   useEffect(() => {
+    if (view === "vouchers") return;
     const abort = new AbortController();
     async function load() {
       setPending(true); setError("");
@@ -43,7 +46,7 @@ export function AuthorOverview() {
       finally { if (!abort.signal.aborted) setPending(false); }
     }
     void load(); return () => abort.abort();
-  }, [query, refresh, t.authError, t.invalidRangeError, t.loadError, t.loadRetryError]);
+  }, [query, refresh, view, t.authError, t.invalidRangeError, t.loadError, t.loadRetryError]);
   async function exportCsv() {
     setExporting(true); setActionError("");
     try {
@@ -59,6 +62,7 @@ export function AuthorOverview() {
   const tabs = [
     ["participants", t.tabParticipants],
     ["sales", t.tabSales],
+    ["vouchers", "Gutscheincodes"],
     ["feedback", t.tabFeedback],
     ["evaluations", t.tabEvaluations],
   ] as const;
@@ -77,7 +81,9 @@ export function AuthorOverview() {
       <div><dt>{t.metricNewFeedback}</dt><dd>{pending ? "…" : summary?.newFeedback ?? "–"}</dd></div>
     </dl>
     <div className="author-tabs" role="group" aria-label={t.tabsAria}>{tabs.map(([value, label]) => <button type="button" key={value} aria-pressed={view === value} onClick={() => { setView(value); setPage(1); setActionError(""); }}>{label}</button>)}</div>
-    {error ? <p role="alert" className="form-error">{error}</p> : pending ? <p role="status">{t.loading}</p> : data && <div className="author-results">
+    {view === "vouchers" ? (
+      <div className="author-results"><VoucherManager /></div>
+    ) : error ? <p role="alert" className="form-error">{error}</p> : pending ? <p role="status">{t.loading}</p> : data && <div className="author-results">
       {data.summary.missingPaymentData > 0 && <p className="author-data-note">{t.missingPaymentNote.replace("{count}", String(data.summary.missingPaymentData))}</p>}
       {view === "participants" && <AuthorParticipants participants={data.participants} total={data.total} />}
       {view === "sales" && <AuthorSales sales={data.sales} summary={data.summary} payoutOverview={data.payoutOverview} total={data.total} exporting={exporting} onExport={exportCsv} onSelect={setSale} />}

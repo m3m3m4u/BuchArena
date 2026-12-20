@@ -35,7 +35,7 @@ export function AuthorParticipants({ participants, total }: { participants: Part
                     <small>{t.progressDetail.replace("{completed}", String(row.completed)).replace("{total}", String(row.totalLessons)).replace("{percent}", String(row.percent))}</small>
                   </td>
                   <td>{date(row.lastActiveAt)}</td>
-                  <td>{row.source === "assignment" ? t.accessAssigned : row.source === "free" ? t.accessFree : t.accessPurchased}</td>
+                  <td>{row.source === "assignment" ? t.accessAssigned : row.source === "free" ? t.accessFree : row.source === "voucher" ? t.accessVoucher : t.accessPurchased}</td>
                 </tr>
               ))}
             </tbody>

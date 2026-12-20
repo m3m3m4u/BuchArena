@@ -159,14 +159,16 @@ export const productSchema = z.discriminatedUnion("type", [
 export const enrollmentSchema = z.object({
   _id: idSchema, userId: idSchema, courseId: idSchema,
   sourceProductId: idSchema.optional(),
-  source: z.enum(["free", "purchase", "assignment"]).default("purchase"),
+  source: z.enum(["free", "purchase", "assignment", "voucher"]).default("purchase"),
   assignedByUserId: idSchema.optional(),
+  voucherId: idSchema.optional(),
   completedLessonIds: z.array(idSchema),
   lastLessonId: idSchema.optional(),
   completedAt: z.date().optional(),
   ...timestamps,
 }).refine((enrollment) => enrollment.source === "purchase" ? Boolean(enrollment.sourceProductId) : enrollment.sourceProductId === undefined, "invalid_enrollment_source")
-  .refine((enrollment) => enrollment.source === "assignment" ? Boolean(enrollment.assignedByUserId) : enrollment.assignedByUserId === undefined, "invalid_assignment_source");
+  .refine((enrollment) => enrollment.source === "assignment" ? Boolean(enrollment.assignedByUserId) : enrollment.assignedByUserId === undefined, "invalid_assignment_source")
+  .refine((enrollment) => enrollment.source === "voucher" ? Boolean(enrollment.voucherId) : enrollment.voucherId === undefined, "invalid_voucher_source");
 
 export const lessonProgressSchema = z.object({
   _id: idSchema, userId: idSchema, courseId: idSchema, lessonId: idSchema,
