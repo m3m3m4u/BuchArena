@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 import Link from "next/link";
+import Image from "next/image";
 import { Suspense } from "react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
@@ -30,7 +31,10 @@ async function Invoice({ params }: { params: Promise<{ id: string }>; searchPara
   return <main lang="de" className="container legal-page customer-invoice">
     <div className="invoice-actions"><Link href="/schreibwerkstatt/konto/rechnungen">Meine Rechnungen</Link><InvoicePrint />
       <Link href={`/schreibwerkstatt/widerruf?vertrag=${encodeURIComponent(invoice.number)}`}>Vertrag widerrufen</Link></div>
-    <h1>{order.livemode ? "Rechnung" : "Testrechnung"} {invoice.number}</h1>
+    <div className="invoice-heading">
+      <h1>{order.livemode ? "Rechnung" : "Testrechnung"} <span>{invoice.number}</span></h1>
+      <Image unoptimized loading="eager" src="/logo.png" alt="BuchArena" width={80} height={80} />
+    </div>
     {!order.livemode && <p>Sandbox – keine echte Zahlung.</p>}
     <p><strong>{invoice.seller}</strong><br/><span className="preserve-lines">{sellerAddress}</span><br/>UID: {invoice.sellerVatId}</p>
     {invoice.recipient && <p>Rechnung an: <strong>{invoice.recipient}</strong><br/><span className="preserve-lines">{invoice.address}</span>{invoice.recipientVatId && <><br/>UID: {invoice.recipientVatId}</>}</p>}

@@ -255,7 +255,7 @@
         },
         {
           "question": "Wie funktionieren die Übungen?",
-          "answer": "Je nach Kurs gibt es Auswahl- und Zuordnungsfragen (auch mit Bild- oder MP3-Hörkarten), Sortieraufgaben, Lückentexte (zum Einsetzen oder Eintippen), Kurzantworten, Wahr/Falsch-Aussagentabellen, Zahlenantworten (exakt oder als Bereich), Fehlerkorrekturen, Kategorisierungsmatrizen, Bildzuordnungen mit Pfeilen, Bildbereich-Markierungen (Hotspots) und Freitextfragen. Optionale Tipps helfen bei Bedarf vor dem Prüfen; falsch beantwortete Fragen werden am Ende der Runde gezielt wiederholt. Bei Freitextfragen helfen dir eine Musterlösung und klare Bewertungskriterien beim Selbstvergleich."
+          "answer": "Je nach Kurs gibt es Auswahl- und Zuordnungsfragen (auch mit Bild- oder MP3-Hörkarten), Sortieraufgaben, Lückentexte (zum Einsetzen oder Eintippen), Kurzantworten, Wahr/Falsch-Aussagentabellen, Zahlenantworten (exakt oder als Bereich), Fehlerkorrekturen, Kategorisierungsmatrizen, Bildzuordnungen mit Pfeilen, Bildbereich-Markierungen (Hotspots) und Freitextfragen. Optionale Tipps helfen bei Bedarf vor dem Prüfen; falsch beantwortete Fragen werden am Ende der Runde gezielt wiederholt. Im Kurs bewertet die KI Freitextantworten anhand von Musterlösung und Bewertungskriterien. In der Vorschau vergleichst du selbst."
         },
         {
           "question": "Kann ich selbst einen Kurs erstellen?",
@@ -445,8 +445,7 @@
       "results": "{correct} von {total} gelöst · {mistakes} mit Wiederholung · {attempts} Antworten geprüft",
       "complete": "Du hast alle Fragen gelöst. Dein Ergebnis ist im Konto gespeichert.",
       "reset": "Der Kurs wurde aktualisiert. Die Übungen beginnen für diesen Kursstand neu.",
-      "freeTextNote": "Die KI prüft deine Antwort anhand von Musterlösung und Kriterien. Dafür werden Frage, Musterlösung, Kriterien und deine Antwort an OpenAI übermittelt. Wenn die KI nicht verfügbar ist oder unsicher bleibt, kannst du deine Antwort selbst vergleichen.",
-      "freeTextManualNote": "Vergleiche deine Antwort anschließend mit Musterlösung und Bewertungskriterien und schätze sie selbst ein.",
+      "freeTextNote": "Zur Bewertung senden wir Frage, Musterlösung, Kriterien und deine Antwort an OpenAI. Bitte gib keine persönlichen Daten ein.",
       "aiCheck": "Antwort mit KI prüfen",
       "aiRetry": "KI-Bewertung erneut versuchen",
       "aiResume": "Gespeicherte Antwort mit KI prüfen",
@@ -467,9 +466,9 @@
         "stepRewrite": "Nutze die Musterlösung als Vorlage und ergänze oder korrigiere deine Antwort unten in eigenen Worten.",
         "stepCheck": "Prüfe vor dem Absenden jeden Punkt der Checkliste. Ist alles Wesentliche enthalten?"
       },
-      "aiUncertain": "Die KI konnte deine Antwort nicht sicher bewerten. Vergleiche sie bitte selbst mit Musterlösung und Kriterien.",
-      "aiUnavailable": "Die KI-Bewertung ist gerade nicht verfügbar. Deine Antwort bleibt gespeichert. Du kannst es erneut versuchen oder den Selbstvergleich nutzen.",
-      "aiLimited": "Das Nutzungslimit für KI-Bewertungen ist erreicht. Deine Antwort bleibt gespeichert; du kannst den Selbstvergleich nutzen oder es später erneut versuchen.",
+      "aiUncertain": "Die KI konnte deine Antwort nicht sicher bewerten. Du kannst deine Antwort überarbeiten und erneut prüfen lassen.",
+      "aiUnavailable": "Die KI-Bewertung ist gerade nicht verfügbar. Deine Antwort bleibt gespeichert. Bitte versuche es später erneut.",
+      "aiLimited": "Zu viele KI-Anfragen. Deine Antwort bleibt gespeichert. Versuche es in einer Minute erneut.",
       "manual": "Selbstvergleich mit Musterlösung",
       "selfCorrect": "Meine Antwort erfüllt die Kriterien",
       "selfIncorrect": "Diese Frage noch einmal üben"
@@ -483,7 +482,7 @@
   "certificates": {
     "title": "Abschlussnachweis",
     "myCertificates": "Meine Abschlussnachweise",
-    "requirements": "Bearbeite alle Lektionen, löse die Übungen und festige unsichere Fragen durch zwei richtige Antworten hintereinander.",
+    "requirements": "Bearbeite alle Lektionen, löse die Übungen und festige unsichere Fragen durch zwei richtige Antworten hintereinander. Wiederhole Übungen mit ausgelassenen oder früher selbst bewerteten Fragen.",
     "notReady": "Sobald alle Voraussetzungen erfüllt sind, kannst du deinen Nachweis erstellen.",
     "sharing": "Der Prüf-Link macht deinen Namen, Kurstitel, Kursstand und das Abschlussdatum öffentlich abrufbar. Du kannst den Nachweis im Konto widerrufen.",
     "issue": "Abschlussnachweis erstellen",
@@ -499,7 +498,8 @@
     "revoked": "Dieser Nachweis wurde widerrufen.",
     "revoke": "Nachweis widerrufen",
     "confirmRevoke": "Diesen Nachweis widerrufen? Der öffentliche Prüf-Link und der PDF-Download werden dadurch ungültig.",
-    "pdfCompleted": "{lessons} Lektionen bearbeitet und {questions} Übungsfragen gelöst. Freitextantworten können durch KI oder Selbsteinschätzung bewertet werden.",
+    "pdfCourseScope": "Kursumfang: {lessons} Lektionen und {questions} Übungsfragen.",
+    "pdfCompleted": "{lessons} Lektionen erfolgreich abgeschlossen und {questions} Übungsfragen erfolgreich beantwortet.",
     "pdfAwardedTo": "Ausgestellt für",
     "pdfCourse": "für den erfolgreichen Abschluss des Kurses",
     "confirmRevokeTitle": "Nachweis widerrufen?",
@@ -967,22 +967,22 @@
         "imageReady": "Bild wird geladen; die Kreise erscheinen nach dem Laden."
       },
       "criteria": "Bewertungskriterien",
-      "freeTextNote": "Bei Freitextfragen vergleichen Lernende ihre Antwort selbst mit Musterlösung und Bewertungskriterien.",
+      "freeTextNote": "Im Kurs bewertet die KI Freitextantworten anhand von Musterlösung und Kriterien.",
       "assessment": {
-        "title": "Selbstvergleich",
+        "title": "KI-Bewertung",
         "previewTitle": "Selbstvergleich · Vorschau",
         "manualTitle": "Selbstvergleich",
         "details": "So funktioniert die Freitext-Übung",
-        "authorIntro": "Freitextantworten werden im Kurs im Selbstvergleich anhand deiner Musterlösung und Bewertungskriterien eingeschätzt.",
-        "learnerIntro": "Nach dem Absenden wird deine Antwort gespeichert und du vergleichst sie direkt mit der Musterlösung und den Bewertungskriterien.",
-        "previewIntro": "In der Vorschau testest du den Selbstvergleich mit Musterlösung und Bewertungskriterien genau wie im veröffentlichten Kurs.",
-        "manualIntro": "Deine Antwort wird gespeichert. Vergleiche sie anschließend mit der Musterlösung und den Bewertungskriterien und schätze ein, ob alle wesentlichen Punkte erfüllt sind.",
-        "method": "Anhand von Frage, Musterlösung und Bewertungskriterien prüfst du, ob alle wichtigen Inhalte abgedeckt sind. Sinngleiche, fachlich richtige Formulierungen zählen selbstverständlich mit.",
-        "data": "Deine Antworten werden nur in deinem Konto für deinen Lernfortschritt gespeichert und nicht an externe KI-Dienste übermittelt.",
-        "media": "Bei Bild- oder Höraufgaben helfen klare Hinweise in Musterlösung und Kriterien beim Vergleichen.",
-        "authorHint": "Formuliere eine verständliche Musterlösung und konkrete, überprüfbare Kriterien, damit Lernende ihre Antwort sicher selbst einschätzen können.",
-        "limits": "Wenn noch wesentliche Punkte fehlen, markiere die Frage einfach zum Wiederholen — sie erscheint am Ende der Runde erneut.",
-        "fallback": "Im angemeldeten Kurs bleibt deine Antwort gespeichert, sodass du jederzeit darauf zurückgreifen kannst.",
+        "authorIntro": "Im veröffentlichten Kurs bewertet die KI die Freitextantworten.",
+        "learnerIntro": "Für den Abschlussnachweis muss die KI deine Antwort als richtig bewerten.",
+        "previewIntro": "Nur in der Vorschau vergleichst du deine Antwort selbst mit der Musterlösung. Dies zählt nicht für den Abschlussnachweis. Es erfolgt keine Übermittlung an OpenAI.",
+        "manualIntro": "Vergleiche deine Antwort in der Vorschau mit der Musterlösung.",
+        "method": "Die KI prüft alle Teilantworten anhand der Musterlösung und der Kriterien. Sinngleiche Formulierungen sind möglich.",
+        "data": "Bei der Prüfung werden Frage, Musterlösung, Kriterien und Antwort an OpenAI gesendet.",
+        "media": "Bilder und Audiodateien werden nicht mitgesendet.",
+        "authorHint": "Formuliere konkrete Kriterien und beschreibe relevante Medieninhalte in der Musterlösung.",
+        "limits": "Die KI kann sich irren. Bei Problemen kannst du die Aufgabe melden.",
+        "fallback": "Ist die Bewertung nicht möglich, bleibt die Antwort gespeichert. Du kannst die Prüfung erneut starten.",
         "close": "Schließen"
       },
       "previewTitle": "Teste dein Wissen",
@@ -1714,7 +1714,7 @@
       "viewAllAndCertificates": "Alle Kurse und Zertifikate ansehen",
       "lessonLoading": "Lektion wird geladen …",
       "skippedCompleteTitle": "Fragen bearbeitet.",
-      "skippedCompleteNote": "Die übrigen Fragen sind gelöst. Ausgelassene Fragen werden nicht als richtig gewertet und blockieren den Lektionsabschluss nicht.",
+      "skippedCompleteNote": "Die übrigen Fragen sind gelöst. Ausgelassene Fragen werden nicht als richtig gewertet und blockieren den Lektionsabschluss nicht. Für den Abschlussnachweis musst du sie nachholen.",
       "freeYoutubeEyebrow": "Kostenlose YouTube-Videos",
       "freeYoutubeNote": "YouTube-Videos sind ohne Kauf und ohne Anmeldung zugänglich. Weitere Inhalte dieser Lektion sind nach der Einschreibung verfügbar.",
       "checkAnswerError": "Die Antwort konnte nicht geprüft werden. Bitte versuche es erneut.",
@@ -2075,7 +2075,7 @@
         },
         {
           "bold": "Freitext:",
-          "text": "Offene Aufgaben mit Musterlösung und Bewertungskriterien zum Selbstvergleich."
+          "text": "Offene Aufgaben mit KI-Bewertung anhand von Musterlösung und Kriterien."
         }
       ],
       "hintsSummary": "Wie funktionieren Tipps, optionale Erklärungen und die (i)-Hilfe?",

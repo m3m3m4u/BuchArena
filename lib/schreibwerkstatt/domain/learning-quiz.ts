@@ -9,7 +9,7 @@ const pointAnswerSchema = z.object({ x: z.number().finite().min(0).max(100), y: 
 const answerSchema = z.union([z.string().max(8000), z.array(z.string().max(1000)).max(100), z.array(pointAnswerSchema).min(1).max(9), z.record(z.uuid(), pointAnswerSchema).refine((value) => Object.keys(value).length <= 9), z.record(z.uuid(), z.string().max(8000)).refine((value) => Object.keys(value).length <= 20), z.record(z.uuid(), z.array(z.uuid()).max(9)).refine(value => Object.keys(value).length <= 20)]);
 export type LearningAnswer = z.infer<typeof answerSchema>;
 const revision = { version: z.number().int().nonnegative(), publicationVersion: z.number().int().positive() };
-export const quizActionSchema = z.discriminatedUnion("action", [
+export const previewActionSchema = z.discriminatedUnion("action", [
   z.object({ ...revision, action: z.literal("answer"), questionId: z.uuid(), answer: answerSchema }).strict(),
   z.object({ ...revision, action: z.literal("selfAssess"), questionId: z.uuid(), correct: z.boolean() }).strict(),
   z.object({ ...revision, action: z.literal("aiGrade"), questionId: z.uuid() }).strict(),
@@ -19,8 +19,10 @@ export const quizActionSchema = z.discriminatedUnion("action", [
   z.object({ ...revision, action: z.literal("restart") }).strict(),
   z.object({ ...revision, action: z.literal("review"), scope: z.enum(["weak", "due"]) }).strict(),
 ]);
+export const quizActionSchema = previewActionSchema.refine(command => command.action !== "selfAssess");
 export type QuizAction = z.infer<typeof quizActionSchema>;
-export type QuizCommand = QuizAction extends infer Action ? Action extends QuizAction ? Omit<Action, "version" | "publicationVersion"> : never : never;
+type AnyQuizAction = z.infer<typeof previewActionSchema>;
+export type QuizCommand = AnyQuizAction extends infer Action ? Action extends AnyQuizAction ? Omit<Action, "version" | "publicationVersion"> : never : never;
 
 export const storedLearningQuizSchema = z.object({
   publicationVersion: z.number().int().positive(),
@@ -87,7 +89,7 @@ export function learningQuizDto(questions: DraftQuestion[], value: StoredLearnin
   if (!questions.length) return null;
   const current = questions.find((question) => question.id === value.state.active[0]);
   const previous = current ? value.answers[current.id] : undefined;
-  const comparison = current?.type === "freeText" && previous?.round === value.state.round;
+  const comparison = !aiAvailable && current?.type === "freeText" && previous?.round === value.state.round;
   const retryHelp = current?.type === "freeText" && value.state.phase === "answer" && previous && previous.round < value.state.round && previous.grade === "incorrect" && previous.attempts > 0
     ? current.subQuestions?.length && previous.answer && typeof previous.answer === "object" && !Array.isArray(previous.answer)
       ? {
@@ -169,15 +171,15 @@ export class QuizAnswerError extends Error {}
 
 export function applyAiAssessment(value: StoredLearningQuiz, questionId: string, assessment: AiAssessment): StoredLearningQuiz {
   const previous = value.answers[questionId];
-  if (value.state.active[0] !== questionId || value.state.phase !== "answer" || previous?.round !== value.state.round || previous.grade !== "ungraded" || typeof previous.answer !== "string") throw new QuizAnswerError();
+  if (value.state.active[0] !== questionId || value.state.phase !== "answer" || previous?.round !== value.state.round || previous.grade !== "ungraded") throw new QuizAnswerError();
   const checked = aiAssessmentSchema.parse(assessment);
   const graded = checked.verdict !== "uncertain";
   return { ...value, state: graded ? submitQuiz(value.state, checked.verdict === "correct") : value.state,
-    mastery: graded ? { ...value.mastery, [questionId]: recordPractice(value.mastery[questionId], checked.verdict === "correct") } : value.mastery,
+    mastery: graded ? { ...value.mastery, [questionId]: { ...recordPractice(value.mastery[questionId], checked.verdict === "correct"), aiVerified: checked.verdict === "correct" } } : value.mastery,
     answers: { ...value.answers, [questionId]: { ...previous, assessment: checked, evaluatedBy: "ai", grade: graded ? checked.verdict as "correct" | "incorrect" : "ungraded", attempts: previous.attempts + (graded ? 1 : 0) } } };
 }
 
-export function applyQuizAction(questions: DraftQuestion[], value: StoredLearningQuiz, action: QuizCommand): StoredLearningQuiz {
+export function applyQuizAction(questions: DraftQuestion[], value: StoredLearningQuiz, action: QuizCommand, preview = false): StoredLearningQuiz {
   if (action.action === "restart") return { ...learningQuizState(questions, value.publicationVersion), mastery: value.mastery };
   if (action.action === "resumeDeferred") {
     if (value.state.phase !== "deferred") throw new QuizAnswerError();
@@ -205,13 +207,13 @@ export function applyQuizAction(questions: DraftQuestion[], value: StoredLearnin
   // AI output may only be applied by the server after a validated provider response.
   if (action.action === "aiGrade") throw new QuizAnswerError();
   if (action.action === "selfAssess") {
-    if (question.type !== "freeText" || previous?.round !== value.state.round || previous.grade !== "ungraded") throw new QuizAnswerError();
+    if (!preview || question.type !== "freeText" || previous?.round !== value.state.round || previous.grade !== "ungraded") throw new QuizAnswerError();
     return { ...value, state: submitQuiz(value.state, action.correct), mastery: { ...value.mastery, [question.id]: recordPractice(value.mastery[question.id], action.correct) }, answers: { ...value.answers, [question.id]: { ...previous, evaluatedBy: "self", grade: action.correct ? "correct" : "incorrect", attempts: previous.attempts + 1 } } };
   }
   let grade: "correct" | "incorrect" | "ungraded";
   const answer = action.answer;
   if (question.type === "freeText") {
-    if (previous?.round === value.state.round && previous.grade === "ungraded") throw new QuizAnswerError();
+    if (previous?.round === value.state.round && previous.grade === "ungraded" && previous.assessment?.verdict !== "uncertain") throw new QuizAnswerError();
     if (question.subQuestions?.length) {
       if (!answer || typeof answer !== "object" || Array.isArray(answer)) throw new QuizAnswerError();
       const map = answer as Record<string, unknown>;

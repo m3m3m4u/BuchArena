@@ -16,9 +16,9 @@ export function FreeTextAssessmentInfo({ mode, labels }: {
     <div className="quiz-info-popover" id={id} popover="auto" aria-labelledby={`${id}-title`}>
       <h3 id={`${id}-title`}>{title}</h3>
       <p>{mode === "author" ? t.authorIntro : mode === "preview" ? t.previewIntro : mode === "manual" ? t.manualIntro : t.learnerIntro}</p>
-      <p>{t.method}</p><p>{t.data}</p><p>{t.media}</p>
+      {(mode === "ai" || mode === "author") && <><p>{t.method}</p><p>{t.data}</p><p>{t.media}</p>
       {mode === "author" && <p>{t.authorHint}</p>}
-      <p>{t.limits}</p><p>{t.fallback}</p>
+      <p>{t.limits}</p><p>{t.fallback}</p></>}
       <button type="button" className="button button-secondary" popoverTarget={id} popoverTargetAction="hide">{t.close}</button>
     </div>
   </div>;

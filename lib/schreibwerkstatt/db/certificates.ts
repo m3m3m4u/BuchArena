@@ -16,8 +16,9 @@ export async function certificateStatus(db: Db, userId: string, slug: string) {
     if (!lesson.questions.length) return true;
     const quiz = row.quiz;
     return quiz?.publicationVersion === course.publication.version && !quiz.state.deferred?.length && lesson.questions.every((question) => {
-      if (quiz.state.skipped?.includes(question.id) && quiz.problems?.[question.id]) return true;
+      if (quiz.state.skipped?.includes(question.id)) return false;
       const mastery = quiz.mastery[question.id];
+      if (question.type === "freeText" && (!mastery?.aiVerified || quiz.answers[question.id]?.grade === "ungraded")) return false;
       return mastery ? mastery.lastResult === "correct" && !mastery.needsPractice : quiz.state.phase === "complete" && !quiz.selection && quiz.state.passed.includes(question.id);
     });
   });
@@ -32,7 +33,7 @@ export async function issueCertificate(db: Db, userId: string, slug: string) {
   const user = await db.collection<User>("sw_users").findOne({ _id: userId });
   const creator = await db.collection<Creator>("sw_creators").findOne({ _id: status.course.publication.creatorId });
   if (!user || !creator) throw new LearningError(404);
-  const certificate = certificateSchema.parse({ _id: randomUUID(), userId, courseId: status.course.id, publicationVersion: status.course.publication.version, token: randomBytes(32).toString("base64url"), courseSlug: slug, courseTitle: status.course.publication.snapshot.title, creatorName: creator.name, participantName: user.name, lessonCount: status.lessonCount, questionCount: status.questionCount, issuedAt: new Date() });
+  const certificate = certificateSchema.parse({ _id: randomUUID(), userId, courseId: status.course.id, publicationVersion: status.course.publication.version, token: randomBytes(32).toString("base64url"), courseSlug: slug, courseTitle: status.course.publication.snapshot.title, creatorName: creator.name, participantName: user.name, lessonCount: status.lessonCount, questionCount: status.questionCount, allQuestionsVerified: true, issuedAt: new Date() });
   const collection = db.collection<Certificate>("sw_certificates");
   await collection.createIndex({ userId: 1, courseId: 1, publicationVersion: 1 }, { unique: true, partialFilterExpression: { active: true } });
   await collection.createIndex({ token: 1 }, { unique: true });

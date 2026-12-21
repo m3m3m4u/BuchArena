@@ -1,8 +1,13 @@
 .invoice-actions { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.invoice-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 2px solid #c7971f; padding-block: 1rem; }
+.sw-scope .invoice-heading h1 { margin: 0; font-size: 1.75rem; min-width: 0; }
+.invoice-heading h1 span { display: block; font: 400 1rem/1.5 var(--font-body); letter-spacing: normal; }
+.invoice-heading img { border-radius: 50%; width: 5rem; height: auto; flex: none; }
 .customer-invoice table { border-collapse: collapse; width: 100%; }
 .customer-invoice th, .customer-invoice td { text-align: left; padding: .5rem; border-bottom: 1px solid #aaa; }
 .customer-invoice td:last-child, .customer-invoice th:last-child { text-align: right; }
 @media print {
   body:has(.customer-invoice) :is(header, footer, nav, .invoice-actions, .skip-link) { display: none !important; }
-  .customer-invoice { color: black; background: white; width: 100%; padding: 0; }
+  .sw-scope .customer-invoice { color: black; background: white; width: 100%; padding: 0; font-size: 11pt; line-height: 1.45; }
+  .invoice-heading { padding-top: 0; }
 }

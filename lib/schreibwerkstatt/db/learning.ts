@@ -7,14 +7,15 @@ import { enrollmentSchema, lessonProgressSchema, type Enrollment, type LessonPro
 import { publicationSchema, type Publication } from "../domain/publication";
 import { progressSummary, type LearningCourse, type LearningLesson, type LearningProgress, type LearningSummary, type ProgressUpdate } from "../domain/learning";
 import type { DraftRecord } from "./drafts";
-import { applyQuizAction, learningQuizDto, learningQuizState, QuizAnswerError, type QuizAction } from "../domain/learning-quiz";
+import { gradeFreeText } from "../grade-free-text";
+import { applyAiAssessment, applyQuizAction, learningQuizDto, learningQuizState, QuizAnswerError, type QuizAction } from "../domain/learning-quiz";
 import { reviewSummary } from "../domain/review";
 import { listQuerySchema, escapedSearch, type ListQuery } from "../domain/list-query";
 import { activeCourseFilter, activeCreatorStages, creatorIsActive } from "./moderation";
 import { reportQuestionProblem } from "./course-feedback";
 
 export class LearningError extends Error {
-  constructor(public status: 400 | 403 | 404 | 409) { super("LEARNING_REQUEST_FAILED"); }
+  constructor(public status: 400 | 403 | 404 | 409 | 429 | 503) { super("LEARNING_REQUEST_FAILED"); }
 }
 
 export async function ensureLearningIndexes(db: Db) {
@@ -120,7 +121,7 @@ export async function readLearningLesson(db: Db, userId: string, slug: string, l
   progress.videoPositions = Object.fromEntries(Object.entries(progress.videoPositions).filter(([id]) => validVideoIds.has(id)));
   const savedQuiz = row ? lessonProgressSchema.parse(row).quiz : undefined;
   return { course: course.dto, lesson: { id: lesson.id, title: lesson.title, blocks: lesson.blocks, hasQuestions: lesson.questions.length > 0, sequence: lessonSequence(lesson) }, glossary: course.publication.snapshot.glossary.map(({ term, definition }) => ({ term, definition })), progress,
-    quiz: learningQuizDto(lesson.questions, learningQuizState(lesson.questions, course.publication.version, savedQuiz), Boolean(savedQuiz && savedQuiz.publicationVersion !== course.publication.version), false) };
+    quiz: learningQuizDto(lesson.questions, learningQuizState(lesson.questions, course.publication.version, savedQuiz), Boolean(savedQuiz && savedQuiz.publicationVersion !== course.publication.version), true) };
 }
 
 export async function saveLearningQuiz(db: Db, userId: string, slug: string, lessonId: string, input: QuizAction) {
@@ -134,8 +135,18 @@ export async function saveLearningQuiz(db: Db, userId: string, slug: string, les
   let quiz;
   try {
     const state = learningQuizState(lesson.questions, course.publication.version, existing ? lessonProgressSchema.parse(existing).quiz : undefined);
-    if (input.action === "aiGrade") throw new LearningError(400);
-    quiz = applyQuizAction(lesson.questions, state, input);
+    if (input.action === "aiGrade") {
+      const question = lesson.questions.find(q => q.id === input.questionId);
+      const saved = state.answers[input.questionId];
+      if (question?.type !== "freeText" || state.state.active[0] !== question.id || state.state.phase !== "answer" ||
+          saved?.round !== state.state.round || saved.grade !== "ungraded") throw new LearningError(400);
+      const assessment = await gradeFreeText(userId, question, saved.answer);
+      if (assessment === "limited") throw new LearningError(429);
+      if (!assessment) throw new LearningError(503);
+      quiz = applyAiAssessment(state, question.id, assessment);
+    } else {
+      quiz = applyQuizAction(lesson.questions, state, input);
+    }
   }
   catch (error) { if (error instanceof QuizAnswerError) throw new LearningError(400); throw error; }
   if (input.action === "skip") {
@@ -152,7 +163,7 @@ export async function saveLearningQuiz(db: Db, userId: string, slug: string, les
       $setOnInsert: { _id: crypto.randomUUID(), userId, courseId: course.id, lessonId, completed: false, videoPositions: {}, quizStates: {}, createdAt: now }, $inc: { version: 1 },
     }, { upsert: input.version === 0, returnDocument: "after" });
     if (!saved) throw new LearningError(409);
-    return { progress: progressDto(lessonProgressSchema.parse(saved), lesson), quiz: learningQuizDto(lesson.questions, quiz, false, false) };
+    return { progress: progressDto(lessonProgressSchema.parse(saved), lesson), quiz: learningQuizDto(lesson.questions, quiz, false, true) };
   } catch (error) {
     if (error && typeof error === "object" && "code" in error && error.code === 11000) throw new LearningError(409);
     throw error;

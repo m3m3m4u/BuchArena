@@ -5,7 +5,7 @@ import { emptyDraft, localDraftSchema } from "./domain/local-draft";
 import { publicationIssues } from "./domain/publication";
 import { retainedNetCents, saleRevenueSplit, AFFILIATE_RATE_BPS } from "./domain/affiliates";
 import { allocateCents, allocateRefund } from "./domain/payments";
-import { applyQuizAction, learningQuizDto, learningQuizState } from "./domain/learning-quiz";
+import { applyAiAssessment, quizActionSchema, applyQuizAction, learningQuizDto, learningQuizState } from "./domain/learning-quiz";
 import {
   draftQuestionSchema,
   duplicateDraftQuestion,
@@ -398,8 +398,18 @@ test("multi-question freeText validates, hides solutions, duplicates IDs, and ac
   assert.equal(dtoCompare.feedback.subQuestions[0].sampleAnswer, "MUSTER_1");
   assert.equal(dtoCompare.feedback.subQuestions[1].sampleAnswer, "MUSTER_2");
 
-  // Self-assessment completes the question
-  const graded = applyQuizAction([multi], answered, { action: "selfAssess", questionId: qId, correct: true });
+  const self = { action: "selfAssess", questionId: qId, correct: true } as const;
+  assert.equal(quizActionSchema.safeParse({ ...self, version: 1, publicationVersion: 1 }).success, false);
+  assert.throws(() => applyQuizAction([multi], answered, self));
+  assert.equal(applyQuizAction([multi], answered, self, true).state.result, "correct");
+  assert.equal(learningQuizDto([multi], answered, false, true)?.feedback, null);
+  const assessment = { feedback: "Hinweis", strengths: [], improvements: [] };
+  const pending = applyAiAssessment(answered, qId, { ...assessment, verdict: "uncertain" });
+  assert.equal(pending.answers[qId].grade, "ungraded");
+  assert.deepEqual(pending.state.passed, []);
+  const graded = applyAiAssessment(pending, qId, { ...assessment, verdict: "correct" });
+  assert.equal(graded.mastery[qId].aiVerified, true);
+  assert.throws(() => applyAiAssessment(graded, qId, { ...assessment, verdict: "correct" }));
   assert.equal(graded.state.result, "correct");
   assert.deepEqual(graded.state.passed, [qId]);
 

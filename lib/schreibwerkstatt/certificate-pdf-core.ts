@@ -1,4 +1,7 @@
-import { PDFDocument, PDFName, PDFString, StandardFonts, rgb, type PDFFont } from "pdf-lib";
+import {
+  PDFDocument, PDFName, PDFString, StandardFonts, rgb, type PDFFont,
+  clip, drawEllipsePath, endPath, popGraphicsState, pushGraphicsState,
+} from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -45,7 +48,7 @@ export async function certificatePdf(
   const width = page.getWidth();
   const contentWidth = 420;
   const navy = rgb(0.1, 0.1, 0.18);
-  const yellow = rgb(0.89, 0.72, 0.08);
+  const gold = rgb(0.78, 0.59, 0.12);
   const muted = rgb(0.38, 0.39, 0.43);
 
   function centered(text: string, y: number, size: number, textFont = font, color = navy) {
@@ -58,9 +61,22 @@ export async function certificatePdf(
     });
   }
 
-  page.drawRectangle({ x: 30, y: 30, width: width - 60, height: page.getHeight() - 60, borderColor: navy, borderWidth: 0.7 });
-  centered("BuchArena · Schreibwerkstatt", 756, 13);
-  page.drawRectangle({ x: (width - 44) / 2, y: 731, width: 44, height: 3, color: yellow });
+  for (const [inset, borderWidth] of [[25, 2], [31, 0.65]]) {
+    page.drawRectangle({
+      x: inset, y: inset, width: width - 2 * inset, height: page.getHeight() - 2 * inset,
+      borderColor: gold, borderWidth,
+    });
+  }
+  const logo = await document.embedPng(await readFile(join(process.cwd(), "public/logo.png")));
+  // Clip the square image to the circular BuchArena mark.
+  page.pushOperators(
+    pushGraphicsState(),
+    ...drawEllipsePath({ x: width / 2, y: 749, xScale: 34, yScale: 34 }),
+    clip(), endPath(),
+  );
+  page.drawImage(logo, { x: width / 2 - 36, y: 713, width: 72, height: 72 });
+  page.pushOperators(popGraphicsState());
+  centered("SCHREIBWERKSTATT", 695, 10);
 
   let titleFont: PDFFont = headingFont;
   try {
@@ -68,14 +84,15 @@ export async function certificatePdf(
   } catch {
     titleFont = font;
   }
-  centered(labels.title, 677, 32, titleFont);
+  centered(labels.title, 650, 32, titleFont);
+  page.drawRectangle({ x: (width - 52) / 2, y: 630, width: 52, height: 2, color: gold });
 
   const blocks: [string, number, number][] = [
     [labels.pdfAwardedTo, 10, 15],
     [certificate.participantName, 29, 28],
     [labels.pdfCourse, 10, 13],
     [certificate.courseTitle, 21, 25],
-    [labels.pdfCompleted.replace("{lessons}", String(certificate.lessonCount)).replace("{questions}", String(certificate.questionCount)), 10, 22],
+    [(certificate.allQuestionsVerified || options.sample ? labels.pdfCompleted : labels.pdfCourseScope).replace("{lessons}", String(certificate.lessonCount)).replace("{questions}", String(certificate.questionCount)), 10, 22],
     [`${labels.by}: ${certificate.creatorName}`, 10, 0],
   ];
   let scale = 1;
@@ -85,7 +102,7 @@ export async function certificatePdf(
       0,
     );
   while (height() > 335 && scale > 0.5) scale -= 0.025;
-  let y = 613;
+  let y = 595;
   for (const [text, size, gap] of blocks) {
     for (const line of lines(text, font, size * scale, contentWidth)) {
       centered(line, y, size * scale);

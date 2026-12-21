@@ -52,10 +52,10 @@ export function LearningPlayer({ initial, labels, playerLabels, quizLabels, cert
           const isAi = isQuiz && task.action === "aiGrade";
           setGrading(isAi);
           if (isQuiz) setAiError("");
-          const response = await fetch(isQuiz ? `${path}/quiz` : path, { method: isQuiz ? "POST" : "PUT", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...task, version: current.current.version, publicationVersion: course.publicationVersion }) });
+          const response = await fetch(isQuiz ? `${path}/quiz` : path, { method: isQuiz ? "POST" : "PUT", keepalive: !isQuiz, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...task, version: current.current.version, publicationVersion: course.publicationVersion }) });
           if (response.status === 409) { blocked.current = true; setConflict(true); throw new Error(labels.conflict); }
           if (!response.ok) {
-            if (isAi) { const failure = await response.json().catch(() => null); setAiError(failure?.code === "AI_GRADING_UNAVAILABLE" ? failure.error : labels.quiz.aiUnavailable); break; }
+            if (isAi) { setAiError(response.status === 429 ? labels.quiz.aiLimited : labels.quiz.aiUnavailable); break; }
             throw new Error(labels.saveFailed);
           }
           const result = await response.json() as { progress: LearningProgress; quiz?: Quiz | null };
@@ -66,7 +66,7 @@ export function LearningPlayer({ initial, labels, playerLabels, quizLabels, cert
             if (result.progress.completed) completed.push(initial.lesson.id);
             return { ...course, ...progressSummary(lessons.map((lesson) => lesson.id), completed, initial.lesson.id) };
           });
-          if (isQuiz && task.action === "answer" && result.quiz?.aiAvailable && result.quiz.items.find((item) => item.id === result.quiz?.state.active[0])?.type === "freeText") {
+          if (isQuiz && task.action === "answer" && result.quiz?.aiAvailable && result.quiz.state.active[0] === task.questionId && result.quiz.items.find((item) => item.id === result.quiz?.state.active[0])?.type === "freeText") {
             command = { action: "aiGrade", questionId: task.questionId }; continue;
           }
           break;

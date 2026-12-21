@@ -1,5 +1,5 @@
 import { z } from "zod";
-export const masterySchema = z.object({ streak: z.number().int().nonnegative(), stage: z.number().int().min(0).max(3), needsPractice: z.boolean(), lastResult: z.enum(["correct", "incorrect"]), attempts: z.number().int().positive(), dueAt: z.iso.datetime(), updatedAt: z.iso.datetime() });
+export const masterySchema = z.object({ aiVerified: z.boolean().optional(), streak: z.number().int().nonnegative(), stage: z.number().int().min(0).max(3), needsPractice: z.boolean(), lastResult: z.enum(["correct", "incorrect"]), attempts: z.number().int().positive(), dueAt: z.iso.datetime(), updatedAt: z.iso.datetime() });
 export type Mastery = z.infer<typeof masterySchema>;
 export function recordPractice(previous: Mastery | undefined, correct: boolean, now = new Date()): Mastery {
   const updatedAt = now.toISOString(); const attempts = (previous?.attempts ?? 0) + 1;

@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     ];
   },
   outputFileTracingIncludes: {
-    "/api/schreibwerkstatt/certificates/*/pdf": ["./assets/schreibwerkstatt/fonts/*"],
+    "/api/schreibwerkstatt/certificates/*/pdf": ["./assets/schreibwerkstatt/fonts/*", "./public/logo.png"],
   },
   experimental: {
     proxyClientMaxBodySize: "50mb",

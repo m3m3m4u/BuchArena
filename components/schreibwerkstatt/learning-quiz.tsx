@@ -96,9 +96,10 @@ function LearningQuestionAttempt({ question, quiz, labels, learningLabels, disab
   });
   const [order, setOrder] = useState(() => question.type === "sort" ? (Array.isArray(saved) ? saved.flatMap((id) => question.items.filter((item) => item.id === id)) : question.items) : []);
   const feedback = quiz.state.result;
-  const compare = question.type === "freeText" && (quiz.feedback?.sampleAnswer !== undefined || Boolean(quiz.feedback?.subQuestions?.length));
+  const compare = question.type === "freeText" && previous?.round === quiz.state.round && previous.grade === "ungraded";
   const assessment = previous?.round === quiz.state.round ? previous.assessment : undefined;
-  const locked = disabled || Boolean(feedback) || compare;
+  const revisable = !preview && compare && assessment?.verdict === "uncertain";
+  const locked = disabled || Boolean(feedback) || (compare && !revisable);
   const clozeCount = clozeItems ? totalClozeSlots : question.type === "cloze" ? question.segments.length - 1 : 0;
   const canSubmit = isFormatQuestion(question)
     ? formatAnswer.complete
@@ -170,7 +171,7 @@ function LearningQuestionAttempt({ question, quiz, labels, learningLabels, disab
     <p className="small-label">{typeLabel}</p>{!hideTopHeading && <h3><LatexText>{question.prompt}</LatexText></h3>}
     {question.type !== "imageLabel" && question.type !== "imageHotspot" && <QuestionMediaView media={question.media} />}
     {!feedback && !compare && <QuestionHint key={question.id} hint={question.hint} showLabel={labels.showHint} hideLabel={labels.hideHint} />}
-    {question.type === "freeText" && <FreeTextAssessmentInfo mode={quiz.aiAvailable ? "ai" : "manual"} labels={labels} />}
+    {question.type === "freeText" && <FreeTextAssessmentInfo mode={preview ? "preview" : "ai"} labels={labels} />}
     {question.type === "freeText" && quiz.retryHelp && <FreeTextRetryHelp help={quiz.retryHelp} labels={labels} learningLabels={learningLabels} id={`${contentId}-${question.id}-retry`} />}
     {isFormatQuestion(question) && <ExtendedAnswerFields question={question} value={formatAnswer} onChange={setFormatAnswer} disabled={locked} labels={labels} partStates={parts?.states} revealedHotspots={feedback ? quiz.feedback?.hotspotAreas : undefined} />}
     <ItemExternalMediaGate hosts={externalHosts.pendingHosts} onGrant={externalHosts.grantHost} />
@@ -191,12 +192,13 @@ function LearningQuestionAttempt({ question, quiz, labels, learningLabels, disab
       </div>) : <label className="field-label">{labels.yourAnswer}<textarea aria-label={labels.yourAnswer} rows={5} maxLength={8000} value={text} onChange={(event) => setText(event.target.value)} /></label>)}
     </fieldset>
     <div className="quiz-action-row">
-    {!feedback && !compare && <button type="submit" className="button button-primary" disabled={disabled || !canSubmit}>{question.type === "freeText" ? quiz.aiAvailable ? learningLabels.aiCheck : labels.compare : labels.check}</button>}
+    {!feedback && (!compare || revisable) && <button type="submit" className="button button-primary" disabled={disabled || !canSubmit}>{question.type === "freeText" ? quiz.aiAvailable ? learningLabels.aiCheck : labels.compare : labels.check}</button>}
+    {question.type === "freeText" && !preview && !feedback && <p className="small-label">{learningLabels.freeTextNote}</p>}
     {grading && <p role="status">{learningLabels.aiPending}</p>}
     {aiError && <p className="form-error" role="alert">{aiError}</p>}
     {assessment && <div className="quiz-feedback ai-assessment"><h4>{learningLabels.aiTitle}</h4><p className="preserve-lines"><LatexText>{assessment.feedback}</LatexText></p>{assessment.strengths.length > 0 && <><h4>{learningLabels.aiStrengths}</h4><ul>{assessment.strengths.map((text, index) => <li key={index}><LatexText>{text}</LatexText></li>)}</ul></>}{assessment.improvements.length > 0 && <><h4>{learningLabels.aiImprovements}</h4><ul>{assessment.improvements.map((text, index) => <li key={index}><LatexText>{text}</LatexText></li>)}</ul></>}{assessment.verdict === "uncertain" && <p>{learningLabels.aiUncertain}</p>}</div>}
-    {compare && !feedback && quiz.aiAvailable && !assessment && <button type="button" className="button button-secondary" disabled={disabled} onClick={() => void onAction({ action: "aiGrade", questionId: question.id })}>{aiError ? learningLabels.aiRetry : learningLabels.aiResume}</button>}
-    {compare && !feedback && <div className="quiz-feedback" role="status"><p className="small-label">{learningLabels.manual}</p>{quiz.feedback?.subQuestions?.length ? quiz.feedback.subQuestions.map((sub, index) => <div className="quiz-subquestion" key={sub.id}><h4>{index + 1}. <LatexText>{sub.prompt}</LatexText></h4><p className="small-label">{labels.sampleAnswer}</p><p className="preserve-lines"><LatexText>{sub.sampleAnswer}</LatexText></p>{sub.criteria.trim() && <><p className="small-label">{labels.criteria}</p><p className="preserve-lines"><LatexText>{sub.criteria}</LatexText></p></>}</div>) : <><h4>{labels.sampleAnswer}</h4><p className="preserve-lines"><LatexText>{quiz.feedback?.sampleAnswer}</LatexText></p><h4>{labels.criteria}</h4><p className="preserve-lines"><LatexText>{quiz.feedback?.criteria}</LatexText></p></>}<div className="quiz-feedback-actions"><button type="button" className="button button-primary" disabled={disabled} onClick={() => void onAction({ action: "selfAssess", questionId: question.id, correct: true })}>{learningLabels.selfCorrect}</button><button type="button" className="button button-secondary" disabled={disabled} onClick={() => void onAction({ action: "selfAssess", questionId: question.id, correct: false })}>{learningLabels.selfIncorrect}</button></div></div>}
+    {compare && !revisable && !feedback && quiz.aiAvailable && !grading && <button type="button" className="button button-secondary" disabled={disabled} onClick={() => void onAction({ action: "aiGrade", questionId: question.id })}>{aiError || assessment ? learningLabels.aiRetry : learningLabels.aiResume}</button>}
+    {preview && compare && !feedback && <div className="quiz-feedback" role="status"><p className="small-label">{learningLabels.manual}</p>{quiz.feedback?.subQuestions?.length ? quiz.feedback.subQuestions.map((sub, index) => <div className="quiz-subquestion" key={sub.id}><h4>{index + 1}. <LatexText>{sub.prompt}</LatexText></h4><p className="small-label">{labels.sampleAnswer}</p><p className="preserve-lines"><LatexText>{sub.sampleAnswer}</LatexText></p>{sub.criteria.trim() && <><p className="small-label">{labels.criteria}</p><p className="preserve-lines"><LatexText>{sub.criteria}</LatexText></p></>}</div>) : <><h4>{labels.sampleAnswer}</h4><p className="preserve-lines"><LatexText>{quiz.feedback?.sampleAnswer}</LatexText></p><h4>{labels.criteria}</h4><p className="preserve-lines"><LatexText>{quiz.feedback?.criteria}</LatexText></p></>}<div className="quiz-feedback-actions"><button type="button" className="button button-primary" disabled={disabled} onClick={() => void onAction({ action: "selfAssess", questionId: question.id, correct: true })}>{learningLabels.selfCorrect}</button><button type="button" className="button button-secondary" disabled={disabled} onClick={() => void onAction({ action: "selfAssess", questionId: question.id, correct: false })}>{learningLabels.selfIncorrect}</button></div></div>}
     {!feedback && <SkipQuestion disabled={disabled} preview={preview} onConfirm={problem => onAction({ action: "skip", questionId: question.id, ...problem })} />}
     {!feedback && hasInformation && <StudyJump targetId={contentId}>{labels.backToContent}</StudyJump>}
     </div>
