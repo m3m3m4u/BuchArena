@@ -48,7 +48,9 @@ export async function POST(
   }
 
   return NextResponse.json({
-    message: result.post.status === "publishing"
+    message: result.post.platform === "youtube"
+        ? "Video an YouTube übertragen. Verarbeitung und Sichtbarkeit in YouTube Studio prüfen."
+        : result.post.status === "publishing"
       ? "Facebook verarbeitet das Reel. Der Status wird automatisch aktualisiert."
       : "Beitrag erfolgreich veröffentlicht.",
     post: serialized,

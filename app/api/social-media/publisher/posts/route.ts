@@ -29,9 +29,9 @@ export async function GET(request: Request) {
   const statusFilter = searchParams.get("status")?.trim();
 
   const postsCol = await getSocialPostsCollection();
-  const filter: Record<string, unknown> = { ownerUsername: account.username, platform: { $in: ["instagram", "facebook"] } };
+  const filter: Record<string, unknown> = { ownerUsername: account.username, platform: { $in: ["instagram", "facebook", "youtube"] } };
   const requestedPlatform = searchParams.get("platform");
-  if (requestedPlatform === "facebook" || requestedPlatform === "instagram") filter.platform = requestedPlatform;
+  if (requestedPlatform === "youtube" || requestedPlatform === "facebook" || requestedPlatform === "instagram") filter.platform = requestedPlatform;
   if (statusFilter && statusFilter !== "all") {
     filter.status = statusFilter;
   }
@@ -53,12 +53,12 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json().catch(() => null)) as InstagramPostDraftInput | null;
-  if (!body || (body.platform !== undefined && body.platform !== "instagram" && body.platform !== "facebook")) {
+  if (!body || (body.platform !== undefined && body.platform !== "instagram" && body.platform !== "facebook" && body.platform !== "youtube")) {
     return NextResponse.json({ message: "Ungültiger Request-Body." }, { status: 400 });
   }
 
   const now = new Date();
-  const platform = body.platform === "facebook" ? "facebook" : "instagram";
+  const platform = body.platform ?? "instagram";
   const validation = validateInstagramPostInput(body, now);
   if (!validation.ok) {
     return NextResponse.json({ message: validation.error }, { status: 400 });
@@ -222,6 +222,7 @@ export async function POST(request: Request) {
       ...(item.altText ? { altText: item.altText } : {}),
     })),
     caption: data.caption,
+    ...(data.youtube && { youtube: data.youtube }),
     collaborators: data.collaborators,
     isAiGenerated: data.isAiGenerated,
     ...(data.firstComment ? { firstComment: data.firstComment } : {}),
@@ -260,7 +261,9 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({
-      message: publishRes.post.status === "publishing"
+      message: publishRes.post.platform === "youtube"
+        ? "Video an YouTube übertragen. Verarbeitung und Sichtbarkeit in YouTube Studio prüfen."
+        : publishRes.post.status === "publishing"
         ? "Facebook verarbeitet das Reel. Der Status wird automatisch aktualisiert."
         : "Beitrag erfolgreich veröffentlicht.",
       post: serialized,

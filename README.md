@@ -62,3 +62,23 @@ Buchvideos verwenden Century Gothic für alle Folientexte, einschließlich Titel
 ```bash
 npm run build
 ```
+
+## YouTube im Social-Media-Planer
+
+In Google Cloud die YouTube Data API v3 aktivieren. Für die Google Auth Platform eine Webanwendung „BuchArena“ mit der exakten Weiterleitungs-URI
+`https://bucharena.org/api/social-media/publisher/youtube/callback` einrichten.
+Die App verwendet die Startseite https://bucharena.org und die [Datenschutzerklärung](https://bucharena.org/impressum#youtube-planer).
+Serverseitig `YOUTUBE_CLIENT_ID` und `YOUTUBE_CLIENT_SECRET` setzen, außerdem `NEXT_PUBLIC_APP_URL=https://bucharena.org` und einen dauerhaft sicheren `SOCIAL_TOKEN_ENCRYPTION_KEY` wie für Meta verwenden. Bestehende Schlüssel nicht austauschen. Keine Client-Geheimnisse in Git oder Frontend eintragen.
+
+Im Testmodus Google-Testnutzer hinterlegen. Unter [YouTube → Konten](https://bucharena.org/social-media/planer?platform=youtube&tab=accounts) verbinden. Das gespeicherte verschlüsselte Token ist bei Google das Refresh-Token. Im externen Testmodus kann es bereits nach sieben Tagen ablaufen. Für Termine muss der Publisher-Worker laufen. Erst ein privates Testvideo hochladen, Status und Kanal in YouTube Studio prüfen, dann Zeitplanung und Trennen testen.
+
+### Begründung für Google OAuth und YouTube-Prüfung (Entwurf)
+
+BuchArena is a German-language platform for authors and readers. Its signed-in, access-controlled planner lets authors select their own video, enter a title and description, choose privacy (private by default), audience and synthetic media settings, and explicitly request an immediate or scheduled upload to their own YouTube channel.
+
+- `youtube.readonly`: channels.list(mine=true) retrieves only the authorized channel ID and title so the author can identify the destination. The upload permission alone does not provide this lookup.
+- `youtube.upload`: videos.insert transfers the selected video and user-specified metadata. Offline access enables the requested upload at the scheduled time without an open browser. The refresh token is encrypted on the server. Disconnecting revokes access and removes the channel connection. No viewing history, playlists, comments or analytics are requested.
+
+Review flow: sign in with an enabled account, open the planner, choose YouTube → Konten → YouTube verbinden, authorize the requested scopes, open Video hochladen, select a video and metadata, upload privately, review the result under Warteschlange, then disconnect under Konten.
+
+Für die [OAuth-Prüfung](https://console.cloud.google.com/auth/verification?project=bucharena) Domaininhaberschaft, erreichbare Datenschutzerklärung und Demo mit Dialog und beiden Berechtigungen nachweisen. Laut der aktuellen [YouTube-Dokumentation zu API-Kontingenten und Audits](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits) ist für öffentliche oder nicht gelistete Uploads innerhalb des Standardkontingents kein separates YouTube-Audit nötig.

@@ -1,3 +1,4 @@
+import { uploadYouTubeVideo, YouTubeReconnectError } from "./social-publisher-youtube";
 import { createHash, randomBytes } from "node:crypto";
 import { ObjectId } from "mongodb";
 import {
@@ -1093,7 +1094,7 @@ export async function publishSocialPost(
   const claimed = await postsCol.findOneAndUpdate(
     {
       _id: new ObjectId(postId),
-      platform: { $in: ["instagram", "facebook"] },
+      platform: { $in: ["instagram", "facebook", "youtube"] },
       status: { $in: ["draft", "scheduled", "failed"] },
     },
     {
@@ -1159,6 +1160,20 @@ export async function publishSocialPost(
       if (!mediaMap.has(item.mediaId.toString())) {
         throw new Error("Eine verknüpfte Mediendatei fehlt auf dem WebDAV-Speicher.");
       }
+    }
+
+    if (claimed.platform === "youtube") {
+      const media = mediaDocs[0];
+      if (account.authProvider !== "google" || !claimed.youtube || claimed.items.length !== 1 ||
+          claimed.format !== "reel" || media?.kind !== "video") throw new Error("Ungültiger YouTube-Auftrag.");
+      const result = await uploadYouTubeVideo(accessToken, media, claimed.youtube, claimed.caption);
+      const finishedAt = new Date();
+      const updated = await postsCol.findOneAndUpdate(
+        { _id: claimed._id },
+        { $set: { status: "published", publishedAt: finishedAt, updatedAt: finishedAt, ...result, errorMessage: null } },
+        { returnDocument: "after" },
+      );
+      return { ok: true, post: updated ?? claimed };
     }
 
     if (claimed.platform === "facebook") {
@@ -1372,7 +1387,7 @@ export async function publishSocialPost(
     const message =
       err instanceof Error ? err.message : "Unbekannter Fehler bei der Veröffentlichung.";
 
-    if (claimed.accountId && err instanceof MetaGraphError && err.code === 190) {
+    if (claimed.accountId && (err instanceof YouTubeReconnectError || (err instanceof MetaGraphError && err.code === 190))) {
       await accountsCol
         .updateOne(
           { _id: claimed.accountId },

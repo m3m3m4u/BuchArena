@@ -61,7 +61,7 @@ async function processSocialPublisherQueue(): Promise<void> {
 
     const duePosts = await postsCol
       .find({
-        platform: { $in: ["instagram", "facebook"] },
+        platform: { $in: ["instagram", "facebook", "youtube"] },
         status: "scheduled",
         scheduledFor: { $lte: now },
       })

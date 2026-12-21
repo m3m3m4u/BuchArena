@@ -40,6 +40,6 @@ export default async function SocialMediaPlanerPage({ searchParams }: { searchPa
   }
 
   const { platform: target } = await searchParams;
-  const platform = target === "facebook" ? target : "instagram";
+  const platform = target === "youtube" || target === "facebook" ? target : "instagram";
   return <SocialPublisherClient key={platform} username={account.username} platform={platform} />;
 }

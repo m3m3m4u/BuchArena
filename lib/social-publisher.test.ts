@@ -1,3 +1,5 @@
+import { Readable } from "node:stream";
+import { connectYouTube, uploadYouTubeVideo, youtubeScopes, YouTubeReconnectError } from "./social-publisher-youtube";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
@@ -494,4 +496,64 @@ test("Facebook-Reel: Seitentoken wird nicht an eine fremde Upload-Adresse gesend
   );
   await assert.rejects(uploadFacebookReel("page-token", "https://example.org/reel.mp4"), /ungültige Reel-Upload-Adresse/);
   assert.equal(fetch.mock.callCount(), 1);
+});
+
+const ytOptions = {
+  title: "Lesung", privacyStatus: "unlisted", selfDeclaredMadeForKids: false, containsSyntheticMedia: true,
+} as const;
+
+test("YouTube: nur ein Video mit Titel, Zielgruppe und gültiger Sichtbarkeit", () => {
+  const draft = {
+    platform: "youtube" as const, accountId: "channel", caption: "Buch", scheduleMode: "slot" as const,
+    format: "reel" as const, items: [{ mediaId: "1", kind: "video" as const }], youtube: ytOptions,
+  };
+  const valid = validateInstagramPostInput(draft);
+  assert.ok(valid.ok);
+  assert.deepEqual(valid.data.youtube, ytOptions);
+  for (const change of [
+    { youtube: undefined }, { youtube: { ...ytOptions, title: " " } }, { caption: "<>" },
+    { format: "image" as const }, { items: [...draft.items, ...draft.items] }, { firstComment: "Nein" },
+  ]) assert.equal(validateInstagramPostInput({ ...draft, ...change }).ok, false);
+});
+
+test("YouTube: OAuth benötigt beide Berechtigungen und ordnet den eigenen Kanal zu", async t => {
+  let scope = youtubeScopes[0];
+  t.mock.method(globalThis, "fetch", async (input: string, init: RequestInit) => {
+    if (input.endsWith("/token")) return Response.json({ access_token: "access", refresh_token: "refresh", scope });
+    assert.equal(new URL(input).searchParams.get("mine"), "true");
+    assert.equal(new Headers(init.headers).get("Authorization"), "Bearer access");
+    return Response.json({ items: [{ id: "channel", snippet: { title: "BuchArena" } }] });
+  });
+  await assert.rejects(connectYouTube("code", "callback"), /Berechtigungen/);
+  scope = youtubeScopes.join(" ");
+  assert.deepEqual(await connectYouTube("code", "callback"), { id: "channel", name: "BuchArena", refreshToken: "refresh" });
+});
+
+test("YouTube: Refresh, Metadaten, WebDAV-Stream und erzwungene private Sichtbarkeit", async t => {
+  const media = {
+    ownerUsername: "test", remotePath: "/test", originalName: "test.mp4", fileName: "test.mp4",
+    kind: "video" as const, mimeType: "video/mp4", size: 3, createdAt: new Date(),
+  };
+  let revoked = false;
+  const location = "https://www.googleapis.com/upload/test";
+  t.mock.method(globalThis, "fetch", async (input: string, init: RequestInit) => {
+    if (input.endsWith("/token")) {
+      assert.equal(new URLSearchParams(String(init.body)).get("refresh_token"), "refresh");
+      return revoked ? Response.json({ error: "invalid_grant" }, { status: 400 }) : Response.json({ access_token: "access" });
+    }
+    if (init.method === "POST") {
+      const { title, ...status } = ytOptions;
+      assert.deepEqual(JSON.parse(String(init.body)), { snippet: { title, description: "Buch" }, status });
+      assert.equal(new Headers(init.headers).get("Authorization"), "Bearer access");
+      return new Response(null, { headers: { location } });
+    }
+    assert.equal(input, location);
+    assert.equal(init.method, "PUT");
+    assert.equal(await new Response(init.body).text(), "abc");
+    return Response.json({ id: "123", status: { privacyStatus: "private" } });
+  });
+  const upload = () => uploadYouTubeVideo("refresh", media, ytOptions, "Buch", () => Readable.from([Buffer.from("abc")]));
+  assert.equal((await upload()).youtubePrivacy, "private");
+  revoked = true;
+  await assert.rejects(upload(), YouTubeReconnectError);
 });

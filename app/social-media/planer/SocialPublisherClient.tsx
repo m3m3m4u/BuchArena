@@ -31,6 +31,7 @@ import {
   WEEKDAY_LABELS,
   WEEKDAY_ORDER,
   zonedDateTimeToUtc,
+  type YouTubeOptions,
   type ScheduleMode,
   type SocialMediaKind,
   type SocialPostFormat,
@@ -42,7 +43,7 @@ type TabId = "composer" | "queue" | "slots" | "media" | "accounts";
 interface ConnectedAccount {
   id: string;
   platform: "instagram" | "facebook" | "youtube";
-  authProvider?: "instagram_login" | "facebook_login";
+  authProvider?: "instagram_login" | "facebook_login" | "google";
   accountType?: string | null;
   externalAccountId: string;
   username: string;
@@ -112,6 +113,8 @@ interface SocialPostItem {
   format: SocialPostFormat;
   items: PostMediaEntry[];
   caption: string;
+  youtube?: YouTubeOptions;
+  youtubePrivacy?: string;
   collaborators: string[];
   isAiGenerated: boolean;
   firstComment: string;
@@ -150,7 +153,7 @@ const STATUS_BADGES: Record<SocialPostStatus, { label: string; cls: string }> = 
 
 function PublisherAvatar({ account, platform, className }: {
   account: ConnectedAccount | null;
-  platform: "instagram" | "facebook";
+  platform: "instagram" | "facebook" | "youtube";
   className: string;
 }) {
   const [failedSources, setFailedSources] = useState<string[]>([]);
@@ -173,7 +176,7 @@ function PublisherAvatar({ account, platform, className }: {
       />
     );
   }
-  const initials = account?.displayName.trim().slice(0, 2).toUpperCase() || (platform === "facebook" ? "FB" : "IG");
+  const initials = account?.displayName.trim().slice(0, 2).toUpperCase() || (platform === "youtube" ? "YT" : platform === "facebook" ? "FB" : "IG");
   return (
     <span aria-hidden="true" className={`${className} rounded-full bg-arena-blue text-white grid place-items-center text-xs font-bold shrink-0`}>
       {initials}
@@ -256,11 +259,16 @@ async function readLocalMediaMetadata(
 
 export default function SocialPublisherClient({ username, platform }: {
   username: string;
-  platform: "instagram" | "facebook";
+  platform: "instagram" | "facebook" | "youtube";
 }) {
-  const isFacebook = platform !== "instagram";
-  const network = isFacebook ? "Facebook" : "Instagram";
-  const accountLabel = isFacebook ? "Facebook-Seite" : "Instagram-Konto";
+  const isFacebook = platform === "facebook";
+  const isYouTube = platform === "youtube";
+  const [videoTitle, setVideoTitle] = useState("");
+  const [privacy, setPrivacy] = useState<YouTubeOptions["privacyStatus"]>("private");
+  const [audience, setAudience] = useState("");
+  const [synthetic, setSynthetic] = useState(false);
+  const network = isYouTube ? "YouTube" : isFacebook ? "Facebook" : "Instagram";
+  const accountLabel = isYouTube ? "YouTube-Kanal" : isFacebook ? "Facebook-Seite" : "Instagram-Konto";
   const [activeTab, setActiveTab] = useState<TabId>("composer");
   const [loading, setLoading] = useState(true);
   const [banner, setBanner] = useState<{ type: "success" | "error" | "info"; text: string } | null>(
@@ -276,7 +284,7 @@ export default function SocialPublisherClient({ username, platform }: {
 
   /* ── Composer State ── */
   const [selectedAccountId, setSelectedAccountId] = useState("");
-  const [format, setFormat] = useState<SocialPostFormat>("image");
+  const [format, setFormat] = useState<SocialPostFormat>(isYouTube ? "reel" : "image");
   const [composerItems, setComposerItems] = useState<
     Array<{ media: MediaAsset; altText: string }>
   >([]);
@@ -526,7 +534,7 @@ export default function SocialPublisherClient({ username, platform }: {
     if (format === "reel") {
       const video = assets.find((a) => a.kind === "video");
       if (!video) {
-        setBanner({ type: "error", text: "Ein Reel benötigt ein MP4- oder MOV-Video." });
+        setBanner({ type: "error", text: "Bitte wähle ein MP4- oder MOV-Video." });
         return;
       }
       setComposerItems([{ media: video, altText: "" }]);
@@ -624,7 +632,7 @@ export default function SocialPublisherClient({ username, platform }: {
 
     if (composerItems.length === 0) {
       const message = format === "reel"
-        ? "Bitte wähle ein MP4- oder MOV-Video für dein Reel."
+        ? "Bitte wähle ein MP4- oder MOV-Video."
         : "Bitte wähle zuerst ein Bild.";
       setBanner({ type: "error", text: message });
       return;
@@ -638,10 +646,14 @@ export default function SocialPublisherClient({ username, platform }: {
       return;
     }
 
+    if (isYouTube && (!videoTitle.trim() || !audience)) {
+      setBanner({ type: "error", text: "Bitte Titel und Zielgruppe für YouTube angeben." });
+      return;
+    }
     setSubmittingPost(true);
     try {
       const thumbMs =
-        !isFacebook && format === "reel" && !coverMedia
+        platform === "instagram" && format === "reel" && !coverMedia
           ? Math.max(0, Math.round(Number(thumbOffsetSec || "0") * 1000))
           : undefined;
 
@@ -664,11 +676,15 @@ export default function SocialPublisherClient({ username, platform }: {
           altText: item.media.kind === "image" ? item.altText : undefined,
         })),
         caption,
+        youtube: isYouTube ? {
+          title: videoTitle, privacyStatus: privacy,
+          selfDeclaredMadeForKids: audience === "kids", containsSyntheticMedia: synthetic,
+        } : undefined,
         collaborators,
         isAiGenerated,
         firstComment: firstComment.trim() || undefined,
         shareToFeed,
-        coverMediaId: !isFacebook && format === "reel" && coverMedia ? coverMedia.id : undefined,
+        coverMediaId: platform === "instagram" && format === "reel" && coverMedia ? coverMedia.id : undefined,
         thumbOffsetMs: thumbMs,
         scheduleMode,
         scheduledFor,
@@ -693,6 +709,10 @@ export default function SocialPublisherClient({ username, platform }: {
       setQueueFilter("all");
       setComposerItems([]);
       setCaption("");
+      setVideoTitle("");
+      setAudience("");
+      setPrivacy("private");
+      setSynthetic(false);
       setFirstComment("");
       setCollaborators([]);
       setIsAiGenerated(false);
@@ -863,7 +883,7 @@ export default function SocialPublisherClient({ username, platform }: {
 
           {/* Plattform-Umschalter */}
           <div className="flex flex-wrap items-center gap-2">
-            {(["instagram", "facebook"] as const).map(target => (
+            {(["instagram", "facebook", "youtube"] as const).map(target => (
               <button
                 key={target}
                 type="button"
@@ -872,22 +892,14 @@ export default function SocialPublisherClient({ username, platform }: {
                 className={`btn btn-sm ${platform === target ? "btn-primary" : ""}`}
                 onClick={() => {
                   if (target === platform) return;
-                  if ((composerItems.length || caption || firstComment || collaborators.length) &&
+                  if ((composerItems.length || videoTitle || caption || firstComment || collaborators.length) &&
                     !window.confirm("Beim Wechsel gehen ungespeicherte Eingaben verloren. Fortfahren?")) return;
                   window.location.assign(`/social-media/planer?platform=${target}&tab=${activeTab}`);
                 }}
               >
-                {target === "facebook" ? "Facebook-Seite" : "Instagram"}
+                {target === "youtube" ? "YouTube" : target === "facebook" ? "Facebook-Seite" : "Instagram"}
               </button>
             ))}
-            <button
-              type="button"
-              disabled
-              title="Kommt in Phase 3 nach Facebook"
-              className="btn btn-sm opacity-55 cursor-not-allowed"
-            >
-              YouTube (Phase 3)
-            </button>
           </div>
         </div>
 
@@ -918,7 +930,7 @@ export default function SocialPublisherClient({ username, platform }: {
         <div className="flex flex-wrap gap-2 border-b border-arena-border pb-3">
           {(
             [
-              ["composer", "Beitrag / Reel erstellen", PlusIcon],
+              ["composer", isYouTube ? "Video hochladen" : "Beitrag / Reel erstellen", PlusIcon],
               ["queue", `Warteschlange (${posts.length})`, CalendarDaysIcon],
               ["slots", `Zeitslots (${slots.filter((s) => s.enabled).length})`, ClockIcon],
               ["media", `WebDAV-Mediathek (${storageStats.fileCount})`, PhotoIcon],
@@ -972,7 +984,7 @@ export default function SocialPublisherClient({ username, platform }: {
                           >
                             {accounts.map((acc) => (
                               <option key={acc.id} value={acc.id}>
-                                {!isFacebook && "@"}{acc.username}
+                                {platform === "instagram" && "@"}{acc.username}
                                 {acc.status !== "active" ? " (Neu verbinden!)" : ""}
                               </option>
                             ))}
@@ -984,14 +996,14 @@ export default function SocialPublisherClient({ username, platform }: {
                         <span className="text-xs font-bold uppercase tracking-wide text-arena-muted">
                           Format
                         </span>
-                        <div className={isFacebook ? "grid grid-cols-2 gap-1.5" : "grid grid-cols-3 gap-1.5"}>
+                        <div className={isYouTube ? "grid" : isFacebook ? "grid grid-cols-2 gap-1.5" : "grid grid-cols-3 gap-1.5"}>
                           {(
                             [
                               ["image", "Bild", PhotoIcon],
                               ["carousel", "Karussell", Squares2X2Icon],
-                              ["reel", "Reel", FilmIcon],
+                              ["reel", isYouTube ? "Video" : "Reel", FilmIcon],
                             ] as const
-                          ).filter(([fmt]) => !isFacebook || fmt !== "carousel")
+                          ).filter(([fmt]) => isYouTube ? fmt === "reel" : !isFacebook || fmt !== "carousel")
                             .map(([fmt, label, Icon]) => (
                               <button
                                 key={fmt}
@@ -1017,7 +1029,7 @@ export default function SocialPublisherClient({ username, platform }: {
                         {format === "image"
                           ? "Beitragsbild (JPG / PNG)"
                           : format === "reel"
-                            ? "Reel-Video (MP4 / MOV, 9:16 empfohlen)"
+                            ? isYouTube ? "Video (MP4 / MOV)" : "Reel-Video (MP4 / MOV, 9:16 empfohlen)"
                             : `Karussell-Medien (${composerItems.length}/${IG_CAROUSEL_MAX}, mind. ${IG_CAROUSEL_MIN})`}
                       </strong>
                       <div className="flex flex-wrap gap-2">
@@ -1183,7 +1195,7 @@ export default function SocialPublisherClient({ username, platform }: {
                     )}
 
                     {/* Reel-spezifische Einstellungen */}
-                    {!isFacebook && format === "reel" && (
+                    {platform === "instagram" && format === "reel" && (
                       <div className="border-t border-arena-border pt-3 mt-1 grid gap-3">
                         <label className="flex items-center gap-2 text-sm cursor-pointer">
                           <input
@@ -1265,11 +1277,35 @@ export default function SocialPublisherClient({ username, platform }: {
                     )}
                   </div>
 
+                  {isYouTube && (
+                    <div className="card-base grid gap-3 text-sm">
+                      <label className="grid gap-1">Videotitel
+                        <input className="input-base" maxLength={100} value={videoTitle} onChange={e => setVideoTitle(e.target.value)} />
+                      </label>
+                      <label className="grid gap-1">Sichtbarkeit auf YouTube
+                        <select className="input-base" value={privacy} onChange={e => setPrivacy(e.target.value as YouTubeOptions["privacyStatus"])}>
+                          <option value="private">Privat</option>
+                          <option value="unlisted">Nicht gelistet</option>
+                          <option value="public">Öffentlich</option>
+                        </select>
+                      </label>
+                      <label className="grid gap-1">Ist das Video speziell für Kinder?
+                        <select className="input-base" value={audience} onChange={e => setAudience(e.target.value)}>
+                          <option value="">Zielgruppe wählen …</option>
+                          <option value="kids">Ja, speziell für Kinder</option>
+                          <option value="general">Nein, nicht speziell für Kinder</option>
+                        </select>
+                      </label>
+                      <label><input type="checkbox" checked={synthetic} onChange={e => setSynthetic(e.target.checked)} /> Realistisch wirkende veränderte oder synthetische Inhalte</label>
+                      <p className="text-xs text-arena-muted">Der Upload startet zum gewählten Zeitpunkt. Prüfe Verarbeitung und Sichtbarkeit danach in YouTube Studio.</p>
+                      <p className="text-xs">Mit dem Upload bestätigst du, dass du alle nötigen Rechte besitzt und die <a className="underline" href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">YouTube-Nutzungsbedingungen</a> und <a className="underline" href="https://www.youtube.com/howyoutubeworks/policies/community-guidelines/" target="_blank" rel="noreferrer">Community-Richtlinien</a> einhältst.</p>
+                    </div>
+                  )}
                   {/* Caption & Erster Kommentar */}
                   <div className="card-base grid gap-3">
                     <label className="grid gap-1">
                       <div className="flex items-center justify-between">
-                        <strong className="text-sm text-arena-blue">Caption</strong>
+                        <strong className="text-sm text-arena-blue">{isYouTube ? "Beschreibung" : "Caption"}</strong>
                         <span
                           className={`text-xs ${
                             caption.length > IG_CAPTION_MAX ? "text-red-600 font-bold" : "text-arena-muted"
@@ -1282,13 +1318,13 @@ export default function SocialPublisherClient({ username, platform }: {
                         rows={5}
                         maxLength={IG_CAPTION_MAX}
                         className="input-base text-sm"
-                        placeholder={isFacebook ? "Schreibe deinen Facebook-Beitrag …" : "Schreibe deine Instagram-Caption inklusive Hashtags und Erwähnungen …"}
+                        placeholder={isYouTube ? "Worum geht es in deinem Video?" : isFacebook ? "Schreibe deinen Facebook-Beitrag …" : "Schreibe deine Instagram-Caption inklusive Hashtags und Erwähnungen …"}
                         value={caption}
                         onChange={(e) => setCaption(e.target.value)}
                       />
                     </label>
 
-                    {!isFacebook && <label className="grid gap-1">
+                    {platform === "instagram" && <label className="grid gap-1">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-semibold text-arena-blue">
                           Erster Kommentar (optional, z. B. Hashtags)
@@ -1309,7 +1345,7 @@ export default function SocialPublisherClient({ username, platform }: {
                   </div>
 
                   {/* Collabpartner & KI-Button */}
-                  {!isFacebook && <div className="card-base grid gap-4">
+                  {platform === "instagram" && <div className="card-base grid gap-4">
                     {/* Collabpartner */}
                     <div className="grid gap-2">
                       <div className="flex items-center justify-between">
@@ -1496,7 +1532,7 @@ export default function SocialPublisherClient({ username, platform }: {
                       <PublisherAvatar key={selectedAccount?.id} account={selectedAccount} platform={platform} className="size-8" />
                       <div className="min-w-0 grid">
                         <span className="text-xs font-bold truncate">
-                          {!isFacebook && "@"}{selectedAccount?.username || accountLabel}
+                          {platform === "instagram" && "@"}{selectedAccount?.username || accountLabel}
                           {collaborators.length > 0 ? ` und @${collaborators.join(", @")}` : ""}
                         </span>
                         {isAiGenerated && (
@@ -1535,8 +1571,9 @@ export default function SocialPublisherClient({ username, platform }: {
 
                     <div className="p-3 grid gap-2 text-xs">
                       <p className="m-0 whitespace-pre-wrap break-words leading-relaxed">
-                        <strong>{!isFacebook && "@"}{selectedAccount?.username || accountLabel}</strong>{" "}
-                        {caption || <span className="text-arena-muted">(Noch keine Caption)</span>}
+                        <strong>{platform === "instagram" && "@"}{selectedAccount?.username || accountLabel}</strong>{" "}
+                        {isYouTube && <strong className="block">{videoTitle}</strong>}
+                        {caption || <span className="text-arena-muted">{isYouTube ? "(Noch keine Beschreibung)" : "(Noch keine Caption)"}</span>}
                       </p>
                       {firstComment.trim() && (
                         <div className="border-t border-arena-border pt-2 text-arena-muted">
@@ -1558,7 +1595,7 @@ export default function SocialPublisherClient({ username, platform }: {
                       [
                         ["all", "Alle"],
                         ["scheduled", "Geplant"],
-                        ["published", "Veröffentlicht"],
+                        ["published", isYouTube ? "Hochgeladen" : "Veröffentlicht"],
                         ["draft", "Entwürfe"],
                         ["failed", "Fehlgeschlagen"],
                         ["cancelled", "Abgebrochen"],
@@ -1616,18 +1653,18 @@ export default function SocialPublisherClient({ username, platform }: {
                               <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.cls}`}>
                                 {isFacebook && post.format === "reel" && post.status === "publishing"
                                   ? "Facebook verarbeitet das Reel …"
-                                  : badge.label}
+                                  : isYouTube && post.status === "published" ? "Hochgeladen" : badge.label}
                               </span>
                               <span className="text-xs font-bold uppercase text-arena-blue">
                                 {post.format === "image"
                                   ? "Einzelbild"
                                   : post.format === "carousel"
                                     ? `Karussell (${post.items.length})`
-                                    : "Reel"}
+                                    : isYouTube ? "Video" : "Reel"}
                               </span>
                               {post.account && (
                                 <span className="text-xs text-arena-muted">
-                                  {!isFacebook && "@"}{post.account.username}
+                                  {platform === "instagram" && "@"}{post.account.username}
                                 </span>
                               )}
                               {post.isAiGenerated && (
@@ -1638,7 +1675,10 @@ export default function SocialPublisherClient({ username, platform }: {
                             </div>
 
                             <p className="m-0 text-sm line-clamp-2">
-                              {post.caption || <span className="text-arena-muted">(Ohne Caption)</span>}
+                              {post.youtube && <strong className="block">{post.youtube.title} · {{
+                                public: "Öffentlich", private: "Privat", unlisted: "Nicht gelistet", unknown: "Sichtbarkeit prüfen",
+                              }[post.youtubePrivacy ?? post.youtube.privacyStatus]}</strong>}
+                              {post.caption || <span className="text-arena-muted">{isYouTube ? "(Ohne Beschreibung)" : "(Ohne Caption)"}</span>}
                             </p>
 
                             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-arena-muted">
@@ -1925,6 +1965,7 @@ export default function SocialPublisherClient({ username, platform }: {
                         <div className="flex flex-wrap gap-2">
                           <button
                             type="button"
+                            disabled={isYouTube && asset.kind !== "video"}
                             onClick={() => {
                               if (asset.kind === "video") {
                                 setFormat("reel");
@@ -1968,14 +2009,14 @@ export default function SocialPublisherClient({ username, platform }: {
                         {accountLabel} verbinden
                       </strong>
                       <p className="m-0 text-sm text-arena-muted">
-                        {isFacebook
+                        {isYouTube ? "Verbinde deinen Kanal über Google, um Videos sofort oder zeitgesteuert hochzuladen." : isFacebook
                           ? "Verbinde eine verwaltete Facebook-Seite, um Bildbeiträge und Reels zu planen oder direkt zu veröffentlichen."
                           : "Verbinde dein Instagram Business- oder Creator-Konto, um Beiträge, Karussells und Reels direkt über BuchArena zu planen und zu veröffentlichen."}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <a
-                        href={`/api/social-media/publisher/meta/connect?platform=${platform}`}
+                        href={isYouTube ? "/api/social-media/publisher/youtube/connect" : `/api/social-media/publisher/meta/connect?platform=${platform}`}
                         className="btn btn-primary no-underline"
                       >
                         <LinkIcon className="size-4" /> {network} verbinden
@@ -1984,7 +2025,10 @@ export default function SocialPublisherClient({ username, platform }: {
                   </div>
 
                   <ul className="m-0 list-disc pl-5 text-xs text-arena-muted space-y-1">
-                    {isFacebook ? (
+                    {isYouTube ? <>
+                      <li>Wähle deinen Kanal. BuchArena liest Kanalname und ID und benötigt Upload-Zugriff für deine Videos.</li>
+                      <li>Mit der Verbindung akzeptierst du die <a className="underline" href="https://www.youtube.com/t/terms">YouTube-Nutzungsbedingungen</a>. <a className="underline" href="/impressum#youtube-planer">Datenschutz und Widerruf</a></li>
+                    </> : isFacebook ? (
                       <li>Wähle im Facebook-Login die gewünschten Seiten aus. Du musst dort Inhalte erstellen dürfen. Private Profile werden nicht unterstützt.</li>
                     ) : <>
                     <li>
@@ -2001,7 +2045,7 @@ export default function SocialPublisherClient({ username, platform }: {
 
                 {accounts.length === 0 ? (
                   <p className="text-sm text-arena-muted">
-                    {isFacebook ? "Noch keine Facebook-Seite verbunden." : "Noch kein Instagram-Konto verbunden."}
+                    {isYouTube ? "Noch kein YouTube-Kanal verbunden." : isFacebook ? "Noch keine Facebook-Seite verbunden." : "Noch kein Instagram-Konto verbunden."}
                   </p>
                 ) : (
                   <div className="grid gap-3">
@@ -2014,7 +2058,7 @@ export default function SocialPublisherClient({ username, platform }: {
                           <PublisherAvatar account={acc} platform={platform} className="size-12 border border-arena-border" />
                           <div className="grid gap-0.5 min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <strong className="text-base">{!isFacebook && "@"}{acc.username}</strong>
+                              <strong className="text-base">{platform === "instagram" && "@"}{acc.username}</strong>
                               <span
                                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
                                   acc.status === "active"
@@ -2026,7 +2070,7 @@ export default function SocialPublisherClient({ username, platform }: {
                                 {acc.status === "active" ? "Verbunden" : "Neu verbinden"}
                               </span>
                               <span className="rounded-full bg-arena-bg px-2 py-0.5 text-[11px] font-semibold text-arena-blue">
-                                {acc.authProvider === "instagram_login"
+                                {isYouTube ? "Google / YouTube" : acc.authProvider === "instagram_login"
                                   ? "Instagram Direkt-Login"
                                   : acc.linkedPageName
                                     ? "Facebook-Seite"
@@ -2034,12 +2078,12 @@ export default function SocialPublisherClient({ username, platform }: {
                               </span>
                             </div>
                             <span className="text-xs text-arena-muted">
-                              {acc.authProvider === "instagram_login"
+                              {isYouTube ? "Google / YouTube" : acc.authProvider === "instagram_login"
                                 ? `Direkte Instagram-Verbindung${acc.accountType ? ` (${acc.accountType})` : ""}`
                                 : acc.linkedPageName || acc.linkedPageId
                                   ? `Facebook-Seite: ${acc.linkedPageName || acc.linkedPageId}`
                                   : "Meta Unified Login"}{" "}
-                              · IG ID: {acc.externalAccountId}
+                              · ID: {acc.externalAccountId}
                             </span>
                             {acc.quota && typeof acc.quota.quotaUsage === "number" && (
                               <span className="text-xs text-arena-muted">

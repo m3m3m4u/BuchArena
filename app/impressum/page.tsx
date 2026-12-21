@@ -183,6 +183,13 @@ export default function ImpressumPage() {
           </p>
         </div>
 
+        <div className="mb-8" id="youtube-planer">
+          <h3 className="mb-3 text-xl text-arena-text">YouTube im Social-Media-Planer</h3>
+          <p>Bei freiwilliger Verknüpfung verwenden wir YouTube API Services von Google. Es gelten die <a href="https://www.youtube.com/t/terms">YouTube-Nutzungsbedingungen</a> und die <a href="https://policies.google.com/privacy">Google-Datenschutzerklärung</a>. Mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) lesen wir Kanalname und Kanal-ID zur Zuordnung und speichern sie mit den Berechtigungen und dem verschlüsselten OAuth-Aktualisierungstoken für geplante Uploads.</p>
+          <p>Nur auf deinen Auftrag übertragen wir Video, Titel, Beschreibung, Sichtbarkeit, Zielgruppe und Angaben zu synthetischen Inhalten an Google, gegebenenfalls in die USA. Wir speichern Video-ID, Link und zurückgemeldete Sichtbarkeit beim Beitrag. Wir verwenden Google-Nutzerdaten nur zur Bereitstellung dieser Funktionen, nicht für Werbung oder Verkauf.</p>
+          <p>„Trennen“ im Planer widerruft den Zugriff und entfernt die Kanalverbindung samt Token. Du kannst den Zugriff auch <a href="https://myaccount.google.com/permissions">bei Google widerrufen</a>. Beiträge und Zeitslots kannst du beim Trennen mitlöschen. Medien bleiben bis zur gesonderten Löschung in der Mediathek. Bereits übertragene Videos verwaltest und löschst du auf YouTube. Für Löschanfragen nutze den Kontakt im Impressum.</p>
+        </div>
+
         <div className="mb-8" id="schreibwerkstatt-datenschutz">
           <h3 className="mb-3 text-xl text-arena-text">Schreibwerkstatt (Onlinekurse, Zahlungen, Widerruf &amp; Affiliate-Programm)</h3>
           <p className="my-2 leading-relaxed text-[#444]">
@@ -237,7 +244,7 @@ export default function ImpressumPage() {
               <tbody className="divide-y divide-arena-border">
                 <tr><td className="p-2.5 max-sm:p-1.5">cookie_consent</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Speichert Cookie-Einwilligung</td><td className="p-2.5 max-sm:p-1.5">6 Monate</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">bucharena_account (localStorage)</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Login-Status</td><td className="p-2.5 max-sm:p-1.5">Session</td></tr>
-                <tr><td className="p-2.5 max-sm:p-1.5">social_ig_oauth_nonce / social_meta_oauth_nonce</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">CSRF-Schutz beim Verbinden von Instagram-/Meta-Konten</td><td className="p-2.5 max-sm:p-1.5">15 Minuten</td></tr>
+                <tr><td className="p-2.5 max-sm:p-1.5">social_ig_oauth_nonce / social_meta_oauth_nonce / social_youtube_oauth_nonce</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">CSRF-Schutz beim Verbinden von Instagram-/Meta-/YouTube-Konten</td><td className="p-2.5 max-sm:p-1.5">15 Minuten</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">bucharena_sw_* (localStorage / sessionStorage / IndexedDB)</td><td className="p-2.5 max-sm:p-1.5">Notwendig</td><td className="p-2.5 max-sm:p-1.5">Lokaler Kursentwurf &amp; Versionsverlauf in der Schreibwerkstatt</td><td className="p-2.5 max-sm:p-1.5">Bis zur Löschung im Browser</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">bucharena_sw_referral</td><td className="p-2.5 max-sm:p-1.5">Optional</td><td className="p-2.5 max-sm:p-1.5">Affiliate-Empfehlungszuordnung in der Schreibwerkstatt (nur nach Einwilligung)</td><td className="p-2.5 max-sm:p-1.5">30 Tage</td></tr>
                 <tr><td className="p-2.5 max-sm:p-1.5">YouTube-Cookies (von Google LLC)</td><td className="p-2.5 max-sm:p-1.5">Optional</td><td className="p-2.5 max-sm:p-1.5">Video-Wiedergabe</td><td className="p-2.5 max-sm:p-1.5">Siehe Google-Datenschutz</td></tr>

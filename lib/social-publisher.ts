@@ -51,8 +51,16 @@ export interface SocialTimeSlotInput {
   accountId?: string;
 }
 
+export type YouTubeOptions = {
+  title: string;
+  privacyStatus: "private" | "unlisted" | "public";
+  selfDeclaredMadeForKids: boolean;
+  containsSyntheticMedia: boolean;
+};
+
 export interface InstagramPostDraftInput {
-  platform?: "instagram" | "facebook";
+  platform?: SocialPlatform;
+  youtube?: YouTubeOptions;
   accountId: string;
   format: SocialPostFormat;
   items: SocialMediaItemInput[];
@@ -70,6 +78,7 @@ export interface InstagramPostDraftInput {
 }
 
 export interface ValidatedInstagramPostInput {
+  youtube?: YouTubeOptions;
   accountId: string;
   format: SocialPostFormat;
   items: Array<{
@@ -150,7 +159,23 @@ export function validateInstagramPostInput(
   if (input.platform === "facebook" && input.format === "carousel") {
     return { ok: false, error: "Facebook-Seiten unterstützen Einzelbilder und Reels." };
   }
-  if (input.platform === "facebook" && (
+  let youtube: YouTubeOptions | undefined;
+  if (input.platform === "youtube") {
+    const options = input.youtube;
+    const title = typeof options?.title === "string" ? options.title.trim() : "";
+    if (input.format !== "reel") return { ok: false, error: "YouTube benötigt genau ein Video." };
+    if (!title || title.length > 100 || /[<>]/.test(title + (input.caption ?? "")) ||
+        new TextEncoder().encode(input.caption ?? "").length > 5000) {
+      return { ok: false, error: "YouTube: Titel (1–100 Zeichen) und Beschreibung (max. 5000 Bytes) dürfen kein < oder > enthalten." };
+    }
+    if (!options || !["private", "unlisted", "public"].includes(options.privacyStatus) ||
+        typeof options.selfDeclaredMadeForKids !== "boolean" || typeof options.containsSyntheticMedia !== "boolean") {
+      return { ok: false, error: "Bitte Sichtbarkeit, Zielgruppe und KI-Kennzeichnung prüfen." };
+    }
+    youtube = { title, privacyStatus: options.privacyStatus,
+      selfDeclaredMadeForKids: options.selfDeclaredMadeForKids, containsSyntheticMedia: options.containsSyntheticMedia };
+  }
+  if ((input.platform === "facebook" || input.platform === "youtube") && (
     (typeof input.firstComment === "string" && input.firstComment.trim()) ||
     input.collaborators?.length || input.isAiGenerated || input.coverMediaId ||
     input.thumbOffsetMs != null
@@ -304,6 +329,7 @@ export function validateInstagramPostInput(
       format,
       items: normalizedItems,
       caption,
+      ...(youtube && { youtube }),
       collaborators,
       isAiGenerated: Boolean(input.isAiGenerated),
       ...(firstComment ? { firstComment } : {}),

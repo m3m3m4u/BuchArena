@@ -1,0 +1,87 @@
+import { getWebdavClient } from "./webdav-storage";
+import type { YouTubeOptions } from "./social-publisher";
+import type { SocialMediaAssetDoc } from "./social-publisher-db";
+
+export const youtubeScopes = [
+  "https://www.googleapis.com/auth/youtube.upload",
+  "https://www.googleapis.com/auth/youtube.readonly",
+];
+export const youtubeNonce = "social_youtube_oauth_nonce";
+export const youtubeCallback = "/api/social-media/publisher/youtube/callback";
+
+export class YouTubeReconnectError extends Error {}
+
+export function youtubeAuthUrl(state: string, redirectUri: string) {
+  const clientId = process.env.YOUTUBE_CLIENT_ID?.trim();
+  if (!clientId || !process.env.YOUTUBE_CLIENT_SECRET?.trim()) return null;
+  const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  url.search = new URLSearchParams({
+    client_id: clientId, redirect_uri: redirectUri, response_type: "code",
+    access_type: "offline", prompt: "consent select_account", scope: youtubeScopes.join(" "), state,
+  }).toString();
+  return url;
+}
+
+async function tokens(params: Record<string, string>) {
+  const response = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    body: new URLSearchParams({
+      client_id: process.env.YOUTUBE_CLIENT_ID?.trim() || "",
+      client_secret: process.env.YOUTUBE_CLIENT_SECRET?.trim() || "",
+      ...params,
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const result = await response.json();
+  if (result.error === "invalid_grant") throw new YouTubeReconnectError("Bitte den YouTube-Kanal erneut verbinden.");
+  if (!response.ok || !result.access_token) throw new Error("Google-Anmeldung fehlgeschlagen.");
+  return result as { access_token: string; refresh_token?: string; scope?: string };
+}
+
+export async function connectYouTube(code: string, redirectUri: string) {
+  const token = await tokens({ code, grant_type: "authorization_code", redirect_uri: redirectUri });
+  if (!token.refresh_token || !youtubeScopes.every(scope => token.scope?.split(" ").includes(scope))) {
+    throw new Error("Bitte den Kanal erneut verbinden und beide YouTube-Berechtigungen erteilen.");
+  }
+  const response = await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true&fields=items(id,snippet(title))", {
+    headers: { Authorization: "Bearer " + token.access_token }, cache: "no-store",
+  });
+  if (!response.ok) throw new Error("YouTube-Kanal konnte nicht abgerufen werden. API und Berechtigungen prüfen.");
+  const channels = (await response.json()).items;
+  if (channels?.length !== 1 || !channels[0].id) throw new Error("Bitte genau einen bestehenden YouTube-Kanal auswählen.");
+  return { id: String(channels[0].id), name: String(channels[0].snippet.title), refreshToken: token.refresh_token };
+}
+
+export async function uploadYouTubeVideo(
+  refreshToken: string, media: SocialMediaAssetDoc, options: YouTubeOptions, description: string,
+  openStream = () => getWebdavClient().createReadStream(media.remotePath),
+) {
+  const { access_token } = await tokens({ grant_type: "refresh_token", refresh_token: refreshToken });
+  const { title, ...status } = options;
+  const session = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=false", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + access_token, "Content-Type": "application/json",
+      "X-Upload-Content-Type": media.mimeType, "X-Upload-Content-Length": String(media.size),
+    },
+    body: JSON.stringify({ snippet: { title, description }, status }),
+  });
+  const location = session.headers.get("location");
+  if (session.status === 401) throw new YouTubeReconnectError("Bitte den YouTube-Kanal erneut verbinden.");
+  if (!session.ok || !location || new URL(location).origin !== "https://www.googleapis.com") {
+    throw new Error("YouTube-Upload nicht gestartet. Berechtigungen, Kontingent und Videodaten prüfen (" + session.status + ").");
+  }
+  const init: RequestInit & { duplex: "half" } = {
+    method: "PUT", duplex: "half", redirect: "error",
+    headers: { "Content-Type": media.mimeType, "Content-Length": String(media.size) },
+    body: openStream() as unknown as BodyInit,
+  };
+  const upload = await fetch(location, init);
+  if (!upload.ok) throw new Error("YouTube-Upload fehlgeschlagen (" + upload.status + ").");
+  const video = await upload.json();
+  if (!video.id || ["failed", "rejected"].includes(video.status?.uploadStatus)) throw new Error("YouTube hat das Video nicht angenommen.");
+  return {
+    remoteMediaId: String(video.id), remotePermalink: "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id),
+    youtubePrivacy: video.status?.privacyStatus ?? "unknown",
+  };
+}

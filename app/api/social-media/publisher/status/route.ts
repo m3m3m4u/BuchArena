@@ -45,6 +45,8 @@ export async function GET(request: Request) {
 
   return NextResponse.json({
     configured: {
+      youtubeClientId: Boolean(process.env.YOUTUBE_CLIENT_ID?.trim()),
+      youtubeClientSecret: Boolean(process.env.YOUTUBE_CLIENT_SECRET?.trim()),
       instagramAppId: Boolean(ig.appId),
       instagramAppSecret: Boolean(ig.appSecret),
       metaAppId: Boolean(meta.appId),
@@ -64,6 +66,7 @@ export async function GET(request: Request) {
       effectiveRedirectUri,
     },
     urls: {
+      youtubeOAuthCallback: baseUrl + "/api/social-media/publisher/youtube/callback",
       instagramOAuthCallback: `${baseUrl}/api/social-media/publisher/instagram/callback`,
       oauthCallback: effectiveRedirectUri,
       deauthorizeCallback: `${baseUrl}/api/social-media/publisher/meta/deauthorize`,

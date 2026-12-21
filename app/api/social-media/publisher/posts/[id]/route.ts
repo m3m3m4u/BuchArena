@@ -89,6 +89,9 @@ export async function PATCH(
 
   if (typeof body.caption === "string") {
     const caption = body.caption.trim();
+    if (existing.platform === "youtube" && (/[<>]/.test(caption) || Buffer.byteLength(caption) > 5000)) {
+      return NextResponse.json({ message: "Ungültige YouTube-Beschreibung." }, { status: 400 });
+    }
     if (caption.length > IG_CAPTION_MAX) {
       return NextResponse.json(
         { message: `Die Caption darf maximal ${IG_CAPTION_MAX} Zeichen enthalten.` },

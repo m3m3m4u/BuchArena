@@ -7,6 +7,7 @@ import {
   type ScheduleMode,
   type SocialMediaKind,
   type SocialPlatform,
+  type YouTubeOptions,
   type SocialPostFormat,
   type SocialPostStatus,
 } from "@/lib/social-publisher";
@@ -15,7 +16,7 @@ export type SocialAccountDoc = {
   _id?: ObjectId;
   ownerUsername: string;
   platform: SocialPlatform;
-  authProvider?: "instagram_login" | "facebook_login";
+  authProvider?: "instagram_login" | "facebook_login" | "google";
   accountType?: string;
   externalAccountId: string; // z. B. IG User ID
   username: string;
@@ -76,6 +77,8 @@ export type SocialPostDoc = {
   format: SocialPostFormat;
   items: SocialPostMediaEntry[];
   caption: string;
+  youtube?: YouTubeOptions;
+  youtubePrivacy?: string;
   collaborators: string[];
   isAiGenerated: boolean;
   firstComment?: string;
@@ -367,6 +370,8 @@ export async function enrichAndSerializePosts(
         media: mediaMap.get(item.mediaId.toString()) ?? null,
       })),
       caption: post.caption,
+      youtube: post.youtube,
+      youtubePrivacy: post.youtubePrivacy,
       collaborators: post.collaborators,
       isAiGenerated: post.isAiGenerated,
       firstComment: post.firstComment ?? "",

@@ -5,6 +5,8 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
+      - YOUTUBE_CLIENT_ID
+      - YOUTUBE_CLIENT_SECRET
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/"]
       interval: 30s

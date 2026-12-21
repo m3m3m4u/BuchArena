@@ -39,7 +39,17 @@ export async function DELETE(
   }
 
   // Nur bei Facebook-Login über graph.facebook.com widerrufen (sofern keine weiteren Verknüpfungen bestehen)
-  if (target.authProvider !== "instagram_login" && target.metaUserId) {
+  if (target.platform === "youtube") {
+    try {
+      const response = await fetch("https://oauth2.googleapis.com/revoke", {
+        method: "POST", body: new URLSearchParams({ token: decryptSecret(target.encryptedAccessToken) }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok && response.status !== 400) throw new Error();
+    } catch {
+      return NextResponse.json({ message: "Google konnte den Zugriff nicht widerrufen. Bitte erneut versuchen oder unter myaccount.google.com/permissions trennen." }, { status: 502 });
+    }
+  } else if (target.authProvider !== "instagram_login" && target.metaUserId) {
     const siblingCount = await accountsCol.countDocuments({
       ownerUsername: account.username,
       metaUserId: target.metaUserId,
