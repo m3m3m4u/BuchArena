@@ -52,6 +52,7 @@ export interface SocialTimeSlotInput {
 }
 
 export interface InstagramPostDraftInput {
+  platform?: "instagram" | "facebook";
   accountId: string;
   format: SocialPostFormat;
   items: SocialMediaItemInput[];
@@ -143,9 +144,19 @@ export function validateInstagramPostInput(
 ): { ok: true; data: ValidatedInstagramPostInput } | { ok: false; error: string } {
   const accountId = (input.accountId ?? "").trim();
   if (!accountId) {
-    return { ok: false, error: "Bitte wähle ein verbundenes Instagram-Konto aus." };
+    return { ok: false, error: "Bitte wähle ein verbundenes Konto aus." };
   }
 
+  if (input.platform === "facebook" && input.format === "carousel") {
+    return { ok: false, error: "Facebook-Seiten unterstützen Einzelbilder und Reels." };
+  }
+  if (input.platform === "facebook" && (
+    (typeof input.firstComment === "string" && input.firstComment.trim()) ||
+    input.collaborators?.length || input.isAiGenerated || input.coverMediaId ||
+    input.thumbOffsetMs != null
+  )) {
+    return { ok: false, error: "Diese Zusatzfunktionen sind nur für Instagram verfügbar." };
+  }
   const format = input.format;
   if (format !== "image" && format !== "carousel" && format !== "reel") {
     return { ok: false, error: "Ungültiges Beitragsformat." };
@@ -153,17 +164,14 @@ export function validateInstagramPostInput(
 
   const items = Array.isArray(input.items) ? input.items : [];
   if (format === "image") {
-    if (items.length !== 1) {
-      return { ok: false, error: "Ein Einzelbild-Beitrag benötigt genau 1 Bild." };
-    }
-    if (items[0].kind !== "image") {
+    if (items.length !== 1 || items[0]?.kind !== "image") {
       return { ok: false, error: "Ein Einzelbild-Beitrag erlaubt nur JPG- oder PNG-Bilder." };
     }
   } else if (format === "reel") {
     if (items.length !== 1) {
       return { ok: false, error: "Ein Reel benötigt genau 1 Video." };
     }
-    if (items[0].kind !== "video") {
+    if (items[0]?.kind !== "video") {
       return { ok: false, error: "Ein Reel benötigt eine Video-Datei (MP4 oder MOV)." };
     }
   } else {
@@ -201,7 +209,7 @@ export function validateInstagramPostInput(
     if (rawAlt && item.kind !== "image") {
       return {
         ok: false,
-        error: "Alt-Text wird von Instagram nur für Bilder unterstützt, nicht für Videos/Reels.",
+        error: "Alt-Text wird nur für Bilder unterstützt, nicht für Videos/Reels.",
       };
     }
     normalizedItems.push({

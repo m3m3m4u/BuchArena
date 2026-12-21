@@ -5,7 +5,7 @@ import { verifyOAuthStateToken } from "@/lib/social-publisher-crypto";
 import {
   completeMetaOAuth,
   getMetaConfig,
-  upsertConnectedInstagramAccounts,
+  upsertConnectedMetaAccounts,
 } from "@/lib/social-publisher-meta";
 import { META_OAUTH_NONCE_COOKIE } from "@/app/api/social-media/publisher/meta/connect/route";
 
@@ -68,20 +68,24 @@ export async function GET(request: Request) {
     });
   }
 
+  const platform = verifiedState.platform ?? "instagram";
   try {
     const meta = getMetaConfig();
     const redirectUri =
       meta.redirectUriOverride || `${baseUrl}/api/social-media/publisher/meta/callback`;
-    const result = await completeMetaOAuth(code, redirectUri);
+    const result = await completeMetaOAuth(code, redirectUri, platform);
 
     if (result.accounts.length === 0) {
       return buildPlanerRedirect(baseUrl, {
-        error:
-          "Es wurde kein Instagram Business- oder Creator-Konto gefunden. Bitte prüfe im Meta-Login-Dialog, ob du das Instagram-Konto (bzw. das Business Portfolio) ausgewählt hast und im Entwicklungsmodus als Tester eingetragen bist.",
+        platform,
+        error: platform === "facebook"
+          ? "Keine Facebook-Seite mit Veröffentlichungsrecht gefunden. Bitte wähle im Login eine Seite aus, auf der du Inhalte erstellen darfst."
+          : "Es wurde kein Instagram Business- oder Creator-Konto gefunden. Bitte prüfe im Meta-Login-Dialog, ob du das Instagram-Konto (bzw. das Business Portfolio) ausgewählt hast und im Entwicklungsmodus als Tester eingetragen bist.",
       });
     }
 
-    const connectedCount = await upsertConnectedInstagramAccounts({
+    const connectedCount = await upsertConnectedMetaAccounts({
+      platform,
       ownerUsername: account.username,
       metaUserId: result.metaUserId,
       accounts: result.accounts,
@@ -89,15 +93,17 @@ export async function GET(request: Request) {
     });
 
     return buildPlanerRedirect(baseUrl, {
+      platform,
       connected: String(connectedCount),
     });
   } catch (err) {
     console.error("[social-publisher] Meta OAuth callback error:", err);
     return buildPlanerRedirect(baseUrl, {
+      platform,
       error:
         err instanceof Error
           ? err.message
-          : "Verbindung mit Instagram/Meta fehlgeschlagen.",
+          : "Verbindung mit Meta fehlgeschlagen.",
     });
   }
 }

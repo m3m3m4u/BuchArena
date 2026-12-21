@@ -23,6 +23,12 @@ import {
 import {
   buildInstagramOAuthUrl,
   buildMetaOAuthUrl,
+  completeMetaOAuth,
+  FACEBOOK_PAGE_SCOPES,
+  publishFacebookPhoto,
+  readFacebookReelStatus,
+  requestFacebookReelPublication,
+  uploadFacebookReel,
   getInstagramLoginScopes,
   getMetaOAuthScopes,
   redactOAuthUrlForLog,
@@ -337,4 +343,138 @@ test("buildMetaOAuthUrl uses facebook.com/dialog/oauth with config_id and NO inl
     if (prevVersion === undefined) delete process.env.META_GRAPH_API_VERSION;
     else process.env.META_GRAPH_API_VERSION = prevVersion;
   }
+});
+
+test("Facebook-Seiten verwenden eine eigene Login-Konfiguration und ein signiertes Ziel", () => {
+  const env = process.env;
+  try {
+    process.env = { ...env, META_APP_ID: "1151467721029389", META_CONFIG_ID: "ig" };
+    delete process.env.META_FACEBOOK_CONFIG_ID;
+    const state = createOAuthStateToken({ username: "test", nonce: "abc", platform: "facebook" });
+    assert.equal(verifyOAuthStateToken(state)?.platform, "facebook");
+    const build = () => new URL(buildMetaOAuthUrl(state, "https://example.org/cb", "facebook")).searchParams;
+    assert.equal(build().get("config_id"), "1170329019196996");
+    assert.equal(build().has("scope"), false);
+    process.env.META_APP_ID = "test";
+    assert.equal(build().get("scope"), FACEBOOK_PAGE_SCOPES.join(","));
+    assert.equal(build().has("config_id"), false);
+  } finally { process.env = env; }
+});
+
+test("Facebook: nur beschreibbare Seiten, alle Ergebnisseiten und erteilte Rechte", async t => {
+  const env = process.env;
+  let granted = true;
+  t.mock.method(globalThis, "fetch", async (input: string) => {
+    const url = new URL(input);
+    if (url.pathname.endsWith("/oauth/access_token")) return Response.json({ access_token: "user" });
+    if (url.pathname.endsWith("/me")) return Response.json({ id: "owner" });
+    if (url.pathname.endsWith("/me/permissions")) {
+      return Response.json({ data: FACEBOOK_PAGE_SCOPES.map(permission => ({
+        permission, status: granted ? "granted" : "declined",
+      })) });
+    }
+    assert.ok(url.pathname.endsWith("/me/accounts"));
+    if (!url.searchParams.has("after")) return Response.json({
+      data: [{ id: "1", name: "Lesen", tasks: ["ANALYZE"], access_token: "no" }],
+      paging: { next: "next", cursors: { after: "cursor" } },
+    });
+    return Response.json({ data: [{ id: "2", name: "Seite", tasks: ["CREATE_CONTENT"], access_token: "page" }] });
+  });
+  try {
+    process.env = { ...env, META_APP_ID: "app", META_APP_SECRET: "secret", META_FACEBOOK_CONFIG_ID: "fb" };
+    const connect = () => completeMetaOAuth("code", "https://example.org/cb", "facebook");
+    const result = await connect();
+    assert.equal(result.accounts.length, 1);
+    assert.equal(result.accounts[0].accessToken, "page");
+    assert.equal(result.metaUserId, "owner");
+    granted = false;
+    await assert.rejects(connect(), /Fehlende Facebook-Rechte/);
+  } finally { process.env = env; }
+});
+
+test("Facebook: Bild mit Seitentoken posten, bei Lesefehler nicht erneut veröffentlichen", async t => {
+  let posts = 0;
+  t.mock.method(globalThis, "fetch", async (input: string, init: RequestInit) => {
+    if (init.method === "POST") {
+      posts++;
+      assert.ok(new URL(input).pathname.endsWith("/42/photos"));
+      const form = new URLSearchParams(String(init.body));
+      assert.equal(form.get("access_token"), "page");
+      assert.equal(form.get("url"), "https://example.org/photo");
+      assert.equal(form.get("caption"), "Buch");
+      assert.equal(form.get("alt_text_custom"), "Cover");
+      return Response.json({ id: "photo", post_id: "42_1" });
+    }
+    assert.equal(new URL(input).searchParams.get("fields"), "permalink_url");
+    return Response.json({ error: { message: "failed" } }, { status: 400 });
+  });
+  const result = await publishFacebookPhoto("42", "page", "https://example.org/photo", "Buch", "Cover");
+  assert.equal(result.remotePermalink, "https://www.facebook.com/42_1");
+  assert.equal(posts, 1);
+});
+
+test("Facebook-Seite akzeptiert Einzelbilder und Reels mit Zeitslot, aber keine Instagram-Optionen", () => {
+  const input = {
+    platform: "facebook", format: "image", accountId: "page", caption: "Test", scheduleMode: "slot",
+    items: [{ mediaId: "1", kind: "image" }],
+  } satisfies Parameters<typeof validateInstagramPostInput>[0];
+  assert.equal(validateInstagramPostInput(input).ok, true);
+  assert.equal(validateInstagramPostInput({ ...input, firstComment: "hi" }).ok, false);
+  const reel = { ...input, format: "reel" as const, items: [{ mediaId: "2", kind: "video" as const }] };
+  assert.equal(validateInstagramPostInput(reel).ok, true);
+  assert.equal(validateInstagramPostInput({ ...reel, items: input.items }).ok, false);
+  assert.equal(validateInstagramPostInput({ ...reel, coverMediaId: "3" }).ok, false);
+  assert.equal(validateInstagramPostInput({ ...input, format: "carousel" }).ok, false);
+});
+
+test("Facebook-Reel: gehostetes Video hochladen, Veröffentlichung anstoßen und auf Bestätigung warten", async t => {
+  const calls: string[] = [];
+  let phase = "in_progress";
+  t.mock.method(globalThis, "fetch", async (input: string | URL, init: RequestInit) => {
+    const url = new URL(input);
+    if (url.hostname === "rupload.facebook.com") {
+      calls.push("upload");
+      assert.equal(init.redirect, "error");
+      assert.equal(new Headers(init.headers).get("Authorization"), "OAuth page-token");
+      assert.equal(new Headers(init.headers).get("file_url"), "https://example.org/reel.mp4");
+      return Response.json({ success: true });
+    }
+    assert.equal(url.hostname, "graph.facebook.com");
+    if (init.method === "GET") {
+      assert.ok(url.pathname.endsWith("/123"));
+      calls.push("check");
+      return Response.json({ status: { video_status: "ready", publishing_phase: { status: phase } } });
+    }
+    assert.ok(url.pathname.endsWith("/me/video_reels"));
+    const form = new URLSearchParams(String(init.body));
+    assert.equal(form.get("access_token"), "page-token");
+    if (form.get("upload_phase") === "start") {
+      calls.push("start");
+      return Response.json({ video_id: "123", upload_url: "https://rupload.facebook.com/video-upload/v25.0/123" });
+    }
+    calls.push("finish");
+    assert.equal(form.get("upload_phase"), "finish");
+    assert.equal(form.get("video_id"), "123");
+    assert.equal(form.get("video_state"), "PUBLISHED");
+    assert.equal(form.get("description"), "Mein neues Buch");
+    return Response.json({ success: true });
+  });
+  const videoId = await uploadFacebookReel("page-token", "https://example.org/reel.mp4");
+  await requestFacebookReelPublication("page-token", videoId, "Mein neues Buch");
+  assert.equal((await readFacebookReelStatus("page-token", videoId)).state, "pending");
+  phase = "complete";
+  assert.deepEqual(await readFacebookReelStatus("page-token", videoId), {
+    state: "published", permalink: "https://www.facebook.com/reel/123",
+  });
+  phase = "error";
+  assert.equal((await readFacebookReelStatus("page-token", videoId)).state, "failed");
+  assert.deepEqual(calls, ["start", "upload", "finish", "check", "check", "check"]);
+});
+
+test("Facebook-Reel: Seitentoken wird nicht an eine fremde Upload-Adresse gesendet", async t => {
+  const fetch = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ video_id: "123", upload_url: "https://example.org/video-upload/v25.0/123" }),
+  );
+  await assert.rejects(uploadFacebookReel("page-token", "https://example.org/reel.mp4"), /ungültige Reel-Upload-Adresse/);
+  assert.equal(fetch.mock.callCount(), 1);
 });

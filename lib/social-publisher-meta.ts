@@ -23,6 +23,17 @@ import {
   type SocialPostDoc,
 } from "@/lib/social-publisher-db";
 
+export const FACEBOOK_PAGE_SCOPES = ["pages_show_list", "pages_read_engagement", "pages_manage_posts"] as const;
+type MetaPlatform = "instagram" | "facebook";
+
+function loginConfigId(platform: MetaPlatform) {
+  const meta = getMetaConfig();
+  if (platform === "instagram") return meta.configId;
+  // Public Facebook Login for Business configuration, scoped to BuchArena's own app.
+  return process.env.META_FACEBOOK_CONFIG_ID?.trim() ||
+    (meta.appId === "1151467721029389" ? "1170329019196996" : "");
+}
+
 export const META_INSTAGRAM_SCOPES = [
   "instagram_basic",
   "instagram_content_publish",
@@ -155,6 +166,7 @@ async function graphRequest<T>(
     form?: Record<string, string>;
     host?: "facebook" | "instagram";
     skipVersion?: boolean;
+    signal?: AbortSignal;
   },
 ): Promise<T> {
   const { graphVersion } = getMetaConfig();
@@ -173,6 +185,7 @@ async function graphRequest<T>(
   const init: RequestInit = {
     method: opts?.method ?? "GET",
     cache: "no-store",
+    signal: opts?.signal,
   };
 
   if (opts?.form) {
@@ -226,8 +239,9 @@ export function redactOAuthUrlForLog(rawUrl: string): string {
   }
 }
 
-export function buildMetaOAuthUrl(state: string, redirectUri: string): string {
-  const { appId, configId, graphVersion } = getMetaConfig();
+export function buildMetaOAuthUrl(state: string, redirectUri: string, platform: MetaPlatform = "instagram"): string {
+  const { appId, graphVersion } = getMetaConfig();
+  const configId = loginConfigId(platform);
   if (!appId) {
     throw new Error("META_APP_ID ist nicht konfiguriert.");
   }
@@ -244,7 +258,8 @@ export function buildMetaOAuthUrl(state: string, redirectUri: string): string {
     url.searchParams.set("config_id", configId);
     url.searchParams.set("override_default_response_type", "true");
   } else {
-    url.searchParams.set("scope", getMetaOAuthScopes().join(","));
+    const scopes = platform === "facebook" ? FACEBOOK_PAGE_SCOPES : getMetaOAuthScopes();
+    url.searchParams.set("scope", scopes.join(","));
     url.searchParams.set("auth_type", "rerequest");
   }
 
@@ -461,7 +476,7 @@ export async function upsertDirectInstagramAccount(opts: {
   );
 }
 
-export interface ConnectedInstagramAccountInfo {
+export interface ConnectedMetaAccountInfo {
   externalAccountId: string;
   username: string;
   displayName?: string;
@@ -471,15 +486,42 @@ export interface ConnectedInstagramAccountInfo {
   accessToken: string;
 }
 
+async function discoverFacebookPages(token: string): Promise<ConnectedMetaAccountInfo[]> {
+  const pages = new Map<string, ConnectedMetaAccountInfo>();
+  const seen = new Set<string>();
+  let after = "";
+  do {
+    const result: {
+      data: Array<{ id: string; name: string; access_token?: string; tasks?: string[] }>;
+      paging?: { next?: string; cursors?: { after?: string } };
+    } = await graphRequest("me/accounts", {
+      query: { fields: "id,name,access_token,tasks", access_token: token, limit: "100", after },
+    });
+    for (const page of result.data) {
+      if (!page.access_token || !page.tasks?.some(t => t === "CREATE_CONTENT" || t === "PROFILE_PLUS_CREATE_CONTENT")) continue;
+      pages.set(page.id, {
+        externalAccountId: page.id, username: page.name, displayName: page.name,
+        linkedPageId: page.id, linkedPageName: page.name, accessToken: page.access_token,
+      });
+    }
+    after = result.paging?.next ? result.paging.cursors?.after ?? "" : "";
+    if (seen.has(after)) break;
+    seen.add(after);
+  } while (after);
+  return [...pages.values()];
+}
+
 export async function completeMetaOAuth(
   code: string,
   redirectUri: string,
+  platform: MetaPlatform = "instagram",
 ): Promise<{
   metaUserId: string;
-  accounts: ConnectedInstagramAccountInfo[];
+  accounts: ConnectedMetaAccountInfo[];
   scopes: string[];
 }> {
-  const { appId, appSecret, configId } = getMetaConfig();
+  const { appId, appSecret } = getMetaConfig();
+  const configId = loginConfigId(platform);
   if (!appId || !appSecret) {
     throw new Error("META_APP_ID oder META_APP_SECRET fehlt.");
   }
@@ -497,10 +539,9 @@ export async function completeMetaOAuth(
     },
   );
 
-  // 2. Bei klassischem Login in 60-Tage-Token tauschen; bei Unified Login (config_id)
-  // liefert Meta bereits ein System-User-Access-Token, das fb_exchange_token ggf. nicht unterstützt.
+  // Facebook-Seiten nutzen Nutzer-Tokens, Instagram Unified Login dagegen Systemnutzer-Tokens.
   let effectiveToken = shortTokenRes.access_token;
-  if (!configId) {
+  if (!configId || platform === "facebook") {
     try {
       const longTokenRes = await graphRequest<{ access_token: string; expires_in?: number }>(
         "oauth/access_token",
@@ -535,7 +576,19 @@ export async function completeMetaOAuth(
     // Wird über debug_token aufgelöst
   }
 
-  const accountMap = new Map<string, ConnectedInstagramAccountInfo>();
+  if (platform === "facebook") {
+    if (!metaUserId) throw new MetaGraphError("Facebook-Benutzer konnte nicht ermittelt werden.");
+    const permissions = await graphRequest<{ data: { permission: string; status: string }[] }>(
+      "me/permissions", { query: { access_token: effectiveToken } },
+    );
+    const missing = FACEBOOK_PAGE_SCOPES.filter(scope =>
+      !permissions.data.some(p => p.permission === scope && p.status === "granted"),
+    );
+    if (missing.length) throw new MetaGraphError("Fehlende Facebook-Rechte: " + missing.join(", "));
+    return { metaUserId, accounts: await discoverFacebookPages(effectiveToken), scopes: [...FACEBOOK_PAGE_SCOPES] };
+  }
+
+  const accountMap = new Map<string, ConnectedMetaAccountInfo>();
   const strategiesTried: string[] = [];
 
   // Strategie A: Unified Login (/me/assigned_instagram_accounts – ohne Facebook-Seite)
@@ -865,7 +918,149 @@ function buildSignedPublicMediaUrl(baseUrl: string, mediaId: string): string {
   return `${cleanBase}/api/social-media/publisher/media/${mediaId}?exp=${exp}&sig=${sig}`;
 }
 
-export async function publishInstagramPost(
+export async function publishFacebookPhoto(
+  pageId: string, accessToken: string, url: string, caption: string, altText?: string,
+) {
+  const photo = await graphRequest<{ id: string; post_id?: string }>(pageId + "/photos", {
+    method: "POST",
+    form: { access_token: accessToken, url, caption, ...(altText ? { alt_text_custom: altText } : {}) },
+  });
+  const remoteMediaId = photo.post_id || photo.id;
+  if (!remoteMediaId) throw new MetaGraphError("Facebook hat keine Beitrags-ID zurückgegeben.");
+  // A failed read must never trigger a second publication.
+  let remotePermalink = "https://www.facebook.com/" + remoteMediaId;
+  if (photo.post_id) {
+    try {
+      const info = await graphRequest<{ permalink_url?: string }>(photo.post_id, {
+        query: { fields: "permalink_url", access_token: accessToken },
+      });
+      if (info.permalink_url) remotePermalink = info.permalink_url;
+    } catch { /* Der direkte Link mit Beitrags-ID bleibt verwendbar. */ }
+  }
+  return { remoteMediaId, remotePermalink };
+}
+
+export async function uploadFacebookReel(accessToken: string, mediaUrl: string): Promise<string> {
+  const session = await graphRequest<{ video_id?: string; upload_url?: string }>("me/video_reels", {
+    method: "POST",
+    form: { upload_phase: "start", access_token: accessToken },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!session.video_id || !/^\d+$/.test(session.video_id) || !session.upload_url) {
+    throw new MetaGraphError("Facebook hat keine gültige Reel-Upload-Sitzung zurückgegeben.");
+  }
+  const uploadUrl = new URL(session.upload_url);
+  // The returned URL receives the Page token. Never send it to other hosts or follow redirects.
+  if (uploadUrl.origin !== "https://rupload.facebook.com" ||
+      uploadUrl.username || uploadUrl.password ||
+      !/^\/video-upload\/v\d+\.\d+\/\d+$/.test(uploadUrl.pathname) ||
+      !uploadUrl.pathname.endsWith("/" + session.video_id)) {
+    throw new MetaGraphError("Facebook hat eine ungültige Reel-Upload-Adresse zurückgegeben.");
+  }
+  const response = await fetch(uploadUrl, {
+    method: "POST",
+    redirect: "error",
+    headers: { Authorization: "OAuth " + accessToken, file_url: mediaUrl },
+    signal: AbortSignal.timeout(90_000),
+  });
+  const upload = await response.json().catch(() => null) as { success?: boolean; error?: { code?: number } } | null;
+  if (!response.ok || upload?.success !== true) {
+    throw new MetaGraphError("Facebook konnte das Reel-Video nicht übernehmen. Prüfe die Videodatei und versuche es erneut.", {
+      status: response.status, code: upload?.error?.code,
+    });
+  }
+  return session.video_id;
+}
+
+export async function requestFacebookReelPublication(accessToken: string, videoId: string, caption: string) {
+  const result = await graphRequest<{ success?: boolean }>("me/video_reels", {
+    method: "POST",
+    form: {
+      upload_phase: "finish", video_state: "PUBLISHED", video_id: videoId,
+      description: caption, access_token: accessToken,
+    },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (result.success !== true) throw new MetaGraphError("Facebook hat die Veröffentlichung des Reels nicht bestätigt.");
+}
+
+export async function readFacebookReelStatus(accessToken: string, videoId: string) {
+  type Phase = { status?: string };
+  const { status } = await graphRequest<{
+    status?: { video_status?: string; uploading_phase?: Phase; processing_phase?: Phase; publishing_phase?: Phase };
+  }>(videoId, {
+    query: { fields: "status", access_token: accessToken },
+    signal: AbortSignal.timeout(20_000),
+  });
+  const phase = status?.publishing_phase?.status?.toLowerCase();
+  if (phase === "complete") {
+    return { state: "published" as const, permalink: "https://www.facebook.com/reel/" + videoId };
+  }
+  const phases = [status?.video_status, status?.uploading_phase?.status, status?.processing_phase?.status, phase];
+  if (phases.some(value => /^(error|failed|expired)$/i.test(value ?? ""))) {
+    return { state: "failed" as const };
+  }
+  return { state: "pending" as const, notStarted: phase === "not_started" };
+}
+
+const FACEBOOK_REEL_CHECK_INTERVAL = 60_000;
+const FACEBOOK_REEL_CHECK_TIMEOUT = 60 * 60_000;
+
+export async function checkDueFacebookReels(now: Date) {
+  const posts = await getSocialPostsCollection();
+  const accounts = await getSocialAccountsCollection();
+  for (let checked = 0; checked < 5; checked++) {
+    const post = await posts.findOneAndUpdate(
+      { platform: "facebook", format: "reel", status: "publishing", facebookReelCheckAt: { $lte: now } },
+      { $set: { facebookReelCheckAt: new Date(Date.now() + FACEBOOK_REEL_CHECK_INTERVAL) } },
+      { sort: { facebookReelCheckAt: 1 }, returnDocument: "after" },
+    );
+    if (!post) return;
+    const filter = { _id: post._id, status: "publishing" as const, remoteContainerId: post.remoteContainerId };
+    const fail = (errorMessage: string, clearVideoId = false) => posts.updateOne(filter, {
+      $set: { status: "failed", errorMessage, updatedAt: new Date() },
+      $unset: { facebookReelCheckAt: "", ...(clearVideoId && { remoteContainerId: "" }) },
+    });
+    try {
+      const account = post.accountId && await accounts.findOne({
+        _id: post.accountId, ownerUsername: post.ownerUsername, platform: "facebook", status: "active",
+      });
+      if (!account || !post.remoteContainerId) {
+        await fail("Die Facebook-Seitenverbindung fehlt oder wurde getrennt.");
+        continue;
+      }
+      const result = await readFacebookReelStatus(decryptSecret(account.encryptedAccessToken), post.remoteContainerId);
+      if (result.state === "published") {
+        const publishedAt = new Date();
+        await posts.updateOne(filter, {
+          $set: {
+            status: "published", publishedAt, updatedAt: publishedAt,
+            remoteMediaId: post.remoteContainerId, remotePermalink: result.permalink,
+          },
+          $unset: { facebookReelCheckAt: "" },
+        });
+        continue;
+      }
+      if (result.state === "failed") {
+        await fail("Facebook hat das Reel nicht verarbeitet. Prüfe das Video und versuche es erneut.", true);
+        continue;
+      }
+    } catch (error) {
+      if (error instanceof MetaGraphError && error.code === 190 && post.accountId) {
+        await accounts.updateOne({ _id: post.accountId }, {
+          $set: { status: "needs_reconnect", updatedAt: new Date(), lastError: "Facebook-Verbindung abgelaufen." },
+        });
+        await fail("Verbinde die Facebook-Seite erneut und prüfe dann das Reel.");
+        continue;
+      }
+    }
+    if (post.lastAttemptAt && now.getTime() - post.lastAttemptAt.getTime() >= FACEBOOK_REEL_CHECK_TIMEOUT) {
+      await fail("Facebook hat die Veröffentlichung nicht rechtzeitig bestätigt. Prüfe die Seite oder frage den Status erneut ab.");
+    }
+  }
+}
+
+export async function publishSocialPost(
   postId: string,
   baseUrl?: string,
 ): Promise<{ ok: true; post: SocialPostDoc } | { ok: false; error: string }> {
@@ -879,6 +1074,7 @@ export async function publishInstagramPost(
   const claimed = await postsCol.findOneAndUpdate(
     {
       _id: new ObjectId(postId),
+      platform: { $in: ["instagram", "facebook"] },
       status: { $in: ["draft", "scheduled", "failed"] },
     },
     {
@@ -910,17 +1106,18 @@ export async function publishInstagramPost(
   ).replace(/\/+$/, "");
 
   try {
+    if (!claimed.accountId) throw new Error("Fehlende Kontoverbindung.");
     const account = await accountsCol.findOne({
       _id: claimed.accountId,
       ownerUsername: claimed.ownerUsername,
-      platform: "instagram",
+      platform: claimed.platform,
     });
 
     if (!account) {
-      throw new Error("Das verknüpfte Instagram-Konto wurde nicht gefunden.");
+      throw new Error("Das verknüpfte Konto wurde nicht gefunden.");
     }
     if (account.status !== "active") {
-      throw new Error("Das Instagram-Konto muss zuerst neu verbunden werden.");
+      throw new Error("Das Konto muss zuerst neu verbunden werden.");
     }
 
     const accessToken = decryptSecret(account.encryptedAccessToken);
@@ -945,6 +1142,61 @@ export async function publishInstagramPost(
       }
     }
 
+    if (claimed.platform === "facebook") {
+      const item = claimed.items[0];
+      const expectedKind = claimed.format === "image" ? "image" : claimed.format === "reel" ? "video" : null;
+      if (!expectedKind || claimed.items.length !== 1 || item?.kind !== expectedKind ||
+          mediaMap.get(item.mediaId.toString())?.kind !== expectedKind) {
+        throw new Error("Facebook benötigt ein einzelnes Bild oder ein Reel-Video.");
+      }
+      const mediaUrl = buildSignedPublicMediaUrl(effectiveBaseUrl, item.mediaId.toString());
+      if (claimed.format === "reel") {
+        let videoId = claimed.remoteContainerId;
+        const previous = videoId ? await readFacebookReelStatus(accessToken, videoId) : null;
+        if (previous?.state === "published" && videoId) {
+          const publishedAt = new Date();
+          const updated = await postsCol.findOneAndUpdate({ _id: claimed._id }, {
+            $set: {
+              status: "published", publishedAt, updatedAt: publishedAt,
+              remoteMediaId: videoId, remotePermalink: previous.permalink,
+            },
+            $unset: { facebookReelCheckAt: "" },
+          }, { returnDocument: "after" });
+          return { ok: true, post: updated ?? claimed };
+        }
+
+        const needsUpload = !videoId || previous?.state === "failed";
+        if (needsUpload) videoId = await uploadFacebookReel(accessToken, mediaUrl);
+        if (!videoId) throw new Error("Facebook hat keine Reel-ID zurückgegeben.");
+
+        // Store the ID before finish so an interrupted request cannot create a duplicate reel.
+        const queued = await postsCol.findOneAndUpdate({ _id: claimed._id }, {
+          $set: {
+            remoteContainerId: videoId,
+            facebookReelCheckAt: new Date(Date.now() + FACEBOOK_REEL_CHECK_INTERVAL),
+          },
+        }, { returnDocument: "after" });
+        if (!queued) throw new Error("Der Reel-Eintrag ist nicht mehr verfügbar.");
+        if (needsUpload || (previous?.state === "pending" && previous.notStarted)) {
+          try {
+            await requestFacebookReelPublication(accessToken, videoId, claimed.caption);
+          } catch (error) {
+            if (error instanceof MetaGraphError && error.status >= 400 && error.status < 500) throw error;
+            // A timeout or server error may still have triggered publishing. Poll this exact video ID.
+          }
+        }
+        return { ok: true, post: queued };
+      }
+      const result = await publishFacebookPhoto(account.externalAccountId, accessToken, mediaUrl, claimed.caption, item.altText);
+      const finishedAt = new Date();
+      const updated = await postsCol.findOneAndUpdate(
+        { _id: claimed._id },
+        { $set: { status: "published", publishedAt: finishedAt, updatedAt: finishedAt, ...result, errorMessage: null } },
+        { returnDocument: "after" },
+      );
+      return { ok: true, post: updated ?? claimed };
+    }
+    if (claimed.platform !== "instagram") throw new Error("Unbekannte Plattform.");
     let finalContainerId: string;
 
     if (claimed.format === "image") {
@@ -1101,7 +1353,7 @@ export async function publishInstagramPost(
     const message =
       err instanceof Error ? err.message : "Unbekannter Fehler bei der Veröffentlichung.";
 
-    if (err instanceof MetaGraphError && err.code === 190) {
+    if (claimed.accountId && err instanceof MetaGraphError && err.code === 190) {
       await accountsCol
         .updateOne(
           { _id: claimed.accountId },
@@ -1124,6 +1376,7 @@ export async function publishInstagramPost(
           errorMessage: message,
           updatedAt: new Date(),
         },
+        $unset: { facebookReelCheckAt: "" },
       },
     );
 
@@ -1199,7 +1452,7 @@ export async function handleMetaDataDeletion(
   for (const ownerUsername of affectedOwners) {
     const remainingAccounts = await accountsCol.countDocuments({ ownerUsername });
     if (remainingAccounts === 0) {
-      const ownerSlotRes = await slotsCol.deleteMany({ ownerUsername, platform: "instagram" });
+      const ownerSlotRes = await slotsCol.deleteMany({ ownerUsername, platform: { $in: ["instagram", "facebook"] } });
       deletedSlots += ownerSlotRes.deletedCount ?? 0;
     }
 
@@ -1263,10 +1516,11 @@ export async function extractSignedRequestFromRequest(request: Request): Promise
   }
 }
 
-export async function upsertConnectedInstagramAccounts(opts: {
+export async function upsertConnectedMetaAccounts(opts: {
+  platform: MetaPlatform;
   ownerUsername: string;
   metaUserId: string;
-  accounts: ConnectedInstagramAccountInfo[];
+  accounts: ConnectedMetaAccountInfo[];
   scopes: string[];
 }): Promise<number> {
   const col = await getSocialAccountsCollection();
@@ -1278,7 +1532,7 @@ export async function upsertConnectedInstagramAccounts(opts: {
     await col.updateOne(
       {
         ownerUsername: opts.ownerUsername,
-        platform: "instagram",
+        platform: opts.platform,
         externalAccountId: acc.externalAccountId,
       },
       {

@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     const mimeType = normalizeMediaMime(file.type, file.name);
     if (!inferMediaKindFromMime(mimeType)) {
       return NextResponse.json(
-        { message: "Nur JPG, PNG, MP4 und MOV werden für Instagram unterstützt." },
+        { message: "Der Planer unterstützt JPG, PNG, MP4 und MOV." },
         { status: 400 },
       );
     }

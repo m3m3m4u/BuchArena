@@ -62,7 +62,7 @@ export async function PATCH(
 
   if (body.action === "cancel") {
     const updated = await postsCol.findOneAndUpdate(
-      { _id: existing._id, ownerUsername: account.username },
+      { _id: existing._id, ownerUsername: account.username, status: "scheduled" },
       {
         $set: {
           status: "cancelled",
@@ -71,10 +71,18 @@ export async function PATCH(
       },
       { returnDocument: "after" },
     );
-    const [serialized] = updated
-      ? await enrichAndSerializePosts(account.username, [updated])
-      : [];
+    if (!updated) {
+      return NextResponse.json({ message: "Keine aktive Planung vorhanden." }, { status: 409 });
+    }
+    const [serialized] = await enrichAndSerializePosts(account.username, [updated]);
     return NextResponse.json({ message: "Planung abgebrochen.", post: serialized });
+  }
+
+  if (existing.platform !== "instagram" && (
+    body.collaborators !== undefined || body.isAiGenerated !== undefined ||
+    body.firstComment !== undefined || body.shareToFeed !== undefined
+  )) {
+    return NextResponse.json({ message: "Diese Optionen sind nur für Instagram verfügbar." }, { status: 400 });
   }
 
   const updates: Record<string, unknown> = { updatedAt: new Date() };
@@ -141,14 +149,15 @@ export async function PATCH(
   }
 
   const updated = await postsCol.findOneAndUpdate(
-    { _id: existing._id, ownerUsername: account.username },
+    { _id: existing._id, ownerUsername: account.username, status: existing.status },
     { $set: updates },
     { returnDocument: "after" },
   );
 
-  const [serialized] = updated
-    ? await enrichAndSerializePosts(account.username, [updated])
-    : [];
+  if (!updated) {
+    return NextResponse.json({ message: "Der Beitragsstatus hat sich geändert. Bitte versuche es erneut." }, { status: 409 });
+  }
+  const [serialized] = await enrichAndSerializePosts(account.username, [updated]);
 
   return NextResponse.json({ message: "Beitrag aktualisiert.", post: serialized });
 }

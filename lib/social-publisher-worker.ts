@@ -12,7 +12,8 @@ import {
   getSocialPostsCollection,
 } from "@/lib/social-publisher-db";
 import {
-  publishInstagramPost,
+  checkDueFacebookReels,
+  publishSocialPost,
   refreshInstagramLongLivedToken,
 } from "@/lib/social-publisher-meta";
 
@@ -42,6 +43,7 @@ async function processSocialPublisherQueue(): Promise<void> {
       {
         status: "publishing",
         lastAttemptAt: { $lt: staleThreshold },
+        facebookReelCheckAt: { $exists: false },
       },
       {
         $set: {
@@ -53,9 +55,13 @@ async function processSocialPublisherQueue(): Promise<void> {
       },
     );
 
+    await checkDueFacebookReels(now).catch(error =>
+      console.error("[SocialPublisher] Facebook-Reel-Status konnte nicht geprüft werden", error),
+    );
+
     const duePosts = await postsCol
       .find({
-        platform: "instagram",
+        platform: { $in: ["instagram", "facebook"] },
         status: "scheduled",
         scheduledFor: { $lte: now },
       })
@@ -65,7 +71,7 @@ async function processSocialPublisherQueue(): Promise<void> {
 
     for (const post of duePosts) {
       if (!post._id) continue;
-      await publishInstagramPost(post._id.toString());
+      await publishSocialPost(post._id.toString());
     }
 
     // Aufbewahrungsfrist & Token-Erneuerung (stündlich)

@@ -15,7 +15,7 @@ import {
   getSocialSlotsCollection,
   type SocialPostDoc,
 } from "@/lib/social-publisher-db";
-import { publishInstagramPost } from "@/lib/social-publisher-meta";
+import { publishSocialPost } from "@/lib/social-publisher-meta";
 
 export const runtime = "nodejs";
 
@@ -29,7 +29,9 @@ export async function GET(request: Request) {
   const statusFilter = searchParams.get("status")?.trim();
 
   const postsCol = await getSocialPostsCollection();
-  const filter: Record<string, unknown> = { ownerUsername: account.username };
+  const filter: Record<string, unknown> = { ownerUsername: account.username, platform: { $in: ["instagram", "facebook"] } };
+  const requestedPlatform = searchParams.get("platform");
+  if (requestedPlatform === "facebook" || requestedPlatform === "instagram") filter.platform = requestedPlatform;
   if (statusFilter && statusFilter !== "all") {
     filter.status = statusFilter;
   }
@@ -51,11 +53,12 @@ export async function POST(request: Request) {
   }
 
   const body = (await request.json().catch(() => null)) as InstagramPostDraftInput | null;
-  if (!body) {
+  if (!body || (body.platform !== undefined && body.platform !== "instagram" && body.platform !== "facebook")) {
     return NextResponse.json({ message: "Ungültiger Request-Body." }, { status: 400 });
   }
 
   const now = new Date();
+  const platform = body.platform === "facebook" ? "facebook" : "instagram";
   const validation = validateInstagramPostInput(body, now);
   if (!validation.ok) {
     return NextResponse.json({ message: validation.error }, { status: 400 });
@@ -77,17 +80,17 @@ export async function POST(request: Request) {
   const targetAccount = await accountsCol.findOne({
     _id: accountObjId,
     ownerUsername: account.username,
-    platform: "instagram",
+    platform,
   });
   if (!targetAccount) {
     return NextResponse.json(
-      { message: "Das gewählte Instagram-Konto wurde nicht gefunden." },
+      { message: "Das gewählte Konto wurde nicht gefunden." },
       { status: 404 },
     );
   }
   if (!data.saveAsDraft && targetAccount.status !== "active") {
     return NextResponse.json(
-      { message: "Dieses Instagram-Konto muss zuerst neu verbunden werden." },
+      { message: "Dieses Konto muss zuerst neu verbunden werden." },
       { status: 400 },
     );
   }
@@ -146,7 +149,7 @@ export async function POST(request: Request) {
       const slotDocs = await slotsCol
         .find({
           ownerUsername: account.username,
-          platform: "instagram",
+          platform,
           enabled: true,
         })
         .toArray();
@@ -159,7 +162,7 @@ export async function POST(request: Request) {
         .find(
           {
             ownerUsername: account.username,
-            platform: "instagram",
+            platform,
             accountId: accountObjId,
             status: { $in: ["scheduled", "publishing"] },
             scheduledFor: { $ne: null },
@@ -210,7 +213,7 @@ export async function POST(request: Request) {
 
   const postDoc: SocialPostDoc = {
     ownerUsername: account.username,
-    platform: "instagram",
+    platform,
     accountId: accountObjId,
     format: data.format,
     items: data.items.map((item) => ({
@@ -240,7 +243,7 @@ export async function POST(request: Request) {
 
   if (!data.saveAsDraft && data.scheduleMode === "now") {
     const baseUrl = getPublicAppBaseUrl(request);
-    const publishRes = await publishInstagramPost(insertedId, baseUrl);
+    const publishRes = await publishSocialPost(insertedId, baseUrl);
     const refreshed = await postsCol.findOne({ _id: insertRes.insertedId });
     const [serialized] = refreshed
       ? await enrichAndSerializePosts(account.username, [refreshed])
@@ -257,7 +260,9 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({
-      message: "Beitrag erfolgreich auf Instagram veröffentlicht.",
+      message: publishRes.post.status === "publishing"
+        ? "Facebook verarbeitet das Reel. Der Status wird automatisch aktualisiert."
+        : "Beitrag erfolgreich veröffentlicht.",
       post: serialized,
     });
   }

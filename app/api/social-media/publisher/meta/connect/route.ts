@@ -21,6 +21,7 @@ export async function GET(request: Request) {
 
   const baseUrl = getPublicAppBaseUrl(request);
   const meta = getMetaConfig();
+  const platform = new URL(request.url).searchParams.get("platform") === "facebook" ? "facebook" : "instagram";
 
   if (!isMetaConfigured()) {
     console.warn("[social-publisher] Meta OAuth connect aborted: missing credentials", {
@@ -30,6 +31,7 @@ export async function GET(request: Request) {
     });
     const redirectBack = new URL("/social-media/planer", baseUrl);
     redirectBack.searchParams.set("tab", "accounts");
+    redirectBack.searchParams.set("platform", platform);
     redirectBack.searchParams.set(
       "error",
       "META_APP_ID oder META_APP_SECRET ist auf dem Server noch nicht konfiguriert.",
@@ -42,16 +44,17 @@ export async function GET(request: Request) {
     username: account.username,
     userId: account.userId,
     nonce,
+    ...(platform === "facebook" ? { platform } : {}),
   });
   const redirectUri =
     meta.redirectUriOverride || `${baseUrl}/api/social-media/publisher/meta/callback`;
-  const authUrl = buildMetaOAuthUrl(state, redirectUri);
+  const authUrl = buildMetaOAuthUrl(state, redirectUri, platform);
 
   console.info("[social-publisher] Meta OAuth redirect:", {
-    authMode: meta.configId ? "unified_login" : "legacy_scopes",
+    platform,
     hasMetaAppId: Boolean(meta.appId),
     hasMetaAppSecret: Boolean(meta.appSecret),
-    hasMetaConfigId: Boolean(meta.configId),
+    hasMetaConfigId: new URL(authUrl).searchParams.has("config_id"),
     graphVersion: meta.graphVersion,
     redirectUri,
     oauthUrl: redactOAuthUrlForLog(authUrl),

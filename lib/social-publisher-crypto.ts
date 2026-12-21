@@ -101,6 +101,7 @@ export interface OAuthStatePayload {
   username: string;
   userId?: string;
   nonce: string;
+  platform?: "facebook";
 }
 
 export function createOAuthStateToken(
@@ -153,6 +154,7 @@ export function verifyOAuthStateToken(
       username: parsed.username,
       ...(typeof parsed.userId === "string" ? { userId: parsed.userId } : {}),
       nonce: parsed.nonce,
+      ...(parsed.platform === "facebook" ? { platform: parsed.platform } : {}),
     };
   } catch {
     return null;

@@ -30,6 +30,7 @@ import {
   IG_MAX_COLLABORATORS,
   WEEKDAY_LABELS,
   WEEKDAY_ORDER,
+  zonedDateTimeToUtc,
   type ScheduleMode,
   type SocialMediaKind,
   type SocialPostFormat,
@@ -100,7 +101,7 @@ interface PostMediaEntry {
 interface SocialPostItem {
   id: string;
   platform: "instagram" | "facebook" | "youtube";
-  accountId: string;
+  accountId: string | null;
   account: {
     id: string;
     platform: string;
@@ -167,10 +168,24 @@ function formatDateTime(iso: string | null | undefined): string {
   });
 }
 
+function toLocalScheduleInput(date: Date, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(date);
+  const fields = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${fields.year}-${fields.month}-${fields.day}T${fields.hour}:${fields.minute}`;
+}
+
+function scheduleInputToIso(value: string, timeZone: string): string | undefined {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return undefined;
+  const [year, month, day, hour, minute] = value.split(/[-T:]/).map(Number);
+  const scheduledFor = zonedDateTimeToUtc(year, month, day, hour, minute, timeZone);
+  return toLocalScheduleInput(scheduledFor, timeZone) === value ? scheduledFor.toISOString() : undefined;
+}
+
 function defaultScheduleDateTimeLocal(): string {
-  const d = new Date(Date.now() + 2 * 60 * 60 * 1000);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  return toLocalScheduleInput(new Date(Date.now() + 2 * 60 * 60 * 1000), DEFAULT_PUBLISHER_TIMEZONE);
 }
 
 async function readLocalMediaMetadata(
@@ -206,7 +221,13 @@ async function readLocalMediaMetadata(
   }
 }
 
-export default function SocialPublisherClient({ username }: { username: string }) {
+export default function SocialPublisherClient({ username, platform }: {
+  username: string;
+  platform: "instagram" | "facebook";
+}) {
+  const isFacebook = platform !== "instagram";
+  const network = isFacebook ? "Facebook" : "Instagram";
+  const accountLabel = isFacebook ? "Facebook-Seite" : "Instagram-Konto";
   const [activeTab, setActiveTab] = useState<TabId>("composer");
   const [loading, setLoading] = useState(true);
   const [banner, setBanner] = useState<{ type: "success" | "error" | "info"; text: string } | null>(
@@ -256,18 +277,19 @@ export default function SocialPublisherClient({ username }: { username: string }
   const loadAll = useCallback(async (withQuota: boolean = false) => {
     try {
       const [accountsRes, mediaRes, slotsRes, postsRes] = await Promise.all([
-        fetch(`/api/social-media/publisher/accounts${withQuota ? "?withQuota=1" : ""}`),
+        fetch(`/api/social-media/publisher/accounts${withQuota && platform === "instagram" ? "?withQuota=1" : ""}`),
         fetch("/api/social-media/publisher/media"),
-        fetch("/api/social-media/publisher/slots?platform=instagram"),
-        fetch("/api/social-media/publisher/posts"),
+        fetch(`/api/social-media/publisher/slots?platform=${platform}`),
+        fetch(`/api/social-media/publisher/posts?platform=${platform}`),
       ]);
 
       if (accountsRes.ok) {
         const a = (await accountsRes.json()) as { accounts: ConnectedAccount[] };
-        setAccounts(a.accounts);
+        const matching = a.accounts.filter(item => item.platform === platform);
+        setAccounts(matching);
         setSelectedAccountId((prev) => {
-          if (prev && a.accounts.some((item) => item.id === prev)) return prev;
-          return a.accounts[0]?.id ?? "";
+          if (prev && matching.some((item) => item.id === prev)) return prev;
+          return matching[0]?.id ?? "";
         });
       }
       if (mediaRes.ok) {
@@ -295,7 +317,7 @@ export default function SocialPublisherClient({ username }: { username: string }
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [platform]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -308,17 +330,17 @@ export default function SocialPublisherClient({ username }: { username: string }
     if (connected) {
       setBanner({
         type: "success",
-        text: `${connected} Instagram-Konto/Konten erfolgreich verbunden!`,
+        text: `${network}: ${connected} erfolgreich verbunden!`,
       });
     } else if (err) {
       setBanner({ type: "error", text: err });
     }
     if (tabParam || connected || err) {
-      window.history.replaceState({}, "", "/social-media/planer");
+      window.history.replaceState({}, "", `/social-media/planer?platform=${platform}`);
     }
 
     void loadAll(false);
-  }, [loadAll]);
+  }, [loadAll, network, platform]);
 
   const selectedAccount = useMemo(
     () => accounts.find((a) => a.id === selectedAccountId) ?? null,
@@ -326,9 +348,28 @@ export default function SocialPublisherClient({ username }: { username: string }
   );
 
   const filteredPosts = useMemo(
-    () => (queueFilter === "all" ? posts : posts.filter((p) => p.status === queueFilter)),
+    () => queueFilter === "all" ? posts : posts.filter(post => post.status === queueFilter),
     [posts, queueFilter],
   );
+
+  const hasPendingFacebookReel = isFacebook && posts.some(
+    post => post.format === "reel" && (post.status === "publishing" || post.status === "scheduled"),
+  );
+  useEffect(() => {
+    if (activeTab !== "queue" || !hasPendingFacebookReel) return;
+    const timer = window.setInterval(async () => {
+      try {
+        const response = await fetch("/api/social-media/publisher/posts?platform=facebook");
+        if (response.ok) {
+          const result = await response.json() as { posts: SocialPostItem[] };
+          setPosts(result.posts);
+        }
+      } catch {
+        // The next refresh can recover a temporary connection error.
+      }
+    }, 15_000);
+    return () => window.clearInterval(timer);
+  }, [activeTab, hasPendingFacebookReel]);
 
   /* ── Upload Handler (Direkt <= 20 MB, Chunked > 20 MB) ── */
 
@@ -535,7 +576,7 @@ export default function SocialPublisherClient({ username }: { username: string }
     if (!selectedAccountId) {
       setBanner({
         type: "error",
-        text: "Bitte verbinde zuerst ein Instagram-Konto im Tab „Konten & Verbindung“.",
+        text: `Bitte verbinde zuerst dein Konto für ${network} im Tab „Konten“.`,
       });
       return;
     }
@@ -549,7 +590,10 @@ export default function SocialPublisherClient({ username }: { username: string }
     }
 
     if (composerItems.length === 0) {
-      setBanner({ type: "error", text: "Bitte lade zuerst ein Bild oder Video hoch." });
+      const message = format === "reel"
+        ? "Bitte wähle ein MP4- oder MOV-Video für dein Reel."
+        : "Bitte wähle zuerst ein Bild.";
+      setBanner({ type: "error", text: message });
       return;
     }
 
@@ -564,11 +608,20 @@ export default function SocialPublisherClient({ username }: { username: string }
     setSubmittingPost(true);
     try {
       const thumbMs =
-        format === "reel" && !coverMedia
+        !isFacebook && format === "reel" && !coverMedia
           ? Math.max(0, Math.round(Number(thumbOffsetSec || "0") * 1000))
           : undefined;
 
+      let scheduledFor: string | undefined;
+      if (!saveAsDraft && scheduleMode === "scheduled") {
+        scheduledFor = scheduleInputToIso(scheduledDateTime, timezone);
+        if (!scheduledFor) {
+          setBanner({ type: "error", text: "Bitte wähle ein gültiges Datum und eine Uhrzeit in der gewählten Zeitzone." });
+          return;
+        }
+      }
       const payload = {
+        platform,
         accountId: selectedAccountId,
         format,
         items: composerItems.map((item) => ({
@@ -582,13 +635,10 @@ export default function SocialPublisherClient({ username }: { username: string }
         isAiGenerated,
         firstComment: firstComment.trim() || undefined,
         shareToFeed,
-        coverMediaId: format === "reel" && coverMedia ? coverMedia.id : undefined,
+        coverMediaId: !isFacebook && format === "reel" && coverMedia ? coverMedia.id : undefined,
         thumbOffsetMs: thumbMs,
         scheduleMode,
-        scheduledFor:
-          !saveAsDraft && scheduleMode === "scheduled"
-            ? new Date(scheduledDateTime).toISOString()
-            : undefined,
+        scheduledFor,
         timezone,
         saveAsDraft,
       };
@@ -607,6 +657,7 @@ export default function SocialPublisherClient({ username }: { username: string }
       }
 
       setBanner({ type: "success", text: json.message || "Gespeichert!" });
+      setQueueFilter("all");
       setComposerItems([]);
       setCaption("");
       setFirstComment("");
@@ -690,7 +741,7 @@ export default function SocialPublisherClient({ username }: { username: string }
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        platform: "instagram",
+        platform,
         weekday: newSlotWeekday,
         time: newSlotTime,
         timezone: newSlotTimezone,
@@ -746,8 +797,8 @@ export default function SocialPublisherClient({ username }: { username: string }
 
   async function handleDisconnectAccount(acc: ConnectedAccount, purgePosts: boolean = false) {
     const confirmMsg = purgePosts
-      ? `Instagram-Konto @${acc.username} trennen UND alle zugehörigen Beiträge, Zeitslots und Tokens dauerhaft löschen?`
-      : `Instagram-Konto @${acc.username} wirklich trennen? Gespeicherte Tokens werden sofort gelöscht und geplante Beiträge abgebrochen.`;
+      ? `${accountLabel} „${acc.username}“ trennen UND alle zugehörigen Beiträge, Zeitslots und Tokens dauerhaft löschen?`
+      : `${accountLabel} „${acc.username}“ wirklich trennen? Gespeicherte Tokens werden sofort gelöscht und geplante Beiträge abgebrochen.`;
     if (!confirm(confirmMsg)) {
       return;
     }
@@ -779,20 +830,23 @@ export default function SocialPublisherClient({ username }: { username: string }
 
           {/* Plattform-Umschalter */}
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              className="btn btn-primary btn-sm cursor-default"
-            >
-              Instagram (Aktiv)
-            </button>
-            <button
-              type="button"
-              disabled
-              title="Kommt in Phase 2 nach der Instagram-Freigabe"
-              className="btn btn-sm opacity-55 cursor-not-allowed"
-            >
-              Facebook (Phase 2)
-            </button>
+            {(["instagram", "facebook"] as const).map(target => (
+              <button
+                key={target}
+                type="button"
+                aria-pressed={platform === target}
+                disabled={uploading || submittingPost}
+                className={`btn btn-sm ${platform === target ? "btn-primary" : ""}`}
+                onClick={() => {
+                  if (target === platform) return;
+                  if ((composerItems.length || caption || firstComment || collaborators.length) &&
+                    !window.confirm("Beim Wechsel gehen ungespeicherte Eingaben verloren. Fortfahren?")) return;
+                  window.location.assign(`/social-media/planer?platform=${target}&tab=${activeTab}`);
+                }}
+              >
+                {target === "facebook" ? "Facebook-Seite" : "Instagram"}
+              </button>
+            ))}
             <button
               type="button"
               disabled
@@ -867,7 +921,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="grid gap-1">
                         <span className="text-xs font-bold uppercase tracking-wide text-arena-muted">
-                          Instagram-Konto
+                          {accountLabel}
                         </span>
                         {accounts.length === 0 ? (
                           <button
@@ -875,7 +929,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                             onClick={() => setActiveTab("accounts")}
                             className="btn btn-sm justify-start text-left"
                           >
-                            <LinkIcon className="size-4" /> Erst Instagram-Konto verbinden →
+                            <LinkIcon className="size-4" /> Erst {accountLabel} verbinden →
                           </button>
                         ) : (
                           <select
@@ -885,7 +939,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                           >
                             {accounts.map((acc) => (
                               <option key={acc.id} value={acc.id}>
-                                @{acc.username}
+                                {!isFacebook && "@"}{acc.username}
                                 {acc.status !== "active" ? " (Neu verbinden!)" : ""}
                               </option>
                             ))}
@@ -897,26 +951,27 @@ export default function SocialPublisherClient({ username }: { username: string }
                         <span className="text-xs font-bold uppercase tracking-wide text-arena-muted">
                           Format
                         </span>
-                        <div className="grid grid-cols-3 gap-1.5">
+                        <div className={isFacebook ? "grid grid-cols-2 gap-1.5" : "grid grid-cols-3 gap-1.5"}>
                           {(
                             [
                               ["image", "Bild", PhotoIcon],
                               ["carousel", "Karussell", Squares2X2Icon],
                               ["reel", "Reel", FilmIcon],
                             ] as const
-                          ).map(([fmt, label, Icon]) => (
-                            <button
-                              key={fmt}
-                              type="button"
-                              onClick={() => handleFormatChange(fmt)}
-                              className={`btn btn-sm justify-center ${
-                                format === fmt ? "btn-primary" : ""
-                              }`}
-                            >
-                              <Icon className="size-4" />
-                              {label}
-                            </button>
-                          ))}
+                          ).filter(([fmt]) => !isFacebook || fmt !== "carousel")
+                            .map(([fmt, label, Icon]) => (
+                              <button
+                                key={fmt}
+                                type="button"
+                                aria-pressed={format === fmt}
+                                disabled={uploading || submittingPost}
+                                onClick={() => handleFormatChange(fmt)}
+                                className={`btn btn-sm justify-center ${format === fmt ? "btn-primary" : ""}`}
+                              >
+                                <Icon className="size-4" />
+                                {label}
+                              </button>
+                            ))}
                         </div>
                       </div>
                     </div>
@@ -1095,7 +1150,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                     )}
 
                     {/* Reel-spezifische Einstellungen */}
-                    {format === "reel" && (
+                    {!isFacebook && format === "reel" && (
                       <div className="border-t border-arena-border pt-3 mt-1 grid gap-3">
                         <label className="flex items-center gap-2 text-sm cursor-pointer">
                           <input
@@ -1194,13 +1249,13 @@ export default function SocialPublisherClient({ username }: { username: string }
                         rows={5}
                         maxLength={IG_CAPTION_MAX}
                         className="input-base text-sm"
-                        placeholder="Schreibe deine Instagram-Caption inklusive Hashtags und Erwähnungen …"
+                        placeholder={isFacebook ? "Schreibe deinen Facebook-Beitrag …" : "Schreibe deine Instagram-Caption inklusive Hashtags und Erwähnungen …"}
                         value={caption}
                         onChange={(e) => setCaption(e.target.value)}
                       />
                     </label>
 
-                    <label className="grid gap-1">
+                    {!isFacebook && <label className="grid gap-1">
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-semibold text-arena-blue">
                           Erster Kommentar (optional, z. B. Hashtags)
@@ -1217,11 +1272,11 @@ export default function SocialPublisherClient({ username }: { username: string }
                         value={firstComment}
                         onChange={(e) => setFirstComment(e.target.value)}
                       />
-                    </label>
+                    </label>}
                   </div>
 
                   {/* Collabpartner & KI-Button */}
-                  <div className="card-base grid gap-4">
+                  {!isFacebook && <div className="card-base grid gap-4">
                     {/* Collabpartner */}
                     <div className="grid gap-2">
                       <div className="flex items-center justify-between">
@@ -1307,7 +1362,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                         {isAiGenerated ? "✓ Mit KI erstellt: EIN" : "Mit KI erstellt: AUS"}
                       </button>
                     </div>
-                  </div>
+                  </div>}
 
                   {/* Veröffentlichungszeitpunkt */}
                   <div className="card-base grid gap-3">
@@ -1322,7 +1377,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                               ? `Nächster: ${formatDateTime(nextSlots[0].scheduledFor)}`
                               : "Noch kein Zeitslot aktiv",
                           ],
-                          ["now", "Direkt posten", "Sofort an Instagram senden"],
+                          ["now", "Direkt posten", `Sofort an ${network} senden`],
                           ["scheduled", "Terminieren", "Datum & Uhrzeit frei wählen"],
                         ] as const
                       ).map(([mode, title, desc]) => (
@@ -1375,7 +1430,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <button
                         type="button"
-                        disabled={submittingPost}
+                        disabled={uploading || submittingPost}
                         onClick={() => void handleSubmitPost(false)}
                         className="btn btn-primary"
                       >
@@ -1383,14 +1438,14 @@ export default function SocialPublisherClient({ username }: { username: string }
                         {submittingPost
                           ? "Wird verarbeitet …"
                           : scheduleMode === "now"
-                            ? "Jetzt auf Instagram posten"
+                            ? `Jetzt auf ${network} posten`
                             : scheduleMode === "slot"
                               ? "In nächsten Zeitslot einreihen"
                               : "Beitrag terminieren"}
                       </button>
                       <button
                         type="button"
-                        disabled={submittingPost}
+                        disabled={uploading || submittingPost}
                         onClick={() => void handleSubmitPost(true)}
                         className="btn"
                       >
@@ -1402,7 +1457,7 @@ export default function SocialPublisherClient({ username }: { username: string }
 
                 {/* Rechte Spalte: Live-Vorschau */}
                 <div className="card-base grid gap-3 lg:sticky lg:top-4 bg-white">
-                  <strong className="text-sm text-arena-blue">Instagram-Vorschau</strong>
+                  <strong className="text-sm text-arena-blue">{network}-Vorschau</strong>
                   <div className="rounded-xl border border-arena-border overflow-hidden bg-white">
                     <div className="flex items-center gap-2.5 px-3 py-2.5 border-b border-arena-border">
                       {selectedAccount?.profilePictureUrl ? (
@@ -1418,7 +1473,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                       )}
                       <div className="min-w-0 grid">
                         <span className="text-xs font-bold truncate">
-                          @{selectedAccount?.username || "dein_konto"}
+                          {!isFacebook && "@"}{selectedAccount?.username || accountLabel}
                           {collaborators.length > 0 ? ` und @${collaborators.join(", @")}` : ""}
                         </span>
                         {isAiGenerated && (
@@ -1457,7 +1512,7 @@ export default function SocialPublisherClient({ username }: { username: string }
 
                     <div className="p-3 grid gap-2 text-xs">
                       <p className="m-0 whitespace-pre-wrap break-words leading-relaxed">
-                        <strong>@{selectedAccount?.username || "dein_konto"}</strong>{" "}
+                        <strong>{!isFacebook && "@"}{selectedAccount?.username || accountLabel}</strong>{" "}
                         {caption || <span className="text-arena-muted">(Noch keine Caption)</span>}
                       </p>
                       {firstComment.trim() && (
@@ -1536,7 +1591,9 @@ export default function SocialPublisherClient({ username }: { username: string }
                           <div className="min-w-0 flex-1 grid gap-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.cls}`}>
-                                {badge.label}
+                                {isFacebook && post.format === "reel" && post.status === "publishing"
+                                  ? "Facebook verarbeitet das Reel …"
+                                  : badge.label}
                               </span>
                               <span className="text-xs font-bold uppercase text-arena-blue">
                                 {post.format === "image"
@@ -1547,7 +1604,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                               </span>
                               {post.account && (
                                 <span className="text-xs text-arena-muted">
-                                  @{post.account.username}
+                                  {!isFacebook && "@"}{post.account.username}
                                 </span>
                               )}
                               {post.isAiGenerated && (
@@ -1601,7 +1658,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                                 rel="noopener noreferrer"
                                 className="btn btn-sm no-underline"
                               >
-                                Auf Instagram öffnen ↗
+                                Auf {network} öffnen ↗
                               </a>
                             )}
                             {(post.status === "draft" ||
@@ -1697,7 +1754,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                         <input
                           type="text"
                           className="input-base text-sm"
-                          placeholder="z. B. Abend-Reel"
+                          placeholder="z. B. Abendbeitrag"
                           value={newSlotLabel}
                           onChange={(e) => setNewSlotLabel(e.target.value)}
                         />
@@ -1849,8 +1906,11 @@ export default function SocialPublisherClient({ username }: { username: string }
                               if (asset.kind === "video") {
                                 setFormat("reel");
                                 setComposerItems([{ media: asset, altText: "" }]);
+                              } else if (format === "reel") {
+                                setFormat("image");
+                                setCoverMedia(null);
+                                setComposerItems([{ media: asset, altText: "" }]);
                               } else {
-                                if (format === "reel") setFormat("image");
                                 attachAssetsToComposer([asset]);
                               }
                               setActiveTab("composer");
@@ -1882,24 +1942,28 @@ export default function SocialPublisherClient({ username }: { username: string }
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="grid gap-1">
                       <strong className="text-base text-arena-blue">
-                        Instagram-Konto verbinden
+                        {accountLabel} verbinden
                       </strong>
                       <p className="m-0 text-sm text-arena-muted">
-                        Verbinde dein Instagram Business- oder Creator-Konto, um Beiträge, Karussells
-                        und Reels direkt über BuchArena zu planen und zu veröffentlichen.
+                        {isFacebook
+                          ? "Verbinde eine verwaltete Facebook-Seite, um Bildbeiträge und Reels zu planen oder direkt zu veröffentlichen."
+                          : "Verbinde dein Instagram Business- oder Creator-Konto, um Beiträge, Karussells und Reels direkt über BuchArena zu planen und zu veröffentlichen."}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <a
-                        href="/api/social-media/publisher/meta/connect"
+                        href={`/api/social-media/publisher/meta/connect?platform=${platform}`}
                         className="btn btn-primary no-underline"
                       >
-                        <LinkIcon className="size-4" /> Instagram verbinden
+                        <LinkIcon className="size-4" /> {network} verbinden
                       </a>
                     </div>
                   </div>
 
                   <ul className="m-0 list-disc pl-5 text-xs text-arena-muted space-y-1">
+                    {isFacebook ? (
+                      <li>Wähle im Facebook-Login die gewünschten Seiten aus. Du musst dort Inhalte erstellen dürfen. Private Profile werden nicht unterstützt.</li>
+                    ) : <>
                     <li>
                       Das Instagram-Konto muss auf <strong>Business</strong> oder{" "}
                       <strong>Creator</strong> umgestellt sein.
@@ -1908,6 +1972,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                       Wähle im Meta-Login-Dialog dein Business-Portfolio bzw. das gewünschte
                       Instagram-Konto aus.
                     </li>
+                    </>}
                     <li>
                       Solange sich die App bei Meta im Entwicklungsmodus befindet, können nur bei
                       Meta eingetragene App-Administratoren und Tester Konten verbinden.
@@ -1917,7 +1982,7 @@ export default function SocialPublisherClient({ username }: { username: string }
 
                 {accounts.length === 0 ? (
                   <p className="text-sm text-arena-muted">
-                    Noch kein Instagram-Konto verbunden.
+                    {isFacebook ? "Noch keine Facebook-Seite verbunden." : "Noch kein Instagram-Konto verbunden."}
                   </p>
                 ) : (
                   <div className="grid gap-3">
@@ -1940,7 +2005,7 @@ export default function SocialPublisherClient({ username }: { username: string }
                           )}
                           <div className="grid gap-0.5 min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <strong className="text-base">@{acc.username}</strong>
+                              <strong className="text-base">{!isFacebook && "@"}{acc.username}</strong>
                               <span
                                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
                                   acc.status === "active"

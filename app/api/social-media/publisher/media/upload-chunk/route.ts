@@ -11,7 +11,7 @@ import {
 
 export const runtime = "nodejs";
 
-const MAX_CHUNKED_SIZE = 300 * 1024 * 1024; // 300 MB für Instagram Reels
+const MAX_CHUNKED_SIZE = 300 * 1024 * 1024; // 300 MB für Reels
 const MAX_CHUNKS = 300;
 
 interface ChunkMetadata {
@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     const normalizedMime = normalizeMediaMime(rawMime, originalName);
     if (chunkIndex === 0 && !inferMediaKindFromMime(normalizedMime)) {
       return NextResponse.json(
-        { message: "Nur JPG, PNG, MP4 und MOV werden für Instagram unterstützt." },
+        { message: "Der Planer unterstützt JPG, PNG, MP4 und MOV." },
         { status: 400 },
       );
     }

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function SocialMediaPlanerPage() {
+export default async function SocialMediaPlanerPage({ searchParams }: { searchParams: Promise<{ platform?: string }> }) {
   const account = await requirePublisherAccess();
 
   if (!account) {
@@ -39,5 +39,7 @@ export default async function SocialMediaPlanerPage() {
     );
   }
 
-  return <SocialPublisherClient username={account.username} />;
+  const { platform: target } = await searchParams;
+  const platform = target === "facebook" ? target : "instagram";
+  return <SocialPublisherClient key={platform} username={account.username} platform={platform} />;
 }

@@ -5,7 +5,7 @@ import {
   enrichAndSerializePosts,
   getSocialPostsCollection,
 } from "@/lib/social-publisher-db";
-import { publishInstagramPost } from "@/lib/social-publisher-meta";
+import { publishSocialPost } from "@/lib/social-publisher-meta";
 
 export const runtime = "nodejs";
 
@@ -34,7 +34,7 @@ export async function POST(
   }
 
   const baseUrl = getPublicAppBaseUrl(request);
-  const result = await publishInstagramPost(id, baseUrl);
+  const result = await publishSocialPost(id, baseUrl);
   const refreshed = await postsCol.findOne({ _id: new ObjectId(id) });
   const [serialized] = refreshed
     ? await enrichAndSerializePosts(account.username, [refreshed])
@@ -48,7 +48,9 @@ export async function POST(
   }
 
   return NextResponse.json({
-    message: "Beitrag erfolgreich auf Instagram veröffentlicht.",
+    message: result.post.status === "publishing"
+      ? "Facebook verarbeitet das Reel. Der Status wird automatisch aktualisiert."
+      : "Beitrag erfolgreich veröffentlicht.",
     post: serialized,
   });
 }

@@ -72,7 +72,7 @@ export type SocialPostDoc = {
   _id?: ObjectId;
   ownerUsername: string;
   platform: SocialPlatform;
-  accountId: ObjectId;
+  accountId: ObjectId | null;
   format: SocialPostFormat;
   items: SocialPostMediaEntry[];
   caption: string;
@@ -94,6 +94,7 @@ export type SocialPostDoc = {
   lastAttemptAt?: Date | null;
   publishedAt?: Date | null;
   remoteContainerId?: string;
+  facebookReelCheckAt?: Date;
   remoteMediaId?: string;
   remotePermalink?: string;
   errorMessage?: string | null;
@@ -176,6 +177,10 @@ export async function getSocialPostsCollection(): Promise<Collection<SocialPostD
   postsIndexSetup ??= (async () => {
     await col.createIndex({ ownerUsername: 1, createdAt: -1 }, { name: "social_posts_owner_created" });
     await col.createIndex({ status: 1, scheduledFor: 1 }, { name: "social_posts_status_scheduled" });
+    await col.createIndex({ facebookReelCheckAt: 1 }, {
+      name: "social_posts_facebook_reel_check",
+      partialFilterExpression: { facebookReelCheckAt: { $exists: true } },
+    });
   })().catch((err) => {
     postsIndexSetup = undefined;
     throw err;
@@ -312,7 +317,7 @@ export async function enrichAndSerializePosts(
 ) {
   if (posts.length === 0) return [];
 
-  const accountIds = [...new Set(posts.map((p) => p.accountId))];
+  const accountIds = [...new Set(posts.flatMap((p) => p.accountId ? [p.accountId] : []))];
   const mediaIds: ObjectId[] = [];
   for (const p of posts) {
     for (const item of p.items) mediaIds.push(item.mediaId);
@@ -340,11 +345,11 @@ export async function enrichAndSerializePosts(
   const mediaMap = new Map(mediaDocs.map((m) => [m._id!.toString(), serializeMediaAsset(m)]));
 
   return posts.map((post) => {
-    const acc = accountMap.get(post.accountId.toString());
+    const acc = post.accountId ? accountMap.get(post.accountId.toString()) : null;
     return {
       id: post._id!.toString(),
       platform: post.platform,
-      accountId: post.accountId.toString(),
+      accountId: post.accountId?.toString() ?? null,
       account: acc
         ? {
             id: acc._id!.toString(),
