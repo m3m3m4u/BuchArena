@@ -148,6 +148,39 @@ const STATUS_BADGES: Record<SocialPostStatus, { label: string; cls: string }> = 
   cancelled: { label: "Abgebrochen", cls: "bg-gray-200 text-gray-600" },
 };
 
+function PublisherAvatar({ account, platform, className }: {
+  account: ConnectedAccount | null;
+  platform: "instagram" | "facebook";
+  className: string;
+}) {
+  const [failedSources, setFailedSources] = useState<string[]>([]);
+  const sources = [
+    account?.profilePictureUrl,
+    account && platform === "instagram" && account.status === "active"
+      ? `/api/social-media/publisher/accounts/${account.id}/avatar`
+      : null,
+    platform === "instagram" && account?.username.toLowerCase() === "bucharena365" ? "/logo.png" : null,
+  ];
+  const src = sources.find(url => url && !failedSources.includes(url));
+  if (src) {
+    return (
+      <img
+        key={src}
+        src={src}
+        alt=""
+        className={`${className} rounded-full object-cover shrink-0`}
+        onError={() => setFailedSources(previous => [...previous, src])}
+      />
+    );
+  }
+  const initials = account?.displayName.trim().slice(0, 2).toUpperCase() || (platform === "facebook" ? "FB" : "IG");
+  return (
+    <span aria-hidden="true" className={`${className} rounded-full bg-arena-blue text-white grid place-items-center text-xs font-bold shrink-0`}>
+      {initials}
+    </span>
+  );
+}
+
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -1460,17 +1493,7 @@ export default function SocialPublisherClient({ username, platform }: {
                   <strong className="text-sm text-arena-blue">{network}-Vorschau</strong>
                   <div className="rounded-xl border border-arena-border overflow-hidden bg-white">
                     <div className="flex items-center gap-2.5 px-3 py-2.5 border-b border-arena-border">
-                      {selectedAccount?.profilePictureUrl ? (
-                        <img
-                          src={selectedAccount.profilePictureUrl}
-                          alt={selectedAccount.username}
-                          className="size-8 rounded-full object-cover"
-                        />
-                      ) : (
-                        <div className="size-8 rounded-full bg-arena-blue text-white flex items-center justify-center text-xs font-bold">
-                          IG
-                        </div>
-                      )}
+                      <PublisherAvatar key={selectedAccount?.id} account={selectedAccount} platform={platform} className="size-8" />
                       <div className="min-w-0 grid">
                         <span className="text-xs font-bold truncate">
                           {!isFacebook && "@"}{selectedAccount?.username || accountLabel}
@@ -1973,10 +1996,6 @@ export default function SocialPublisherClient({ username, platform }: {
                       Instagram-Konto aus.
                     </li>
                     </>}
-                    <li>
-                      Solange sich die App bei Meta im Entwicklungsmodus befindet, können nur bei
-                      Meta eingetragene App-Administratoren und Tester Konten verbinden.
-                    </li>
                   </ul>
                 </div>
 
@@ -1992,17 +2011,7 @@ export default function SocialPublisherClient({ username, platform }: {
                         className="card-base flex flex-wrap items-center justify-between gap-4 bg-white"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          {acc.profilePictureUrl ? (
-                            <img
-                              src={acc.profilePictureUrl}
-                              alt={acc.username}
-                              className="size-12 rounded-full object-cover border border-arena-border shrink-0"
-                            />
-                          ) : (
-                            <div className="size-12 rounded-full bg-arena-blue text-white flex items-center justify-center font-bold shrink-0">
-                              IG
-                            </div>
-                          )}
+                          <PublisherAvatar account={acc} platform={platform} className="size-12 border border-arena-border" />
                           <div className="grid gap-0.5 min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                               <strong className="text-base">{!isFacebook && "@"}{acc.username}</strong>

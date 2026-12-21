@@ -25,6 +25,7 @@ import {
   buildMetaOAuthUrl,
   completeMetaOAuth,
   FACEBOOK_PAGE_SCOPES,
+  fetchInstagramProfilePicture,
   publishFacebookPhoto,
   readFacebookReelStatus,
   requestFacebookReelPublication,
@@ -33,6 +34,22 @@ import {
   getMetaOAuthScopes,
   redactOAuthUrlForLog,
 } from "./social-publisher-meta";
+
+test("Instagram refreshes an avatar through the connection's Graph API and accepts only Meta CDN URLs", async t => {
+  let url = "https://scontent.cdninstagram.com/avatar.jpg";
+  const requests: URL[] = [];
+  t.mock.method(globalThis, "fetch", async (input: string) => {
+    requests.push(new URL(input));
+    return Response.json({ profile_picture_url: url });
+  });
+  assert.equal(await fetchInstagramProfilePicture("123", "test-token", "facebook"), url);
+  assert.equal(await fetchInstagramProfilePicture("123", "test-token", "instagram"), url);
+  assert.deepEqual(requests.map(request => request.hostname), ["graph.facebook.com", "graph.instagram.com"]);
+  assert.ok(requests.every(request => request.searchParams.get("fields") === "profile_picture_url"));
+
+  url = "https://cdninstagram.com.example.org/avatar.jpg";
+  assert.equal(await fetchInstagramProfilePicture("123", "test-token", "instagram"), null);
+});
 
 test("encryptSecret / decryptSecret roundtrip and tamper rejection", () => {
   const token = "EAAGm0PX4ZCpsBA-example-secret-token";

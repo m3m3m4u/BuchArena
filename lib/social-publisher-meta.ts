@@ -838,6 +838,25 @@ export async function revokeMetaAccess(accessToken: string): Promise<void> {
   }
 }
 
+export async function fetchInstagramProfilePicture(
+  igUserId: string,
+  accessToken: string,
+  host: "facebook" | "instagram",
+): Promise<string | null> {
+  const profile = await graphRequest<{ profile_picture_url?: string }>(encodeURIComponent(igUserId), {
+    host,
+    query: { fields: "profile_picture_url", access_token: accessToken },
+    signal: AbortSignal.timeout(5_000),
+  });
+  if (!profile.profile_picture_url) return null;
+
+  const url = new URL(profile.profile_picture_url);
+  const isMetaCdn = ["cdninstagram.com", "fbcdn.net"].some(
+    domain => url.hostname === domain || url.hostname.endsWith("." + domain),
+  );
+  return url.protocol === "https:" && !url.username && !url.password && isMetaCdn ? url.href : null;
+}
+
 export async function fetchInstagramQuota(
   igUserId: string,
   accessToken: string,
