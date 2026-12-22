@@ -1083,7 +1083,7 @@ export default function ShortsErstellenPage() {
   return (
     <main className="top-centered-main">
       <section className="card">
-        <h1 className="text-xl font-bold">Shorts-Vorlage erstellen</h1>
+        <h1 className="page-title">Shorts-Vorlage erstellen</h1>
         <p className="text-arena-muted text-[0.95rem]">
           Erstelle eine Buchempfehlung im Hochformat (Shorts / Reels). Gleiche Inhalte, anderes Format.
         </p>

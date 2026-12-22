@@ -196,7 +196,7 @@ export default function BuchzirkelDetailPage() {
                  zirkel.status === "abgeschlossen" ? "Abgeschlossen" : zirkel.status}
               </span>
             </div>
-            <h1 className="text-xl font-bold m-0">{zirkel.titel}</h1>
+            <h1 className="page-title">{zirkel.titel}</h1>
             <p className="text-arena-muted text-sm m-0">
               von <Link href={`/autor/${zirkel.veranstalterUsername}`} className="hover:underline">{zirkel.veranstalterUsername}</Link>
             </p>

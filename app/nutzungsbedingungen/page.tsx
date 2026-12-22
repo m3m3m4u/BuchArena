@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 export default function NutzungsbedingungenPage() {
   return (
     <main className="centered-main">
-      <section className="w-full max-w-[1100px] rounded-[14px] bg-white px-12 py-10 box-border max-sm:px-5 max-sm:py-6">
-        <h1 className="mb-8 border-b-2 border-gray-200 pb-4 text-3xl max-sm:text-2xl">
+      <section className="card block">
+        <h1 className="page-title mb-8 border-b border-arena-border-light pb-4">
           Nutzungsbedingungen
         </h1>
 
         <div className="mb-8">
-          <h2 className="mb-3 text-xl text-arena-text">1. Geltungsbereich und Anbieter</h2>
+          <h2 className="mb-3 text-xl font-bold text-arena-blue">1. Geltungsbereich und Anbieter</h2>
           <p className="my-2 leading-relaxed text-[#444]">
             Diese Nutzungsbedingungen regeln die Nutzung der Plattform <strong>BuchArena</strong>{" "}
             (<code>bucharena.org</code>), betrieben von:

@@ -158,17 +158,17 @@ export default function AdminMusikPage() {
     }
   }
 
-  if (isAdmin === null) return <div className="p-8 text-gray-500">Lade…</div>;
-  if (!isAdmin) return <div className="p-8 text-red-600 font-semibold">Kein Zugriff.</div>;
+  if (isAdmin === null) return <main className="top-centered-main"><section className="card text-center py-8"><p className="text-arena-muted m-0">Lade…</p></section></main>;
+  if (!isAdmin) return <main className="top-centered-main"><section className="card text-center py-8"><p className="text-arena-danger font-semibold m-0">Kein Zugriff.</p></section></main>;
 
   return (
     <main className="top-centered-main">
-      <div className="w-full">
-        <div className="flex items-center gap-3 mb-6">
+      <section className="card">
+        <div className="flex items-center gap-3 flex-wrap">
           <Link href="/admin" className="btn btn-sm font-sans" title="Zurück zur Admin-Zentrale">
             ← Admin
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900 m-0">Musik für Social Media</h1>
+          <h1 className="page-title">Musik für Social Media</h1>
         </div>
 
       {/* Upload-Formular */}
@@ -184,7 +184,7 @@ export default function AdminMusikPage() {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="z. B. Epic Adventure"
                 maxLength={200}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input-base w-full text-sm"
               />
             </div>
             <div>
@@ -195,7 +195,7 @@ export default function AdminMusikPage() {
                 onChange={(e) => setStyle(e.target.value)}
                 placeholder="z. B. Orchestral, Cinematic, Chill"
                 maxLength={100}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="input-base w-full text-sm"
               />
             </div>
           </div>
@@ -207,7 +207,7 @@ export default function AdminMusikPage() {
               placeholder="Wofür eignet sich der Track? Welche Stimmung vermittelt er?"
               rows={3}
               maxLength={500}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              className="input-base w-full text-sm resize-none"
             />
           </div>
           <div>
@@ -223,7 +223,7 @@ export default function AdminMusikPage() {
             <button
               type="submit"
               disabled={uploading}
-              className="bg-blue-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="btn btn-primary"
             >
               {uploading ? `Hochladen… ${uploadProgress}%` : "Hochladen"}
             </button>
@@ -234,7 +234,7 @@ export default function AdminMusikPage() {
           {uploading && (
             <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
               <div
-                className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                className="bg-arena-blue h-2 rounded-full transition-all duration-300"
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
@@ -250,23 +250,23 @@ export default function AdminMusikPage() {
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Titel *</label>
-              <input type="text" value={scTitle} onChange={(e) => setScTitle(e.target.value)} placeholder="z. B. Lyric Breeze" maxLength={200} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="text" value={scTitle} onChange={(e) => setScTitle(e.target.value)} placeholder="z. B. Lyric Breeze" maxLength={200} className="input-base w-full text-sm" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Stil / Genre *</label>
-              <input type="text" value={scStyle} onChange={(e) => setScStyle(e.target.value)} placeholder="z. B. Ambient, Pop" maxLength={100} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <input type="text" value={scStyle} onChange={(e) => setScStyle(e.target.value)} placeholder="z. B. Ambient, Pop" maxLength={100} className="input-base w-full text-sm" />
             </div>
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Beschreibung *</label>
-            <textarea value={scDescription} onChange={(e) => setScDescription(e.target.value)} placeholder="Wofür eignet sich der Track?" rows={2} maxLength={500} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
+            <textarea value={scDescription} onChange={(e) => setScDescription(e.target.value)} placeholder="Wofür eignet sich der Track?" rows={2} maxLength={500} className="input-base w-full text-sm resize-none" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">SoundCloud-URL *</label>
-            <input type="url" value={scUrl} onChange={(e) => setScUrl(e.target.value)} placeholder="https://soundcloud.com/lyberamusic/track-name" className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input type="url" value={scUrl} onChange={(e) => setScUrl(e.target.value)} placeholder="https://soundcloud.com/lyberamusic/track-name" className="input-base w-full text-sm" />
           </div>
           <div className="flex items-center gap-4">
-            <button type="submit" disabled={scSaving} className="bg-orange-500 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+            <button type="submit" disabled={scSaving} className="btn btn-primary">
               {scSaving ? "Wird gespeichert…" : "SoundCloud-Track hinzufügen"}
             </button>
             {scMsg && <p className={`text-sm ${scMsg.startsWith("✓") ? "text-green-700" : "text-red-600"}`}>{scMsg}</p>}
@@ -317,7 +317,7 @@ export default function AdminMusikPage() {
           ))}
         </div>
       )}
-      </div>
+      </section>
     </main>
   );
 }

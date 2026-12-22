@@ -115,27 +115,29 @@ function GewinnspielDetailContent({ id }: { id: string }) {
     else { const d = await r.json() as { message?: string }; setMsg({ text: d.message ?? "Fehler", ok: false }); }
   }
 
-  if (loading) return <main className="site-shell py-10 text-center text-sm opacity-60">Lade…</main>;
-  if (!g) return <main className="site-shell py-10"><p className="text-sm">Gewinnspiel nicht gefunden.</p><Link href="/gewinnspiel" className="underline text-sm mt-2 block">← Zurück</Link></main>;
+  if (loading) return <main className="top-centered-main"><section className="card text-center py-8"><p className="text-sm text-arena-muted m-0">Lade…</p></section></main>;
+  if (!g) return <main className="top-centered-main"><section className="card text-center py-8"><p className="text-sm text-arena-muted m-0">Gewinnspiel nicht gefunden.</p><div className="mt-3"><Link href="/gewinnspiel" className="btn btn-sm">← Zurück</Link></div></section></main>;
 
   const now = new Date();
   const anmeldungLaeuft = g.status === "anmeldung" && now >= new Date(g.anmeldungVon) && now <= new Date(g.anmeldungBis);
   const needsAdresse = g.format === "print" || g.format === "both";
 
   return (
-    <main className="site-shell py-8 [overflow-wrap:anywhere]">
-      <Link href="/gewinnspiel" className="text-sm opacity-60 hover:opacity-100 mb-4 inline-block">← Alle Gewinnspiele</Link>
+    <main className="top-centered-main [overflow-wrap:anywhere]">
+      <section className="card">
+        <div>
+          <Link href="/gewinnspiel" className="text-sm text-arena-muted hover:text-arena-blue no-underline inline-block">← Alle Gewinnspiele</Link>
+        </div>
 
-      <div className="border rounded-xl overflow-hidden" style={{ borderColor: "var(--color-arena-border)" }}>
-        <div className="p-5">
+        <div>
           <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
             <div className="flex w-full min-w-0 flex-col gap-4 items-start sm:w-auto sm:flex-row">
               {g.coverImageUrl && (
                 <ProgressiveImg src={g.coverImageUrl} alt={g.buchTitel} className="w-24 rounded shadow-md flex-shrink-0 object-cover" style={{ aspectRatio: "2/3" }} />
               )}
               <div className="min-w-0 max-w-full">
-                <h1 className="text-2xl font-bold" style={{ color: "var(--color-arena-blue)" }}>{g.buchTitel}</h1>
-                <p className="text-sm opacity-70">von <Link href={`/autor/${g.autorUsername}`} className="underline">{g.autorName}</Link></p>
+                <h1 className="page-title">{g.buchTitel}</h1>
+                <p className="text-sm text-arena-muted mt-1 m-0">von <Link href={`/autor/${g.autorUsername}`} className="underline text-arena-link">{g.autorName}</Link></p>
               </div>
             </div>
             <span className={`text-sm px-3 py-1 rounded-full font-medium ${
@@ -160,7 +162,7 @@ function GewinnspielDetailContent({ id }: { id: string }) {
           </dl>
 
           {g.beschreibung && (
-            <p className="text-sm opacity-80 mb-4 p-3 rounded" style={{ background: "var(--color-arena-bg-secondary, #f9f9f9)" }}>
+            <p className="text-sm opacity-80 mb-4 p-3 rounded bg-arena-bg-light">
               {g.beschreibung}
             </p>
           )}
@@ -171,7 +173,7 @@ function GewinnspielDetailContent({ id }: { id: string }) {
             const ichHabTeilgenommen = g.hatTeilgenommen;
             if (ichHabGewonnen) {
               return (
-                <div className="mb-4 p-4 rounded-lg text-center" style={{ background: "var(--color-arena-yellow)", color: "var(--color-arena-blue)" }}>
+                <div className="mb-4 card-tip border-arena-yellow/45 text-center text-arena-blue">
                   <p className="text-2xl font-bold mb-1">Du hast gewonnen!</p>
                   <p className="text-sm font-medium">Du hast das Buch <strong>{g.buchTitel}</strong> gewonnen.</p>
                   <p className="text-xs opacity-70 mt-1">Der Autor wird sich bei dir melden.</p>
@@ -187,8 +189,7 @@ function GewinnspielDetailContent({ id }: { id: string }) {
               );
             }
             return (
-              <div className="mb-4 p-4 rounded-lg text-center font-bold text-lg"
-                style={{ background: "var(--color-arena-yellow)", color: "var(--color-arena-blue)" }}>
+              <div className="mb-4 card-tip border-arena-yellow/45 text-center font-bold text-lg text-arena-blue">
                 Gewinner: {g.gewinnerName}
               </div>
             );
@@ -215,17 +216,17 @@ function GewinnspielDetailContent({ id }: { id: string }) {
 
           {/* Adress-Formular (für Print) */}
           {showAdresseForm && (
-            <div className="mb-4 p-4 border rounded-lg" style={{ borderColor: "var(--color-arena-border)" }}>
+            <div className="mb-4 p-4 border border-arena-border-light rounded-lg">
               <p className="text-sm font-medium mb-3">Bitte gib deinen Namen und deine Versandadresse an (nur für den Gewinnfall):</p>
               <div className="flex flex-col gap-2">
                 <input placeholder="Vor- und Nachname *" value={name} onChange={(e) => setName(e.target.value)}
-                  className="border rounded px-3 py-1.5 text-sm" style={{ borderColor: "var(--color-arena-border)" }} />
+                  className="input-base w-full text-sm" />
                 <input placeholder="Straße und Hausnummer *" value={adresse} onChange={(e) => setAdresse(e.target.value)}
-                  className="border rounded px-3 py-1.5 text-sm" style={{ borderColor: "var(--color-arena-border)" }} />
+                  className="input-base w-full text-sm" />
                 <input placeholder="Ort / PLZ *" value={ort} onChange={(e) => setOrt(e.target.value)}
-                  className="border rounded px-3 py-1.5 text-sm" style={{ borderColor: "var(--color-arena-border)" }} />
+                  className="input-base w-full text-sm" />
                 <input placeholder="Land" value={land} onChange={(e) => setLand(e.target.value)}
-                  className="border rounded px-3 py-1.5 text-sm" style={{ borderColor: "var(--color-arena-border)" }} />
+                  className="input-base w-full text-sm" />
               </div>
             </div>
           )}
@@ -238,14 +239,13 @@ function GewinnspielDetailContent({ id }: { id: string }) {
           {/* Teilnahme-Bereich */}
           {anmeldungLaeuft && !g.hatTeilgenommen && (
             <div className="flex flex-col items-center gap-2">
-              <p className="w-full text-xs rounded-lg px-3 py-2 mb-1" style={{ background: "#eff6ff", color: "#1e40af" }}>
+              <p className="w-full card-info py-2.5 px-3 text-xs mb-1 text-arena-blue">
                 Für die Teilnahme ist ein Profil auf BuchArena erforderlich (z.&nbsp;B. als <Link href="/testleser" className="underline font-medium">Testleser</Link>, <Link href="/fuer-autoren" className="underline font-medium">Autor</Link>, <Link href="/sprecher" className="underline font-medium">Sprecher</Link> u.&nbsp;v.&nbsp;m.). Für Versand und Verlosung ist der Autor verantwortlich – nicht BuchArena.
               </p>
               <button
                 onClick={teilnehmen}
                 disabled={submitting}
-                className="w-full py-3 rounded-lg font-bold text-base transition-opacity disabled:opacity-50"
-                style={{ background: "var(--color-arena-blue)", color: "white" }}
+                className="btn btn-primary w-full py-3 font-bold text-base"
               >
                 {submitting ? "Wird angemeldet…" : needsAdresse && !showAdresseForm ? "Jetzt teilnehmen" : "Anmeldung bestätigen"}
               </button>
@@ -273,8 +273,8 @@ function GewinnspielDetailContent({ id }: { id: string }) {
 
           {/* Vorlagen für den Autor/Admin */}
           {account && (account.username === g.autorUsername || account.role === "ADMIN" || account.role === "SUPERADMIN") && (
-            <div className="mt-6 pt-5 border-t" style={{ borderColor: "var(--color-arena-border)" }}>
-              <p className="text-sm font-semibold mb-3" style={{ color: "var(--color-arena-blue)" }}>
+            <div className="mt-6 pt-5 border-t border-arena-border-light">
+              <p className="text-sm font-semibold mb-3 text-arena-blue">
                 Reel für dein Gewinnspiel erstellen
               </p>
               <div className="flex gap-3 flex-wrap">
@@ -285,7 +285,7 @@ function GewinnspielDetailContent({ id }: { id: string }) {
                   const href = `/social-media/beitrag-tool?format=9:16&bgImage=/gewinnspiel/${encodeURIComponent(file)}`;
                   return (
                     <div key={file} className="flex flex-col items-center gap-2">
-                      <div className="relative w-24 rounded overflow-hidden shadow border" style={{ aspectRatio: "9/16", borderColor: "var(--color-arena-border)" }}>
+                      <div className="relative w-24 rounded overflow-hidden shadow border border-arena-border-light" style={{ aspectRatio: "9/16" }}>
                         <Image
                           src={`/gewinnspiel/${file}`}
                           alt={label}
@@ -296,8 +296,7 @@ function GewinnspielDetailContent({ id }: { id: string }) {
                       </div>
                       <Link
                         href={href}
-                        className="text-xs px-3 py-1.5 rounded-lg font-semibold transition-opacity hover:opacity-80"
-                        style={{ background: "var(--color-arena-blue)", color: "white" }}
+                        className="btn btn-primary btn-sm"
                       >
                         Reel erstellen →
                       </Link>
@@ -308,7 +307,7 @@ function GewinnspielDetailContent({ id }: { id: string }) {
             </div>
           )}
         </div>
-      </div>
+      </section>
     </main>
   );
 }

@@ -41,9 +41,9 @@ export default function PasswortVergessenPage() {
 
   return (
     <main className="auth-centered-main">
-      <section className="w-full max-w-[520px] rounded-xl bg-white p-5 box-border">
-        <h1>Passwort vergessen</h1>
-        <p className="mt-2 mb-4">
+      <section className="w-full max-w-[480px] rounded-2xl bg-white p-6 sm:p-8 box-border border border-arena-border-light shadow-sm">
+        <h1 className="text-2xl font-extrabold text-arena-blue tracking-tight mb-2">Passwort vergessen</h1>
+        <p className="mt-0 mb-4 text-sm text-arena-muted">
           Gib deine E-Mail-Adresse ein. Du erhältst einen Link zum Zurücksetzen.
         </p>
 

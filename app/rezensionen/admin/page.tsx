@@ -114,7 +114,7 @@ export default function ReviewsAdminPage() {
         {/* Header */}
         <div className="flex justify-between items-start flex-wrap gap-2">
           <div>
-            <h1>Rezensionen verwalten</h1>
+            <h1 className="page-title">Rezensionen verwalten</h1>
             <p className="text-arena-muted mt-1">Übersicht aller eingereichten Buchrezensionen</p>
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -136,8 +136,8 @@ export default function ReviewsAdminPage() {
             <div className="text-2xl font-bold">{reviews.length}</div>
             <div className="text-[0.85rem] text-[#888]">Gesamt</div>
           </div>
-          <div className="bg-orange-50 rounded-lg p-3">
-            <div className="text-2xl font-bold text-orange-600">{pendingCount}</div>
+          <div className="bg-arena-yellow/10 border border-arena-yellow/25 rounded-lg p-3">
+            <div className="text-2xl font-bold text-arena-blue">{pendingCount}</div>
             <div className="text-[0.85rem] text-[#888]">Ausstehend</div>
           </div>
           <div className="bg-green-50 rounded-lg p-3">
@@ -175,7 +175,7 @@ export default function ReviewsAdminPage() {
                   <div className="flex-1 min-w-0 grid gap-2">
                     <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.8rem] font-medium w-fit ${
                       review.status === "pending"
-                        ? "bg-orange-50 text-orange-700"
+                        ? "bg-amber-50 text-amber-800 border border-amber-200"
                         : "bg-green-50 text-green-800"
                     }`}>
                       {review.status === "pending" ? "Ausstehend" : "✓ Bearbeitet"}

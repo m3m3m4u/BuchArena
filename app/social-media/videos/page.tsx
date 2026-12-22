@@ -284,7 +284,7 @@ export default function ReviewVideosPage() {
     <main className="top-centered-main">
       <section className="card">
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <h1>Videos zur Kontrolle</h1>
+          <h1 className="page-title">Videos zur Kontrolle</h1>
           <Link href="/social-media" className="btn btn-sm">← Zurück</Link>
         </div>
 
@@ -454,7 +454,7 @@ export default function ReviewVideosPage() {
                           </button>
                           <button
                             type="button"
-                            className="btn btn-sm inline-flex items-center gap-1 !border-orange-400 !text-orange-700 hover:!bg-orange-50"
+                            className="btn btn-sm inline-flex items-center gap-1 border-amber-300 text-amber-800 hover:bg-amber-50"
                             disabled={isBusy}
                             onClick={() => { setFeedbackTarget(v); setFeedbackNote(v.reviewNote ?? ""); }}
                             title="Fehler melden"
@@ -476,10 +476,10 @@ export default function ReviewVideosPage() {
                   {/* Vorhandenes Feedback anzeigen */}
                   {v.reviewNote && (
                     <div className="px-3 pb-3 -mt-1">
-                      <p className="text-xs rounded-lg bg-orange-50 border border-orange-200 px-2.5 py-1.5 text-orange-800">
+                      <p className="text-xs rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1.5 text-amber-900">
                         <strong>Feedback:</strong> {v.reviewNote}
                         {v.reviewedAt && (
-                          <span className="text-orange-500 ml-1">({formatDate(v.reviewedAt)})</span>
+                          <span className="text-amber-700 ml-1">({formatDate(v.reviewedAt)})</span>
                         )}
                       </p>
                     </div>

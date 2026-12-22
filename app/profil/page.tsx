@@ -1192,7 +1192,7 @@ function ProfilPageInner() {
     return (
       <main className="centered-main">
         <section className="card">
-          <h1 className="text-2xl font-bold">Profil</h1>
+          <h1 className="page-title">Profil</h1>
           <p>Bitte zuerst anmelden, um dein Profil auszufüllen.</p>
           <Link href="/auth" className="btn">
             Zur Anmeldung
@@ -1215,7 +1215,7 @@ function ProfilPageInner() {
   return (
     <main className="centered-main">
       <section className="card">
-        <h1 className="text-2xl font-bold">Profil ausfüllen</h1>
+        <h1 className="page-title">Profil ausfüllen</h1>
         {account.role === "SUPERADMIN" && requestedUser && (
           <p>
             Profil von <strong>{targetUsername}</strong>

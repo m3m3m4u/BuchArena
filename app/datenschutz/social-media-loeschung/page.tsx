@@ -43,7 +43,7 @@ export default async function PublicSocialMediaDataDeletionPage({
   return (
     <main className="top-centered-main">
       <section className="card max-w-2xl">
-        <h1 className="font-sans text-2xl font-extrabold text-arena-blue">
+        <h1 className="page-title">
           Datenlöschung – Social-Media-Integration (Meta / Instagram)
         </h1>
 

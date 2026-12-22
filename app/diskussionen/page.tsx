@@ -365,7 +365,7 @@ export default function DiskussionenPage() {
     return (
       <main className="top-centered-main">
         <section className="card">
-          <h1 className="text-2xl font-bold">Treffpunkt</h1>
+          <h1 className="page-title">Treffpunkt</h1>
           <p>
             Bitte <Link href="/auth">melde dich an</Link>, um am Treffpunkt
             teilzunehmen.
@@ -379,7 +379,7 @@ export default function DiskussionenPage() {
     <main className="top-centered-main">
       <section className="card">
         <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4">
-          <h1 className="text-2xl font-bold">Treffpunkt</h1>
+          <h1 className="page-title">Treffpunkt</h1>
           <div className="flex flex-wrap gap-2 w-full sm:w-auto">
             <button
               className="btn text-sm sm:text-base"

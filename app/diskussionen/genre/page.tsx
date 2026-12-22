@@ -8,7 +8,7 @@ export default function GenreTreffpunktPage() {
     <main className="top-centered-main">
       <section className="card">
         <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4">
-          <h1 className="text-xl sm:text-2xl">Genre-Treffpunkt</h1>
+          <h1 className="page-title">Genre-Treffpunkt</h1>
           <Link href="/diskussionen" className="btn text-sm sm:text-base">← Treffpunkt</Link>
         </div>
 

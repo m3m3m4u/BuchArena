@@ -612,7 +612,7 @@ export default function BuchempfehlungPage() {
                 value={prefs.freeText}
                 onChange={(e) => setPrefs((p) => ({ ...p, freeText: e.target.value }))}
                 placeholder="z.B. Ich mag Geschichten mit starken Charakteren ..."
-                className="w-full rounded-lg border border-arena-border p-3 text-sm resize-none focus:outline-none focus:border-arena-blue-light"
+                className="input-base w-full text-sm resize-none"
                 rows={3}
               />
               <button

@@ -249,7 +249,7 @@ export default function AdminGewinnspielePage() {
               >
                 {s === "all" ? "Alle" : STATUS_LABEL[s]}
                 {s === "vorschlag" && list.filter(g => g.status === "vorschlag").length > 0 && (
-                  <span className="ml-1.5 bg-orange-500 text-white text-[10px] rounded-full px-1.5 py-0.5 font-bold">
+                  <span className="ml-1.5 bg-arena-yellow text-arena-blue text-[10px] rounded-full px-1.5 py-0.5 font-bold">
                     {list.filter(g => g.status === "vorschlag").length}
                   </span>
                 )}
@@ -366,10 +366,10 @@ export default function AdminGewinnspielePage() {
                     <div className="flex flex-wrap items-center gap-2 mb-1.5 font-sans">
                       <span className="font-sans font-bold text-base leading-tight text-arena-blue">{g.buchTitel}</span>
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                        g.status === "vorschlag" ? "bg-orange-50 text-orange-800 border border-orange-200" :
+                        g.status === "vorschlag" ? "bg-amber-50 text-amber-800 border border-amber-200" :
                         g.status === "anmeldung" ? "bg-green-50 text-green-800 border border-green-200" :
                         g.status === "verlost" ? "bg-amber-50 text-amber-800 border border-amber-200" :
-                        g.status === "versendet" ? "bg-blue-50 text-blue-800 border border-blue-200" :
+                        g.status === "versendet" ? "bg-arena-blue/10 text-arena-blue border border-arena-blue/20" :
                         "bg-arena-bg text-arena-muted border border-arena-border-light"
                       }`}>
                         {STATUS_LABEL[g.status] ?? g.status}
@@ -416,24 +416,24 @@ export default function AdminGewinnspielePage() {
                       </div>
                     ) : aktivId === g._id ? (
                       /* Aktivierungs-Formular für Vorschläge */
-                      <div className="mt-3 p-4 rounded-xl border border-orange-200 bg-orange-50 font-sans">
-                        <p className="text-xs font-bold text-orange-900 mb-3">Zeiträume festlegen und Gewinnspiel aktivieren</p>
+                      <div className="mt-3 card-tip p-4 font-sans">
+                        <p className="text-xs font-bold text-arena-blue mb-3">Zeiträume festlegen und Gewinnspiel aktivieren</p>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           <label className="flex flex-col gap-1 font-sans">
-                            <span className="font-bold text-orange-950 text-[10px] uppercase">Anmeldung von *</span>
-                            <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem] border-orange-200"
+                            <span className="font-bold text-arena-blue text-[10px] uppercase">Anmeldung von *</span>
+                            <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                               value={aktivFields.anmeldungVon}
                               onChange={(e) => setAktivFields((f) => ({ ...f, anmeldungVon: e.target.value }))} />
                           </label>
                           <label className="flex flex-col gap-1 font-sans">
-                            <span className="font-bold text-orange-950 text-[10px] uppercase">Anmeldung bis *</span>
-                            <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem] border-orange-200"
+                            <span className="font-bold text-arena-blue text-[10px] uppercase">Anmeldung bis *</span>
+                            <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                               value={aktivFields.anmeldungBis}
                               onChange={(e) => setAktivFields((f) => ({ ...f, anmeldungBis: e.target.value }))} />
                           </label>
                           <label className="flex flex-col gap-1 font-sans">
-                            <span className="font-bold text-orange-950 text-[10px] uppercase">Ziehung am *</span>
-                            <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem] border-orange-200"
+                            <span className="font-bold text-arena-blue text-[10px] uppercase">Ziehung am *</span>
+                            <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                               value={aktivFields.ziehungAm}
                               onChange={(e) => setAktivFields((f) => ({ ...f, ziehungAm: e.target.value }))} />
                           </label>
@@ -442,7 +442,7 @@ export default function AdminGewinnspielePage() {
                           <button
                             onClick={() => void aktivieren(g._id)}
                             disabled={aktivSaving}
-                            className="btn btn-sm btn-primary font-sans bg-orange-600 border-orange-600 text-white"
+                            className="btn btn-sm btn-primary font-sans"
                           >
                             {aktivSaving ? "Wird aktiviert…" : "Jetzt aktivieren"}
                           </button>
@@ -477,7 +477,7 @@ export default function AdminGewinnspielePage() {
                         setAktivId(g._id);
                         setAktivFields({ anmeldungVon: "", anmeldungBis: "", ziehungAm: "" });
                       }}
-                      className="btn btn-sm btn-primary font-sans bg-orange-600 border-orange-600 text-white"
+                      className="btn btn-sm btn-primary font-sans"
                     >
                       Aktivieren
                     </button>

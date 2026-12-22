@@ -373,8 +373,8 @@ const allgemeinFaq: FaqItem[] = [
 export default function InfoPage() {
   return (
     <main className="centered-main">
-      <section className="w-full max-w-[1100px] rounded-2xl border border-arena-border-light bg-white p-12 max-sm:px-4 max-sm:py-6 shadow-xs">
-        <h1 className="font-sans mb-2 text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight">
+      <section className="card block">
+        <h1 className="page-title mb-2">
           FAQ – Häufige Fragen
         </h1>
         <p className="font-sans text-[0.95rem] text-arena-muted leading-relaxed mb-10">

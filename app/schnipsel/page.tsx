@@ -94,7 +94,7 @@ export default function BucharenaSnippetsPage() {
 
   return (
     <main className="top-centered-main">
-      <section className="card gap-5 max-w-[700px]">
+      <section className="card gap-4">
         <div className="text-center">
           <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Schnipsel einreichen</h1>
           <p className="font-sans text-arena-muted mt-1.5 text-sm">Teile einen Text-Schnipsel aus einem Buch – optional mit Audio-Aufnahme!</p>

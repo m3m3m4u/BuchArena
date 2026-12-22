@@ -43,7 +43,7 @@ function getDynamicStatusBadge(g: Gewinnspiel): { label: string; className: stri
   if (g.status === "anmeldung") {
     const now = new Date();
     if (g.anmeldungVon && now < new Date(g.anmeldungVon)) {
-      return { label: "Demnächst", className: "bg-blue-50 text-blue-700 border-blue-200" };
+      return { label: "Demnächst", className: "bg-arena-blue/10 text-arena-blue border-arena-blue/20" };
     }
     if (g.anmeldungBis && now > new Date(g.anmeldungBis)) {
       return { label: "Anmeldung beendet", className: "bg-amber-50 text-amber-800 border-amber-200" };
@@ -51,7 +51,7 @@ function getDynamicStatusBadge(g: Gewinnspiel): { label: string; className: stri
     return { label: "Anmeldung läuft", className: "bg-green-50 text-green-700 border-green-200" };
   }
   if (g.status === "verlost") return { label: "Gewinner gezogen", className: "bg-yellow-50 text-yellow-800 border-yellow-200" };
-  if (g.status === "versendet") return { label: "Versendet", className: "bg-blue-50 text-blue-800 border-blue-200" };
+  if (g.status === "versendet") return { label: "Versendet", className: "bg-arena-blue/10 text-arena-blue border-arena-blue/20" };
   return { label: STATUS_LABEL[g.status] ?? g.status, className: "bg-slate-50 text-slate-700 border border-slate-200" };
 }
 
@@ -83,13 +83,14 @@ export default function GewinnspielUebersichtPage() {
   const pageItems = displayed.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
   return (
     <main className="top-centered-main">
-      <div className="w-full flex items-center justify-between mb-6 flex-wrap gap-3">
+      <section className="card">
+      <div className="w-full flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0 flex items-center gap-2">
+          <h1 className="page-title flex items-center gap-2">
             <GiftIcon className="h-6 w-6 text-arena-blue" />
             Gewinnspiele
           </h1>
-          <p className="font-sans text-sm text-arena-muted mt-1.5">
+          <p className="font-sans text-sm text-arena-muted mt-1.5 m-0">
             Bücher gewinnen – direkt von den Autoren der BuchArena-Community
           </p>
         </div>
@@ -103,19 +104,19 @@ export default function GewinnspielUebersichtPage() {
       </div>
 
       {/* Hinweis-Banner */}
-      <div className="mb-6 rounded-xl overflow-hidden border border-arena-border-light shadow-xs bg-white w-full max-w-[1100px]">
-        <div className="px-4 py-3 text-sm flex items-center gap-2 font-semibold bg-linear-to-r from-[var(--color-arena-yellow)] to-[#ca9a09] text-[var(--color-arena-blue)]">
-          <ExclamationTriangleIcon className="h-5 w-5 flex-shrink-0" />
+      <div className="card-info p-0 overflow-hidden w-full">
+        <div className="px-4 py-3 text-sm flex items-start gap-2.5 text-arena-blue bg-arena-yellow/10 border-b border-arena-border-light">
+          <ExclamationTriangleIcon className="h-5 w-5 flex-shrink-0 text-arena-blue mt-0.5" />
           <span><strong>Hinweis:</strong> Für die Durchführung der Gewinnspiele, Verlosungen und den Versand der Gewinne sind ausschließlich die jeweiligen Autoren verantwortlich. BuchArena übernimmt keine Haftung.</span>
         </div>
-        <div className="px-4 py-3 text-sm bg-blue-50/50 text-blue-900 flex items-start gap-2 leading-relaxed border-t border-arena-border-light">
-          <InformationCircleIcon className="h-5 w-5 flex-shrink-0 text-blue-700 mt-0.5" />
-          <span><strong>Teilnahme:</strong> Um an einem Gewinnspiel teilzunehmen, benötigst du ein Profil auf BuchArena – z.&nbsp;B. als <Link href="/testleser" className="underline font-semibold hover:text-blue-700">Testleser</Link>, <Link href="/fuer-autoren" className="underline font-semibold hover:text-blue-700">Autor</Link>, <Link href="/sprecher" className="underline font-semibold hover:text-blue-700">Sprecher</Link>, <Link href="/blogger" className="underline font-semibold hover:text-blue-700">Blogger</Link>, <Link href="/lektoren" className="underline font-semibold hover:text-blue-700">Lektor</Link> oder <Link href="/verlage" className="underline font-semibold hover:text-blue-700">Verlag</Link>.</span>
+        <div className="px-4 py-3 text-sm flex items-start gap-2.5 text-arena-text leading-relaxed">
+          <InformationCircleIcon className="h-5 w-5 flex-shrink-0 text-arena-blue-light mt-0.5" />
+          <span><strong>Teilnahme:</strong> Um an einem Gewinnspiel teilzunehmen, benötigst du ein Profil auf BuchArena – z.&nbsp;B. als <Link href="/testleser" className="text-arena-link underline font-semibold hover:opacity-80">Testleser</Link>, <Link href="/fuer-autoren" className="text-arena-link underline font-semibold hover:opacity-80">Autor</Link>, <Link href="/sprecher" className="text-arena-link underline font-semibold hover:opacity-80">Sprecher</Link>, <Link href="/blogger" className="text-arena-link underline font-semibold hover:opacity-80">Blogger</Link>, <Link href="/lektoren" className="text-arena-link underline font-semibold hover:opacity-80">Lektor</Link> oder <Link href="/verlage" className="text-arena-link underline font-semibold hover:opacity-80">Verlag</Link>.</span>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="segmented-control max-w-[440px] mb-6">
+      <div className="segmented-control max-w-[440px]">
         <button
           type="button"
           onClick={() => setTab("aktiv")}
@@ -223,6 +224,7 @@ export default function GewinnspielUebersichtPage() {
           )}
         </div>
       )}
+      </section>
     </main>
   );
 }

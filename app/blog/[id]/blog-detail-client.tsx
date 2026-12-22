@@ -34,7 +34,7 @@ export default function BlogDetailClient({
           ← Zurück zur Übersicht
         </Link>
 
-        <h1 className="text-2xl font-bold text-arena-blue">{post.title}</h1>
+        <h1 className="page-title">{post.title}</h1>
         <p className="text-xs text-gray-400">
           von{" "}
           <Link href={`/profil?user=${encodeURIComponent(post.authorUsername)}`} className="hover:underline">

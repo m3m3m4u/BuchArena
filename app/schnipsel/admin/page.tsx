@@ -104,7 +104,7 @@ export default function SnippetsAdminPage() {
         {/* Header */}
         <div className="flex justify-between items-start flex-wrap gap-2">
           <div>
-            <h1>Schnipsel verwalten</h1>
+            <h1 className="page-title">Schnipsel verwalten</h1>
             <p className="text-arena-muted mt-1">Übersicht aller eingereichten Buch-Schnipsel</p>
           </div>
           <button onClick={handleExport} className="btn flex items-center gap-1.5" disabled={snippets.length === 0}>
@@ -118,8 +118,8 @@ export default function SnippetsAdminPage() {
             <div className="text-2xl font-bold">{snippets.length}</div>
             <div className="text-sm text-[#888]">Gesamt</div>
           </div>
-          <div className="bg-orange-50 rounded-lg p-3">
-            <div className="text-2xl font-bold text-orange-600">{pendingCount}</div>
+          <div className="bg-arena-yellow/10 border border-arena-yellow/25 rounded-lg p-3">
+            <div className="text-2xl font-bold text-arena-blue">{pendingCount}</div>
             <div className="text-sm text-[#888]">Ausstehend</div>
           </div>
           <div className="bg-green-50 rounded-lg p-3">
@@ -147,11 +147,11 @@ export default function SnippetsAdminPage() {
                   <div className="flex-1 min-w-0 grid gap-2">
                     {/* Status + Audio badges */}
                     <div className="flex gap-1.5 flex-wrap">
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.8rem] font-medium ${snippet.status === "pending" ? "bg-orange-50 text-orange-700" : "bg-green-50 text-green-800"}`}>
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.8rem] font-medium ${snippet.status === "pending" ? "bg-amber-50 text-amber-800 border border-amber-200" : "bg-green-50 text-green-800"}`}>
                         {snippet.status === "pending" ? "Ausstehend" : "✓ Bearbeitet"}
                       </span>
                       {snippet.audioFileName && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.8rem] font-medium bg-blue-50 text-blue-800">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.8rem] font-medium bg-arena-blue/10 text-arena-blue">
                           <MusicalNoteIcon className="w-3.5 h-3.5" />Audio
                         </span>
                       )}

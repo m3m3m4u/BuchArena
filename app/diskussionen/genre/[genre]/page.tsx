@@ -287,7 +287,7 @@ export default function GenreDiskussionenPage() {
     return (
       <main className="top-centered-main">
         <section className="card">
-          <h1>Genre nicht gefunden</h1>
+          <h1 className="page-title">Genre nicht gefunden</h1>
           <Link href="/diskussionen/genre" className="btn">← Genre-Treffpunkt</Link>
         </section>
       </main>
@@ -298,7 +298,7 @@ export default function GenreDiskussionenPage() {
     return (
       <main className="top-centered-main">
         <section className="card">
-          <h1>Genre-Treffpunkt: {genre}</h1>
+          <h1 className="page-title">Genre-Treffpunkt: {genre}</h1>
           <p>
             Bitte <Link href="/auth">melde dich an</Link>, um am Genre-Treffpunkt teilzunehmen.
           </p>
@@ -316,7 +316,7 @@ export default function GenreDiskussionenPage() {
             <p className="text-xs text-arena-muted m-0">
               <Link href="/diskussionen/genre" className="hover:underline">Genre-Treffpunkt</Link>
             </p>
-            <h1 className="text-xl sm:text-2xl m-0">{genre}</h1>
+            <h1 className="page-title">{genre}</h1>
           </div>
           <div className="flex flex-wrap gap-2 w-full sm:w-auto">
             <Link href="/diskussionen/genre" className="btn text-sm sm:text-base">← Genres</Link>

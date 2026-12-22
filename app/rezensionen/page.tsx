@@ -44,7 +44,7 @@ export default function BucharenaReviewsPage() {
 
   return (
     <main className="top-centered-main">
-      <section className="card gap-[1.2rem]">
+      <section className="card gap-4">
         {/* Header */}
         <div className="text-center">
           <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Rezensionen einreichen</h1>

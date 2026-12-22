@@ -156,8 +156,8 @@ export default function BuecherContent({
   return (
     <main className="top-centered-main">
       {/* Buchtipp-Banner */}
-      <Link href="/buchempfehlung" className="card no-underline text-inherit hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex gap-4 items-center bg-gradient-to-br from-[var(--color-arena-yellow)] to-[#ca9a09] border-none text-[var(--color-arena-blue)] p-5">
-        <div className="p-3 bg-white/20 rounded-xl flex-shrink-0">
+      <Link href="/buchempfehlung" className="w-full max-w-[1100px] rounded-2xl border border-arena-yellow/45 bg-white shadow-xs no-underline hover:border-arena-blue hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex gap-4 items-center text-arena-blue p-4 sm:p-5">
+        <div className="p-3 bg-arena-yellow/15 rounded-xl flex-shrink-0">
           <SparklesIcon className="h-6 w-6 text-arena-blue" />
         </div>
         <div className="min-w-0 flex-1 font-sans">
@@ -229,7 +229,7 @@ export default function BuecherContent({
           </p>
         ) : (
           <>
-          <div className="grid gap-3 min-[1200px]:grid-cols-2 mt-4">
+          <div className="grid gap-3 min-[700px]:grid-cols-2 mt-4">
             {pagedBooks.map((book) => (
               <Link
                 href={`/buch/${book.id}`}
@@ -243,7 +243,7 @@ export default function BuecherContent({
                       {book.coverImageUrl ? (
                         <ProgressiveImage src={book.coverImageUrl} alt={`Cover von ${book.title}`} fill className="object-contain rounded-lg p-1" sizes="100px" />
                       ) : (
-                        <span className="font-sans px-6 py-10">Kein Cover</span>
+                        <span className="font-sans px-2 text-center">Kein Cover</span>
                       )}
                     </div>
                     <div className="min-w-0 flex flex-col justify-between h-full">

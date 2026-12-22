@@ -120,43 +120,70 @@ export default function SiteHeader() {
     }
   }
 
+  function isActive(href: string, extraPrefixes: string[] = [], excludePrefixes: string[] = []) {
+    if (excludePrefixes.some((p) => pathname === p || pathname.startsWith(p + "/"))) return false;
+    if (pathname === href || pathname.startsWith(href + "/")) return true;
+    return extraPrefixes.some((p) => pathname === p || pathname.startsWith(p + "/"));
+  }
+
+  function publicLinkProps(href: string, extraPrefixes: string[] = [], excludePrefixes: string[] = []) {
+    const active = isActive(href, extraPrefixes, excludePrefixes);
+    return {
+      "aria-current": active ? ("page" as const) : undefined,
+      className: `header-link-public w-full xl:w-auto ${active ? "bg-white/15 text-arena-yellow font-semibold" : ""}`,
+    };
+  }
+
+  function memberLinkProps(href: string, extraPrefixes: string[] = [], excludePrefixes: string[] = []) {
+    const active = isActive(href, extraPrefixes, excludePrefixes);
+    return {
+      "aria-current": active ? ("page" as const) : undefined,
+      className: `header-link-member w-full xl:w-auto ${active ? "bg-arena-blue/10 text-arena-blue font-semibold" : ""}`,
+    };
+  }
+
   const publicLinks = (
     <>
-      <Link href="/buecher" className="header-link-public w-full xl:w-auto">Bücher</Link>
-      <Link href="/autoren" className="header-link-public w-full xl:w-auto">Autoren</Link>
-      <Link href="/sprecher" className="header-link-public w-full xl:w-auto">Sprecher</Link>
-      <Link href="/blogger" className="header-link-public w-full xl:w-auto">Blogger</Link>
-      <Link href="/testleser" className="header-link-public w-full xl:w-auto">(Test)Leser</Link>
-      <Link href="/lektoren" className="header-link-public w-full xl:w-auto">Lektoren</Link>
-      {verlageCount > 0 && <Link href="/verlage" className="header-link-public w-full xl:w-auto">Verlage</Link>}
-      <Link href="/schreibwerkstatt" className="header-link-public w-full xl:w-auto">Schreibwerkstatt</Link>
-      <Link href="/blog" className="header-link-public w-full xl:w-auto">Blog</Link>
-      <Link href="/podcast" className="header-link-public w-full xl:w-auto">Podcast</Link>
-      <Link href="/kalender" className="header-link-public w-full xl:w-auto">Kalender</Link>
-      {!loggedIn && <Link href="/auth" className="header-link-public w-full xl:w-auto font-bold">Anmelden</Link>}
+      <Link href="/buecher" {...publicLinkProps("/buecher", ["/buch"])}>Bücher</Link>
+      <Link href="/autoren" {...publicLinkProps("/autoren", ["/autor"])}>Autoren</Link>
+      <Link href="/sprecher" {...publicLinkProps("/sprecher")}>Sprecher</Link>
+      <Link href="/blogger" {...publicLinkProps("/blogger")}>Blogger</Link>
+      <Link href="/testleser" {...publicLinkProps("/testleser")}>(Test)Leser</Link>
+      <Link href="/lektoren" {...publicLinkProps("/lektoren")}>Lektoren</Link>
+      {verlageCount > 0 && <Link href="/verlage" {...publicLinkProps("/verlage")}>Verlage</Link>}
+      <Link href="/schreibwerkstatt" {...publicLinkProps("/schreibwerkstatt")}>Schreibwerkstatt</Link>
+      <Link href="/blog" {...publicLinkProps("/blog")}>Blog</Link>
+      <Link href="/podcast" {...publicLinkProps("/podcast")}>Podcast</Link>
+      <Link href="/kalender" {...publicLinkProps("/kalender")}>Kalender</Link>
+      {!loggedIn && <Link href="/auth" {...publicLinkProps("/auth")}>Anmelden</Link>}
     </>
   );
 
   const loggedInLinks = (
     <>
-      <Link href="/lesezeichen" className="header-link-member w-full xl:w-auto">Lesezeichen</Link>
-      <Link href="/diskussionen" className="header-link-member w-full xl:w-auto">Treffpunkt</Link>
-      <Link href="/buchzirkel" className="header-link-member w-full xl:w-auto">Buchzirkel</Link>
-      <Link href="/gewinnspiel" className="header-link-member w-full xl:w-auto">Gewinnspiele</Link>
-      <Link href="/tipps" className="header-link-member w-full xl:w-auto">Tipps</Link>
-      <Link href="/nachrichten" className="header-link-member w-full xl:w-auto">
-        Nachrichten{unreadCount > 0 && <span className="ml-1 inline-flex items-center justify-center rounded-full bg-[var(--color-arena-blue)] text-[var(--color-arena-yellow)] text-[0.65rem] font-bold min-w-[18px] h-[18px] px-1 leading-none">{unreadCount}</span>}
+      <Link href="/lesezeichen" {...memberLinkProps("/lesezeichen")}>Lesezeichen</Link>
+      <Link href="/diskussionen" {...memberLinkProps("/diskussionen")}>Treffpunkt</Link>
+      <Link href="/buchzirkel" {...memberLinkProps("/buchzirkel")}>Buchzirkel</Link>
+      <Link href="/gewinnspiel" {...memberLinkProps("/gewinnspiel")}>Gewinnspiele</Link>
+      <Link href="/tipps" {...memberLinkProps("/tipps")}>Tipps</Link>
+      <Link href="/nachrichten" {...memberLinkProps("/nachrichten")}>
+        Nachrichten{unreadCount > 0 && <span className="ml-1 inline-flex items-center justify-center rounded-full bg-arena-blue text-arena-yellow text-[0.65rem] font-bold min-w-[18px] h-[18px] px-1 leading-none">{unreadCount}</span>}
       </Link>
-      <Link href="/profil" className="header-link-member w-full xl:w-auto">Mein Profil</Link>
+      <Link href="/profil" {...memberLinkProps("/profil")}>Mein Profil</Link>
     </>
   );
 
   const socialMediaLink = (
     <>
       {hasPublisherAccess && (
-        <Link href="/social-media/planer" className="header-link-member w-full xl:w-auto">Social-Media-Planer</Link>
+        <Link href="/social-media/planer" {...memberLinkProps("/social-media/planer")}>Social-Media-Planer</Link>
       )}
-      <Link href="/social-media" className="header-link-member w-full xl:w-auto">Reels und Beiträge für Social Media</Link>
+      <Link
+        href="/social-media"
+        {...memberLinkProps("/social-media", [], hasPublisherAccess ? ["/social-media/planer"] : [])}
+      >
+        Reels und Beiträge für Social Media
+      </Link>
     </>
   );
 
@@ -164,19 +191,19 @@ export default function SiteHeader() {
     <header ref={headerRef} className="flex-shrink-0 z-50">
       {/* Impersonation-Banner */}
       {impersonating && (
-        <div style={{ background: "#f59e0b", color: "#1e1b4b" }} className="flex items-center justify-between px-4 py-1.5 text-sm font-medium">
+        <div className="flex items-center justify-between px-4 py-1.5 text-sm font-medium bg-arena-yellow text-arena-blue">
           <span>Du siehst die Seite als <strong>{impersonating}</strong></span>
           <button
             type="button"
             onClick={stopImpersonate}
-            className="ml-4 px-3 py-0.5 rounded text-xs font-bold border border-[#1e1b4b]/30 hover:bg-[#d97706] transition-colors"
+            className="ml-4 px-3 py-0.5 rounded text-xs font-bold border border-arena-blue/30 hover:bg-arena-blue/10 transition-colors cursor-pointer"
           >
             ← Zurück zu Admin
           </button>
         </div>
       )}
       {/* Obere Zeile – für alle sichtbar (blau) */}
-      <div className="border-b border-[var(--color-arena-blue-light)]" style={{ background: "var(--color-arena-blue)", color: "#fff" }}>
+      <div className="border-b border-arena-blue-light bg-arena-blue text-white">
         <div className="site-shell flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 no-underline text-white">
             <Image src="/logo.png" alt="BuchArena" width={32} height={32} className="rounded-full" />
@@ -184,7 +211,7 @@ export default function SiteHeader() {
           </Link>
 
           {/* Desktop */}
-          <nav aria-label="Hauptnavigation" className="hidden xl:flex gap-1.5">{publicLinks}</nav>
+          <nav aria-label="Hauptnavigation" className="hidden xl:flex gap-1">{publicLinks}</nav>
 
           {/* Hamburger (mobil) */}
           <button
@@ -205,9 +232,9 @@ export default function SiteHeader() {
 
       {/* Untere Zeile – nur für eingeloggte (weich/weiß) */}
       {loggedIn && (
-        <div className="hidden xl:block border-b border-arena-border-light" style={{ background: "#ffffff", color: "var(--color-arena-blue)" }}>
-          <div className="site-shell">
-            <nav aria-label="Mitgliedernavigation" className="flex gap-1.5 items-center py-0.5">
+        <div className="hidden xl:block border-b border-arena-border-light bg-white text-arena-blue">
+          <div className="site-shell py-1.5">
+            <nav aria-label="Mitgliedernavigation" className="flex gap-1 items-center">
               {loggedInLinks}
               <span className="flex-1" />
               {socialMediaLink}
@@ -221,11 +248,11 @@ export default function SiteHeader() {
         <>
           <div className="xl:hidden fixed inset-0 bg-black/30 z-40" style={{ top: headerHeight }} onClick={toggle} />
           <nav id="mobile-navigation" aria-label="Mobile Navigation" className="xl:hidden fixed right-0 bottom-0 w-[320px] max-w-[90vw] z-50 border-l border-arena-border overflow-y-auto overscroll-contain flex flex-col gap-0 p-0 bg-white" style={{ top: headerHeight }}>
-            <div className="flex flex-col gap-1.5 p-4" style={{ background: "var(--color-arena-blue)", color: "#fff" }}>
+            <div className="flex flex-col gap-1 p-4 bg-arena-blue text-white">
               {publicLinks}
             </div>
             {loggedIn && (
-              <div className="flex flex-col gap-1.5 p-4 border-t border-arena-border-light" style={{ background: "#ffffff", color: "var(--color-arena-blue)" }}>
+              <div className="flex flex-col gap-1 p-4 border-t border-arena-border-light bg-white text-arena-blue">
                 {loggedInLinks}
                 {socialMediaLink}
               </div>

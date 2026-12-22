@@ -862,7 +862,7 @@ export default function AdminPage() {
     return (
       <main className="centered-main">
         <section className="card">
-          <h1>Admin</h1>
+          <h1 className="page-title">Admin</h1>
           <p>Bitte zuerst anmelden.</p>
           <Link href="/auth" className="btn">
             Zur Anmeldung
@@ -1411,7 +1411,7 @@ export default function AdminPage() {
                               <a href={`/buchzirkel/${z._id}`} target="_blank" rel="noreferrer" className="hover:underline">{z.titel}</a>
                             </td>
                             <td style={{ padding: "0.4rem 0.5rem", whiteSpace: "nowrap" }}>
-                              <span style={{ background: z.typ === "betaleser" ? "#dbeafe" : "#dcfce7", color: z.typ === "betaleser" ? "#1e40af" : "#15803d", borderRadius: 999, padding: "1px 8px", fontSize: "0.75rem", fontWeight: 600 }}>{z.typ}</span>
+                              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${z.typ === "betaleser" ? "bg-arena-blue/10 text-arena-blue" : "bg-arena-yellow/20 text-arena-blue"}`}>{z.typ}</span>
                             </td>
                             <td style={{ padding: "0.3rem 0.5rem", whiteSpace: "nowrap" }}>
                               <select
@@ -1433,7 +1433,7 @@ export default function AdminPage() {
                                 <button
                                   title={`@${cleanInstaHandle(z.veranstalterInstagram)} kopieren`}
                                   onClick={() => void navigator.clipboard.writeText(cleanInstaHandle(z.veranstalterInstagram))}
-                                  style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.78rem", color: "#9333ea", background: "#f3e8ff", border: "none", borderRadius: 6, padding: "2px 8px", cursor: "pointer", fontWeight: 600 }}
+                                  className="inline-flex items-center gap-1 text-xs font-semibold text-arena-blue bg-arena-blue/10 hover:bg-arena-blue/15 rounded-md px-2 py-0.5 border-0 cursor-pointer transition-colors"
                                 >
                                   @{cleanInstaHandle(z.veranstalterInstagram)}
                                 </button>
@@ -1480,7 +1480,7 @@ export default function AdminPage() {
                               <button
                                 title={`@${cleanInstaHandle(z.veranstalterInstagram)} kopieren`}
                                 onClick={() => void navigator.clipboard.writeText(cleanInstaHandle(z.veranstalterInstagram))}
-                                style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: "0.75rem", color: "#9333ea", background: "#f3e8ff", border: "none", borderRadius: 6, padding: "2px 8px", cursor: "pointer", fontWeight: 600 }}
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-arena-blue bg-arena-blue/10 hover:bg-arena-blue/15 rounded-md px-2 py-0.5 border-0 cursor-pointer transition-colors"
                               >
                                 Insta: @{cleanInstaHandle(z.veranstalterInstagram)}
                               </button>

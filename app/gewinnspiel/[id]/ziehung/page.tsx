@@ -717,18 +717,23 @@ export default function ZiehungsradPage() {
     }
   }
 
-  if (loading) return <main className="site-shell py-10 text-center text-sm opacity-60">Lade…</main>;
+  if (loading) return <main className="top-centered-main"><section className="card text-center py-8"><p className="text-sm text-arena-muted m-0">Lade…</p></section></main>;
 
   return (
-    <main className="site-shell py-8">
-      <Link href="/gewinnspiel/autor" className="text-sm opacity-60 hover:opacity-100 mb-4 inline-block">← Meine Gewinnspiele</Link>
+    <main className="top-centered-main">
+      <section className="card">
+        <div>
+          <Link href="/gewinnspiel/autor" className="text-sm text-arena-muted hover:text-arena-blue no-underline inline-block">← Meine Gewinnspiele</Link>
+        </div>
 
-      <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--color-arena-blue)" }}>
-        Ziehung
-      </h1>
-      {info && (
-        <p className="text-sm opacity-70 mb-4">{info.buchTitel} · {teilnehmer.length} Teilnehmer</p>
-      )}
+        <div>
+          <h1 className="page-title mb-1">
+            Ziehung
+          </h1>
+          {info && (
+            <p className="text-sm text-arena-muted m-0">{info.buchTitel} · {teilnehmer.length} Teilnehmer</p>
+          )}
+        </div>
 
       {/* Warnung wenn Ziehungszeitpunkt noch nicht erreicht */}
       {info?.ziehungAm && new Date() < new Date(info.ziehungAm) && (
@@ -863,6 +868,7 @@ export default function ZiehungsradPage() {
           </details>
         </>
       )}
+      </section>
     </main>
   );
 }

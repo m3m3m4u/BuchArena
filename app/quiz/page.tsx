@@ -289,7 +289,7 @@ export default function QuizPage() {
                         <div
                           key={`${hs.username}-${hs.date}-${i}`}
                           className={`flex items-center gap-2 sm:gap-3 rounded-lg border border-arena-border-light px-3 sm:px-4 py-2 font-sans ${
-                            i === 0 ? "bg-yellow-50 border-yellow-300" : i === 1 ? "bg-gray-50" : i === 2 ? "bg-orange-50" : "bg-white"
+                            i === 0 ? "bg-yellow-50 border-yellow-300" : i === 1 ? "bg-gray-50" : i === 2 ? "bg-arena-bg-light" : "bg-white"
                           }`}
                         >
                           <span className="font-sans font-bold text-lg w-8 text-center flex-shrink-0">
@@ -328,7 +328,7 @@ export default function QuizPage() {
       <main className="top-centered-main">
         <section className="card">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h1 className="text-2xl font-bold m-0">Multiple Choice</h1>
+            <h1 className="page-title">Multiple Choice</h1>
             <span className="text-sm text-arena-muted">
               Frage {mcCount + 1} · Punkte: {mcScore}
             </span>
@@ -346,7 +346,7 @@ export default function QuizPage() {
                 else if (answer === mcSelected) cls += " border-red-400 bg-red-50 text-red-800";
                 else cls += " border-arena-border-light bg-arena-bg opacity-60";
               } else if (answer === mcSelected) {
-                cls += " border-arena-blue bg-blue-50 ring-2 ring-arena-blue";
+                cls += " border-arena-blue bg-arena-blue/5 ring-2 ring-arena-blue";
               } else {
                 cls += " border-arena-border-light bg-arena-bg hover:bg-[#f5f5f5]";
               }
@@ -359,9 +359,9 @@ export default function QuizPage() {
           </div>
 
           {mcRevealed && q.explanation && (
-            <div className="rounded-lg bg-blue-50 border border-blue-200 p-3 mt-3 text-sm text-blue-900">
+            <div className="card-info p-3 mt-3 text-sm text-arena-blue">
               <div className="flex items-start gap-1.5">
-                <LightBulbIcon className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                <LightBulbIcon className="h-5 w-5 text-arena-blue flex-shrink-0 mt-0.5" />
                 <span>{q.explanation}</span>
               </div>
             </div>
@@ -395,7 +395,7 @@ export default function QuizPage() {
     <main className="top-centered-main">
       <section className="card">
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <h1 className="text-2xl font-bold m-0">{LABELS[mode]}</h1>
+          <h1 className="page-title">{LABELS[mode]}</h1>
           <button className="btn btn-sm" onClick={() => setMode(null)}>
             ← Zurück
           </button>
@@ -454,7 +454,7 @@ export default function QuizPage() {
                   <div className={`rounded-lg border p-3 text-sm font-medium ${
                     currentWB.book.toLowerCase().trim() === wbGuess.toLowerCase().trim()
                       ? "border-green-400 bg-green-50 text-green-800"
-                      : "border-orange-300 bg-orange-50 text-orange-800"
+                      : "border-amber-300 bg-amber-50/70 text-amber-900"
                   }`}>
                     Dein Tipp: „{wbGuess}&quot; –{" "}
                     {currentWB.book.toLowerCase().trim() === wbGuess.toLowerCase().trim()
@@ -484,10 +484,10 @@ export default function QuizPage() {
                 let cls = "rounded-lg border p-3 text-center font-medium transition-colors";
                 if (showSolution) {
                   if (isOdd) cls += " border-red-400 bg-red-50 text-red-800";
-                  else if (isSelected) cls += " border-orange-300 bg-orange-50 text-orange-700 line-through opacity-70";
+                  else if (isSelected) cls += " border-red-300 bg-red-50 text-red-800 line-through opacity-70";
                   else cls += " border-arena-border-light bg-arena-bg opacity-60";
                 } else if (isSelected) {
-                  cls += " border-arena-blue bg-blue-50 ring-2 ring-arena-blue cursor-pointer";
+                  cls += " border-arena-blue bg-arena-blue/5 ring-2 ring-arena-blue cursor-pointer";
                 } else {
                   cls += " border-arena-border-light bg-arena-bg hover:bg-[#f5f5f5] cursor-pointer";
                 }
@@ -519,7 +519,7 @@ export default function QuizPage() {
                   <div className={`rounded-lg border p-3 text-sm font-medium ${
                     currentWPN.oddOneOut.toLowerCase().includes(wpnSelected.toLowerCase())
                       ? "border-green-400 bg-green-50 text-green-800"
-                      : "border-orange-300 bg-orange-50 text-orange-800"
+                      : "border-amber-300 bg-amber-50/70 text-amber-900"
                   }`}>
                     Dein Tipp: „{wpnSelected}&quot; –{" "}
                     {currentWPN.oddOneOut.toLowerCase().includes(wpnSelected.toLowerCase())
@@ -576,7 +576,7 @@ export default function QuizPage() {
                   <div className={`rounded-lg border p-3 text-sm font-medium ${
                     currentBS.title.toLowerCase().trim() === bsGuess.toLowerCase().trim()
                       ? "border-green-400 bg-green-50 text-green-800"
-                      : "border-orange-300 bg-orange-50 text-orange-800"
+                      : "border-amber-300 bg-amber-50/70 text-amber-900"
                   }`}>
                     Dein Tipp: „{bsGuess}&quot; –{" "}
                     {currentBS.title.toLowerCase().trim() === bsGuess.toLowerCase().trim()

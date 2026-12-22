@@ -20,7 +20,7 @@ export default async function SocialMediaPlanerPage({ searchParams }: { searchPa
     return (
       <main className="top-centered-main">
         <section className="card max-w-xl">
-          <h1 className="font-sans text-2xl font-extrabold text-arena-blue">
+          <h1 className="page-title">
             Social-Media-Planer
           </h1>
           <p className="font-sans text-sm text-arena-muted leading-relaxed">

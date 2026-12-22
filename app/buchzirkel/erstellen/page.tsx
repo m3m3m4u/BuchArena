@@ -139,7 +139,7 @@ export default function BuchzirkelErstellenPage() {
   return (
     <main className="top-centered-main">
       <section className="card">
-        <h1 className="text-xl font-bold m-0">Buchzirkel erstellen</h1>
+        <h1 className="page-title">Buchzirkel erstellen</h1>
         <p className="text-arena-muted text-sm m-0 mt-1">
           Starte eine Testleser- oder Betaleser-Runde für dein Buch.
         </p>

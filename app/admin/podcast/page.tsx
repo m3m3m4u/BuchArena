@@ -78,7 +78,7 @@ function ToolbarButton({
       onMouseDown={(e) => { e.preventDefault(); onClick(); }}
       title={title}
       className={`px-2 py-1 rounded text-sm font-medium border transition-colors ${
-        active ? "bg-blue-600 text-white border-blue-600" : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
+        active ? "bg-arena-blue text-white border-arena-blue" : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
       }`}
     >
       {children}
@@ -102,12 +102,12 @@ function UrlInputModal({ config, onClose }: { config: UrlModalConfig; onClose: (
         <input ref={inputRef} type="url" value={value} onChange={(e) => setValue(e.target.value)}
           placeholder={config.placeholder}
           onKeyDown={(e) => { if (e.key === "Enter") confirm(); if (e.key === "Escape") onClose(); }}
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4" />
+          className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:border-arena-blue-light mb-4" />
         <div className="flex justify-end gap-2">
           <button type="button" onClick={onClose}
             className="px-4 py-1.5 rounded-lg text-sm border border-gray-300 text-gray-600 hover:bg-gray-50">Abbrechen</button>
           <button type="button" onClick={confirm}
-            className="px-4 py-1.5 rounded-lg text-sm bg-blue-600 text-white font-medium hover:bg-blue-700">Einfügen</button>
+            className="btn btn-primary btn-sm">Einfügen</button>
         </div>
       </div>
     </div>
@@ -247,30 +247,30 @@ function EditorToolbar({
           onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleImageFile(f); e.target.value = ""; }} />
       </div>
       {(editorState?.isImage || editorState?.isYoutube) && (
-        <div className="flex flex-wrap items-center gap-2 px-3 py-1.5 bg-blue-50 border border-b-0 border-blue-200 text-xs">
+        <div className="flex flex-wrap items-center gap-2 px-3 py-1.5 bg-arena-bg-light border border-b-0 border-arena-border-light text-xs">
           {editorState.isImage && (
             <>
-              <span className="text-blue-700 font-medium">Bildgröße:</span>
+              <span className="text-arena-blue font-medium">Bildgröße:</span>
               <input type="text" value={imgWidthInput}
                 onChange={(e) => setImgWidthInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") applyImageWidth(imgWidthInput); }}
                 onBlur={() => applyImageWidth(imgWidthInput)}
                 placeholder="400"
-                className="w-16 border border-blue-300 rounded px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-400 bg-white" />
-              <span className="text-blue-500">px</span>
+                className="w-16 border border-arena-border rounded px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 focus:border-arena-blue-light bg-white" />
+              <span className="text-arena-muted">px</span>
               {(["200", "400", "600"] as const).map((val) => (
                 <button key={val} type="button" onMouseDown={(e) => { e.preventDefault(); setImgWidthInput(val); applyImageWidth(val); }}
-                  className={`px-2 py-0.5 rounded border text-xs transition-colors ${imgWidthInput === val ? "bg-blue-600 text-white border-blue-600" : "bg-white text-blue-600 border-blue-300 hover:bg-blue-100"}`}>{val}</button>
+                  className={`px-2 py-0.5 rounded border text-xs transition-colors ${imgWidthInput === val ? "bg-arena-blue text-white border-arena-blue" : "bg-white text-arena-blue border-arena-border hover:bg-arena-bg"}`}>{val}</button>
               ))}
               <button type="button" onMouseDown={(e) => { e.preventDefault(); setImgWidthInput("100%"); applyImageWidth("100%"); }}
-                className={`px-2 py-0.5 rounded border text-xs transition-colors ${imgWidthInput === "100%" ? "bg-blue-600 text-white border-blue-600" : "bg-white text-blue-600 border-blue-300 hover:bg-blue-100"}`}>Voll</button>
-              <span className="border-l border-blue-200 mx-1 self-stretch" />
-              <span className="text-blue-700 font-medium">Ausrichtung:</span>
+                className={`px-2 py-0.5 rounded border text-xs transition-colors ${imgWidthInput === "100%" ? "bg-arena-blue text-white border-arena-blue" : "bg-white text-arena-blue border-arena-border hover:bg-arena-bg"}`}>Voll</button>
+              <span className="border-l border-arena-border-light mx-1 self-stretch" />
+              <span className="text-arena-blue font-medium">Ausrichtung:</span>
               {(["left", "center", "right", null] as const).map((a) => (
                 <button key={String(a)} type="button"
                   onMouseDown={(e) => { e.preventDefault(); applyImageAlign(a); }}
                   className={`px-2 py-0.5 rounded border text-xs transition-colors ${
-                    imgAlignActive === a ? "bg-blue-600 text-white border-blue-600" : "bg-white text-blue-600 border-blue-300 hover:bg-blue-100"
+                    imgAlignActive === a ? "bg-arena-blue text-white border-arena-blue" : "bg-white text-arena-blue border-arena-border hover:bg-arena-bg"
                   }`}>
                   {a === "left" ? "Links" : a === "center" ? "Mitte" : a === "right" ? "Rechts" : "Normal"}
                 </button>
@@ -279,21 +279,21 @@ function EditorToolbar({
           )}
           {editorState.isYoutube && (
             <>
-              <span className="text-blue-700 font-medium">Videogröße:</span>
+              <span className="text-arena-blue font-medium">Videogröße:</span>
               <input type="number" min={100} max={1920} value={ytWidthInput}
                 onChange={(e) => setYtWidthInput(e.target.value)}
                 onBlur={() => { if (ytWidthInput && ytHeightInput) applyYtSize(Number(ytWidthInput), Number(ytHeightInput)); }}
-                className="w-16 border border-blue-300 rounded px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-400 bg-white" />
-              <span className="text-blue-500">×</span>
+                className="w-16 border border-arena-border rounded px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 focus:border-arena-blue-light bg-white" />
+              <span className="text-arena-muted">×</span>
               <input type="number" min={56} max={1080} value={ytHeightInput}
                 onChange={(e) => setYtHeightInput(e.target.value)}
                 onBlur={() => { if (ytWidthInput && ytHeightInput) applyYtSize(Number(ytWidthInput), Number(ytHeightInput)); }}
-                className="w-16 border border-blue-300 rounded px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-blue-400 bg-white" />
-              <span className="text-blue-500">px</span>
+                className="w-16 border border-arena-border rounded px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 focus:border-arena-blue-light bg-white" />
+              <span className="text-arena-muted">px</span>
               {([[640, 360], [800, 450], [1024, 576]] as const).map(([w, h]) => (
                 <button key={`${w}x${h}`} type="button"
                   onMouseDown={(e) => { e.preventDefault(); setYtWidthInput(String(w)); setYtHeightInput(String(h)); applyYtSize(w, h); }}
-                  className={`px-2 py-0.5 rounded border text-xs transition-colors ${ytWidthInput === String(w) && ytHeightInput === String(h) ? "bg-blue-600 text-white border-blue-600" : "bg-white text-blue-600 border-blue-300 hover:bg-blue-100"}`}>
+                  className={`px-2 py-0.5 rounded border text-xs transition-colors ${ytWidthInput === String(w) && ytHeightInput === String(h) ? "bg-arena-blue text-white border-arena-blue" : "bg-white text-arena-blue border-arena-border hover:bg-arena-bg"}`}>
                   {w}×{h}
                 </button>
               ))}
@@ -796,7 +796,7 @@ export default function PodcastAdminPage() {
           <Link href="/admin" className="btn btn-sm font-sans" title="Zurück zur Admin-Zentrale">
             ← Admin
           </Link>
-          <h1 className="text-xl font-bold m-0">Podcast-Verwaltung</h1>
+          <h1 className="page-title">Podcast-Verwaltung</h1>
         </div>
       </div>
 
@@ -831,7 +831,7 @@ export default function PodcastAdminPage() {
               <textarea
                 value={htmlSource}
                 onChange={(e) => setHtmlSource(e.target.value)}
-                className="w-full min-h-[300px] p-4 border border-gray-300 rounded-b-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-400 resize-y"
+                className="w-full min-h-[300px] p-4 border border-gray-300 rounded-b-lg font-mono text-xs focus:outline-none focus:ring-2 focus:border-arena-blue-light resize-y"
               />
             ) : (
               <div className="border border-gray-300 rounded-b-lg bg-white">
@@ -1195,7 +1195,7 @@ export default function PodcastAdminPage() {
                             {f.linkedProfiles.map((p) => (
                               <span
                                 key={`${p.username}-${p.profileType}`}
-                                className="inline-flex items-center gap-1 text-[0.7rem] px-2 py-0.5 rounded-full bg-blue-50 text-arena-blue border border-blue-200"
+                                className="inline-flex items-center gap-1 text-[0.7rem] px-2 py-0.5 rounded-full bg-arena-bg-light text-arena-blue border border-arena-border-light"
                               >
                                 {p.displayName} ({p.roleLabel ?? ROLLE_LABELS[p.profileType]})
                               </span>

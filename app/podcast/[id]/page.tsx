@@ -79,7 +79,7 @@ export default function PodcastFolgePage() {
 
         {folge && (
           <>
-            <h1 className="text-2xl font-bold text-arena-blue">{folge.title}</h1>
+            <h1 className="page-title">{folge.title}</h1>
             <p className="text-xs text-gray-400">
               {formatDate(folge.createdAt)} · {folge.views} Aufruf{folge.views !== 1 ? "e" : ""}
             </p>

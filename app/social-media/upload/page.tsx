@@ -231,7 +231,7 @@ export default function UploadPage() {
         <section className="card">
           <div className="grid gap-4 place-items-center py-6 text-center">
             <CheckCircleIcon className="size-16 text-green-600" />
-            <h1 className="text-xl font-bold">Danke für deine Einreichung!</h1>
+            <h1 className="page-title">Danke für deine Einreichung!</h1>
             <p className="text-arena-muted text-[0.95rem]">
               Wir melden uns bei dir, sobald das Video fertig ist, damit du noch einmal alles kontrollieren kannst – oder wenn wir Fragen an dich haben.
             </p>
@@ -271,7 +271,7 @@ export default function UploadPage() {
   return (
     <main className="top-centered-main">
       <section className="card">
-        <h1 className="text-xl font-bold">Buchvorstellung einreichen</h1>
+        <h1 className="page-title">Buchvorstellung einreichen</h1>
         <p className="text-arena-muted text-[0.95rem]">
           Du hast eine PowerPoint-Präsentation zu einem Buch erstellt? Teile sie
           mit uns und werde Teil der BuchArena!

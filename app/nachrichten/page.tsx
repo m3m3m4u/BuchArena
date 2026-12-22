@@ -932,12 +932,12 @@ function NachrichtenPageInner() {
   }
 
   return (
-    <main className="flex-1 flex flex-col overflow-hidden min-h-0">
-      <section className="flex-1 !p-0 overflow-hidden w-full mx-auto min-h-0" style={{ maxWidth: 1100 }}>
+    <main className="flex-1 flex flex-col overflow-hidden min-h-0 w-[min(1100px,100%)] mx-auto p-3 sm:p-4 box-border">
+      <section className="flex-1 overflow-hidden w-full min-h-0 bg-white rounded-2xl border border-arena-border-light shadow-xs">
         <div className="grid grid-cols-[300px_minmax(0,1fr)] max-lg:grid-cols-1 h-full min-h-0">
           {/* ══ Linke Seite: Konversationsliste ══ */}
           <div
-            className={`border-r border-arena-border flex flex-col min-h-0 overflow-hidden ${
+            className={`border-r border-arena-border-light flex flex-col min-h-0 overflow-hidden ${
               mobileShowChat ? "max-lg:hidden" : ""
             }`}
           >

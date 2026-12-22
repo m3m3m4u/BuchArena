@@ -144,7 +144,7 @@ const TIMEZONES = [
 
 const STATUS_BADGES: Record<SocialPostStatus, { label: string; cls: string }> = {
   draft: { label: "Entwurf", cls: "bg-gray-100 text-gray-700" },
-  scheduled: { label: "Geplant", cls: "bg-blue-100 text-blue-800" },
+  scheduled: { label: "Geplant", cls: "bg-arena-blue/10 text-arena-blue" },
   publishing: { label: "Wird gepostet …", cls: "bg-amber-100 text-amber-800" },
   published: { label: "Veröffentlicht", cls: "bg-green-100 text-green-800" },
   failed: { label: "Fehlgeschlagen", cls: "bg-red-100 text-red-800" },
@@ -869,7 +869,7 @@ export default function SocialPublisherClient({ username, platform }: {
 
   return (
     <main className="top-centered-main">
-      <section className="card max-w-6xl w-full">
+      <section className="card">
         {/* Kopfzeile */}
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-arena-border pb-4">
           <div className="grid gap-1">
@@ -911,7 +911,7 @@ export default function SocialPublisherClient({ username, platform }: {
                 ? "border-green-300 bg-green-50 text-green-900"
                 : banner.type === "error"
                   ? "border-red-300 bg-red-50 text-red-900"
-                  : "border-blue-300 bg-blue-50 text-blue-900"
+                  : "border-arena-blue/20 bg-arena-blue/5 text-arena-blue"
             }`}
           >
             <span>{banner.text}</span>
@@ -1668,7 +1668,7 @@ export default function SocialPublisherClient({ username, platform }: {
                                 </span>
                               )}
                               {post.isAiGenerated && (
-                                <span className="rounded-full bg-purple-100 text-purple-800 px-2 py-0.5 text-xs font-semibold">
+                                <span className="rounded-full bg-arena-blue/10 text-arena-blue px-2 py-0.5 text-xs font-semibold">
                                   Mit KI erstellt
                                 </span>
                               )}

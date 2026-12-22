@@ -105,14 +105,17 @@ export default function SiteFooter() {
     return null;
   }
 
+  const footerLinkCls =
+    "text-xs sm:text-sm text-arena-muted hover:text-arena-blue hover:bg-arena-bg px-2 py-1 rounded-md transition-colors no-underline whitespace-nowrap cursor-pointer bg-transparent border-0";
+
   return (
     <>
-    <footer className="flex-shrink-0 border-t border-arena-border bg-white relative z-0">
+    <footer className="flex-shrink-0 border-t border-arena-border-light bg-white relative z-30">
       {logoutError && <p role="alert" className="site-shell text-sm text-arena-danger">{logoutError}</p>}
-      <div className="site-shell flex flex-wrap items-center justify-between gap-2 lg:gap-4">
-        <div className="flex flex-wrap items-center gap-1.5 lg:gap-3 text-[0.82rem] lg:text-[0.95rem]">
+      <div className="site-shell py-2 flex flex-wrap items-center justify-between gap-2 lg:gap-4">
+        <div className="flex flex-wrap items-center gap-1 lg:gap-1.5 text-xs sm:text-sm">
           {/* Social media icons */}
-          <div className="footer-social flex items-center gap-0 lg:gap-2">
+          <div className="footer-social flex items-center gap-1 lg:gap-1.5 mr-1 lg:mr-2">
             <a href="https://www.instagram.com/bucharena365/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-[#888] hover:text-[#E1306C] transition-colors">
               <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-2.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
             </a>
@@ -136,23 +139,23 @@ export default function SiteFooter() {
           {/* Desktop only links */}
           <div className="hidden lg:contents">
             {(account?.role === "SUPERADMIN" || account?.role === "ADMIN") && (
-              <Link href="/admin" className="btn whitespace-nowrap">Admin</Link>
+              <Link href="/admin" className={footerLinkCls}>Admin</Link>
             )}
             {account && (
-              <Link href="/profil" className="btn whitespace-nowrap">Mein Profil</Link>
+              <Link href="/profil" className={footerLinkCls}>Mein Profil</Link>
             )}
-            <Link href="/info" className="btn whitespace-nowrap">FAQ</Link>
+            <Link href="/info" className={footerLinkCls}>FAQ</Link>
           </div>
 
           {/* Always visible on mobile and desktop */}
-          <Link href="/impressum" className="btn whitespace-nowrap">Impressum &amp; Datenschutz</Link>
-          <Link href="/nutzungsbedingungen" className="btn whitespace-nowrap hidden sm:inline-flex">Nutzungsbedingungen</Link>
+          <Link href="/impressum" className={footerLinkCls}>Impressum &amp; Datenschutz</Link>
+          <Link href="/nutzungsbedingungen" className={`${footerLinkCls} hidden sm:inline-flex`}>Nutzungsbedingungen</Link>
 
           {/* Desktop only links */}
           <div className="hidden lg:contents">
-            <button type="button" className="btn whitespace-nowrap" onClick={openCookieSettings}>Cookies</button>
+            <button type="button" className={footerLinkCls} onClick={openCookieSettings}>Cookies</button>
             {account && (
-              <button type="button" className="btn whitespace-nowrap" onClick={() => { setSupportMsg(""); setShowSupport(true); }}>Support</button>
+              <button type="button" className={footerLinkCls} onClick={() => { setSupportMsg(""); setShowSupport(true); }}>Support</button>
             )}
           </div>
 
@@ -208,11 +211,11 @@ export default function SiteFooter() {
         <div className="hidden lg:flex items-center gap-2.5 text-sm">
           {account ? (
             <>
-              <span>Online als: <strong>{account.username}</strong></span>
+              <span className="text-xs sm:text-sm text-arena-muted">Online als <strong className="text-arena-blue">{account.username}</strong></span>
               <button type="button" className="btn btn-sm" disabled={loggingOut} onClick={() => void onLogout()}>{loggingOut ? "Wird abgemeldet…" : "Ausloggen"}</button>
             </>
           ) : (
-            <Link href="/auth" className="inline-flex items-center justify-center bg-arena-accent text-white hover:opacity-90 no-underline px-4 py-1.5 rounded-lg text-sm font-semibold border border-arena-accent transition-opacity">
+            <Link href="/auth" className="btn btn-primary btn-sm whitespace-nowrap">
               Kostenlos registrieren
             </Link>
           )}
@@ -222,7 +225,7 @@ export default function SiteFooter() {
 
     {showSupport && (
       <div className="overlay-backdrop" onClick={() => setShowSupport(false)}>
-        <div className="card" style={{ maxWidth: 480 }} onClick={(e) => e.stopPropagation()}>
+        <div className="card max-w-[480px]" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between">
             <h2 className="text-lg m-0">Support-Nachricht</h2>
             <button className="btn btn-sm" onClick={() => setShowSupport(false)}>✕</button>

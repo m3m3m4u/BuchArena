@@ -182,10 +182,10 @@ export default function BucharenaAdminSubmissions() {
 
   return (
     <main className="top-centered-main">
-      <section className="card" style={{ gap: "1rem" }}>
+      <section className="card">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h1>BuchArena – Einreichungen</h1>
+            <h1 className="page-title">BuchArena – Einreichungen</h1>
             <p className="text-arena-muted mt-1">Verwaltung der eingesendeten PowerPoint-Präsentationen</p>
           </div>
           <Link href="/admin" className="btn btn-sm font-sans" title="Zurück zur Admin-Zentrale">

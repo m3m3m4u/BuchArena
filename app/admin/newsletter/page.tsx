@@ -821,15 +821,16 @@ export default function NewsletterAdminPage() {
   ];
 
   return (
-    <main className="w-[min(1100px,100%)] mx-auto px-4 py-8">
-      <div className="flex items-center gap-3 mb-6">
+    <main className="top-centered-main">
+      <section className="card">
+      <div className="flex items-center gap-3 flex-wrap">
         <NextLink href="/admin" className="btn btn-sm font-sans" title="Zurück zur Admin-Zentrale">
           ← Admin
         </NextLink>
-        <h1 className="text-2xl font-bold text-gray-900 m-0">Newsletter</h1>
+        <h1 className="page-title">Newsletter</h1>
       </div>
 
-      <div className="flex gap-1 border-b border-gray-200 mb-6 overflow-x-auto">
+      <div className="flex gap-1 border-b border-gray-200 overflow-x-auto">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -869,7 +870,7 @@ export default function NewsletterAdminPage() {
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Betreff des Newsletters…"
               maxLength={300}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arena-blue/30"
+              className="input-base w-full text-sm"
             />
           </div>
 
@@ -905,7 +906,7 @@ export default function NewsletterAdminPage() {
                 value={draftNote}
                 onChange={(e) => setDraftNote(e.target.value)}
                 placeholder="Optionale Notiz für das Team (z. B. „wartet noch auf Grafik“)"
-                className="flex-1 border border-arena-border-light rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-arena-blue/30"
+                className="input-base flex-1 text-sm"
               />
               <button
                 type="button"
@@ -930,7 +931,7 @@ export default function NewsletterAdminPage() {
                 value={testEmail}
                 onChange={(e) => setTestEmail(e.target.value)}
                 placeholder="test@beispiel.de"
-                className="flex-1 border border-arena-border-light rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-arena-blue/30"
+                className="input-base flex-1 text-sm"
                 onKeyDown={(e) => { if (e.key === "Enter") void handleTestSend(); }}
               />
               <button type="button" onClick={handleTestSend} disabled={testStatus === "sending"}
@@ -959,10 +960,10 @@ export default function NewsletterAdminPage() {
           {status === "error" && <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-lg text-sm">✗ {statusMessage}</div>}
 
           {retryCount !== null && retryCount > 0 && (
-            <div className="mb-4 p-3 bg-orange-50 border border-orange-200 rounded-lg text-sm">
-              <p className="text-orange-800 font-medium mb-2"><ExclamationTriangleIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /> {retryCount} fehlgeschlagene / hängende Einträge in der Queue</p>
+            <div className="mb-4 card-tip p-3 text-sm">
+              <p className="text-arena-blue font-medium mb-2"><ExclamationTriangleIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /> {retryCount} fehlgeschlagene / hängende Einträge in der Queue</p>
               <button type="button" onClick={handleRetry} disabled={retryStatus === "loading"}
-                className="bg-orange-500 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-orange-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+                className="btn btn-primary btn-sm">
                 {retryStatus === "loading" ? "Wird zurückgesetzt…" : "Jetzt erneut versuchen"}
               </button>
               {retryStatus === "success" && <p className="mt-2 text-green-700 text-xs">✓ {retryMessage}</p>}
@@ -1062,7 +1063,7 @@ export default function NewsletterAdminPage() {
                               <div className="flex justify-between text-xs mb-0.5">
                                 <span className="text-green-700">✓ {p.sent}</span>
                                 {p.failed > 0 && <span className="text-red-600">✗ {p.failed}</span>}
-                                {p.pending > 0 && <span className="text-orange-500"><ArrowPathIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /> {p.pending}</span>}
+                                {p.pending > 0 && <span className="text-amber-700"><ArrowPathIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /> {p.pending}</span>}
                                 <span className="text-gray-400">/ {p.total}</span>
                               </div>
                               <div className="w-full bg-gray-200 rounded-full h-1.5">
@@ -1109,6 +1110,7 @@ export default function NewsletterAdminPage() {
           <SubscriberManager />
         </div>
       )}
+      </section>
     </main>
   );
 }
@@ -1218,7 +1220,7 @@ function SubscriberManager() {
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
               placeholder="neue@email.de"
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-arena-blue/30"
+              className="input-base flex-1 text-sm"
               onKeyDown={(e) => { if (e.key === "Enter") void handleAdd(); }}
             />
             <button type="button" onClick={handleAdd}

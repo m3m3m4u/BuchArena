@@ -111,7 +111,7 @@ function CountryAutocomplete({
         <p className="text-xs text-red-500 mt-0.5">Bitte wähle ein gültiges Land aus.</p>
       )}
       {open && suggestions.length > 0 && (
-        <ul className="absolute z-50 w-full bg-white dark:bg-[#1e1e1e] border border-[var(--color-arena-border)] rounded shadow-lg mt-1 max-h-48 overflow-y-auto text-sm">
+        <ul className="absolute z-50 w-full bg-white border border-[var(--color-arena-border)] rounded shadow-lg mt-1 max-h-48 overflow-y-auto text-sm">
           {suggestions.slice(0, 20).map((c) => (
             <li
               key={c}
@@ -702,7 +702,7 @@ export default function KalenderPage() {
 
   return (
     <main className="top-centered-main">
-      <div className="w-full space-y-6">
+      <div className="w-full flex flex-col gap-4">
         {/* Header mit View Toggle */}
         <section className="card font-sans">
           <div className="flex flex-col items-center gap-3 sm:gap-4 font-sans">
@@ -714,7 +714,7 @@ export default function KalenderPage() {
               >
                 ← <span className="hidden sm:inline">Zurück</span>
               </button>
-              <h1 className="font-sans text-2xl font-bold text-center text-arena-blue flex-1 sm:flex-none sm:min-w-[14rem]">
+              <h1 className="page-title text-center flex-1 sm:flex-none sm:min-w-[14rem]">
                 {getMonthLabel(year, month)}
               </h1>
               <button

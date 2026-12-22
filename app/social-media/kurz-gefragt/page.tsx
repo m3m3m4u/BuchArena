@@ -77,7 +77,7 @@ export default function KurzGefragtPage() {
       <section className="card">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <h1 className="text-xl font-bold m-0">Kurz gefragt</h1>
+            <h1 className="page-title">Kurz gefragt</h1>
             <p className="text-arena-muted text-sm mt-0.5 m-0">
               Beantworte die Fragen am besten mit einem Satz oder Halbsatz – wir machen daraus Social-Media-Beiträge. Du musst nicht alle Fragen beantworten.
             </p>

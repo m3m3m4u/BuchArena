@@ -227,7 +227,9 @@ export default function SprecherVideosPage() {
   if (!accountLoaded) {
     return (
       <main className="top-centered-main">
-        <p className="text-arena-muted">Lade…</p>
+        <section className="card text-center py-8">
+          <p className="text-arena-muted m-0">Lade…</p>
+        </section>
       </main>
     );
   }
@@ -278,8 +280,9 @@ export default function SprecherVideosPage() {
 
   return (
     <main className="top-centered-main">
-      <div className="w-full max-w-[1050px] grid gap-5">
+      <div className="w-full grid gap-4">
         {/* Header */}
+        <section className="card">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -293,17 +296,17 @@ export default function SprecherVideosPage() {
                 Neu
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-arena-blue mt-1 flex items-center gap-2">
+            <h1 className="page-title mt-1 flex items-center gap-2">
               <MicrophoneIcon className="size-7 text-arena-blue shrink-0" />
               Sprecher-Bereich – Buchvideos (5 Folien)
             </h1>
-            <p className="text-sm text-arena-muted mt-1">
+            <p className="text-sm text-arena-muted mt-1 m-0">
               Wähle ein offenes Buch und lade für die Folien 1–4 je eine Aufnahme hoch.
               Die Schlussfolie bleibt stumm. Sobald alle 4 Aufnahmen da sind, werden die Videos automatisch erstellt.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <Link href="/sprecher-texte" className="btn text-xs">
               Zu den bisherigen PDF-Texten →
             </Link>
@@ -317,6 +320,7 @@ export default function SprecherVideosPage() {
             </button>
           </div>
         </div>
+        </section>
 
         <div className="rounded-lg border border-arena-border-light bg-arena-bg/70 px-4 py-3 text-sm text-arena-muted">
           <strong className="text-arena-blue">Neu:</strong> Dies ist der neue Sprecher-Bereich für die 5-Folien-Buchvideos. Der bisherige Bereich ({" "}

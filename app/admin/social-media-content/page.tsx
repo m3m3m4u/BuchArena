@@ -185,7 +185,7 @@ export default function AdminSocialMediaContentPage() {
       <section className="card grid gap-6">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
           <div>
-            <h1 className="text-xl font-bold mb-1">Fertige Inhalte für Social Media</h1>
+            <h1 className="page-title mb-1">Fertige Inhalte für Social Media</h1>
             <p className="text-sm text-arena-muted">
               Hier lädst du Bilder und Videos hoch, die Mitglieder im Tipps-Bereich direkt herunterladen und mit Caption-Vorschlägen nutzen können.
             </p>

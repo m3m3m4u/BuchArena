@@ -634,7 +634,9 @@ export default function BuchvideoEditorPage() {
   if (!accountLoaded) {
     return (
       <main className="top-centered-main">
-        <p className="text-arena-muted">Lade…</p>
+        <section className="card text-center py-8">
+          <p className="text-arena-muted m-0">Lade…</p>
+        </section>
       </main>
     );
   }
@@ -664,8 +666,9 @@ export default function BuchvideoEditorPage() {
 
   return (
     <main className="top-centered-main">
-      <div className="w-full max-w-[1200px] grid gap-5">
+      <div className="w-full grid gap-4">
         {/* Header */}
+        <section className="card">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -686,10 +689,10 @@ export default function BuchvideoEditorPage() {
                 </span>
               )}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-arena-blue mt-1">
+            <h1 className="page-title mt-1">
               Buchvideo erstellen (5 Folien + Sprechertexte)
             </h1>
-            <p className="text-sm text-arena-muted mt-0.5">
+            <p className="text-sm text-arena-muted mt-0.5 m-0">
               Gestalte 5 Folien und schreibe Sprechertexte für Folien 1–4. Die Schlussfolie bleibt stumm. Nach dem Einreichen
               erscheint dein Buch sofort im{" "}
               <Link
@@ -722,6 +725,7 @@ export default function BuchvideoEditorPage() {
             </button>
           </div>
         </div>
+        </section>
 
         <div className="rounded-lg border border-arena-border-light bg-arena-bg/70 px-4 py-3 text-sm text-arena-muted">
           <strong className="text-arena-blue">Neu:</strong> Dieses Buchvideo-System löst die bisherige 5-Folien-Vorlage ab. Wir bitten um Rückmeldungen – melde dich bei Fragen, Fehlern oder Wünschen gerne über den{" "}

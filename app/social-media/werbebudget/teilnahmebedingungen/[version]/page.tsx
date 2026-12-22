@@ -12,7 +12,7 @@ export default async function AdBudgetTermsPage({ params }: { params: Promise<{ 
   return <main className="top-centered-main"><article className="card font-sans grid gap-6">
     <Link href="/social-media/werbebudget" className="text-sm text-arena-link underline">← Zur Bewerbung</Link>
     <header>
-      <h1 className="text-2xl font-extrabold text-arena-blue">Teilnahmebedingungen – 100 € Werbebudget</h1>
+      <h1 className="page-title">Teilnahmebedingungen – 100 € Werbebudget</h1>
       <p className="text-sm text-arena-muted">Stand: {policy.published} · Version: {version}</p>
     </header>
     <nav className="flex flex-wrap gap-4 text-sm" aria-label="Rechtliche Hinweise">

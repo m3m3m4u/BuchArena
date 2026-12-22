@@ -377,15 +377,15 @@ export default function ReelEinreichungenAdminPage() {
   if (!account || (account.role !== "SUPERADMIN" && account.role !== "ADMIN")) return null;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-6xl mx-auto">
+    <main className="top-centered-main">
+      <section className="card">
         {/* Header */}
-        <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
+        <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <FilmIcon className="h-8 w-8 text-arena-blue" />
+            <FilmIcon className="h-8 w-8 text-arena-blue shrink-0" />
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-bold text-gray-900">Reel-Einreichungen</h1>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="page-title">Reel-Einreichungen</h1>
                 <span className="bg-arena-bg text-arena-blue text-xs font-semibold px-2.5 py-0.5 rounded-full border border-arena-border-light flex items-center gap-1">
                   <SparklesIcon className="w-3.5 h-3.5" /> Version 02 bereit
                 </span>
@@ -796,7 +796,7 @@ export default function ReelEinreichungenAdminPage() {
             })}
           </div>
         )}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

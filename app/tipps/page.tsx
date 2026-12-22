@@ -130,7 +130,7 @@ export default function TippsPage() {
 
   return (
     <main className="centered-main">
-      <section className="w-full max-w-[1100px] rounded-2xl border border-arena-border-light bg-white p-4 sm:p-6 md:p-8 lg:p-12 shadow-xs">
+      <section className="card block">
         {/* Haupt-Tabs */}
         <div className="segmented-control mb-8 max-sm:flex-nowrap max-sm:overflow-x-auto no-scrollbar">
           {(["social", "buch-match", "musik", "glossar", "beitrag-tool", "social-media-planer"] as const).map((tabKey) => {
@@ -156,7 +156,7 @@ export default function TippsPage() {
           })}
         </div>
 
-        <h1 className="font-sans mb-2 text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight">
+        <h1 className="page-title mb-2">
           {mainTab === "musik" ? "Hintergrundmusik" : mainTab === "glossar" ? "Glossar für Autoren" : mainTab === "beitrag-tool" ? "Beitrag-Tool" : mainTab === "social-media-planer" ? "Social-Media-Planer" : mainTab === "buch-match" ? "Buch-Match: Autoren Cross-Promotion" : "Support-Tipps für Autoren"}
         </h1>
         <p className="font-sans text-[0.95rem] text-arena-muted leading-relaxed mb-8">
@@ -719,7 +719,7 @@ export default function TippsPage() {
               placeholder="Begriff oder Erklärung suchen…"
               value={glossarSearch}
               onChange={(e) => { setGlossarSearch(e.target.value); setGlossarLetter(""); }}
-              className="w-full rounded-xl border border-arena-border-light bg-white px-4 py-3 text-[0.95rem] outline-none font-sans shadow-xs focus:border-arena-blue-light transition-colors"
+              className="input-base w-full font-sans"
             />
 
             {/* A–Z Navigation */}
@@ -751,7 +751,7 @@ export default function TippsPage() {
             <select
               value={glossarKategorie}
               onChange={(e) => setGlossarKategorie(e.target.value)}
-              className="rounded-xl border border-arena-border-light bg-white px-4 py-2.5 text-[0.9rem] outline-none cursor-pointer font-sans shadow-xs focus:border-arena-blue-light transition-colors"
+              className="input-base font-sans"
             >
               <option value="">Alle Kategorien</option>
               {glossarKategorien.map((k) => (

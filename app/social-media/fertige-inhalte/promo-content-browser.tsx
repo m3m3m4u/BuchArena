@@ -75,12 +75,11 @@ export default function PromoContentBrowser({ mediaType, title, description, ite
   );
   const categoryPath = mediaType === "video" ? "/social-media/fertige-inhalte/reels" : "/social-media/fertige-inhalte/beitraege";
   const categoryLabel = mediaType === "video" ? "Reels" : "Beiträge";
-  const categoryChipClassName = mediaType === "video"
-    ? "inline-flex w-fit items-center rounded-full bg-arena-blue px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-arena-yellow"
-    : "inline-flex w-fit items-center rounded-full bg-arena-yellow px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-arena-blue";
+  const categoryChipClassName =
+    "inline-flex w-fit items-center rounded-full bg-arena-blue/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue";
   const noticeClassName = notice?.tone === "blue"
-    ? "rounded-xl bg-arena-blue p-5 text-sm leading-relaxed text-white"
-    : "rounded-xl bg-arena-yellow p-5 text-sm leading-relaxed text-arena-blue";
+    ? "card-info text-sm leading-relaxed text-arena-text"
+    : "card-tip text-sm leading-relaxed text-arena-text";
 
   async function copyCaption(itemId: string, captionIndex: number, caption: string) {
     try {
@@ -98,17 +97,15 @@ export default function PromoContentBrowser({ mediaType, title, description, ite
   return (
     <main className="top-centered-main">
       <section className="card grid gap-5 [overflow-wrap:anywhere]">
-        <div className="rounded-2xl bg-arena-blue px-6 py-7 text-white shadow-sm">
-          <div className="grid gap-3">
-            <span className={categoryChipClassName}>{categoryLabel}</span>
-            <h1 className="text-xl font-bold m-0 text-white">{title}</h1>
-            <p className="text-[0.95rem] leading-relaxed m-0 text-white/90">{description}</p>
-          </div>
+        <div className="grid gap-2">
+          <span className={categoryChipClassName}>{categoryLabel}</span>
+          <h1 className="page-title">{title}</h1>
+          <p className="text-sm leading-relaxed m-0 text-arena-muted">{description}</p>
         </div>
 
-        <div className="rounded-xl bg-arena-blue p-6">
-          <h2 className="text-lg font-bold m-0 mb-3 text-white">Download plus Caption</h2>
-          <p className="m-0 text-[0.95rem] leading-relaxed text-white/90">
+        <div className="card-info">
+          <h2 className="text-base font-bold m-0 mb-1.5 text-arena-blue">Download plus Caption</h2>
+          <p className="m-0 text-sm leading-relaxed text-arena-text">
             Lade die Datei herunter und kopiere darunter einen Caption-Vorschlag.
           </p>
         </div>
@@ -135,13 +132,13 @@ export default function PromoContentBrowser({ mediaType, title, description, ite
               <Link
                 key={item.id}
                 href={`${categoryPath}/${item.id}`}
-                className="rounded-xl border border-arena-blue bg-white p-5 no-underline text-inherit shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-arena-blue/5"
+                className="card-base no-underline text-inherit transition-all hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="grid gap-1">
                     <span className={mediaType === "video"
-                      ? "inline-flex w-fit items-center rounded-full bg-arena-blue px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-yellow"
-                      : "inline-flex w-fit items-center rounded-full bg-arena-yellow px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue"
+                      ? "inline-flex w-fit items-center rounded-full bg-arena-yellow/20 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue"
+                      : "inline-flex w-fit items-center rounded-full bg-arena-blue/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue"
                     }>{categoryLabel}</span>
                     <h3 className="text-lg font-bold m-0 text-arena-blue">{item.title}</h3>
                     <p className="text-sm text-arena-muted m-0">

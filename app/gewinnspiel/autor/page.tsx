@@ -169,7 +169,7 @@ export default function AutorGewinnspielPage() {
 
   return (
     <div className="site-shell py-8">
-      <h1 className="text-2xl font-bold mb-2" style={{ color: "var(--color-arena-blue)" }}>
+      <h1 className="page-title mb-2">
         Buch für Gewinnspiel einreichen
       </h1>
       <p className="text-sm opacity-70 mb-6">
@@ -187,11 +187,11 @@ export default function AutorGewinnspielPage() {
 
       {/* Formular: neues Gewinnspiel */}
       {!einreichungAktiv ? (
-        <div className="mb-8 p-4 rounded-lg border text-sm opacity-70" style={{ borderColor: "var(--color-arena-border)" }}>
+        <div className="mb-8 p-4 rounded-lg border border-arena-border-light text-sm opacity-70">
           Aktuell können keine neuen Bücher für Gewinnspiele eingereicht werden.
         </div>
       ) : (
-      <div className="border rounded-lg p-5 mb-8" style={{ borderColor: "var(--color-arena-border)", background: "var(--color-arena-bg)" }}>
+      <div className="border border-arena-border-light bg-arena-bg rounded-lg p-5 mb-8">
         <h2 className="text-lg font-semibold mb-4">Neues Buch einreichen</h2>
         <form onSubmit={einreichen} className="flex flex-col gap-4">
           {/* Buch-Auswahl */}
@@ -206,8 +206,7 @@ export default function AutorGewinnspielPage() {
                 value={buchId}
                 onChange={(e) => setBuchId(e.target.value)}
                 required
-                className="w-full border rounded px-3 py-2 text-sm"
-                style={{ borderColor: "var(--color-arena-border)" }}
+                className="input-base w-full text-sm"
               >
                 <option value="">– Buch auswählen –</option>
                 {buecher.map((b) => (
@@ -245,8 +244,7 @@ export default function AutorGewinnspielPage() {
               maxLength={500}
               rows={3}
               placeholder="z. B. Signiertes Exemplar, besondere Ausgabe…"
-              className="w-full border rounded px-3 py-2 text-sm resize-none"
-              style={{ borderColor: "var(--color-arena-border)" }}
+              className="input-base w-full text-sm resize-none"
             />
           </div>
 
@@ -257,12 +255,12 @@ export default function AutorGewinnspielPage() {
               <div>
                 <label className="block text-xs font-medium mb-1">Anmeldung von</label>
                 <input type="datetime-local" value={anmeldungVon} onChange={(e) => setAnmeldungVon(e.target.value)}
-                  className="w-full border rounded px-2 py-1.5 text-sm" style={{ borderColor: "var(--color-arena-border)" }} />
+                  className="input-base w-full text-sm" />
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1">Anmeldung bis</label>
                 <input type="datetime-local" value={anmeldungBis} onChange={(e) => setAnmeldungBis(e.target.value)}
-                  className="w-full border rounded px-2 py-1.5 text-sm" style={{ borderColor: "var(--color-arena-border)" }} />
+                  className="input-base w-full text-sm" />
               </div>
             </div>
             <p className="text-xs opacity-50 mt-2">Wenn du beide Felder ausfüllst, startet das Gewinnspiel sofort. Das Ziehungsdatum legst du selbst fest.</p>
@@ -271,8 +269,7 @@ export default function AutorGewinnspielPage() {
           <button
             type="submit"
             disabled={saving}
-            className="self-start px-5 py-2 rounded font-medium text-sm transition-opacity disabled:opacity-50"
-            style={{ background: "var(--color-arena-blue)", color: "white" }}
+            className="btn btn-primary self-start"
           >
             {saving ? "Wird eingereicht…" : "Einreichen"}
           </button>
@@ -289,7 +286,7 @@ export default function AutorGewinnspielPage() {
       ) : (
         <div className="flex flex-col gap-4">
           {eigeneGewinnspiele.map((g) => (
-            <div key={g._id} className="border rounded-lg p-4" style={{ borderColor: "var(--color-arena-border)" }}>
+            <div key={g._id} className="border border-arena-border-light rounded-lg p-4">
               <div className="flex gap-3">
                 {g.coverImageUrl && (
                   <ProgressiveImg src={g.coverImageUrl} alt={g.buchTitel} className="w-12 h-16 object-cover rounded flex-shrink-0" />
@@ -325,27 +322,25 @@ export default function AutorGewinnspielPage() {
                             <div>
                               <label className="block text-xs mb-0.5">Anmeldung von</label>
                               <input type="datetime-local" value={ezVon} onChange={(e) => setEzVon(e.target.value)}
-                                className="w-full border rounded px-2 py-1 text-xs" style={{ borderColor: "var(--color-arena-border)" }} />
+                                className="input-base w-full text-xs" />
                             </div>
                             <div>
                               <label className="block text-xs mb-0.5">Anmeldung bis</label>
                               <input type="datetime-local" value={ezBis} onChange={(e) => setEzBis(e.target.value)}
-                                className="w-full border rounded px-2 py-1 text-xs" style={{ borderColor: "var(--color-arena-border)" }} />
+                                className="input-base w-full text-xs" />
                             </div>
                           </div>
                           <div className="flex gap-2">
                             <button
                               onClick={() => aktiviereZeitraum(g._id)}
                               disabled={ezSaving}
-                              className="px-3 py-1.5 text-xs rounded font-medium disabled:opacity-50"
-                              style={{ background: "var(--color-arena-blue)", color: "white" }}
+                              className="btn btn-primary btn-sm"
                             >
                               {ezSaving ? "Starte…" : "Gewinnspiel starten"}
                             </button>
                             <button
                               onClick={() => setEditZeitraumId(null)}
-                              className="px-3 py-1.5 text-xs rounded border"
-                              style={{ borderColor: "var(--color-arena-border)" }}
+                              className="btn btn-sm"
                             >
                               Abbrechen
                             </button>
@@ -354,8 +349,7 @@ export default function AutorGewinnspielPage() {
                       ) : (
                         <button
                           onClick={() => { setEditZeitraumId(g._id); setEzVon(""); setEzBis(""); }}
-                          className="text-xs px-2 py-1 rounded border"
-                          style={{ borderColor: "var(--color-arena-blue)", color: "var(--color-arena-blue)" }}
+                          className="btn btn-sm"
                         >
                           Zeitraum festlegen &amp; starten
                         </button>
@@ -365,7 +359,7 @@ export default function AutorGewinnspielPage() {
 
                   {/* Gewinner-Info (nur nach Ziehung) */}
                   {g.status !== "anmeldung" && g.gewinnerName && (
-                    <div className="mt-2 p-3 rounded-lg text-sm" style={{ background: "var(--color-arena-yellow)", color: "var(--color-arena-blue)" }}>
+                    <div className="mt-2 card-tip border-arena-yellow/45 p-3 text-sm text-arena-blue">
                       <p className="font-bold text-base mb-1">Ziehung abgeschlossen!</p>
                       <p className="font-semibold">Gewinner: {g.gewinnerName}</p>
                       {g.format === "ebook" ? (
@@ -384,8 +378,7 @@ export default function AutorGewinnspielPage() {
                   {(g.status === "anmeldung" || g.status === "verlost") && (
                     <a
                       href={`/gewinnspiel/${g._id}/ziehung`}
-                      className="mt-2 inline-block px-3 py-1.5 text-sm rounded font-medium"
-                      style={{ background: "var(--color-arena-yellow)", color: "var(--color-arena-blue)", border: "1px solid var(--color-arena-blue)" }}
+                      className="mt-2 btn btn-primary btn-sm"
                     >
                       {g.status === "verlost" ? "Ziehung wiederholen" : "Ziehung starten"}
                     </a>
@@ -405,8 +398,7 @@ export default function AutorGewinnspielPage() {
                   {g.status === "verlost" && (
                     <button
                       onClick={() => markVersendet(g._id)}
-                      className="mt-2 px-3 py-1.5 text-sm rounded font-medium"
-                      style={{ background: "var(--color-arena-blue)", color: "white" }}
+                      className="mt-2 btn btn-primary btn-sm"
                     >
                       ✓ Versand abgeschlossen
                     </button>

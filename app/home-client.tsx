@@ -415,7 +415,7 @@ export default function HomeClient() {
 
       {/* Buch der Woche */}
       {bdw && bdw.title && (
-        <section className="mx-auto w-full max-w-[1100px] sm:w-4/5 px-4 py-10 text-center">
+        <section className="mx-auto w-full max-w-[1100px] px-4 py-12 text-center">
           <p className="font-sans text-xl m-0 flex items-center justify-center gap-2 flex-wrap text-arena-blue font-bold">
             <span>Buch der Woche:</span>
             <span className="font-normal">{bdw.bookId ? <Link href={`/buch/${bdw.bookId}`} className="font-sans hover:underline text-arena-blue font-bold">{bdw.title}</Link> : bdw.title} <span className="font-normal text-arena-muted">von {bdw.authorUsername ? <Link href={`/autor/${bdw.authorUsername}`} className="hover:underline text-arena-text font-semibold">{bdw.author}</Link> : bdw.author}</span>{bdw.speaker && <span className="font-normal text-arena-muted"> · Sprecher: {bdw.speakerUsername ? <Link href={`/sprecher/${bdw.speakerUsername}`} className="hover:underline text-arena-text font-semibold">{bdw.speaker}</Link> : bdw.speaker}</span>}</span>
@@ -432,7 +432,7 @@ export default function HomeClient() {
             return ytId ? (
               <div
                 className={`mt-4 relative mx-auto overflow-hidden rounded-lg ${
-                  isShort ? "w-full max-w-[280px] sm:max-w-[300px]" : "w-full"
+                  isShort ? "w-full max-w-[280px] sm:max-w-[300px]" : "w-full max-w-[780px]"
                 }`}
                 style={{ aspectRatio: isShort ? "9/16" : "16/9", maxHeight: isShort ? "540px" : undefined }}
               >
@@ -457,7 +457,7 @@ export default function HomeClient() {
       {/* Statistiken */}
       {stats && (
         <section className="bg-arena-bg py-10 px-4">
-          <div className="mx-auto max-w-[1100px] grid gap-4 grid-cols-2 min-[600px]:grid-cols-3 min-[900px]:grid-cols-7">
+          <div className={`mx-auto max-w-[1100px] grid gap-4 grid-cols-2 min-[600px]:grid-cols-3 ${stats.verlageCount > 0 ? "min-[900px]:grid-cols-7" : "min-[900px]:grid-cols-6"}`}>
             {[
               { value: stats.bookCount, label: "Bücher" },
               { value: stats.authorCount, label: "Autoren" },
@@ -549,7 +549,7 @@ function BuchzirkelBanner() {
     <section className="mt-3 w-full max-w-[1100px]">
       <Link
         href="/buchzirkel"
-        className="no-underline block rounded-xl border border-arena-border-light bg-arena-bg px-5 py-3 hover:border-arena-yellow transition-colors"
+        className="no-underline block rounded-xl border border-arena-border-light bg-white shadow-xs px-5 py-3 hover:border-arena-blue transition-colors"
       >
         <div
           className="flex items-center gap-3"

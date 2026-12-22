@@ -4,8 +4,8 @@ import { AD_BUDGET_TERMS_PATH } from "@/lib/werbebudget-terms";
 export default function ImpressumPage() {
   return (
     <main className="centered-main">
-      <section className="w-full max-w-[1100px] rounded-[14px] bg-white px-12 py-10 box-border max-sm:px-5 max-sm:py-6">
-        <h1 className="mb-8 border-b-2 border-gray-200 pb-4 text-3xl max-sm:text-2xl">Impressum &amp; Datenschutz</h1>
+      <section className="card block">
+        <h1 className="page-title mb-8 border-b border-arena-border-light pb-4">Impressum &amp; Datenschutz</h1>
 
         {/* ── Impressum ── */}
         <div className="mb-8">
@@ -64,7 +64,7 @@ export default function ImpressumPage() {
         </div>
 
         {/* ── Datenschutzerklärung ── */}
-        <h2 className="mb-6 mt-12 border-b-2 border-gray-200 pb-4 text-2xl max-sm:text-xl" id="datenschutz">Datenschutzerklärung</h2>
+        <h2 className="mb-6 mt-12 border-b border-arena-border-light pb-4 text-2xl font-bold text-arena-blue max-sm:text-xl" id="datenschutz">Datenschutzerklärung</h2>
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">1. Verantwortlicher</h3>
@@ -263,7 +263,7 @@ export default function ImpressumPage() {
             Zur Erbringung unserer Dienste setzen wir folgende Dienstleister ein:
           </p>
           <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
-            <li><strong>MongoDB, Inc.</strong> (MongoDB Atlas) – Datenbankhosting. Serverstandort: EU (Frankfurt). <a href="https://www.mongodb.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
+            <li><strong>Hetzner Online GmbH</strong> – Hosting der BuchArena-Datenbank in Deutschland. BuchArena betreibt die MongoDB-Datenbank auf einem Hetzner-Server und verwaltet sie mit Coolify. <a href="https://www.hetzner.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie von Hetzner</a></li>
             <li><strong>WebDAV-Hosting</strong> – Speicherung von Profilbildern, Buchcovern, Audiodateien und Medien. Serverstandort: EU.</li>
             <li><strong>Google LLC</strong> (YouTube) – Einbettung von Videos, nur nach Einwilligung. Datenübertragung in die USA möglich. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
             <li><strong>Meta Platforms Ireland Ltd. / Meta Platforms, Inc.</strong> (Instagram / Facebook Graph API) – Authentifizierung und Veröffentlichung von Beiträgen/Reels nur nach aktiver Kontoverknüpfung durch den Nutzer. <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>

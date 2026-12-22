@@ -116,9 +116,9 @@ function ResetForm() {
 export default function PasswortResetPage() {
   return (
     <main className="auth-centered-main">
-      <section className="w-full max-w-[520px] rounded-xl bg-white p-5 box-border">
-        <h1>Neues Passwort setzen</h1>
-        <p className="mt-2 mb-4">Wähle ein neues Passwort für dein Konto.</p>
+      <section className="w-full max-w-[480px] rounded-2xl bg-white p-6 sm:p-8 box-border border border-arena-border-light shadow-sm">
+        <h1 className="text-2xl font-extrabold text-arena-blue tracking-tight mb-2">Neues Passwort setzen</h1>
+        <p className="mt-0 mb-4 text-sm text-arena-muted">Wähle ein neues Passwort für dein Konto.</p>
 
         <Suspense fallback={<p>Laden...</p>}>
           <ResetForm />

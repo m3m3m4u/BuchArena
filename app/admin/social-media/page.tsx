@@ -128,7 +128,7 @@ export default function AdminSocialMediaGalleryPage() {
     <main className="top-centered-main">
       <section className="card">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
-          <h1 className="text-xl font-bold m-0">Bildgalerie &ndash; Social-Media-Editor</h1>
+          <h1 className="page-title">Bildgalerie &ndash; Social-Media-Editor</h1>
           <Link href="/admin" className="btn btn-sm font-sans" title="Zurück zur Admin-Zentrale">
             ← Admin
           </Link>

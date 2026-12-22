@@ -119,7 +119,7 @@ export function SchreibwerkstattNav() {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={`header-link-public whitespace-nowrap ${mobile ? "w-full py-2.5 px-3 flex items-center min-h-[44px]" : "w-full lg:w-auto"} ${
-              active ? "bg-white/15 text-[var(--color-arena-yellow)] font-semibold" : "text-white"
+              active ? "bg-white/15 text-arena-yellow font-semibold" : "text-white"
             }`}
           >
             {item.label}
@@ -138,7 +138,7 @@ export function SchreibwerkstattNav() {
           className={`header-link-public whitespace-nowrap ${mobile ? "w-full py-2.5 px-3 flex items-center min-h-[44px]" : "w-full lg:w-auto"} ${
             pathname === "/schreibwerkstatt/konto/nachrichten" ||
             pathname.startsWith("/schreibwerkstatt/konto/nachrichten/")
-              ? "bg-white/15 text-[var(--color-arena-yellow)] font-semibold"
+              ? "bg-white/15 text-arena-yellow font-semibold"
               : "text-white"
           }`}
         >
@@ -158,10 +158,7 @@ export function SchreibwerkstattNav() {
 
   return (
     <header ref={headerRef} className="flex-shrink-0 z-50">
-      <div
-        className="border-b border-[var(--color-arena-blue-light)]"
-        style={{ background: "var(--color-arena-blue)", color: "#fff" }}
-      >
+      <div className="border-b border-arena-blue-light bg-arena-blue text-white">
         <div className="site-shell flex items-center justify-between gap-3">
           <Link href="/schreibwerkstatt" className="flex items-center gap-2 no-underline text-white shrink-0">
             <Image src="/logo.png" alt="BuchArena" width={32} height={32} className="rounded-full" />

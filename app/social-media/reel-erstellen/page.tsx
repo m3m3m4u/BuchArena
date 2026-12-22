@@ -135,7 +135,7 @@ function CharWarn({ value, field }: { value: string; field: string }) {
   const limit = CHAR_LIMITS[field];
   if (!limit || value.length <= limit) return null;
   return (
-    <span className="text-orange-600 text-xs mt-0.5">
+    <span className="text-amber-700 text-xs mt-0.5">
       Wenn möglich kürzer ({value.length}/{limit} Zeichen)
     </span>
   );
@@ -1007,7 +1007,7 @@ export default function ReelErstellenPage() {
                 <label
                   key={track.id}
                   className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 cursor-pointer transition-colors ${
-                    isSelected ? "border-arena-blue bg-blue-50" : "border-arena-border bg-white hover:bg-gray-50"
+                    isSelected ? "border-arena-blue bg-arena-blue/5" : "border-arena-border bg-white hover:bg-gray-50"
                   }`}
                 >
                   <input
@@ -1067,7 +1067,7 @@ export default function ReelErstellenPage() {
     return (
       <main className="top-centered-main">
         <section className="card">
-          <h1 className="text-xl font-bold">Reel erstellen</h1>
+          <h1 className="page-title">Reel erstellen</h1>
           <p className="text-arena-muted text-[0.95rem]">Melde dich an, um ein Portrait-Kurzvideo für YouTube Shorts, Instagram, TikTok &amp; Facebook zu erstellen.</p>
           <div className="flex gap-3 pt-2">
             <Link href="/auth" className="btn btn-primary">Jetzt einloggen</Link>
@@ -1083,7 +1083,7 @@ export default function ReelErstellenPage() {
   return (
     <main className="top-centered-main overflow-x-hidden">
       <section className="card">
-        <h1 className="text-xl font-bold">Reel erstellen</h1>
+        <h1 className="page-title">Reel erstellen</h1>
         <p className="text-[0.95rem]">
           Erstelle ein Portrait-Kurzvideo (9:16) für YouTube Shorts, Instagram, TikTok &amp; Facebook.
         </p>
@@ -1121,7 +1121,7 @@ export default function ReelErstellenPage() {
           {submissionId && (
             <button
               type="button"
-              className="btn btn-sm text-orange-600 border-orange-300 hover:bg-orange-50 col-span-2 sm:col-span-1"
+              className="btn btn-sm text-amber-800 border-amber-300 hover:bg-amber-50 col-span-2 sm:col-span-1"
               onClick={() => withdrawReel()}
               disabled={submitting}
             >
@@ -1147,7 +1147,7 @@ export default function ReelErstellenPage() {
                 {savedReels.map((r) => {
                   const isActive = r._id === savedId;
                   return (
-                    <div key={r._id} className={`flex items-center gap-3 rounded-lg border px-3 py-2 ${isActive ? "border-arena-blue bg-blue-50" : "border-arena-border bg-white"}`}>
+                    <div key={r._id} className={`flex items-center gap-3 rounded-lg border px-3 py-2 ${isActive ? "border-arena-blue bg-arena-blue/5" : "border-arena-border bg-white"}`}>
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-sm truncate">
                           {isActive && <span className="inline-block w-2 h-2 rounded-full bg-arena-blue mr-1.5 align-middle" />}
@@ -1162,7 +1162,7 @@ export default function ReelErstellenPage() {
                       <div className="flex items-center gap-1 shrink-0">
                         {!isActive && <button type="button" className="btn btn-sm" onClick={() => loadReel(r._id)}>Laden</button>}
                         {r.submissionId && (
-                          <button type="button" className="btn btn-sm text-orange-600 border-orange-300 hover:bg-orange-50" disabled={submitting} onClick={() => withdrawReel(r._id)}>
+                          <button type="button" className="btn btn-sm text-amber-800 border-amber-300 hover:bg-amber-50" disabled={submitting} onClick={() => withdrawReel(r._id)}>
                             <span className="hidden sm:inline">Zurückziehen</span><span className="sm:hidden text-xs">✕</span>
                           </button>
                         )}

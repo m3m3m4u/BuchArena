@@ -318,7 +318,7 @@ export default function BookDetailClient({
         {book.description && (
           <div className="mb-5">
             <h2 className="font-sans text-xl font-bold text-arena-blue tracking-tight mb-2">Beschreibung</h2>
-            <p className="font-sans whitespace-pre-line [overflow-wrap:break-word] book-description text-sm text-arena-text leading-relaxed mt-1.5">{book.description}</p>
+            <p className="whitespace-pre-line [overflow-wrap:break-word] book-description text-sm text-arena-text leading-relaxed mt-1.5">{book.description}</p>
           </div>
         )}
 

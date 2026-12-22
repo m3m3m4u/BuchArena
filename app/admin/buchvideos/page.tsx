@@ -464,15 +464,18 @@ export default function AdminBuchvideosPage() {
   if (!account || (account.role !== "ADMIN" && account.role !== "SUPERADMIN")) {
     return (
       <main className="top-centered-main">
-        <p className="text-arena-muted">Lade Admin-Studio…</p>
+        <section className="card text-center py-8">
+          <p className="text-arena-muted m-0">Lade Admin-Studio…</p>
+        </section>
       </main>
     );
   }
 
   return (
     <main className="top-centered-main">
-      <div className="w-full max-w-[1200px] grid gap-5">
+      <div className="w-full grid gap-4">
         {/* Header */}
+        <section className="card">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
@@ -486,11 +489,11 @@ export default function AdminBuchvideosPage() {
                 Buchvideo-Studio
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-arena-blue mt-1 flex items-center gap-2">
+            <h1 className="page-title mt-1 flex items-center gap-2">
               <FilmIcon className="size-7 text-arena-blue" />
               Buchvideos Studio
             </h1>
-            <p className="text-sm text-arena-muted mt-0.5">
+            <p className="text-sm text-arena-muted mt-0.5 m-0">
               Automatisch erstellte Videos in 16:9 und 9:16 verwalten und eigene
               Folien-Kombinationen rendern.
             </p>
@@ -510,6 +513,7 @@ export default function AdminBuchvideosPage() {
             </button>
           </div>
         </div>
+        </section>
 
         {/* Status Filter */}
         <div className="flex flex-wrap gap-2">

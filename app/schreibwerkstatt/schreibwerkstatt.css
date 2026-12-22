@@ -1856,8 +1856,8 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
   --color-strong-border: #a0a8b5;
   --color-focus: #0f3460;
   --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-lora), Georgia, serif;
-  --layout-max: 1100px;
+  --font-display: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --layout-max: 1068px;
   --content-max: 44rem;
   --page-gutter: clamp(0.75rem, 2.5vw, 1.25rem);
   --radius-small: 10px;
@@ -1877,7 +1877,7 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
 }
 
 .sw-scope .container {
-  width: min(1100px, calc(100% - 2rem));
+  width: min(1068px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
@@ -1887,7 +1887,7 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
   .sw-scope .catalog-section,
   .sw-scope .home-faq,
   .sw-scope .creator-invitation {
-    width: calc(100% - 1rem);
+    width: calc(100% - 1.5rem);
   }
 }
 
@@ -1896,7 +1896,7 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
   color: #ffffff;
   border-radius: 16px;
   margin: 1rem auto 1.25rem;
-  width: min(1100px, calc(100% - 2rem));
+  width: min(1068px, calc(100% - 2rem));
   padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 3vw, 2.5rem);
   box-shadow: 0 4px 16px rgba(26, 26, 46, 0.14);
 }
@@ -1933,7 +1933,7 @@ html:has(.sw-scope .ai-author[open], .sw-scope .content-type-dialog[open], .sw-s
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.08);
   padding: clamp(1.25rem, 3vw, 2rem);
   margin: 1rem auto;
-  width: min(1100px, calc(100% - 2rem));
+  width: min(1068px, calc(100% - 2rem));
 }
 
 .sw-scope .creator-invitation .container,

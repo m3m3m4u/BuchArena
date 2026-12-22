@@ -416,7 +416,7 @@ export default function TeilnehmerBereichPage() {
       <section className="card">
         <Link href={`/buchzirkel/${zirkel._id}`} className="text-arena-muted text-xs hover:underline">← Zurück</Link>
         <div className="flex items-center justify-between gap-3 mt-1 flex-wrap">
-          <h1 className="text-xl font-bold m-0">{zirkel.titel}</h1>
+          <h1 className="page-title">{zirkel.titel}</h1>
           {zirkel.isVeranstalter && (
             <Link href={`/buchzirkel/${zirkel._id}/dashboard`} className="btn btn-secondary btn-sm">Dashboard →</Link>
           )}

@@ -633,7 +633,7 @@ export default function DiskussionDetailPage() {
     return (
       <main className="top-centered-main">
         <section className="card">
-          <h1>Diskussion</h1>
+          <h1 className="page-title">Diskussion</h1>
           <p>
             Bitte <Link href="/auth">melde dich an</Link>, um an Diskussionen
             teilzunehmen.
@@ -662,7 +662,7 @@ export default function DiskussionDetailPage() {
             <article className="grid gap-3">
               <div className="grid gap-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="m-0">{discussion.title}</h1>
+                  <h1 className="page-title">{discussion.title}</h1>
                   {discussion.isPinned && (
                     <span className="font-sans inline-flex items-center gap-1.5 text-xs bg-amber-100 text-amber-800 border border-amber-300 px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap">
                       <PinIcon className="w-3 h-3 text-amber-800" filled />

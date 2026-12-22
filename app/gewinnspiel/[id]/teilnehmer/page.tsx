@@ -46,27 +46,31 @@ function TeilnehmerContent({ id }: { id: string }) {
     return new Date(iso).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
   }
 
-  if (loading) return <main className="site-shell py-10 text-center text-sm opacity-60">Lade…</main>;
+  if (loading) return <main className="top-centered-main"><section className="card text-center py-8"><p className="text-sm text-arena-muted m-0">Lade…</p></section></main>;
 
   const isAdmin = account?.role === "ADMIN" || account?.role === "SUPERADMIN";
 
   return (
-    <main className="site-shell py-8">
-      <Link
-        href={isAdmin ? "/admin/gewinnspiele" : "/gewinnspiel/autor"}
-        className="text-sm opacity-60 hover:opacity-100 mb-4 inline-block"
-      >
-        ← {isAdmin ? "Admin-Übersicht" : "Meine Gewinnspiele"}
-      </Link>
+    <main className="top-centered-main">
+      <section className="card">
+        <div>
+          <Link
+            href={isAdmin ? "/admin/gewinnspiele" : "/gewinnspiel/autor"}
+            className="text-sm text-arena-muted hover:text-arena-blue no-underline inline-block"
+          >
+            ← {isAdmin ? "Admin-Übersicht" : "Meine Gewinnspiele"}
+          </Link>
+        </div>
 
-      <h1 className="text-2xl font-bold mb-1" style={{ color: "var(--color-arena-blue)" }}>Teilnehmer</h1>
-      {info && (
-        <p className="text-sm opacity-70 mb-4">{info.buchTitel} · {liste.length} Teilnehmer</p>
-      )}
+        <div>
+          <h1 className="page-title mb-1">Teilnehmer</h1>
+          {info && (
+            <p className="text-sm text-arena-muted m-0">{info.buchTitel} · {liste.length} Teilnehmer</p>
+          )}
+        </div>
 
       {info?.gewinnerName && (
-        <div className="mb-4 p-3 rounded font-bold text-center"
-          style={{ background: "var(--color-arena-yellow)", color: "var(--color-arena-blue)" }}>
+        <div className="mb-4 card-tip border-arena-yellow/45 p-3 font-bold text-center text-arena-blue">
           Gewinner: {info.gewinnerName}
         </div>
       )}
@@ -99,6 +103,7 @@ function TeilnehmerContent({ id }: { id: string }) {
           </table>
         </div>
       )}
+      </section>
     </main>
   );
 }

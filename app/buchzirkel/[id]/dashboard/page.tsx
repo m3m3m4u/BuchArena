@@ -582,7 +582,7 @@ export default function BuchzirkelDashboardPage() {
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
             <Link href={`/buchzirkel/${zirkel._id}`} className="text-arena-muted text-xs hover:underline">← Zurück zur Zirkel-Seite</Link>
-            <h1 className="text-xl font-bold m-0 mt-1">Dashboard: {zirkel.titel}</h1>
+            <h1 className="page-title mt-1">Dashboard: {zirkel.titel}</h1>
             <p className="text-sm text-arena-muted m-0">
               Status: <strong className="text-arena-text">{zirkel.status}</strong> ·{" "}
               <span className={istVoll ? "font-semibold text-amber-700" : "text-arena-text"}>

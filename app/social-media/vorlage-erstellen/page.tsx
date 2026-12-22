@@ -152,7 +152,7 @@ function CharWarn({ value, field }: { value: string; field: string }) {
   const limit = CHAR_LIMITS[field];
   if (!limit || value.length <= limit) return null;
   return (
-    <span className="text-orange-600 text-xs mt-0.5">
+    <span className="text-amber-700 text-xs mt-0.5">
       Fasse dich wenn möglich kürzer ({value.length}/{limit} Zeichen) – in Ausnahmefällen darfst du die Zeichenzahl auch überschreiten.
     </span>
   );
@@ -1283,7 +1283,7 @@ export default function VorlageErstellenPage() {
   return (
     <main className="top-centered-main overflow-x-hidden">
       <section className="card">
-        <h1 className="text-xl font-bold">Vorlage online erstellen</h1>
+        <h1 className="page-title">Vorlage online erstellen</h1>
         <p className="text-[0.95rem]">
           Fülle alle Informationen aus und reiche die Vorlage direkt ein.
         </p>
@@ -1350,7 +1350,7 @@ export default function VorlageErstellenPage() {
                 {savedVorlagen.map((v) => {
                   const isActive = v._id === savedId;
                   return (
-                  <div key={v._id} className={`flex items-center gap-3 rounded-lg border px-3 py-2 ${isActive ? "border-arena-blue bg-blue-50" : "border-arena-border bg-white"}`}>
+                  <div key={v._id} className={`flex items-center gap-3 rounded-lg border px-3 py-2 ${isActive ? "border-arena-blue bg-arena-blue/5" : "border-arena-border bg-white"}`}>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm truncate">
                         {isActive && <span className="inline-block w-2 h-2 rounded-full bg-arena-blue mr-1.5 align-middle" title="Aktuell geöffnet" />}
@@ -1367,7 +1367,7 @@ export default function VorlageErstellenPage() {
                     <div className="flex items-center gap-1 shrink-0">
                     {!isActive && <button type="button" className="btn btn-sm" onClick={() => loadVorlage(v._id)}>Laden</button>}
                     {v.submissionId && (
-                      <button type="button" className="btn btn-sm text-orange-600 border-orange-300 hover:bg-orange-50" disabled={submitting} onClick={() => withdrawSubmission(v._id)}><span className="hidden sm:inline">Zurückziehen</span><span className="sm:hidden text-xs">✕</span></button>
+                      <button type="button" className="btn btn-sm text-amber-800 border-amber-300 hover:bg-amber-50" disabled={submitting} onClick={() => withdrawSubmission(v._id)}><span className="hidden sm:inline">Zurückziehen</span><span className="sm:hidden text-xs">✕</span></button>
                     )}
                     <button type="button" className="btn btn-sm btn-danger" onClick={() => setDeleteConfirmId(v._id)}>
                       <TrashIcon className="size-4" />
@@ -1405,7 +1405,7 @@ export default function VorlageErstellenPage() {
                   pending: { label: "Ausstehend", cls: "bg-yellow-100 text-yellow-800" },
                   approved: { label: "Genehmigt", cls: "bg-green-100 text-green-800" },
                   rejected: { label: "Abgelehnt", cls: "bg-red-100 text-red-800" },
-                  done: { label: "Erledigt", cls: "bg-blue-100 text-blue-800" },
+                  done: { label: "Erledigt", cls: "bg-arena-blue/10 text-arena-blue" },
                 };
                 const st = statusMap[sub.status] || statusMap.pending;
                 const linkedVorlage = savedVorlagen.find((v) => v.submissionId === sub._id);
@@ -1422,7 +1422,7 @@ export default function VorlageErstellenPage() {
                       {sub.status === "pending" && (
                         <button
                           type="button"
-                          className="btn btn-sm text-orange-600 border-orange-300 hover:bg-orange-50"
+                          className="btn btn-sm text-amber-800 border-amber-300 hover:bg-amber-50"
                           onClick={() => withdrawSubmissionById(sub._id, linkedVorlage?._id)}
                           disabled={submitting}
                         >
@@ -1534,7 +1534,7 @@ export default function VorlageErstellenPage() {
             <h2 className="text-lg font-bold">Vorlage einreichen</h2>
             <p className="text-sm text-arena-muted">Beide Formate (Querformat + Shorts) werden generiert und an die BuchArena gesendet.</p>
             {!allComplete && (
-              <p className="text-sm text-orange-700 bg-orange-50 border border-orange-200 rounded-lg px-3 py-2">
+              <p className="card-tip text-sm text-arena-blue px-3 py-2">
                 Hinweis: Nicht alle Felder sind ausgefüllt. Leere Felder erscheinen als Platzhalter in der Vorlage.
               </p>
             )}
