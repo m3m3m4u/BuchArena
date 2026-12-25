@@ -133,6 +133,21 @@ const TRACKS = [
     style: "Reggaeton / Neoperreo",
     description: "Ein energiegeladener Reggaeton-Track mit treibendem Dembow-Rhythmus und spanischen Vocals.",
   },
+  ...[
+    "Apex_Pursuit.mp3",
+    "Apex_Shift.mp3",
+    "Calculated_Velocity.mp3",
+    "Closing_The_Margin.mp3",
+    "Margin_of_Victory.mp3",
+    "Maximum_Throughput.mp3",
+    "Measured_Glide.mp3",
+    "The_Final_Turn.mp3",
+  ].map((fileName) => ({
+    fileName,
+    title: fileName.slice(0, -4).replaceAll("_", " "),
+    style: "",
+    description: "",
+  })),
 ];
 
 const REMOTE_DIR = `/${WEBDAV_UPLOAD_DIR}/musik`;
