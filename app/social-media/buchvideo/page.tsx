@@ -433,7 +433,7 @@ export default function BuchvideoEditorPage() {
         ...importedText,
         erscheinungsjahr: book.publicationYear > 0 ? String(book.publicationYear) : "",
         coverImg,
-        autorImg,
+        autorImg: authorImg,
       };
       setSlides(importedSlides);
       const textNote = shortened ? " Lange Angaben wurden für die Folien gekürzt." : "";
