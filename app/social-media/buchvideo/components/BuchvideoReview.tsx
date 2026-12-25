@@ -206,7 +206,7 @@ export default function BuchvideoReview({ project, onRelease }: {
         <div className="grid gap-3">
           {(project.speakerDisplayName || project.speakerUsername) && (
             <p className="m-0 rounded-lg border border-arena-border-light bg-arena-bg/70 px-3.5 py-2.5 text-sm text-arena-blue">
-              <strong>Eingesprochen von {project.speakerDisplayName || project.speakerUsername}</strong>
+              <strong>Eingesprochen von {project.speakerContact?.speakerName || project.speakerDisplayName || project.speakerUsername}</strong>
               {project.speakerContact?.instagram && (
                 <> · {instagramHref(project.speakerContact.instagram) ? (
                   <a className="text-arena-link hover:underline" href={instagramHref(project.speakerContact.instagram)} target="_blank" rel="noopener noreferrer">
@@ -220,6 +220,9 @@ export default function BuchvideoReview({ project, onRelease }: {
                     Website
                   </a>
                 ) : `Website: ${project.speakerContact.website}`}</>
+              )}
+              {project.speakerContact?.motto && (
+                <span> · „{project.speakerContact.motto}“</span>
               )}
             </p>
           )}

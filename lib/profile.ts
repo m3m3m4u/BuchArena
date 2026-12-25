@@ -49,6 +49,12 @@ export type Sprechprobe = {
 
 export type SpeakerProfileData = {
   deaktiviert?: boolean;
+  videoDescription?: {
+    instagram: string;
+    website: string;
+    speakerName: string;
+    motto: string;
+  };
   profileImage: {
     value: string;
     visibility: Visibility;

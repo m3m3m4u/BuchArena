@@ -33,6 +33,18 @@ import {
 } from "@heroicons/react/24/outline";
 
 const SLIDE_NUMBERS: BuchvideoSlideNumber[] = [1, 2, 3, 4, 5];
+type SpeakerDescriptionFields = {
+  instagram: string;
+  website: string;
+  speakerName: string;
+  motto: string;
+};
+const EMPTY_DESCRIPTION_FIELDS: SpeakerDescriptionFields = {
+  instagram: "",
+  website: "",
+  speakerName: "",
+  motto: "",
+};
 
 function formatDuration(sec?: number): string {
   if (!sec || sec <= 0) return "–";
@@ -62,6 +74,12 @@ export default function SprecherVideosPage() {
   const [visibleTextKeys, setVisibleTextKeys] = useState<Record<string, boolean>>({});
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [descriptionOpen, setDescriptionOpen] = useState(false);
+  const [descriptionFields, setDescriptionFields] = useState<SpeakerDescriptionFields>(EMPTY_DESCRIPTION_FIELDS);
+  const [descriptionLoading, setDescriptionLoading] = useState(false);
+  const [descriptionSaving, setDescriptionSaving] = useState(false);
+  const [descriptionMessage, setDescriptionMessage] = useState("");
+  const [descriptionError, setDescriptionError] = useState("");
 
   useEffect(() => {
     const sync = () => {
@@ -230,6 +248,45 @@ export default function SprecherVideosPage() {
     setVisibleTextKeys((current) => ({ ...current, [key]: !current[key] }));
   }
 
+  async function openSpeakerDescription() {
+    setDescriptionOpen(true);
+    setDescriptionLoading(true);
+    setDescriptionError("");
+    setDescriptionMessage("");
+    try {
+      const res = await fetch("/api/buchvideo/sprecher-description");
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || "Angaben konnten nicht geladen werden.");
+      setDescriptionFields({ ...EMPTY_DESCRIPTION_FIELDS, ...data.fields });
+    } catch (err) {
+      setDescriptionError(err instanceof Error ? err.message : "Netzwerkfehler.");
+    } finally {
+      setDescriptionLoading(false);
+    }
+  }
+
+  async function saveSpeakerDescription(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setDescriptionSaving(true);
+    setDescriptionError("");
+    setDescriptionMessage("");
+    try {
+      const res = await fetch("/api/buchvideo/sprecher-description", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(descriptionFields),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || "Angaben konnten nicht gespeichert werden.");
+      setDescriptionFields({ ...EMPTY_DESCRIPTION_FIELDS, ...data.fields });
+      setDescriptionMessage("Deine Angaben für Videobeschreibungen wurden gespeichert.");
+    } catch (err) {
+      setDescriptionError(err instanceof Error ? err.message : "Netzwerkfehler.");
+    } finally {
+      setDescriptionSaving(false);
+    }
+  }
+
   if (!accountLoaded) {
     return (
       <main className="top-centered-main">
@@ -313,6 +370,9 @@ export default function SprecherVideosPage() {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
+            <button type="button" onClick={openSpeakerDescription} className="btn btn-primary text-sm">
+              Angaben für Videobeschreibungen
+            </button>
             <Link href="/sprecher-texte" className="btn text-xs">
               Zu den bisherigen PDF-Texten →
             </Link>
@@ -327,6 +387,48 @@ export default function SprecherVideosPage() {
           </div>
         </div>
         </section>
+
+        {descriptionOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" role="presentation" onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !descriptionSaving) setDescriptionOpen(false);
+          }}>
+            <section role="dialog" aria-modal="true" aria-labelledby="speaker-description-title" className="card-base w-full max-w-xl max-h-[90vh] overflow-y-auto grid gap-4 bg-white shadow-xl">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <h2 id="speaker-description-title" className="m-0 text-xl font-bold text-arena-blue">Angaben für Videobeschreibungen</h2>
+                  <p className="mt-1 mb-0 text-sm text-arena-muted">Diese Angaben können bei Buchvideo-Beschreibungen zu deinen eingesprochenen Videos erscheinen.</p>
+                </div>
+                <button type="button" className="btn text-sm" disabled={descriptionSaving} onClick={() => setDescriptionOpen(false)}>Schließen</button>
+              </div>
+              {descriptionLoading ? <p className="m-0 text-sm text-arena-muted">Lade Angaben…</p> : (
+                <form className="grid gap-3" onSubmit={saveSpeakerDescription}>
+                  {([
+                    ["instagram", "Instaccount", 200],
+                    ["website", "Webseite", 500],
+                    ["speakerName", "Sprechername", 120],
+                    ["motto", "Motto / Vorstellungssatz", 300],
+                  ] as const).map(([key, label, maxLength]) => (
+                    <label key={key} className="grid gap-1 text-sm font-semibold text-arena-blue">
+                      {label}
+                      {key === "motto" ? (
+                        <textarea className="input min-h-20" maxLength={maxLength} value={descriptionFields[key]} onChange={(event) => setDescriptionFields((current) => ({ ...current, [key]: event.target.value }))} />
+                      ) : (
+                        <input className="input" maxLength={maxLength} value={descriptionFields[key]} onChange={(event) => setDescriptionFields((current) => ({ ...current, [key]: event.target.value }))} />
+                      )}
+                    </label>
+                  ))}
+                  {descriptionError && <p role="alert" className="m-0 text-sm text-red-700">{descriptionError}</p>}
+                  {descriptionMessage && <p role="status" className="m-0 text-sm text-emerald-800">{descriptionMessage}</p>}
+                  <div className="flex justify-end gap-2">
+                    <button type="button" className="btn" disabled={descriptionSaving} onClick={() => setDescriptionOpen(false)}>Abbrechen</button>
+                    <button type="submit" className="btn btn-primary" disabled={descriptionLoading || descriptionSaving}>{descriptionSaving ? "Speichert…" : "Speichern"}</button>
+                  </div>
+                </form>
+              )}
+              {!descriptionLoading && descriptionError && <p role="alert" className="m-0 text-sm text-red-700">{descriptionError}</p>}
+            </section>
+          </div>
+        )}
 
         <div className="rounded-lg border border-arena-border-light bg-arena-bg/70 px-4 py-3 text-sm text-arena-muted">
           <strong className="text-arena-blue">Neu:</strong> Dies ist der neue Sprecher-Bereich für die 5-Folien-Buchvideos. Der bisherige Bereich ({" "}

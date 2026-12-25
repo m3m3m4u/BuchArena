@@ -160,6 +160,8 @@ export interface BuchvideoCaption {
 export interface BuchvideoSpeakerContact {
   instagram?: string;
   website?: string;
+  speakerName?: string;
+  motto?: string;
 }
 
 export type BuchvideoProjectStatus =

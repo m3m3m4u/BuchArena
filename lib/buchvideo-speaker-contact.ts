@@ -18,16 +18,27 @@ export async function loadBuchvideoSpeakerContacts(usernames: readonly (string |
       "speakerProfile.socialInstagram": 1,
       "speakerProfile.webseite": 1,
       "speakerProfile.socialWebsite": 1,
+      "speakerProfile.videoDescription": 1,
     } },
   ).toArray();
 
   for (const user of docs) {
     const speaker = user.speakerProfile;
-    const contact: BuchvideoSpeakerContact = {
-      instagram: publicValue(speaker?.socialInstagram),
-      website: publicValue(speaker?.webseite) || publicValue(speaker?.socialWebsite),
-    };
-    if (contact.instagram || contact.website) contacts.set(user.username, contact);
+    const videoDescription = speaker?.videoDescription;
+    const contact: BuchvideoSpeakerContact = videoDescription
+      ? {
+          instagram: videoDescription.instagram.trim() || undefined,
+          website: videoDescription.website.trim() || undefined,
+          speakerName: videoDescription.speakerName.trim() || undefined,
+          motto: videoDescription.motto.trim() || undefined,
+        }
+      : {
+          instagram: publicValue(speaker?.socialInstagram),
+          website: publicValue(speaker?.webseite) || publicValue(speaker?.socialWebsite),
+          speakerName: publicValue(speaker?.name),
+          motto: publicValue(speaker?.motto),
+        };
+    if (contact.instagram || contact.website || contact.speakerName || contact.motto) contacts.set(user.username, contact);
   }
   return contacts;
 }
