@@ -225,15 +225,8 @@ export default function SocialMediaPage() {
                   <FilmIcon className="size-6" />
                 </div>
                 <div className="grid gap-0.5 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <strong className="text-[0.95rem]">Vorlage für Reels oder Videos zu meinen Büchern</strong>
-                    <span className="text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                      Reel sofort fertig
-                    </span>
-                  </div>
-                  <span className="text-sm text-arena-muted">
-                    Erstelle ein 9:16-Kurzvideo (MP4) direkt im Browser – <strong>sofort fertig zum Herunterladen</strong> – oder reiche ein 5-Folien-Buchvideo mit Sprecher ein.
-                  </span>
+                  <strong className="text-[0.95rem]">Vorlage für Reels oder Videos zu meinen Büchern</strong>
+                  <span className="text-sm text-arena-muted">Reiche dein Buch für ein Kurzvideo oder ein vollständiges Video mit Sprecher ein.</span>
                 </div>
                 <span className="text-arena-muted self-center shrink-0">→</span>
               </button>
