@@ -26,6 +26,7 @@ import {
   TrashIcon,
   ClipboardDocumentIcon,
   EyeIcon,
+  EyeSlashIcon,
   FilmIcon,
   ArrowPathIcon,
   UserIcon,
@@ -58,6 +59,7 @@ export default function SprecherVideosPage() {
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const [claimingId, setClaimingId] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [visibleTextKeys, setVisibleTextKeys] = useState<Record<string, boolean>>({});
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -222,6 +224,10 @@ export default function SprecherVideosPage() {
     } catch {
       // ignore
     }
+  }
+
+  function toggleSpeakerText(key: string) {
+    setVisibleTextKeys((current) => ({ ...current, [key]: !current[key] }));
   }
 
   if (!accountLoaded) {
@@ -394,10 +400,10 @@ export default function SprecherVideosPage() {
               const meta =
                 PROJECT_STATUS_META[proj.status] ?? PROJECT_STATUS_META.open_for_speaker;
               const isMine = proj.speakerUsername === account.username;
-              const canUpload = !proj.arenaReleasedAt && (
+              const canUpload = (
                 (proj.status === "open_for_speaker" && !proj.speakerUsername) ||
                 (proj.status === "speaker_claimed" && (isAdmin || isMine)) ||
-                (isAdmin && (proj.status === "rendered" || proj.status === "render_error"))
+                ((proj.status === "rendered" || proj.status === "render_error" || proj.status === "published") && (isAdmin || isMine))
               );
               const previewSlide = previewSlideByProj[proj.id] ?? null;
 
@@ -582,21 +588,36 @@ export default function SprecherVideosPage() {
                                     Folie ansehen
                                   </button>
                                   {spoken && (
-                                    <button
-                                      type="button"
-                                      className="text-xs text-arena-blue hover:underline flex items-center gap-1"
-                                      onClick={() => copyText(uploadKey, text)}
-                                    >
-                                      <ClipboardDocumentIcon className="size-3.5" />
-                                      {copiedKey === uploadKey ? "Kopiert!" : "Text kopieren"}
-                                    </button>
+                                    <>
+                                      <button
+                                        type="button"
+                                        className="text-xs text-arena-blue hover:underline flex items-center gap-1"
+                                        onClick={() => toggleSpeakerText(uploadKey)}
+                                        aria-expanded={Boolean(visibleTextKeys[uploadKey])}
+                                      >
+                                        {visibleTextKeys[uploadKey] ? (
+                                          <EyeSlashIcon className="size-3.5" />
+                                        ) : (
+                                          <EyeIcon className="size-3.5" />
+                                        )}
+                                        {visibleTextKeys[uploadKey] ? "Text ausblenden" : "Text anzeigen"}
+                                      </button>
+                                      <button
+                                        type="button"
+                                        className="text-xs text-arena-blue hover:underline flex items-center gap-1"
+                                        onClick={() => copyText(uploadKey, text)}
+                                      >
+                                        <ClipboardDocumentIcon className="size-3.5" />
+                                        {copiedKey === uploadKey ? "Kopiert!" : "Text kopieren"}
+                                      </button>
+                                    </>
                                   )}
                                 </div>
                               </div>
 
                               {spoken && (
                                 <>
-                                  {/* Speaker text */}
+                                  {visibleTextKeys[uploadKey] && (
                                   <div className="rounded-lg bg-arena-bg/60 border border-arena-border-light p-3.5 text-[15px] leading-relaxed text-gray-900 whitespace-pre-wrap">
                                     {text || (
                                       <span className="text-arena-muted italic">
@@ -604,6 +625,7 @@ export default function SprecherVideosPage() {
                                       </span>
                                     )}
                                   </div>
+                                  )}
 
                                   {/* Audio controls + upload */}
                                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -651,7 +673,7 @@ export default function SprecherVideosPage() {
                                             }}
                                           />
                                         </label>
-                                        {audio && (
+                                        {audio && proj.status === "speaker_claimed" && (
                                           <button
                                             type="button"
                                             onClick={() =>

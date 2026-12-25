@@ -61,6 +61,7 @@ export interface BuchvideoProjectDoc {
   slideAudios: (BuchvideoSlideAudioDoc | null)[];
   renderedVideos: BuchvideoRenderedVideoDoc[];
   pendingRender?: { id: ObjectId; variants: BuchvideoVariantSpec[]; requestedBy: string };
+  republishAfterRender?: boolean;
   recordingsReceivedAt?: Date;
   recordingsNotifiedAt?: Date;
   recordingsNotifyAttemptAt?: Date;

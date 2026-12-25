@@ -206,7 +206,7 @@ async function processSingleRenderJob(jobId: ObjectId): Promise<void> {
   if (latestProj) {
     const nextStatus = anyFailed
       ? "render_error"
-      : latestProj.status === "published"
+      : latestProj.republishAfterRender || latestProj.status === "published"
         ? "published"
         : "rendered";
     await projectsCol.updateOne(

@@ -100,6 +100,10 @@ export default function BucharenaSnippetsPage() {
           <p className="font-sans text-arena-muted mt-1.5 text-sm">Teile einen Text-Schnipsel aus einem Buch – optional mit Audio-Aufnahme!</p>
         </div>
 
+        <p className="font-sans rounded-lg px-3 py-2.5 border border-amber-200 bg-amber-50 text-amber-900 text-sm m-0">
+          Du kannst Schnipsel gerne einreichen. Bitte beachte aber: Einreichungen werden derzeit nicht regelmäßig bearbeitet oder veröffentlicht.
+        </p>
+
         {message && (
           <p className={`font-sans rounded-lg px-3 py-2.5 border ${message.type === "success" ? "bg-green-50 border-green-300 text-green-800" : "bg-red-50 border-red-300 text-red-700"}`}>
             {message.text}

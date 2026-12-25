@@ -14,6 +14,7 @@ import {
   validateProjectForSpeakerRelease,
 } from "@/lib/buchvideo-validation";
 import { getUsersCollection } from "@/lib/mongodb";
+import { loadBuchvideoSpeakerContacts } from "@/lib/buchvideo-speaker-contact";
 import { isBuchvideoAdmin } from "@/lib/buchvideo-access";
 import { getServerAccount } from "@/lib/server-auth";
 
@@ -50,10 +51,15 @@ export async function GET(request: Request) {
 
     const col = await getBuchvideoProjectsCollection();
     const docs = await col.find(filter).sort({ updatedAt: -1 }).limit(200).toArray();
+    const speakerContacts = await loadBuchvideoSpeakerContacts(docs.map((doc) => doc.speakerUsername));
 
     return NextResponse.json({
       success: true,
-      projects: docs.map(serializeBuchvideoProject),
+      projects: docs.map((doc) => {
+        const project = serializeBuchvideoProject(doc);
+        const speakerContact = doc.speakerUsername ? speakerContacts.get(doc.speakerUsername) : undefined;
+        return speakerContact ? { ...project, speakerContact } : project;
+      }),
     });
   } catch (err) {
     console.error("[buchvideo/projects GET]", err);

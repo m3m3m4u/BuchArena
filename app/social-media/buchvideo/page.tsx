@@ -65,7 +65,7 @@ type OwnBook = Pick<
   | "coAuthors"
 > & { id: string };
 
-type BookAuthor = { name: string; username: string };
+type BookAuthor = { name: string; username: string; imageUrl?: string };
 
 async function loadBookCover(src: string): Promise<string> {
   const url = new URL(src, window.location.origin);
@@ -82,7 +82,7 @@ async function loadBookCover(src: string): Promise<string> {
   }
 }
 
-async function loadBookAuthors(book: OwnBook): Promise<string> {
+async function loadBookAuthorData(book: OwnBook): Promise<{ names: string; imageUrl: string }> {
   const response = await fetch(`/api/books/get?id=${encodeURIComponent(book.id)}`, {
     signal: AbortSignal.timeout(10_000),
   });
@@ -92,7 +92,10 @@ async function loadBookAuthors(book: OwnBook): Promise<string> {
     coAuthors: BookAuthor[];
   };
   const names = [author, ...coAuthors].map(({ name, username }) => name.trim() || username);
-  return [...new Set(names)].join(", ");
+  return {
+    names: [...new Set(names)].join(", "),
+    imageUrl: author.imageUrl?.trim() ?? "",
+  };
 }
 
 function wordCount(text: string): number {
@@ -388,7 +391,7 @@ export default function BuchvideoEditorPage() {
     try {
       const coverUrl = book.coverImageUrl?.trim();
       const [authors, cover] = await Promise.allSettled([
-        loadBookAuthors(book),
+        loadBookAuthorData(book),
         coverUrl ? loadBookCover(coverUrl) : Promise.resolve(undefined),
       ]);
       const fallbackAuthors = [
@@ -397,7 +400,16 @@ export default function BuchvideoEditorPage() {
           .filter(({ status }) => status === "confirmed")
           .map(({ username }) => username),
       ].join(", ");
-      const authorName = authors.status === "fulfilled" ? authors.value : fallbackAuthors;
+      const authorData = authors.status === "fulfilled" ? authors.value : undefined;
+      const authorName = authorData?.names || fallbackAuthors;
+      let authorImg: string | undefined;
+      if (authorData?.imageUrl) {
+        try {
+          authorImg = await loadBookCover(authorData.imageUrl);
+        } catch {
+          // A missing/unavailable profile image must not block importing the book.
+        }
+      }
       const fields = {
         buchtitel: book.title,
         untertitel: book.subtitle ?? "",
@@ -421,6 +433,7 @@ export default function BuchvideoEditorPage() {
         ...importedText,
         erscheinungsjahr: book.publicationYear > 0 ? String(book.publicationYear) : "",
         coverImg,
+        autorImg,
       };
       setSlides(importedSlides);
       const textNote = shortened ? " Lange Angaben wurden für die Folien gekürzt." : "";

@@ -40,10 +40,12 @@ export async function readBuchvideoUploadForm(request: Request, singleFile = fal
 }
 
 export function canUploadBuchvideoAudio(speaker: Speaker, project: BuchvideoProjectDoc) {
-  if (project.arenaReleasedAt) return false;
   if (project.status === "open_for_speaker") return !project.speakerUsername || project.speakerUsername === speaker.username;
   if (project.status === "speaker_claimed") return project.speakerUsername === speaker.username || isBuchvideoAdmin(speaker);
-  return isBuchvideoAdmin(speaker) && (project.status === "rendered" || project.status === "render_error");
+  if (["rendered", "render_error", "published"].includes(project.status)) {
+    return project.speakerUsername === speaker.username || isBuchvideoAdmin(speaker);
+  }
+  return false;
 }
 
 export async function readBuchvideoBatch(form: FormData): Promise<BuchvideoRecording[]> {
@@ -141,12 +143,14 @@ export async function saveBuchvideoRecordings(id: ObjectId, speaker: Speaker, re
       }
       const complete = getMissingBuchvideoAudioSlides(BUCHVIDEO_SPOKEN_SLIDES, audio).length === 0;
       const renderId = complete ? new ObjectId() : undefined;
+      const republishAfterRender = Boolean(latest.republishAfterRender || latest.status === "published");
       updateAttempted = true;
       const updated = await projects.findOneAndUpdate({
         _id: id, status: latest.status, speakerUsername: latest.speakerUsername ?? { $exists: false },
-        updatedAt: latest.updatedAt, slideAudios: latest.slideAudios ?? { $exists: false }, arenaReleasedAt: { $exists: false },
+        updatedAt: latest.updatedAt, slideAudios: latest.slideAudios ?? { $exists: false },
       }, { $set: {
         slideAudios: audio, status: complete ? "audio_ready" : "speaker_claimed", updatedAt: new Date(),
+        ...(republishAfterRender && { republishAfterRender: true }),
         ...(!latest.speakerUsername && { speakerUsername: speaker.username, speakerDisplayName: speaker.speakerName, claimedAt: now }),
         ...(renderId && {
           pendingRender: { id: renderId, variants: STANDARD_VIDEO_VARIANTS, requestedBy: speaker.username },
@@ -174,7 +178,9 @@ export async function removeBuchvideoRecording(id: ObjectId, speaker: Speaker, s
   if (!project || (!canManageBuchvideo(speaker, project) && project.speakerUsername !== speaker.username)) {
     throw new BuchvideoAudioError("Projekt nicht gefunden.", 404);
   }
-  if (!canUploadBuchvideoAudio(speaker, project)) throw new BuchvideoAudioError("Die Aufnahmen können gerade nicht geändert werden.", 409);
+  if (project.status !== "speaker_claimed" || !canUploadBuchvideoAudio(speaker, project)) {
+    throw new BuchvideoAudioError("Nach dem Rendering können Aufnahmen ersetzt, aber nicht gelöscht werden.", 409);
+  }
   const index = slide - 1;
   const audio = project.slideAudios?.[index];
   if (!audio) return project;

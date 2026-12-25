@@ -20,6 +20,7 @@ import {
 } from "@/lib/buchvideo-validation";
 import { canManageBuchvideo, isBuchvideoAdmin } from "@/lib/buchvideo-access";
 import { getServerAccount } from "@/lib/server-auth";
+import { addBuchvideoSpeakerContact } from "@/lib/buchvideo-speaker-contact";
 
 export const runtime = "nodejs";
 
@@ -58,7 +59,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
     return NextResponse.json({
       success: true,
-      project: serializeBuchvideoProject(doc),
+      project: await addBuchvideoSpeakerContact(serializeBuchvideoProject(doc)),
     });
   } catch (err) {
     console.error("[buchvideo/projects/[id] GET]", err);
@@ -145,23 +146,23 @@ export async function PATCH(request: Request, context: RouteContext) {
           }),
           updatedAt: new Date(Math.max(Date.now(), doc.updatedAt.getTime() + 1)),
         },
-        ...(revokeRelease && { $unset: { arenaReleasedAt: "" } }),
+        ...(revokeRelease && { $unset: { arenaReleasedAt: "", republishAfterRender: "" } }),
       }, { returnDocument: "after" });
       if (!updated) return conflict();
-      return NextResponse.json({ success: true, project: serializeBuchvideoProject(updated) });
+      return NextResponse.json({ success: true, project: await addBuchvideoSpeakerContact(serializeBuchvideoProject(updated)) });
     }
     if (body.releaseForBuchArena === true) {
       if (doc.ownerUsername !== account.username) {
         return NextResponse.json({ success: false, error: "Nur der Projekteigentümer kann die Videos freigeben." }, { status: 403 });
       }
-      if (doc.arenaReleasedAt) return NextResponse.json({ success: true, project: serializeBuchvideoProject(doc) });
+      if (doc.arenaReleasedAt) return NextResponse.json({ success: true, project: await addBuchvideoSpeakerContact(serializeBuchvideoProject(doc)) });
       if (!hasReviewableBuchvideo(doc)) {
         return NextResponse.json({ success: false, error: "Für die Freigabe muss mindestens ein fertiges Video vorliegen. Warte gegebenenfalls, bis der Export abgeschlossen ist." }, { status: 409 });
       }
       const now = new Date();
       const released = await col.findOneAndUpdate(unchanged, { $set: { arenaReleasedAt: now, updatedAt: now } }, { returnDocument: "after" });
       if (!released) return NextResponse.json({ success: false, error: "Das Projekt wurde inzwischen geändert. Bitte lade es neu." }, { status: 409 });
-      return NextResponse.json({ success: true, project: serializeBuchvideoProject(released) });
+      return NextResponse.json({ success: true, project: await addBuchvideoSpeakerContact(serializeBuchvideoProject(released)) });
     }
 
     if (typeof body.status === "string") {
@@ -171,7 +172,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       }
       const published = await col.findOneAndUpdate(unchanged, { $set: { status: "published", updatedAt: new Date() } }, { returnDocument: "after" });
       if (!published) return NextResponse.json({ success: false, error: "Das Projekt wurde inzwischen geändert. Bitte lade es neu." }, { status: 409 });
-      return NextResponse.json({ success: true, project: serializeBuchvideoProject(published) });
+      return NextResponse.json({ success: true, project: await addBuchvideoSpeakerContact(serializeBuchvideoProject(published)) });
     }
 
     if (doc.status !== "draft" && doc.status !== "open_for_speaker") {

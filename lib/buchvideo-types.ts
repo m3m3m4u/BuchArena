@@ -157,6 +157,11 @@ export interface BuchvideoCaption {
   updatedAt?: string;
 }
 
+export interface BuchvideoSpeakerContact {
+  instagram?: string;
+  website?: string;
+}
+
 export type BuchvideoProjectStatus =
   | "draft"
   | "open_for_speaker"
@@ -182,6 +187,7 @@ export interface BuchvideoProjectDTO {
   speakerTexts: [string, string, string, string, string];
   speakerUsername?: string;
   speakerDisplayName?: string;
+  speakerContact?: BuchvideoSpeakerContact;
   claimedAt?: string;
   slideAudios: (BuchvideoSlideAudio | null)[];
   renderedVideos: BuchvideoRenderedVideo[];
@@ -208,6 +214,7 @@ export function hasReviewableBuchvideo(project: BuchvideoReviewState) {
 }
 
 export const BUCHVIDEO_FEEDBACK_TEXT_LIMIT = 2000;
+export const BUCHVIDEO_SPEAKER_CONTACT_TEXT_LIMIT = 2000;
 
 export function canSendBuchvideoFeedback(project: BuchvideoReviewState) {
   return hasReviewableBuchvideo(project) || (project.status === "published" && hasReadyBuchvideo(project));

@@ -2,9 +2,33 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import {
-  BUCHVIDEO_FEEDBACK_TEXT_LIMIT, BUCHVIDEO_SPOKEN_SLIDES, canSendBuchvideoFeedback,
+  BUCHVIDEO_FEEDBACK_TEXT_LIMIT, BUCHVIDEO_SPEAKER_CONTACT_TEXT_LIMIT, BUCHVIDEO_SPOKEN_SLIDES, canSendBuchvideoFeedback,
   hasReviewableBuchvideo, SLIDE_TITLES, type BuchvideoProjectDTO,
 } from "@/lib/buchvideo-types";
+
+function websiteHref(value: string) {
+  try {
+    const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function instagramHref(value: string) {
+  const clean = value.trim();
+  if (/^https?:\/\//i.test(clean)) {
+    try {
+      const url = new URL(clean);
+      if (!(["http:", "https:"].includes(url.protocol) && /(^|\.)instagram\.com$/i.test(url.hostname))) return undefined;
+      return url.href;
+    } catch {
+      return undefined;
+    }
+  }
+  const handle = clean.replace(/^@/, "");
+  return handle ? `https://www.instagram.com/${encodeURIComponent(handle)}/` : undefined;
+}
 
 export default function BuchvideoReview({ project, onRelease }: {
   project: BuchvideoProjectDTO;
@@ -26,6 +50,11 @@ export default function BuchvideoReview({ project, onRelease }: {
   const [feedbackSending, setFeedbackSending] = useState(false);
   const [feedbackResult, setFeedbackResult] = useState<{ success: boolean; message: string }>();
   const feedbackRequestId = useRef<string>(null);
+  const [speakerContactOpen, setSpeakerContactOpen] = useState(false);
+  const [speakerContactText, setSpeakerContactText] = useState("");
+  const [speakerContactSending, setSpeakerContactSending] = useState(false);
+  const [speakerContactResult, setSpeakerContactResult] = useState<{ success: boolean; message: string }>();
+  const speakerContactRequestId = useRef<string>(null);
 
   async function sendFeedback(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,6 +86,35 @@ export default function BuchvideoReview({ project, onRelease }: {
     }
   }
 
+  async function contactSpeaker(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const text = speakerContactText.trim();
+    if (!text || speakerContactSending) return;
+    setSpeakerContactSending(true);
+    setSpeakerContactResult(undefined);
+    try {
+      speakerContactRequestId.current ??= crypto.randomUUID();
+      const response = await fetch(`/api/buchvideo/projects/${project.id}/contact-speaker`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, requestId: speakerContactRequestId.current }),
+      });
+      const result = (await response.json().catch(() => null)) as { success?: boolean; error?: string } | null;
+      if (!response.ok || !result?.success) {
+        setSpeakerContactResult({ success: false, message: result?.error || "Die Nachricht konnte nicht gesendet werden." });
+        return;
+      }
+      speakerContactRequestId.current = null;
+      setSpeakerContactText("");
+      setSpeakerContactOpen(false);
+      setSpeakerContactResult({ success: true, message: "Deine Nachricht wurde direkt an den Sprecher gesendet." });
+    } catch {
+      setSpeakerContactResult({ success: false, message: "Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut." });
+    } finally {
+      setSpeakerContactSending(false);
+    }
+  }
+
   if (!recordings.length && !ready.length && !needsRender) return null;
 
   return (
@@ -78,6 +136,14 @@ export default function BuchvideoReview({ project, onRelease }: {
           {needsRender && <p className="text-sm text-arena-muted" role="status">Folien wurden geändert. Betroffene Videos müssen neu erstellt werden.</p>}
         </div>
         <div className="flex flex-wrap gap-2">
+          {canSendFeedback && project.speakerUsername && (
+            <button type="button" className="btn text-sm" aria-expanded={speakerContactOpen} disabled={speakerContactSending} onClick={() => {
+              setSpeakerContactResult(undefined);
+              setSpeakerContactOpen(!speakerContactOpen);
+            }}>
+              Sprecher kontaktieren
+            </button>
+          )}
           {canRelease && (
             <button type="button" className="btn btn-primary text-sm" disabled={releasing} onClick={async () => {
               setReleasing(true);
@@ -97,6 +163,26 @@ export default function BuchvideoReview({ project, onRelease }: {
         </div>
       </div>
       {canRelease && <p className="text-sm text-arena-muted">Mit der Freigabe darf das BuchArena-Team die fertigen Videos verwenden. Sie werden dadurch nicht automatisch veröffentlicht.</p>}
+      {canSendFeedback && project.speakerUsername && speakerContactOpen && (
+        <form className="grid gap-3 rounded-lg border border-arena-border-light p-3" onSubmit={contactSpeaker}>
+          <label className="grid gap-1 text-sm font-semibold text-arena-blue">
+            Nachricht an {project.speakerDisplayName || project.speakerUsername}
+            <textarea className="input-base w-full" rows={3} maxLength={BUCHVIDEO_SPEAKER_CONTACT_TEXT_LIMIT} required
+              value={speakerContactText} disabled={speakerContactSending} onChange={(event) => setSpeakerContactText(event.target.value)} />
+          </label>
+          <p className="m-0 text-xs text-arena-muted">Zum Beispiel, wenn dir in einer Aufnahme ein Fehler auffällt. Deine Nachricht erscheint im BuchArena-Nachrichtenbereich des Sprechers.</p>
+          <div>
+            <button type="submit" className="btn btn-primary text-sm" disabled={speakerContactSending || !speakerContactText.trim()}>
+              {speakerContactSending ? "Sendet…" : "Nachricht senden"}
+            </button>
+          </div>
+        </form>
+      )}
+      {speakerContactResult && (
+        <p role={speakerContactResult.success ? "status" : "alert"} className={speakerContactResult.success ? "text-sm text-emerald-800" : "text-sm text-red-700"}>
+          {speakerContactResult.message}
+        </p>
+      )}
       {canSendFeedback && feedbackOpen && (
         <form className="grid gap-3 rounded-lg border border-arena-border-light p-3" onSubmit={sendFeedback}>
           <label className="grid gap-1 text-sm font-semibold text-arena-blue">
@@ -118,6 +204,25 @@ export default function BuchvideoReview({ project, onRelease }: {
       )}
       {ready.length > 0 && (
         <div className="grid gap-3">
+          {(project.speakerDisplayName || project.speakerUsername) && (
+            <p className="m-0 rounded-lg border border-arena-border-light bg-arena-bg/70 px-3.5 py-2.5 text-sm text-arena-blue">
+              <strong>Eingesprochen von {project.speakerDisplayName || project.speakerUsername}</strong>
+              {project.speakerContact?.instagram && (
+                <> · {instagramHref(project.speakerContact.instagram) ? (
+                  <a className="text-arena-link hover:underline" href={instagramHref(project.speakerContact.instagram)} target="_blank" rel="noopener noreferrer">
+                    Instagram
+                  </a>
+                ) : `Instagram: ${project.speakerContact.instagram}`}</>
+              )}
+              {project.speakerContact?.website && (
+                <> · {websiteHref(project.speakerContact.website) ? (
+                  <a className="text-arena-link hover:underline" href={websiteHref(project.speakerContact.website)} target="_blank" rel="noopener noreferrer">
+                    Website
+                  </a>
+                ) : `Website: ${project.speakerContact.website}`}</>
+              )}
+            </p>
+          )}
           {playing?.storageKey && (
             <video key={playing.variantKey} controls autoPlay playsInline preload="metadata"
               className="mx-auto max-h-[60vh] max-w-full rounded-lg bg-black"
