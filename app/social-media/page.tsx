@@ -490,6 +490,20 @@ export default function SocialMediaPage() {
               </Link>
 
               <Link
+                href="/admin/reels"
+                className="card-base font-sans flex items-center gap-3 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors"
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
+                  <FilmIcon className="size-6" />
+                </div>
+                <div className="grid gap-0.5 flex-1 text-[0.95rem]">
+                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Reels Studio (Neu)</strong>
+                  <span className="font-sans text-sm text-arena-muted">Direkt gerenderte 9:16-Reels – MP4 &amp; TXT herunterladen und verwalten.</span>
+                </div>
+                <span className="text-arena-blue shrink-0">→</span>
+              </Link>
+
+              <Link
                 href="/admin/einreichungen"
                 className="card-base font-sans flex items-center gap-3 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors"
               >
@@ -497,8 +511,8 @@ export default function SocialMediaPage() {
                   <Cog6ToothIcon className="size-6" />
                 </div>
                 <div className="grid gap-0.5 flex-1 text-[0.95rem]">
-                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Einreichungen verwalten</strong>
-                  <span className="font-sans text-sm text-arena-muted">Alle eingesendeten Buchvorstellungen – herunterladen, bearbeiten, genehmigen.</span>
+                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Einreichungen verwalten (Alt)</strong>
+                  <span className="font-sans text-sm text-arena-muted">Alte PowerPoint-Buchvorstellungen – herunterladen, bearbeiten, genehmigen.</span>
                 </div>
                 <span className="text-arena-blue shrink-0">→</span>
               </Link>
@@ -511,8 +525,8 @@ export default function SocialMediaPage() {
                   <FilmIcon className="size-6" />
                 </div>
                 <div className="grid gap-0.5 flex-1 text-[0.95rem]">
-                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Reel-Einreichungen verwalten</strong>
-                  <span className="font-sans text-sm text-arena-muted">Alle eingereichten Kurzvideos (9:16) – Dateien herunterladen und Status verwalten.</span>
+                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Reel-Einreichungen verwalten (Alt)</strong>
+                  <span className="font-sans text-sm text-arena-muted">Alte PowerPoint-Reels (9:16) – PPTX/Excel herunterladen und Status verwalten.</span>
                 </div>
                 <span className="text-arena-blue shrink-0">→</span>
               </Link>

@@ -115,9 +115,11 @@ async function renderSingleVorlage(vorlageId: ObjectId): Promise<void> {
     if (submissionId && ObjectId.isValid(submissionId)) {
       const existingSub = await subCol.findOne(
         { _id: new ObjectId(submissionId) },
-        { projection: { status: 1 } },
+        { projection: { status: 1, videoStorageKey: 1 } },
       );
-      if (existingSub) {
+      // Only update in place if it is already a new MP4 submission.
+      // Leave legacy PPTX-only submissions untouched and create a new MP4 submission instead.
+      if (existingSub && existingSub.videoStorageKey) {
         await subCol.updateOne(
           { _id: new ObjectId(submissionId) },
           {

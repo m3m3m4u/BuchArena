@@ -183,11 +183,11 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 
     await col.updateOne({ _id: toObjectId(id) }, mongoUpdate);
 
-    // Sync metadata with linked submission if one exists
+    // Sync metadata with linked submission only if it is already a new MP4 submission
     if (existing.submissionId && ObjectId.isValid(existing.submissionId)) {
       const subCol = await getBucharenaSubmissionsCollection();
       await subCol.updateOne(
-        { _id: new ObjectId(existing.submissionId) },
+        { _id: new ObjectId(existing.submissionId), videoStorageKey: { $exists: true, $ne: "" } },
         {
           $set: {
             bookTitle: update.buchtitel as string,

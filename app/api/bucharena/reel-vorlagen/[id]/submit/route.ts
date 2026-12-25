@@ -86,8 +86,16 @@ export async function POST(
     const subCol = await getBucharenaSubmissionsCollection();
 
     let submissionId = vorlage.submissionId;
-
+    let existingSubHasVideo = false;
     if (submissionId && ObjectId.isValid(submissionId)) {
+      const existingSub = await subCol.findOne(
+        { _id: new ObjectId(submissionId) },
+        { projection: { videoStorageKey: 1 } },
+      );
+      existingSubHasVideo = Boolean(existingSub?.videoStorageKey);
+    }
+
+    if (submissionId && ObjectId.isValid(submissionId) && existingSubHasVideo) {
       await subCol.updateOne(
         { _id: new ObjectId(submissionId) },
         {

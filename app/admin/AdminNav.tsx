@@ -204,9 +204,18 @@ export const ADMIN_TOOLS: AdminTool[] = [
     icon: FilmIcon,
   },
   {
+    id: "reels",
+    title: "Reels Studio (Neu)",
+    shortDesc: "Direkt gerenderte 9:16-Reels (MP4 + TXT Download)",
+    category: "social",
+    type: "link",
+    href: "/admin/reels",
+    icon: FilmIcon,
+  },
+  {
     id: "einreichungen",
-    title: "Buch-Einreichungen",
-    shortDesc: "PPTX/PDF-Präsentationen von Autoren prüfen & herunterladen",
+    title: "Buch-Einreichungen (Alt)",
+    shortDesc: "Alte PPTX/PDF-Präsentationen von Autoren prüfen & herunterladen",
     category: "social",
     type: "link",
     href: "/admin/einreichungen",
@@ -214,8 +223,8 @@ export const ADMIN_TOOLS: AdminTool[] = [
   },
   {
     id: "reel-einreichungen",
-    title: "Reel-Einreichungen",
-    shortDesc: "Eingesendete Video-Reels sichten, freigeben oder ablehnen",
+    title: "Reel-Einreichungen (Alt)",
+    shortDesc: "Alte PowerPoint-Reels sichten, herunterladen oder verwalten",
     category: "social",
     type: "link",
     href: "/admin/reel-einreichungen",
@@ -392,8 +401,10 @@ export function AdminNav({
                 <option value="musik">Hintergrundmusik ↗</option>
               </optgroup>
               <optgroup label="Social Media & Einsendungen">
-                <option value="einreichungen">Buch-Einreichungen (PPTX) ↗</option>
-                <option value="reel-einreichungen">Reel-Einreichungen (Videos) ↗</option>
+                <option value="buchvideos">Buchvideos Studio (Neu) ↗</option>
+                <option value="reels">Reels Studio (Neu) ↗</option>
+                <option value="einreichungen">Buch-Einreichungen (Alt / PPTX) ↗</option>
+                <option value="reel-einreichungen">Reel-Einreichungen (Alt / PPTX) ↗</option>
                 <option value="social-media">Social-Media-Galerie ↗</option>
                 <option value="social-media-content">Fertige Social-Inhalte ↗</option>
               </optgroup>

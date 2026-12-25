@@ -32,6 +32,7 @@ async function fetchEnrichedEntries(
   ids?: string[],
   status?: string,
   allDone?: boolean,
+  scope: "neu" | "alt" = "alt",
 ): Promise<EnrichedReelEntry[]> {
   const subCol = await getBucharenaSubmissionsCollection();
   const vorlagenCol = await getBucharenaReelVorlagenCollection();
@@ -48,11 +49,20 @@ async function fetchEnrichedEntries(
       .toArray()) as unknown as Record<string, unknown>[];
     const foundSubIds = new Set(submissions.map((s) => String(s._id)));
     const remainingOids = validOids.filter((oid) => !foundSubIds.has(oid.toHexString()));
-    if (remainingOids.length > 0) {
+    if (remainingOids.length > 0 && scope === "neu") {
       unsubmittedVorlagen = await vorlagenCol.find({ _id: { $in: remainingOids } }).toArray();
     }
   } else {
     const query: Record<string, unknown> = { type: "reel", status: { $ne: "withdrawn" } };
+    if (scope === "neu") {
+      query.videoStorageKey = { $exists: true, $ne: "" };
+    } else {
+      query.$or = [
+        { videoStorageKey: { $exists: false } },
+        { videoStorageKey: "" },
+        { videoStorageKey: null },
+      ];
+    }
     if (allDone || status === "done") query.status = "done";
     else if (status && status !== "all" && status !== "generated") query.status = status;
 
@@ -63,7 +73,7 @@ async function fetchEnrichedEntries(
         .toArray()) as unknown as Record<string, unknown>[];
     }
 
-    if (!status || status === "all" || status === "generated") {
+    if (scope === "neu" && (!status || status === "all" || status === "generated")) {
       unsubmittedVorlagen = await vorlagenCol
         .find({
           $or: [{ submissionId: { $exists: false } }, { submissionId: "" }, { submissionId: undefined }],
@@ -206,8 +216,9 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status") || "done";
     const format = searchParams.get("format") || "excel";
+    const scope: "neu" | "alt" = searchParams.get("scope") === "neu" ? "neu" : "alt";
 
-    const entries = await fetchEnrichedEntries(undefined, status, status === "done");
+    const entries = await fetchEnrichedEntries(undefined, status, status === "done", scope);
     const items = entries.map((e) => e.item);
     const today = new Date().toISOString().slice(0, 10);
 
@@ -245,12 +256,14 @@ export async function POST(request: Request) {
       allDone?: boolean;
       status?: string;
       format?: "mp4-txt" | "pptx";
+      scope?: "neu" | "alt";
       includeExcel?: boolean;
       maxCount?: number;
     };
 
     const format = body.format || "mp4-txt";
-    const entries = await fetchEnrichedEntries(body.ids, body.status, body.allDone);
+    const scope: "neu" | "alt" = body.scope || (format === "mp4-txt" ? "neu" : "alt");
+    const entries = await fetchEnrichedEntries(body.ids, body.status, body.allDone, scope);
     if (entries.length === 0) {
       return NextResponse.json({ success: false, error: "Keine Einreichungen gefunden" }, { status: 404 });
     }

@@ -40,23 +40,36 @@ export async function GET(request: Request) {
     const status = searchParams.get("status");
     const type = searchParams.get("type");
 
+    const isReelType = type === "reel" || type === "reel-neu";
     const query: Record<string, unknown> = { status: { $ne: "withdrawn" } };
     if (status && ["pending", "approved", "rejected", "done"].includes(status)) {
       query.status = status;
     }
-    if (type === "reel") query.type = "reel";
-    else if (type === "standard") query.type = { $ne: "reel" };
-    else if (!type) query.type = { $ne: "reel" };
+    if (type === "reel-neu") {
+      query.type = "reel";
+      query.videoStorageKey = { $exists: true, $ne: "" };
+    } else if (type === "reel") {
+      query.type = "reel";
+      query.$or = [
+        { videoStorageKey: { $exists: false } },
+        { videoStorageKey: "" },
+        { videoStorageKey: null },
+      ];
+    } else if (type === "standard") {
+      query.type = { $ne: "reel" };
+    } else if (!type) {
+      query.type = { $ne: "reel" };
+    }
 
     const col = await getBucharenaSubmissionsCollection();
     const submissions =
-      type === "reel" && status === "generated"
+      type === "reel-neu" && status === "generated"
         ? []
         : await col.find(query).sort({ createdAt: -1 }).toArray();
 
-    // For reel type, also include unsubmitted vorlagen that have a generated MP4 video
+    // For new MP4 reels only, also include unsubmitted vorlagen that have a generated MP4 video
     let unsubmittedVorlagen: Record<string, unknown>[] = [];
-    if (type === "reel" && (!status || status === "all" || status === "generated")) {
+    if (type === "reel-neu" && (!status || status === "all" || status === "generated")) {
       const vorlagenCol = await getBucharenaReelVorlagenCollection();
       unsubmittedVorlagen = (await vorlagenCol
         .find({
@@ -98,7 +111,7 @@ export async function GET(request: Request) {
     // Look up associated vorlagen metadata (without large images)
     let vorlageBySubId = new Map<string, Record<string, unknown>>();
     let vorlageById = new Map<string, Record<string, unknown>>();
-    if (type === "reel" || submissions.some((s) => s.type === "reel")) {
+    if (isReelType || submissions.some((s) => s.type === "reel")) {
       const subIds = submissions.map((s) => s._id.toString());
       const vIds = submissions
         .map((s) => s.vorlageId)
