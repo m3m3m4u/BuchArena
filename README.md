@@ -7,7 +7,7 @@ Die zentrale [Buchliste mit geplanten Ergänzungen, Prioritäten und Bearbeitung
 Hinweise für KI-Assistenten: [AGENTS.md](./AGENTS.md).
 
 Next.js-App mit Startseite für Registrierung und Login (Benutzername, Passwort, E-Mail).
-Persistenz läuft über MongoDB Atlas.
+Die MongoDB-Datenbank läuft auf einem Hetzner-Server und wird mit Coolify verwaltet.
 Zusätzlich gibt es ein Cookie-Banner, eine Impressum-Seite und eine Datenschutzerklärung.
 Die Anmeldung/Registrierung liegt unter `/auth`, die Startseite `/` ist leer.
 Im Footer werden Impressum, Datenschutz und der aktuell eingeloggte Account angezeigt.
