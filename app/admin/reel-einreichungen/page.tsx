@@ -16,21 +16,28 @@ import {
   ArrowPathIcon,
   FilmIcon,
   DocumentDuplicateIcon,
+  DocumentTextIcon,
   SparklesIcon,
   ChevronDownIcon,
   ChevronUpIcon,
   ArchiveBoxIcon,
   TableCellsIcon,
+  PlayIcon,
 } from "@heroicons/react/24/outline";
 import {
   buildInstagramCaption,
   cleanInstagramHandle,
-  buildReelFileName,
+  buildReelVideoFileName,
+  buildReelTxtFileName,
   type ReelExportItem,
 } from "@/lib/reel-export-utils";
+import type { ReelRenderedVideoDTO } from "@/lib/reel-types";
 
 interface ReelSubmission extends ReelExportItem {
   _id: string;
+  vorlageId?: string;
+  isUnsubmittedVorlage?: boolean;
+  hasVorlage?: boolean;
   bookTitle: string;
   author: string;
   genre?: string;
@@ -38,25 +45,15 @@ interface ReelSubmission extends ReelExportItem {
   fileName: string;
   fileSize: number;
   filePath: string;
-  files?: { fileName: string; fileSize: number; filePath: string }[];
   notes?: string;
   beschreibung?: string;
   instagram?: string;
   authorInstagram?: string | null;
   submittedBy?: string;
-  status: "pending" | "approved" | "rejected" | "done";
+  status: "pending" | "approved" | "rejected" | "done" | "generated";
+  renderedVideo?: ReelRenderedVideoDTO | null;
   createdAt: string;
   updatedAt: string;
-  vorlage?: {
-    thema?: string;
-    hauptfigur?: string;
-    inhalte?: string;
-    autorHerkunft?: string;
-    autorBeruf?: string;
-    autorStil?: string;
-    erscheinungsjahr?: string;
-    verlag?: string;
-  } | null;
 }
 
 export default function ReelEinreichungenAdminPage() {
@@ -64,12 +61,15 @@ export default function ReelEinreichungenAdminPage() {
   const [account, setAccount] = useState<LoggedInAccount | null>(null);
   const [submissions, setSubmissions] = useState<ReelSubmission[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<"all" | "pending" | "approved" | "rejected" | "done">("all");
+  const [filter, setFilter] = useState<
+    "all" | "generated" | "pending" | "approved" | "rejected" | "done"
+  >("all");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [renderingId, setRenderingId] = useState<string | null>(null);
+  const [playingId, setPlayingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [downloading, setDownloading] = useState(false);
   const [downloadingZip, setDownloadingZip] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedCaptions, setExpandedCaptions] = useState<Set<string>>(new Set());
@@ -113,23 +113,30 @@ export default function ReelEinreichungenAdminPage() {
 
   useEffect(() => {
     if (account?.role === "SUPERADMIN" || account?.role === "ADMIN") {
-      loadSubmissions();
+      void loadSubmissions();
     }
   }, [account, loadSubmissions]);
 
-  // Counts for filters
-  const counts = useMemo(() => {
-    return {
+  const counts = useMemo(
+    () => ({
       all: submissions.length,
+      generated: submissions.filter(
+        (s) => s.status === "generated" || s.renderedVideo?.status === "ready",
+      ).length,
       pending: submissions.filter((s) => s.status === "pending").length,
       approved: submissions.filter((s) => s.status === "approved").length,
       done: submissions.filter((s) => s.status === "done").length,
       rejected: submissions.filter((s) => s.status === "rejected").length,
-    };
-  }, [submissions]);
+    }),
+    [submissions],
+  );
 
-  const fmtSize = (b: number) =>
-    b < 1024 * 1024 ? `${(b / 1024).toFixed(1)} KB` : `${(b / (1024 * 1024)).toFixed(1)} MB`;
+  const fmtSize = (b?: number) => {
+    if (!b) return "–";
+    return b < 1024 * 1024
+      ? `${(b / 1024).toFixed(1)} KB`
+      : `${(b / (1024 * 1024)).toFixed(1)} MB`;
+  };
 
   const fmtDate = (d: string) =>
     new Date(d).toLocaleDateString("de-DE", {
@@ -140,97 +147,119 @@ export default function ReelEinreichungenAdminPage() {
       minute: "2-digit",
     });
 
-  /** Single download: v2 (default) or v1 */
-  const handleDownloadPptx = async (id: string, defaultName: string, version: "v1" | "v2" = "v2") => {
+  const triggerDownload = async (url: string, fallbackName: string) => {
+    const res = await fetch(url);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.error || `Download fehlgeschlagen (${res.status})`);
+    }
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = fallbackName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+  };
+
+  const handleDownloadVideo = async (sub: ReelSubmission) => {
+    setError("");
+    setRenderingId(sub._id);
     try {
-      const url = `/api/bucharena/submissions/admin/${id}/download?v=${version === "v2" ? "2" : "1"}`;
-      const res = await fetch(url);
-      if (!res.ok) {
-        setError("Download fehlgeschlagen.");
+      const name =
+        sub.renderedVideo?.fileName ||
+        buildReelVideoFileName(sub.bookTitle, sub.author);
+      await triggerDownload(
+        `/api/bucharena/submissions/admin/${sub._id}/video?download=1`,
+        name,
+      );
+      if (sub.renderedVideo?.status !== "ready") {
+        void loadSubmissions();
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "MP4-Download fehlgeschlagen.");
+    } finally {
+      setRenderingId(null);
+    }
+  };
+
+  const handleDownloadTxt = async (sub: ReelSubmission) => {
+    setError("");
+    try {
+      const name = buildReelTxtFileName(sub.bookTitle, sub.author);
+      await triggerDownload(
+        `/api/bucharena/submissions/admin/${sub._id}/txt`,
+        name,
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "TXT-Download fehlgeschlagen.");
+    }
+  };
+
+  const handleDownloadVideoAndTxt = async (sub: ReelSubmission) => {
+    await handleDownloadTxt(sub);
+    await handleDownloadVideo(sub);
+  };
+
+  const handleRerenderVideo = async (sub: ReelSubmission) => {
+    setRenderingId(sub._id);
+    setError("");
+    setSuccessMsg("");
+    try {
+      const res = await fetch(`/api/bucharena/submissions/admin/${sub._id}/video`, {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (!data.success) {
+        setError(data.error || "Rendern fehlgeschlagen.");
         return;
       }
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      const targetName =
-        version === "v2"
-          ? defaultName.replace(/\.pptx$/i, "") + " (v2).pptx"
-          : defaultName;
-      a.download = targetName;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+      setSubmissions((prev) =>
+        prev.map((x) =>
+          x._id === sub._id ? { ...x, renderedVideo: data.renderedVideo } : x,
+        ),
+      );
+      setSuccessMsg(`Video für „${sub.bookTitle}“ wurde neu generiert.`);
+      setTimeout(() => setSuccessMsg(""), 3500);
     } catch {
-      setError("Download fehlgeschlagen.");
+      setError("Netzwerkfehler beim Rendern.");
+    } finally {
+      setRenderingId(null);
     }
   };
 
-  /** Batch download v2 PPTX files via sequential browser triggers */
-  const handleDownloadSelectedV2 = async () => {
-    if (selected.size === 0) return;
-    setDownloading(true);
-    setError("");
-    const toDownload = submissions.filter((s) => selected.has(s._id));
-    for (const sub of toDownload) {
-      try {
-        const res = await fetch(`/api/bucharena/submissions/admin/${sub._id}/download?v=2`);
-        if (!res.ok) continue;
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = buildReelFileName(sub.bookTitle, sub.author, "v2");
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 2000);
-        await new Promise((r) => setTimeout(r, 450));
-      } catch {
-        /* skip */
-      }
-    }
-    setDownloading(false);
-  };
-
-  /** Download a ZIP package with Version 02 PPTX files + Excel */
-  const handleDownloadZipV2 = async (forAllDone = false) => {
+  const handleDownloadZipMp4Txt = async () => {
     setDownloadingZip(true);
     setError("");
     try {
-      const targetIds = forAllDone
-        ? []
-        : selected.size > 0
-        ? Array.from(selected)
-        : [];
-
+      const targetIds = selected.size > 0 ? Array.from(selected) : [];
       const res = await fetch("/api/bucharena/submissions/admin/batch-v2", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ids: targetIds.length > 0 ? targetIds : undefined,
-          allDone: forAllDone || targetIds.length === 0,
+          status: targetIds.length > 0 ? undefined : filter,
+          format: "mp4-txt",
           includeExcel: true,
           maxCount: 40,
         }),
       });
-
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error || "ZIP-Erstellung fehlgeschlagen.");
       }
-
       const blob = await res.blob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Reels_Version02_${forAllDone ? "Erledigt" : "Auswahl"}_${new Date().toISOString().slice(0, 10)}.zip`;
+      a.download = `Reels_Videos_TXT_${new Date().toISOString().slice(0, 10)}.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-      setSuccessMsg("ZIP-Paket erfolgreich heruntergeladen!");
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      setSuccessMsg("ZIP-Paket (MP4 + TXT) erfolgreich heruntergeladen!");
       setTimeout(() => setSuccessMsg(""), 4000);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Fehler beim Erstellen des ZIP-Pakets.");
@@ -239,63 +268,43 @@ export default function ReelEinreichungenAdminPage() {
     }
   };
 
-  /** Export Excel table with Title, Autor, Insta, Caption, Beschreibung */
-  const handleExportExcelV2 = async (onlyDone = false) => {
-    let toExport = submissions;
-    if (onlyDone) {
-      toExport = submissions.filter((s) => s.status === "done");
-    } else if (selected.size > 0) {
-      toExport = submissions.filter((s) => selected.has(s._id));
-    }
+  const handleExportExcel = async () => {
+    const toExport =
+      selected.size > 0 ? submissions.filter((s) => selected.has(s._id)) : submissions;
     if (toExport.length === 0) {
-      setError("Keine Einreichungen zum Exportieren vorhanden.");
+      setError("Keine Einträge zum Exportieren vorhanden.");
       return;
     }
-
     const { utils, writeFile } = await import("xlsx");
-    const rows = toExport.map((s) => {
-      const autorLabel = s.geschlecht === "Autor" ? "Autor" : "Autorin";
-      const beschreibung = (s.beschreibung || "")
-        .replace(/\bTitel\b/g, s.bookTitle)
-        .replace(/\bAutorin\b/g, autorLabel)
-        .trim();
-      const insta = cleanInstagramHandle(s.instagram || s.authorInstagram);
-      const caption = buildInstagramCaption(s);
-      const dateiname = buildReelFileName(s.bookTitle, s.author, "v2");
-
-      return {
-        Title: s.bookTitle,
-        Autor: s.author,
-        Insta: insta,
-        Caption: caption,
-        Beschreibung: beschreibung,
-        Dateiname: dateiname,
-        Genre: s.genre || "",
-        Status: s.status,
-      };
-    });
-
+    const rows = toExport.map((s) => ({
+      Title: s.bookTitle,
+      Autor: s.author,
+      Insta: cleanInstagramHandle(s.instagram || s.authorInstagram),
+      Caption: buildInstagramCaption(s),
+      Beschreibung: (s.beschreibung || "").trim(),
+      Dateiname:
+        s.renderedVideo?.fileName || buildReelVideoFileName(s.bookTitle, s.author),
+      Genre: s.genre || "",
+      Status: s.status,
+    }));
     const ws = utils.json_to_sheet(rows);
     ws["!cols"] = [
-      { wch: 35 }, // Title
-      { wch: 25 }, // Autor
-      { wch: 25 }, // Insta
-      { wch: 90 }, // Caption
-      { wch: 90 }, // Beschreibung
-      { wch: 45 }, // Dateiname
-      { wch: 25 }, // Genre
-      { wch: 15 }, // Status
+      { wch: 35 },
+      { wch: 25 },
+      { wch: 25 },
+      { wch: 90 },
+      { wch: 90 },
+      { wch: 45 },
+      { wch: 25 },
+      { wch: 15 },
     ];
-
     const wb = utils.book_new();
-    utils.book_append_sheet(wb, ws, "Reels Version 02");
-    const suffix = onlyDone ? "Erledigt" : selected.size > 0 ? "Auswahl" : "Alle";
-    writeFile(wb, `Reels_Version02_${suffix}_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    utils.book_append_sheet(wb, ws, "Reels");
+    writeFile(wb, `Reels_${new Date().toISOString().slice(0, 10)}.xlsx`);
   };
 
   const copyCaptionToClipboard = (sub: ReelSubmission) => {
-    const caption = buildInstagramCaption(sub);
-    navigator.clipboard.writeText(caption);
+    void navigator.clipboard.writeText(buildInstagramCaption(sub));
     setCopiedId(sub._id);
     setTimeout(() => setCopiedId(null), 2500);
   };
@@ -319,7 +328,7 @@ export default function ReelEinreichungenAdminPage() {
 
   const toggleSelectAll = () =>
     setSelected((prev) =>
-      prev.size === submissions.length ? new Set() : new Set(submissions.map((s) => s._id))
+      prev.size === submissions.length ? new Set() : new Set(submissions.map((s) => s._id)),
     );
 
   const updateStatus = async (id: string, status: ReelSubmission["status"]) => {
@@ -345,6 +354,12 @@ export default function ReelEinreichungenAdminPage() {
 
   const statusBadge = (s: string) => {
     switch (s) {
+      case "generated":
+        return (
+          <span className="text-xs rounded-full px-2 py-0.5 font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            Video erstellt (nicht eingereicht)
+          </span>
+        );
       case "pending":
         return (
           <span className="badge badge-warning gap-1">
@@ -385,13 +400,13 @@ export default function ReelEinreichungenAdminPage() {
             <FilmIcon className="h-8 w-8 text-arena-blue shrink-0" />
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="page-title">Reel-Einreichungen</h1>
-                <span className="bg-arena-bg text-arena-blue text-xs font-semibold px-2.5 py-0.5 rounded-full border border-arena-border-light flex items-center gap-1">
-                  <SparklesIcon className="w-3.5 h-3.5" /> Version 02 bereit
+                <h1 className="page-title">Reel-Videos &amp; Einreichungen</h1>
+                <span className="bg-emerald-50 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1">
+                  <SparklesIcon className="w-3.5 h-3.5" /> MP4 + TXT Download
                 </span>
               </div>
-              <p className="text-sm text-gray-500">
-                Eingereichte Kurzvideos (9:16) verwalten, mit <strong>Kurzvideo2.pptx</strong> neu erzeugen &amp; Excel mit Captions exportieren
+              <p className="text-sm text-gray-500 m-0">
+                Fertige Reel-Videos (1080×1920 MP4) direkt ansehen und samt Begleit-<strong>.txt</strong> (Titel, Autor, Instagram, Beschreibung) herunterladen.
               </p>
             </div>
           </div>
@@ -402,68 +417,48 @@ export default function ReelEinreichungenAdminPage() {
             <Link href="/social-media" className="btn btn-sm">
               ← Social Media
             </Link>
-            <button onClick={loadSubmissions} className="btn btn-sm btn-outline gap-1">
+            <button onClick={() => void loadSubmissions()} className="btn btn-sm gap-1">
               <ArrowPathIcon className="h-4 w-4" /> Aktualisieren
             </button>
           </div>
         </div>
 
-        {/* Version 02 Schnell-Aktionsleiste */}
-        <div className="card-info mb-6 p-4">
+        {/* Batch Action Bar */}
+        <div className="card-info my-4 p-4">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
-              <div className="flex items-center gap-2">
-                <SparklesIcon className="w-5 h-5 text-arena-blue" />
-                <span className="font-bold text-arena-blue text-sm">Version 02 (Kurzvideo2.pptx)</span>
-                <span className="text-xs bg-white/80 border border-arena-border-light text-arena-blue px-2 py-0.5 rounded-md font-medium">
-                  Ohne &bdquo;Buchempfehlung&ldquo;-Überlagerung auf Folie 2 &amp; 3
-                </span>
+              <div className="font-bold text-arena-blue text-sm flex items-center gap-2">
+                <ArchiveBoxIcon className="w-5 h-5" />
+                Videos &amp; Beschreibungen (TXT) herunterladen
               </div>
-              <p className="text-xs text-arena-blue mt-1">
-                Erzeuge PPTX-Dateien neu mit der neuen Vorlage und exportiere Excel-Tabellen mit{" "}
-                <code className="text-arena-blue font-semibold bg-white/70 px-1 py-0.5 rounded">
-                  Title · Autor · Insta · Caption · Beschreibung
-                </code>
+              <p className="text-xs text-arena-muted m-0 mt-1">
+                Enthält je Reel die MP4-Videodatei (wird bei älteren Reels automatisch erzeugt) und die passende TXT-Datei mit Titel, Autor/in/Autoren, Instagram-Account und Beschreibung.
               </p>
             </div>
-
             <div className="flex gap-2 flex-wrap items-center">
-              {/* Excel v2 Button */}
               <button
-                onClick={() => handleExportExcelV2(false)}
-                className="btn btn-sm btn-outline gap-1.5 text-arena-blue bg-white border-arena-border-light hover:bg-arena-bg shadow-xs font-semibold"
-                title="Excel mit den 5 Spalten Title, Autor, Insta, Caption, Beschreibung exportieren"
+                onClick={() => void handleExportExcel()}
+                className="btn btn-sm gap-1.5"
               >
-                <TableCellsIcon className="h-4 w-4 text-arena-blue" />
-                Excel v2 {selected.size > 0 ? `(${selected.size})` : `(${submissions.length})`}
+                <TableCellsIcon className="h-4 w-4" />
+                Excel {selected.size > 0 ? `(${selected.size})` : `(${submissions.length})`}
               </button>
-
-              {/* ZIP Paket Button */}
               <button
-                onClick={() => handleDownloadZipV2(false)}
+                onClick={() => void handleDownloadZipMp4Txt()}
                 disabled={downloadingZip}
-                className="btn btn-sm btn-outline gap-1.5 text-arena-blue bg-white border-arena-border-light hover:bg-arena-bg shadow-xs font-semibold"
-                title="Erzeugt ein ZIP mit Version-02-PPTX-Dateien und der fertigen Excel-Tabelle"
+                className="btn btn-sm btn-primary gap-1.5"
               >
-                <ArchiveBoxIcon className="h-4 w-4 text-arena-blue" />
+                {downloadingZip ? (
+                  <ArrowPathIcon className="h-4 w-4 animate-spin" />
+                ) : (
+                  <ArchiveBoxIcon className="h-4 w-4" />
+                )}
                 {downloadingZip
-                  ? "Erzeuge ZIP..."
+                  ? "Erstelle ZIP…"
                   : selected.size > 0
-                  ? `ZIP v2 (${selected.size})`
-                  : "ZIP Paket v2"}
+                    ? `ZIP MP4 + TXT (${selected.size})`
+                    : "ZIP MP4 + TXT laden"}
               </button>
-
-              {/* Batch Download Button */}
-              {selected.size > 0 && (
-                <button
-                  onClick={handleDownloadSelectedV2}
-                  disabled={downloading}
-                  className="btn btn-sm btn-primary gap-1.5 shadow-xs"
-                >
-                  <ArrowDownTrayIcon className="h-4 w-4" />
-                  {downloading ? "Lädt..." : `${selected.size} v2 PPTX laden`}
-                </button>
-              )}
             </div>
           </div>
         </div>
@@ -473,106 +468,58 @@ export default function ReelEinreichungenAdminPage() {
             {error}
           </div>
         )}
-
         {successMsg && (
-          <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm font-medium flex items-center gap-2">
-            <CheckIcon className="w-4 h-4 text-green-600" /> {successMsg}
+          <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-800 text-sm font-medium flex items-center gap-2">
+            <CheckIcon className="w-4 h-4" /> {successMsg}
           </div>
         )}
 
         {/* Filter */}
-        <div className="flex gap-2 mb-4 flex-wrap items-center justify-between">
-          <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-2 mb-4 flex-wrap">
+          {(
+            [
+              ["all", "Alle"],
+              ["generated", `Mit MP4 (${counts.generated})`],
+              ["pending", "Ausstehend"],
+              ["approved", "Genehmigt"],
+              ["done", "Erledigt"],
+              ["rejected", "Abgelehnt"],
+            ] as const
+          ).map(([key, label]) => (
             <button
-              onClick={() => setFilter("all")}
-              className={`btn btn-sm ${filter === "all" ? "btn-primary" : "btn-outline"}`}
+              key={key}
+              onClick={() => setFilter(key)}
+              className={`btn btn-sm ${filter === key ? "btn-primary" : ""}`}
             >
-              Alle
+              {label}
             </button>
-            <button
-              onClick={() => setFilter("pending")}
-              className={`btn btn-sm ${filter === "pending" ? "btn-primary" : "btn-outline"}`}
-            >
-              Ausstehend
-            </button>
-            <button
-              onClick={() => setFilter("approved")}
-              className={`btn btn-sm ${filter === "approved" ? "btn-primary" : "btn-outline"}`}
-            >
-              Genehmigt
-            </button>
-            <button
-              onClick={() => setFilter("done")}
-              className={`btn btn-sm ${
-                filter === "done"
-                  ? "bg-arena-blue text-white border-arena-blue font-bold"
-                  : "btn-outline border-arena-border-light text-arena-blue hover:bg-arena-bg"
-              }`}
-            >
-              ✓ Erledigt ({counts.done || submissions.length})
-            </button>
-            <button
-              onClick={() => setFilter("rejected")}
-              className={`btn btn-sm ${filter === "rejected" ? "btn-primary" : "btn-outline"}`}
-            >
-              Abgelehnt
-            </button>
-          </div>
-
-          {filter === "done" && (
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-500 font-medium">Nur Erledigte:</span>
-              <button
-                onClick={() => handleExportExcelV2(true)}
-                className="btn btn-xs btn-outline text-arena-blue border-arena-border-light bg-arena-bg hover:bg-arena-blue/5 gap-1"
-              >
-                <TableCellsIcon className="w-3.5 h-3.5" /> Excel Erledigte (v2)
-              </button>
-              <button
-                onClick={() => handleDownloadZipV2(true)}
-                disabled={downloadingZip}
-                className="btn btn-xs btn-outline text-arena-blue border-arena-border-light bg-arena-bg hover:bg-arena-blue/5 gap-1"
-              >
-                <ArchiveBoxIcon className="w-3.5 h-3.5" /> ZIP Erledigte (v2)
-              </button>
-            </div>
-          )}
+          ))}
         </div>
 
-        {/* Alle auswählen */}
+        {/* Select all */}
         {!loading && submissions.length > 0 && (
-          <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-            <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                id="select-all"
-                className="checkbox checkbox-sm"
-                checked={selected.size === submissions.length && submissions.length > 0}
-                onChange={toggleSelectAll}
-              />
-              <label htmlFor="select-all" className="text-sm text-gray-600 cursor-pointer">
-                Alle auswählen ({submissions.length})
-                {selected.size > 0 && ` · ${selected.size} ausgewählt`}
-              </label>
-            </div>
-
-            {selected.size > 0 && (
-              <span className="text-xs text-gray-500">
-                Aktionen für die {selected.size} ausgewählten Einreichungen stehen oben in der Leiste bereit.
-              </span>
-            )}
+          <div className="flex items-center gap-2 mb-3">
+            <input
+              type="checkbox"
+              id="select-all"
+              className="checkbox checkbox-sm"
+              checked={selected.size === submissions.length && submissions.length > 0}
+              onChange={toggleSelectAll}
+            />
+            <label htmlFor="select-all" className="text-sm text-gray-600 cursor-pointer">
+              Alle auswählen ({submissions.length})
+              {selected.size > 0 && ` · ${selected.size} ausgewählt`}
+            </label>
           </div>
         )}
 
-        {/* Table / List */}
+        {/* List */}
         {loading ? (
-          <div className="flex items-center justify-center py-20">
-            <span className="loading loading-spinner loading-lg text-arena-blue" />
-          </div>
+          <div className="text-center py-16 text-arena-muted">Lade Reels…</div>
         ) : submissions.length === 0 ? (
-          <div className="text-center py-20 text-gray-400">
+          <div className="text-center py-16 text-gray-400">
             <FilmIcon className="h-12 w-12 mx-auto mb-3 opacity-30" />
-            <p>Keine Einreichungen gefunden.</p>
+            <p className="m-0">Keine Reels gefunden.</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -580,14 +527,16 @@ export default function ReelEinreichungenAdminPage() {
               const instaHandle = cleanInstagramHandle(sub.instagram || sub.authorInstagram);
               const captionExpanded = expandedCaptions.has(sub._id);
               const isCopied = copiedId === sub._id;
-              const v2FileName = buildReelFileName(sub.bookTitle, sub.author, "v2");
+              const isReady = sub.renderedVideo?.status === "ready";
+              const isPlaying = playingId === sub._id;
+              const isBusyRender = renderingId === sub._id;
 
               return (
                 <div
                   key={sub._id}
                   className={`bg-white rounded-xl border p-4 shadow-xs transition-all ${
                     selected.has(sub._id)
-                      ? "border-arena-blue bg-arena-bg ring-1 ring-arena-blue/30"
+                      ? "border-arena-blue bg-arena-bg/30 ring-1 ring-arena-blue/30"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -600,16 +549,18 @@ export default function ReelEinreichungenAdminPage() {
                         onChange={() => toggleSelect(sub._id)}
                       />
                       <div className="flex-1 min-w-0">
-                        {/* Title & Status */}
                         <div className="flex items-center gap-2 flex-wrap mb-1">
-                          <h3 className="font-bold text-gray-900 text-base">{sub.bookTitle}</h3>
+                          <h3 className="font-bold text-gray-900 text-base m-0">
+                            {sub.bookTitle}
+                          </h3>
                           {statusBadge(sub.status)}
-                          <span className="text-[0.7rem] bg-arena-bg text-arena-blue font-medium px-2 py-0.5 rounded-full border border-arena-border-light">
-                            v2 bereit
-                          </span>
+                          {isReady && (
+                            <span className="text-[0.7rem] bg-emerald-50 text-emerald-800 font-semibold px-2 py-0.5 rounded-full border border-emerald-200">
+                              MP4 bereit
+                            </span>
+                          )}
                         </div>
 
-                        {/* Author & Instagram */}
                         <div className="flex items-center gap-2 text-sm text-gray-600 flex-wrap">
                           <span>
                             von <span className="font-semibold text-gray-800">{sub.author}</span>
@@ -622,66 +573,65 @@ export default function ReelEinreichungenAdminPage() {
                               href={`https://instagram.com/${instaHandle.replace(/^@/, "")}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-xs font-semibold text-arena-blue bg-arena-bg hover:bg-arena-blue/5 px-2 py-0.5 rounded-md border border-arena-border-light no-underline"
+                              className="text-xs font-semibold text-arena-blue bg-arena-bg px-2 py-0.5 rounded-md border border-arena-border-light no-underline"
                             >
                               {instaHandle}
                             </a>
                           ) : (
-                            <span className="text-xs text-gray-400 italic">Kein Instagram angegeben</span>
+                            <span className="text-xs text-gray-400 italic">
+                              Kein Instagram angegeben
+                            </span>
                           )}
                         </div>
 
-                        {/* Genre & Meta */}
-                        {sub.genre && (
-                          <p className="text-xs text-gray-500 mt-1">
-                            <span className="font-medium text-gray-600">Genre:</span> {sub.genre}
-                          </p>
-                        )}
-
-                        {/* Description */}
                         {sub.beschreibung && (
-                          <div className="mt-2 text-xs text-gray-600 bg-gray-50 border border-gray-100 rounded-lg p-2.5 line-clamp-2">
-                            <span className="font-semibold text-gray-700">Beschreibung: </span>
-                            &ldquo;{sub.beschreibung}&rdquo;
+                          <div className="mt-2 text-xs text-gray-700 bg-gray-50 border border-gray-100 rounded-lg p-2.5 line-clamp-3">
+                            <span className="font-semibold">Beschreibung: </span>
+                            {sub.beschreibung}
                           </div>
                         )}
 
-                        {sub.notes && (
-                          <p className="text-xs text-gray-400 mt-1 italic">Notiz: {sub.notes}</p>
-                        )}
-
-                        <div className="flex items-center gap-3 text-xs text-gray-400 mt-2">
+                        <div className="flex items-center gap-2 text-xs text-gray-400 mt-2 flex-wrap">
                           <span>{fmtDate(sub.createdAt)}</span>
                           <span>·</span>
-                          <span>{fmtSize(sub.fileSize)}</span>
-                          <span>·</span>
-                          <span className="text-arena-blue font-mono text-[0.7rem]">{v2FileName}</span>
+                          <span>
+                            {fmtSize(sub.renderedVideo?.sizeBytes || sub.fileSize)}
+                          </span>
+                          {sub.renderedVideo?.durationSec && (
+                            <>
+                              <span>·</span>
+                              <span>{sub.renderedVideo.durationSec.toFixed(1)} s</span>
+                            </>
+                          )}
                         </div>
 
-                        {/* Inline Caption Accordion */}
+                        {isPlaying && (
+                          <div className="mt-3">
+                            <video
+                              controls
+                              autoPlay
+                              playsInline
+                              className="max-h-[420px] rounded-lg bg-black shadow-xs"
+                              src={`/api/bucharena/submissions/admin/${sub._id}/video`}
+                            />
+                          </div>
+                        )}
+
                         {captionExpanded && (
                           <div className="mt-3 p-3 bg-arena-bg border border-arena-border-light rounded-xl text-xs space-y-2">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-arena-blue flex items-center gap-1">
-                                <SparklesIcon className="w-3.5 h-3.5 text-arena-blue" />
-                                Instagram Caption Vorschlag (Version 02)
+                              <span className="font-bold text-arena-blue">
+                                Social-Media-Caption
                               </span>
                               <button
                                 onClick={() => copyCaptionToClipboard(sub)}
-                                className="btn btn-xs btn-outline gap-1 text-arena-blue border-arena-border-light hover:bg-arena-bg bg-white"
+                                className="btn btn-xs gap-1"
                               >
-                                {isCopied ? (
-                                  <>
-                                    <CheckIcon className="w-3.5 h-3.5 text-green-600" /> Kopiert!
-                                  </>
-                                ) : (
-                                  <>
-                                    <DocumentDuplicateIcon className="w-3.5 h-3.5" /> Kopieren
-                                  </>
-                                )}
+                                <DocumentDuplicateIcon className="w-3.5 h-3.5" />
+                                {isCopied ? "Kopiert!" : "Kopieren"}
                               </button>
                             </div>
-                            <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-gray-700 bg-white p-3 rounded-lg border border-arena-border-light max-h-48 overflow-y-auto">
+                            <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-gray-700 bg-white p-3 rounded-lg border border-arena-border-light max-h-48 overflow-y-auto m-0">
                               {buildInstagramCaption(sub)}
                             </pre>
                           </div>
@@ -689,106 +639,115 @@ export default function ReelEinreichungenAdminPage() {
                       </div>
                     </div>
 
-                    {/* Actions Column */}
-                    <div className="flex flex-col gap-2 shrink-0 items-end">
-                      {/* PowerPoint / Video v2 Download */}
+                    {/* Actions */}
+                    <div className="flex flex-col gap-2 shrink-0 items-end min-w-[190px]">
                       <button
-                        onClick={() => handleDownloadPptx(sub._id, sub.fileName, "v2")}
-                        className="btn btn-sm btn-primary gap-1.5 shadow-xs w-full justify-center"
-                        title="Neu generieren mit Kurzvideo2.pptx (Version 02)"
+                        onClick={() => void handleDownloadVideoAndTxt(sub)}
+                        disabled={isBusyRender}
+                        className="btn btn-sm btn-primary gap-1.5 w-full justify-center"
                       >
-                        <FilmIcon className="h-4 w-4" />
-                        v2 herunterladen
+                        {isBusyRender ? (
+                          <ArrowPathIcon className="h-4 w-4 animate-spin" />
+                        ) : (
+                          <ArrowDownTrayIcon className="h-4 w-4" />
+                        )}
+                        {isBusyRender ? "Erstelle MP4…" : "Video + TXT"}
                       </button>
 
-                      {/* Second row: Caption copy & preview toggle */}
-                      <div className="flex gap-1 w-full justify-end">
+                      <div className="flex gap-1.5 w-full">
                         <button
-                          onClick={() => copyCaptionToClipboard(sub)}
-                          className={`btn btn-xs gap-1 ${
-                            isCopied
-                              ? "btn-success text-white"
-                              : "btn-outline text-arena-blue border-arena-border-light hover:bg-arena-bg"
-                          }`}
-                          title="Fertige Instagram Caption in die Zwischenablage kopieren"
+                          onClick={() => void handleDownloadVideo(sub)}
+                          disabled={isBusyRender}
+                          className="btn btn-xs gap-1 flex-1 justify-center"
+                          title="Nur MP4-Video herunterladen"
                         >
-                          {isCopied ? (
-                            <>
-                              <CheckIcon className="h-3 w-3" /> Kopiert!
-                            </>
-                          ) : (
-                            <>
-                              <DocumentDuplicateIcon className="h-3 w-3" /> Caption
-                            </>
-                          )}
+                          <FilmIcon className="h-3.5 w-3.5" />
+                          MP4
                         </button>
+                        <button
+                          onClick={() => void handleDownloadTxt(sub)}
+                          className="btn btn-xs gap-1 flex-1 justify-center"
+                          title="Nur TXT mit Titel, Autor, Insta & Beschreibung"
+                        >
+                          <DocumentTextIcon className="h-3.5 w-3.5" />
+                          TXT
+                        </button>
+                      </div>
 
+                      <div className="flex gap-1 w-full justify-end flex-wrap">
+                        {isReady && (
+                          <button
+                            onClick={() => setPlayingId(isPlaying ? null : sub._id)}
+                            className="btn btn-xs gap-1"
+                          >
+                            <PlayIcon className="h-3.5 w-3.5" />
+                            {isPlaying ? "Schließen" : "Ansehen"}
+                          </button>
+                        )}
+                        {sub.hasVorlage && (
+                          <button
+                            onClick={() => void handleRerenderVideo(sub)}
+                            disabled={isBusyRender}
+                            className="btn btn-xs gap-1"
+                            title="MP4 aus der Vorlage neu generieren"
+                          >
+                            <ArrowPathIcon className={`h-3.5 w-3.5 ${isBusyRender ? "animate-spin" : ""}`} />
+                            Neu rendern
+                          </button>
+                        )}
                         <button
                           onClick={() => toggleCaptionExpand(sub._id)}
-                          className="btn btn-xs btn-ghost text-gray-500 gap-0.5"
-                          title="Caption-Vorschlag ansehen"
+                          className="btn btn-xs gap-0.5"
                         >
                           {captionExpanded ? (
-                            <>
-                              <ChevronUpIcon className="h-3 w-3" /> Schließen
-                            </>
+                            <ChevronUpIcon className="h-3.5 w-3.5" />
                           ) : (
-                            <>
-                              <ChevronDownIcon className="h-3 w-3" /> Vorschau
-                            </>
+                            <ChevronDownIcon className="h-3.5 w-3.5" />
                           )}
+                          Caption
                         </button>
                       </div>
 
-                      {/* Fallback v1 Download */}
-                      <button
-                        onClick={() => handleDownloadPptx(sub._id, sub.fileName, "v1")}
-                        className="btn btn-xs btn-ghost text-gray-400 hover:text-gray-600 gap-1"
-                        title="Originale Version 01 mit altem Template herunterladen"
-                      >
-                        <ArrowDownTrayIcon className="h-3 w-3" />
-                        v1 (alt)
-                      </button>
-
-                      {/* Status actions */}
-                      <div className="flex gap-1 flex-wrap mt-1 justify-end">
-                        {sub.status === "pending" && (
-                          <>
+                      {!sub.isUnsubmittedVorlage && (
+                        <div className="flex gap-1 flex-wrap mt-1 justify-end">
+                          {sub.status === "pending" && (
+                            <>
+                              <button
+                                onClick={() => void updateStatus(sub._id, "approved")}
+                                disabled={updatingId === sub._id}
+                                className="btn btn-xs bg-emerald-600 text-white border-none gap-1"
+                              >
+                                <CheckIcon className="h-3 w-3" /> Genehmigen
+                              </button>
+                              <button
+                                onClick={() => void updateStatus(sub._id, "rejected")}
+                                disabled={updatingId === sub._id}
+                                className="btn btn-xs bg-red-600 text-white border-none gap-1"
+                              >
+                                <XMarkIcon className="h-3 w-3" /> Ablehnen
+                              </button>
+                            </>
+                          )}
+                          {sub.status === "approved" && (
                             <button
-                              onClick={() => updateStatus(sub._id, "approved")}
+                              onClick={() => void updateStatus(sub._id, "done")}
                               disabled={updatingId === sub._id}
-                              className="btn btn-xs btn-success gap-1 text-white"
+                              className="btn btn-xs bg-arena-blue text-white border-none gap-1"
                             >
-                              <CheckIcon className="h-3 w-3" /> Genehmigen
+                              <CheckIcon className="h-3 w-3" /> Erledigt
                             </button>
+                          )}
+                          {(sub.status === "rejected" || sub.status === "done") && (
                             <button
-                              onClick={() => updateStatus(sub._id, "rejected")}
+                              onClick={() => void updateStatus(sub._id, "pending")}
                               disabled={updatingId === sub._id}
-                              className="btn btn-xs btn-error gap-1 text-white"
+                              className="btn btn-xs gap-1"
                             >
-                              <XMarkIcon className="h-3 w-3" /> Ablehnen
+                              <ArrowPathIcon className="h-3 w-3" /> Zurücksetzen
                             </button>
-                          </>
-                        )}
-                        {sub.status === "approved" && (
-                          <button
-                            onClick={() => updateStatus(sub._id, "done")}
-                            disabled={updatingId === sub._id}
-                            className="btn btn-xs btn-info gap-1 text-white bg-arena-blue hover:bg-arena-blue border-none"
-                          >
-                            <CheckIcon className="h-3 w-3" /> Als erledigt markieren
-                          </button>
-                        )}
-                        {(sub.status === "rejected" || sub.status === "done") && (
-                          <button
-                            onClick={() => updateStatus(sub._id, "pending")}
-                            disabled={updatingId === sub._id}
-                            className="btn btn-xs btn-ghost gap-1 text-gray-500"
-                          >
-                            <ArrowPathIcon className="h-3 w-3" /> Zurücksetzen
-                          </button>
-                        )}
-                      </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

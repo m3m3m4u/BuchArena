@@ -9,6 +9,7 @@ import JSZip from "jszip";
 import sharp from "sharp";
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom";
 import type { BucharenaVorlageDoc, BucharenaReelVorlageDoc } from "./bucharena-db";
+import { getReelAuthorLabel, getReelAuthorSlideHeading } from "./reel-types";
 import { getWebdavClient } from "./webdav-storage";
 
 const A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main";
@@ -200,7 +201,7 @@ export async function buildVorlagePptx(vorlage: BucharenaVorlageDoc): Promise<Bu
   const zip = await JSZip.loadAsync(templateBytes);
 
   const autorFull = getAutorFull(vorlage);
-  const geschlecht = vorlage.geschlecht || "Autorin";
+  const geschlecht = getReelAuthorLabel(vorlage.geschlecht);
 
   /* Slide 1 */
   let s1 = await zip.file("ppt/slides/slide1.xml")!.async("string");
@@ -271,7 +272,7 @@ export async function buildShortsVorlagePptx(vorlage: BucharenaVorlageDoc): Prom
   const zip = await JSZip.loadAsync(templateBytes);
 
   const autorFull = getAutorFull(vorlage);
-  const geschlecht = vorlage.geschlecht || "Autorin";
+  const geschlecht = getReelAuthorLabel(vorlage.geschlecht);
 
   function replacePlaceholders(xml: string, replacements: [string, string][]): string {
     const doc: any = new DOMParser().parseFromString(xml, "application/xml");
@@ -374,6 +375,73 @@ export type KurzVideoOptions = {
   templateFile?: string;
 };
 
+function appendFooterTextShape(xml: string, footerText = "bucharena.org"): string {
+  const doc: any = new DOMParser().parseFromString(xml, "application/xml");
+  const spTree = doc.getElementsByTagNameNS(P_NS, "spTree").item(0);
+  if (!spTree) return xml;
+
+  const sp = doc.createElementNS(P_NS, "p:sp");
+  const nvSpPr = doc.createElementNS(P_NS, "p:nvSpPr");
+  const cNvPr = doc.createElementNS(P_NS, "p:cNvPr");
+  cNvPr.setAttribute("id", "9901");
+  cNvPr.setAttribute("name", "Footer bucharena.org");
+  const cNvSpPr = doc.createElementNS(P_NS, "p:cNvSpPr");
+  cNvSpPr.setAttribute("txBox", "1");
+  nvSpPr.appendChild(cNvPr);
+  nvSpPr.appendChild(cNvSpPr);
+  nvSpPr.appendChild(doc.createElementNS(P_NS, "p:nvPr"));
+
+  const spPr = doc.createElementNS(P_NS, "p:spPr");
+  const xfrm = doc.createElementNS(A_NS, "a:xfrm");
+  const off = doc.createElementNS(A_NS, "a:off");
+  off.setAttribute("x", "0");
+  off.setAttribute("y", "13180000");
+  const ext = doc.createElementNS(A_NS, "a:ext");
+  ext.setAttribute("cx", "7777163");
+  ext.setAttribute("cy", "480000");
+  xfrm.appendChild(off);
+  xfrm.appendChild(ext);
+  const prstGeom = doc.createElementNS(A_NS, "a:prstGeom");
+  prstGeom.setAttribute("prst", "rect");
+  prstGeom.appendChild(doc.createElementNS(A_NS, "a:avLst"));
+  spPr.appendChild(xfrm);
+  spPr.appendChild(prstGeom);
+  spPr.appendChild(doc.createElementNS(A_NS, "a:noFill"));
+
+  const txBody = doc.createElementNS(P_NS, "p:txBody");
+  const bodyPr = doc.createElementNS(A_NS, "a:bodyPr");
+  bodyPr.setAttribute("anchor", "ctr");
+  txBody.appendChild(bodyPr);
+  txBody.appendChild(doc.createElementNS(A_NS, "a:lstStyle"));
+  const p = doc.createElementNS(A_NS, "a:p");
+  const pPr = doc.createElementNS(A_NS, "a:pPr");
+  pPr.setAttribute("algn", "ctr");
+  const r = doc.createElementNS(A_NS, "a:r");
+  const rPr = doc.createElementNS(A_NS, "a:rPr");
+  rPr.setAttribute("lang", "de-DE");
+  rPr.setAttribute("sz", "2200");
+  rPr.setAttribute("b", "1");
+  const solidFill = doc.createElementNS(A_NS, "a:solidFill");
+  const srgbClr = doc.createElementNS(A_NS, "a:srgbClr");
+  srgbClr.setAttribute("val", "1F2937");
+  solidFill.appendChild(srgbClr);
+  rPr.appendChild(solidFill);
+  const t = doc.createElementNS(A_NS, "a:t");
+  t.textContent = footerText;
+  r.appendChild(rPr);
+  r.appendChild(t);
+  p.appendChild(pPr);
+  p.appendChild(r);
+  txBody.appendChild(p);
+
+  sp.appendChild(nvSpPr);
+  sp.appendChild(spPr);
+  sp.appendChild(txBody);
+  spTree.appendChild(sp);
+
+  return new XMLSerializer().serializeToString(doc);
+}
+
 /** Generate the Kurzvideo (Reel, portrait 9:16) PPTX from the Kurzvideo template */
 export async function buildKurzVideoPptx(
   vorlage: BucharenaReelVorlageDoc,
@@ -390,7 +458,7 @@ export async function buildKurzVideoPptx(
   const zip = await JSZip.loadAsync(templateBytes);
 
   const autorFull = vorlage.autorName?.trim() || "Unbekannt";
-  const geschlecht = vorlage.geschlecht || "Autorin";
+  const geschlecht = getReelAuthorLabel(vorlage.geschlecht);
 
   /* Slide 1: Allgemeine Infos */
   const coverDesignText = vorlage.coverDesign?.trim()
@@ -407,6 +475,7 @@ export async function buildKurzVideoPptx(
     ["Autorin & Coverdesign: Martina Zöchinger", coverDesignText],
     ["Verlag: Independently published", vorlage.verlag?.trim() ? "Verlag: " + vorlage.verlag : ""],
   ]);
+  s1 = appendFooterTextShape(s1);
   zip.file("ppt/slides/slide1.xml", s1);
 
   /* Slide 2: Worum geht's? */
@@ -416,17 +485,19 @@ export async function buildKurzVideoPptx(
     ["Hauptfigur: ein Verstorbener auf dem Weg zum Hüter", vorlage.hauptfigur?.trim() ? "Hauptfigur: " + vorlage.hauptfigur : ""],
     ["Inhalte: Wahrheitssuche, Prüfungen", vorlage.inhalte?.trim() ? "Inhalte: " + vorlage.inhalte : ""],
   ]);
+  s2 = appendFooterTextShape(s2);
   zip.file("ppt/slides/slide2.xml", s2);
 
   /* Slide 3: Über die Autorin */
   let s3 = await zip.file("ppt/slides/slide3.xml")!.async("string");
   s3 = replaceParagraphTexts(s3, [
-    ["Über die Autorin", geschlecht === "Autorin" ? "Über die Autorin" : geschlecht === "Autor" ? "Über den Autor" : "Über " + geschlecht],
+    ["Über die Autorin", getReelAuthorSlideHeading(geschlecht)],
     ["Martina Zöchinger", autorFull],
     ["Österreich, Steiermark", vorlage.autorHerkunft || ""],
     ["Mutter, Medienfachfrau, Mentaltrainerin", vorlage.autorBeruf || ""],
     ["Stil: authentisch, autobiografisch", vorlage.autorStil?.trim() ? "Stil: " + vorlage.autorStil : ""],
   ]);
+  s3 = appendFooterTextShape(s3);
   zip.file("ppt/slides/slide3.xml", s3);
 
   /* Images: cover → image2.jpeg, author → image6.jpeg */

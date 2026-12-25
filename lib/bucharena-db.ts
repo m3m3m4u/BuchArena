@@ -126,6 +126,18 @@ export type BucharenaVorlageDoc = {
   updatedAt: Date;
 };
 
+export type BucharenaReelRenderedVideoDoc = {
+  status: "rendering" | "ready" | "failed" | "outdated";
+  storageKey?: string;
+  fileName?: string;
+  sizeBytes?: number;
+  durationSec?: number;
+  musikTrackId?: string | null;
+  contentHash?: string;
+  error?: string;
+  renderedAt?: Date;
+};
+
 export type BucharenaReelVorlageDoc = {
   _id?: ObjectId;
   /** Owner */
@@ -148,6 +160,10 @@ export type BucharenaReelVorlageDoc = {
   autorStil: string;
   notiz: string;
   beschreibung?: string;
+  instagram?: string;
+  musikTrackId?: string | null;
+  contentHash?: string;
+  renderedVideo?: BucharenaReelRenderedVideoDoc;
   /** Base64 data-URLs for images (optional) */
   coverImg?: string;
   autorImg?: string;
@@ -175,6 +191,11 @@ export type BucharenaSubmissionDoc = {
   instagram?: string;
   submittedBy?: string;
   type?: "vorlage" | "reel";
+  vorlageId?: string;
+  videoStorageKey?: string;
+  videoFileName?: string;
+  videoSizeBytes?: number;
+  videoDurationSec?: number;
   status: "pending" | "approved" | "rejected" | "done" | "withdrawn";
   reviewNotes?: string;
   reviewedBy?: string;

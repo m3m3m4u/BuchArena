@@ -777,3 +777,11 @@
   font-style: normal;
   font-display: swap;
 }
+
+@font-face {
+  font-family: "BuchvideoCinzel";
+  src: url("/buchvideo-v6/fonts/Cinzel-Regular.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

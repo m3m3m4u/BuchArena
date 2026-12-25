@@ -1,4 +1,5 @@
 import { utils, write } from "xlsx";
+import { getReelAuthorLabel } from "@/lib/reel-types";
 
 export interface ReelExportItem {
   _id?: string;
@@ -46,17 +47,81 @@ export function sanitizeFileName(name: string): string {
 }
 
 /**
+ * Builds the base file name (without extension) for a reel.
+ */
+export function buildReelBaseFileName(
+  bookTitle?: string,
+  author?: string,
+): string {
+  const safeTitle = sanitizeFileName((bookTitle || "Reel").trim()).slice(0, 70) || "Reel";
+  const safeAuthor = sanitizeFileName((author || "").trim()).slice(0, 50);
+  return `Reel ${safeTitle}${safeAuthor ? ` von ${safeAuthor}` : ""}`;
+}
+
+/**
  * Builds the PPTX file name for a reel.
  */
 export function buildReelFileName(
   bookTitle?: string,
   author?: string,
-  version: "v1" | "v2" = "v2"
+  version: "v1" | "v2" = "v2",
 ): string {
-  const safeTitle = sanitizeFileName((bookTitle || "Reel").trim());
-  const safeAuthor = sanitizeFileName((author || "").trim());
   const suffix = version === "v2" ? " (v2)" : "";
-  return `Reel ${safeTitle}${safeAuthor ? ` von ${safeAuthor}` : ""}${suffix}.pptx`;
+  return `${buildReelBaseFileName(bookTitle, author)}${suffix}.pptx`;
+}
+
+/**
+ * Builds the MP4 file name for a reel.
+ */
+export function buildReelVideoFileName(
+  bookTitle?: string,
+  author?: string,
+): string {
+  return `${buildReelBaseFileName(bookTitle, author)}.mp4`;
+}
+
+/**
+ * Builds the companion TXT file name for a reel.
+ */
+export function buildReelTxtFileName(
+  bookTitle?: string,
+  author?: string,
+): string {
+  return `${buildReelBaseFileName(bookTitle, author)}.txt`;
+}
+
+/**
+ * Generates a UTF-8 TXT companion file with Title, Author, Instagram account,
+ * description, and ready-to-use social caption for Admins.
+ */
+export function buildReelInfoTxt(item: ReelExportItem): string {
+  const cleanTitle = (item.bookTitle || "").trim() || "Ohne Titel";
+  const cleanAuthor = (item.author || "").trim() || "Unbekannt";
+  const autorLabel = getReelAuthorLabel(item.geschlecht);
+  const insta = cleanInstagramHandle(item.instagram || item.authorInstagram);
+  const rawDesc = (item.beschreibung || "").trim();
+  const beschreibung = rawDesc
+    .replace(/\bTitel\b/g, cleanTitle)
+    .replace(/\bAutorin\b/g, autorLabel);
+
+  const caption = buildInstagramCaption(item);
+
+  const lines = [
+    `Titel: ${cleanTitle}`,
+    `${autorLabel}: ${cleanAuthor}`,
+    `Instagram-Account: ${insta || "nicht angegeben"}`,
+    "",
+    "Beschreibung:",
+    beschreibung || "(keine Beschreibung angegeben)",
+    "",
+    "---",
+    "",
+    "Fertige Caption (mit Hashtags):",
+    caption,
+    "",
+  ];
+
+  return lines.join("\n");
 }
 
 /**
@@ -66,7 +131,7 @@ export function buildInstagramCaption(item: ReelExportItem): string {
   const cleanTitle = (item.bookTitle || "").trim();
   const cleanAuthor = (item.author || "").trim();
   const insta = cleanInstagramHandle(item.instagram || item.authorInstagram);
-  const autorLabel = item.geschlecht === "Autor" ? "Autor" : "Autorin";
+  const autorLabel = getReelAuthorLabel(item.geschlecht);
   const authorTag = insta ? `${cleanAuthor} (${insta})` : cleanAuthor;
 
   let text = (item.beschreibung || "").trim();
@@ -141,12 +206,12 @@ export interface ReelExcelRow {
  */
 export function buildReelExcelRows(
   items: ReelExportItem[],
-  version: "v1" | "v2" = "v2"
+  version: "v1" | "v2" = "v2",
 ): ReelExcelRow[] {
   return items.map((sub) => {
     const cleanTitle = (sub.bookTitle || "").trim();
     const cleanAuthor = (sub.author || "").trim();
-    const autorLabel = sub.geschlecht === "Autor" ? "Autor" : "Autorin";
+    const autorLabel = getReelAuthorLabel(sub.geschlecht);
     const beschreibung = (sub.beschreibung || "")
       .replace(/\bTitel\b/g, cleanTitle)
       .replace(/\bAutorin\b/g, autorLabel)
@@ -173,7 +238,7 @@ export function buildReelExcelRows(
  */
 export function generateReelsExcelBuffer(
   items: ReelExportItem[],
-  version: "v1" | "v2" = "v2"
+  version: "v1" | "v2" = "v2",
 ): Uint8Array {
   const rows = buildReelExcelRows(items, version);
   const ws = utils.json_to_sheet(rows);

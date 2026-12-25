@@ -225,8 +225,15 @@ export default function SocialMediaPage() {
                   <FilmIcon className="size-6" />
                 </div>
                 <div className="grid gap-0.5 flex-1">
-                  <strong className="text-[0.95rem]">Vorlage für Reels oder Videos zu meinen Büchern</strong>
-                  <span className="text-sm text-arena-muted">Reiche dein Buch für ein Kurzvideo oder ein vollständiges Video mit Sprecher ein.</span>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <strong className="text-[0.95rem]">Vorlage für Reels oder Videos zu meinen Büchern</strong>
+                    <span className="text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      Reel sofort fertig
+                    </span>
+                  </div>
+                  <span className="text-sm text-arena-muted">
+                    Erstelle ein 9:16-Kurzvideo (MP4) direkt im Browser – <strong>sofort fertig zum Herunterladen</strong> – oder reiche ein 5-Folien-Buchvideo mit Sprecher ein.
+                  </span>
                 </div>
                 <span className="text-arena-muted self-center shrink-0">→</span>
               </button>
@@ -397,14 +404,13 @@ export default function SocialMediaPage() {
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
                     <FilmIcon className="size-6" />
                   </div>
-                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Reel-Tool – Kurzvideo</strong>
-                  <span className="ml-auto text-xs rounded-full bg-arena-bg text-arena-blue px-2 py-0.5 font-semibold">Schnell</span>
+                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Reel-Tool – Kurzvideo (sofort fertig)</strong>
+                  <span className="ml-auto text-xs rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 font-semibold">Sofort fertig</span>
                 </div>
                 <ul className="font-sans text-sm text-arena-muted list-disc list-inside space-y-1 mt-1 pl-1">
-                  <li><strong>3 Seiten</strong> mit Buchinformationen ausfüllen</li>
-                  <li>Musik im Hintergrund</li>
-                  <li>Format: 9:16 (Instagram Reels, YouTube Shorts, TikTok)</li>
-                  <li>Bearbeitung dauert aktuell <strong>wenige Tage</strong></li>
+                  <li><strong>3 Folien</strong> mit <strong>sofortiger Live-Vorschau</strong> im Browser</li>
+                  <li><strong>Sofort fertig:</strong> direkt als MP4-Video (9:16) generieren &amp; herunterladen</li>
+                  <li>Musik wählbar · Format für Instagram Reels, YouTube Shorts &amp; TikTok</li>
                 </ul>
               </Link>
             </div>
