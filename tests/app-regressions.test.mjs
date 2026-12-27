@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { Script } from "node:vm";
 import test from "node:test";
 import { ObjectId } from "mongodb";
-import { ModuleKind, ScriptTarget, transpileModule } from "typescript";
+import { JsxEmit, ModuleKind, ScriptTarget, transpileModule } from "typescript";
 
 const requireModule = createRequire(import.meta.url);
 const fixtureUserId = new ObjectId();
@@ -14,7 +14,8 @@ const fixtureUserId = new ObjectId();
 // An unmocked application dependency fails instead of reaching external services.
 function load(file, mocks = {}) {
   const code = transpileModule(readFileSync(resolve(file), "utf8"), {
-    compilerOptions: { module: ModuleKind.CommonJS, target: ScriptTarget.ES2022, esModuleInterop: true },
+    fileName: file,
+    compilerOptions: { module: ModuleKind.CommonJS, target: ScriptTarget.ES2022, esModuleInterop: true, jsx: JsxEmit.ReactJSX },
   }).outputText;
   const exports = {};
   new Script(code, { filename: file }).runInNewContext({
@@ -267,6 +268,22 @@ test("calendar validation rejects impossible dates and times", () => {
   for (const date of ["2028-02-29", "2026-11-24"]) assert.equal(calendar.isValidCalendarDate(date), true);
   for (const time of ["99:99", "24:00", "12:60", "1:30"]) assert.equal(calendar.isValidCalendarTime(time), false);
   for (const time of ["00:00", "23:59", "12:30"]) assert.equal(calendar.isValidCalendarTime(time), true);
+});
+
+test("author pages accept encoded names but redirect merged profiles", async () => {
+  const author = { username: "Hanna Julian" };
+  const { default: page } = load("app/autor/[username]/page.tsx", {
+    "@/lib/author-detail": { getPublicAuthorDetail: async () => author },
+    "./author-profile-client": () => null,
+    "next/navigation": { permanentRedirect: (url) => { throw new Error(url); } },
+  });
+  const render = (username) => page({ params: Promise.resolve({ username }) });
+  for (const username of ["Hanna Julian", "Hanna%20Julian"]) {
+    assert.equal((await render(username)).props.initialAuthor, author);
+  }
+  author.profileSlug = "Hanna J.";
+  assert.equal((await render("Hanna%20J.")).props.initialAuthor, author);
+  await assert.rejects(render("Altprofil"), { message: "/autor/Hanna%20J." });
 });
 
 test("legacy profiles resolve encoded names without including private fields in the rendered payload", async () => {

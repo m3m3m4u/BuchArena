@@ -13,13 +13,18 @@ export default async function AuthorProfilePage({ params }: PageProps) {
   if (!author) {
     notFound();
   }
-  if (username !== author.username && username !== author.profileSlug) {
-    permanentRedirect(`/autor/${encodeURIComponent(author.profileSlug || author.username)}`);
+  // Der Routenparameter kann noch URL-kodiert sein, etwa bei Leerzeichen.
+  const profileName = author.profileSlug || author.username;
+  const matchesProfile = [author.username, profileName].some(
+    (name) => username === name || username === encodeURIComponent(name),
+  );
+  if (!matchesProfile) {
+    permanentRedirect(`/autor/${encodeURIComponent(profileName)}`);
   }
 
   return (
     <AuthorProfileClient
-      initialUsername={author.profileSlug || author.username}
+      initialUsername={profileName}
       initialAuthor={author}
     />
   );
