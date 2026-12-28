@@ -281,6 +281,7 @@ export default function SocialPublisherClient({ username, platform }: {
   const [slots, setSlots] = useState<TimeSlot[]>([]);
   const [nextSlots, setNextSlots] = useState<NextSlotPreview[]>([]);
   const [posts, setPosts] = useState<SocialPostItem[]>([]);
+  const [youtubeChoices, setYoutubeChoices] = useState<Array<{ id: string; name: string }>>([]);
 
   /* ── Composer State ── */
   const [selectedAccountId, setSelectedAccountId] = useState("");
@@ -368,6 +369,11 @@ export default function SocialPublisherClient({ username, platform }: {
     }
     const connected = params.get("connected");
     const err = params.get("error");
+    const channelChoices = params.get("chooseYoutube");
+    if (channelChoices && platform === "youtube") {
+      try { setYoutubeChoices(JSON.parse(channelChoices) as Array<{ id: string; name: string }>); }
+      catch { setBanner({ type: "error", text: "YouTube-Kanäle konnten nicht geladen werden. Bitte erneut verbinden." }); }
+    }
     if (connected) {
       setBanner({
         type: "success",
@@ -382,6 +388,15 @@ export default function SocialPublisherClient({ username, platform }: {
 
     void loadAll(false);
   }, [loadAll, network, platform]);
+
+  async function chooseYouTubeChannel(channelId: string) {
+    const response = await fetch("/api/social-media/publisher/youtube/select", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ channelId }) });
+    const result = await response.json() as { connected?: string; message?: string };
+    if (!response.ok) { setBanner({ type: "error", text: result.message ?? "Kanal konnte nicht verbunden werden." }); return; }
+    setYoutubeChoices([]);
+    setBanner({ type: "success", text: `YouTube: ${result.connected} erfolgreich verbunden!` });
+    await loadAll(true);
+  }
 
   const selectedAccount = useMemo(
     () => accounts.find((a) => a.id === selectedAccountId) ?? null,
@@ -2003,6 +2018,7 @@ export default function SocialPublisherClient({ username, platform }: {
             {activeTab === "accounts" && (
               <div className="grid gap-4">
                 <div className="card-base grid gap-3">
+                  {isYouTube && youtubeChoices.length > 1 && <div className="grid gap-2 rounded border border-arena-border p-3"><strong>Upload-Kanal auswählen</strong><p className="m-0 text-sm text-arena-muted">Wähle den Kanal, den BuchArena für Uploads verwenden soll.</p>{youtubeChoices.map(channel => <button key={channel.id} type="button" className="btn btn-secondary justify-start" onClick={() => void chooseYouTubeChannel(channel.id)}>{channel.name}</button>)}</div>}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="grid gap-1">
                       <strong className="text-base text-arena-blue">

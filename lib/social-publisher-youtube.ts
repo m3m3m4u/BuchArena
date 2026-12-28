@@ -7,6 +7,7 @@ export const youtubeScopes = [
   "https://www.googleapis.com/auth/youtube.readonly",
 ];
 export const youtubeNonce = "social_youtube_oauth_nonce";
+export const youtubePendingSelection = "social_youtube_pending_channel";
 export const youtubeCallback = "/api/social-media/publisher/youtube/callback";
 
 export class YouTubeReconnectError extends Error {}
@@ -47,9 +48,11 @@ export async function connectYouTube(code: string, redirectUri: string) {
     headers: { Authorization: "Bearer " + token.access_token }, cache: "no-store",
   });
   if (!response.ok) throw new Error("YouTube-Kanal konnte nicht abgerufen werden. API und Berechtigungen prüfen.");
-  const channels = (await response.json()).items;
-  if (channels?.length !== 1 || !channels[0].id) throw new Error("Bitte genau einen bestehenden YouTube-Kanal auswählen.");
-  return { id: String(channels[0].id), name: String(channels[0].snippet.title), refreshToken: token.refresh_token };
+  const channels = (await response.json()).items as Array<{ id?: string; snippet?: { title?: string } }> | undefined;
+  const choices = (channels ?? []).filter((channel) => channel.id && channel.snippet?.title)
+    .map((channel) => ({ id: String(channel.id), name: String(channel.snippet!.title) }));
+  if (!choices.length) throw new Error("Für dieses Google-Konto wurde kein YouTube-Kanal gefunden.");
+  return { channels: choices, refreshToken: token.refresh_token };
 }
 
 export async function uploadYouTubeVideo(
