@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { sendUpload } from "./upload";
 import {
   ArrowPathIcon,
   ArrowUpIcon,
@@ -226,12 +227,16 @@ function defaultScheduleDateTimeLocal(): string {
 
 async function readLocalMediaMetadata(
   file: File,
+  signal: AbortSignal,
 ): Promise<{ width?: number; height?: number; durationSec?: number }> {
   const url = URL.createObjectURL(file);
+  // Metadata is optional; a stalled browser decoder must not block sending the file.
+  const deadline = AbortSignal.any([signal, AbortSignal.timeout(8000)]);
   try {
     if (file.type.startsWith("image/")) {
       return await new Promise((resolve) => {
         const img = new Image();
+        deadline.addEventListener("abort", () => resolve({}), { once: true });
         img.onload = () => resolve({ width: img.naturalWidth, height: img.naturalHeight });
         img.onerror = () => resolve({});
         img.src = url;
@@ -240,6 +245,7 @@ async function readLocalMediaMetadata(
     if (file.type.startsWith("video/")) {
       return await new Promise((resolve) => {
         const video = document.createElement("video");
+        deadline.addEventListener("abort", () => resolve({}), { once: true });
         video.preload = "metadata";
         video.onloadedmetadata = () =>
           resolve({
@@ -303,8 +309,9 @@ export default function SocialPublisherClient({ username, platform }: {
   const [submittingPost, setSubmittingPost] = useState(false);
 
   /* ── Upload & Library Picker State ── */
-  const [uploading, setUploading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const uploadController = useRef<AbortController | null>(null);
+  const [uploadStatus, setUploadStatus] = useState<{ label: string; percent?: number } | null>(null);
+  const uploading = uploadStatus !== null;
   const [pickerTarget, setPickerTarget] = useState<"main" | "cover" | null>(null);
   const reelVideoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -429,8 +436,19 @@ export default function SocialPublisherClient({ username, platform }: {
 
   /* ── Upload Handler (Direkt <= 20 MB, Chunked > 20 MB) ── */
 
-  async function uploadSingleFile(file: File): Promise<MediaAsset | null> {
-    const meta = await readLocalMediaMetadata(file);
+  async function uploadSingleFile(file: File, signal: AbortSignal, prefix: string): Promise<MediaAsset> {
+    setUploadStatus({ label: prefix + "Datei wird geprüft …" });
+    const meta = await readLocalMediaMetadata(file, signal);
+    signal.throwIfAborted();
+    function report(bytes: number) {
+      if (bytes >= file.size) {
+        setUploadStatus({ label: prefix + "Übertragen. Speicherung auf WebDAV wird bestätigt …" });
+      } else {
+        const percent = Math.floor(100 * bytes / file.size);
+        setUploadStatus({ label: prefix + `Übertragung an BuchArena: ${percent} %`, percent });
+      }
+    }
+    report(0);
     const CHUNK_THRESHOLD = 20 * 1024 * 1024;
 
     if (file.size <= CHUNK_THRESHOLD) {
@@ -440,22 +458,15 @@ export default function SocialPublisherClient({ username, platform }: {
       if (meta.height) fd.append("height", String(meta.height));
       if (meta.durationSec) fd.append("durationSec", String(meta.durationSec));
 
-      const res = await fetch("/api/social-media/publisher/media/upload", {
-        method: "POST",
-        body: fd,
-      });
-      const json = (await res.json()) as { media?: MediaAsset; message?: string };
-      if (!res.ok || !json.media) {
-        throw new Error(json.message || "Upload fehlgeschlagen.");
-      }
-      return json.media;
+      const media = await sendUpload<MediaAsset>(fd, signal, (fraction) => report(fraction * file.size));
+      if (!media) throw new Error("Die Speicherbestätigung fehlt.");
+      return media;
     }
 
     const CHUNK_SIZE = 5 * 1024 * 1024;
     const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
     const uploadId = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
-    let uploadedMedia: MediaAsset | null = null;
     for (let i = 0; i < totalChunks; i++) {
       const start = i * CHUNK_SIZE;
       const end = Math.min(start + CHUNK_SIZE, file.size);
@@ -475,63 +486,56 @@ export default function SocialPublisherClient({ username, platform }: {
         if (meta.durationSec) fd.append("durationSec", String(meta.durationSec));
       }
 
-      const res = await fetch("/api/social-media/publisher/media/upload-chunk", {
-        method: "POST",
-        body: fd,
-      });
-      const json = (await res.json()) as { media?: MediaAsset; message?: string };
-      if (!res.ok) {
-        throw new Error(json.message || `Chunk ${i + 1} fehlgeschlagen.`);
-      }
-      setUploadProgress(Math.round(((i + 1) / totalChunks) * 100));
-      if (json.media) uploadedMedia = json.media;
+      const media = await sendUpload<MediaAsset>(
+        fd, signal, (fraction) => report(start + fraction * slice.size), true,
+      );
+      if (media) return media;
     }
 
-    return uploadedMedia;
+    throw new Error("Die Speicherbestätigung fehlt.");
   }
 
   async function handleFilesUpload(
     files: FileList | null,
     target: "composer" | "cover" | "library",
   ) {
-    if (!files || files.length === 0) return;
-    setUploading(true);
-    setUploadProgress(0);
+    if (!files?.length || uploadController.current) return;
+    const controller = new AbortController();
+    uploadController.current = controller;
+    const selected = Array.from(files);
     setBanner(null);
 
     try {
-      const uploaded: MediaAsset[] = [];
-      for (const file of Array.from(files)) {
-        const asset = await uploadSingleFile(file);
-        if (asset) uploaded.push(asset);
-      }
-
-      if (uploaded.length > 0) {
-        setMediaAssets((prev) => [...uploaded, ...prev]);
+      for (const [index, file] of selected.entries()) {
+        const prefix = selected.length > 1 ? `Datei ${index + 1}/${selected.length}: ` : "";
+        const asset = await uploadSingleFile(file, controller.signal, prefix);
+        setMediaAssets((prev) => [asset, ...prev]);
         setStorageStats((prev) => ({
-          fileCount: prev.fileCount + uploaded.length,
-          totalBytes: prev.totalBytes + uploaded.reduce((s, a) => s + a.size, 0),
+          fileCount: prev.fileCount + 1,
+          totalBytes: prev.totalBytes + asset.size,
         }));
 
         if (target === "cover") {
-          const img = uploaded.find((a) => a.kind === "image");
-          if (img) {
-            setCoverMedia(img);
+          if (asset.kind === "image") {
+            setCoverMedia(asset);
           } else {
             setBanner({ type: "error", text: "Ein Reel-Cover muss ein JPG- oder PNG-Bild sein." });
           }
         } else if (target === "composer") {
-          attachAssetsToComposer(uploaded);
+          attachAssetsToComposer([asset]);
         }
       }
     } catch (err) {
-      setBanner({
+      setBanner(controller.signal.aborted ? {
+        type: "info",
+        text: "Upload abgebrochen. Bereits übertragene Dateien können noch in der Mediathek erscheinen.",
+      } : {
         type: "error",
         text: err instanceof Error ? err.message : "Upload fehlgeschlagen.",
       });
     } finally {
-      setUploading(false);
-      setUploadProgress(null);
+      uploadController.current = null;
+      setUploadStatus(null);
     }
   }
 
@@ -941,6 +945,19 @@ export default function SocialPublisherClient({ username, platform }: {
           </div>
         )}
 
+        {uploadStatus && (
+          <div className="flex items-center gap-3">
+            <div className="grid flex-1 gap-1">
+              <progress className="h-2 w-full accent-arena-blue" max={100}
+                value={uploadStatus.percent} aria-label="Upload" />
+              <span role="status" className="text-sm text-arena-muted">{uploadStatus.label}</span>
+            </div>
+            <button type="button" className="btn btn-sm" onClick={() => uploadController.current?.abort()}>
+              Abbrechen
+            </button>
+          </div>
+        )}
+
         {/* Navigation Tabs */}
         <div className="flex flex-wrap gap-2 border-b border-arena-border pb-3">
           {(
@@ -1079,22 +1096,8 @@ export default function SocialPublisherClient({ username, platform }: {
                       </div>
                     </div>
 
-                    {uploading && uploadProgress !== null && (
-                      <div className="grid gap-1">
-                        <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
-                          <div
-                            className="h-full bg-arena-blue transition-all"
-                            style={{ width: `${Math.max(8, uploadProgress)}%` }}
-                          />
-                        </div>
-                        <span className="text-xs text-arena-muted">
-                          Upload auf WebDAV läuft … {uploadProgress}%
-                        </span>
-                      </div>
-                    )}
-
                     {composerItems.length === 0 ? (
-                      <div className="rounded-lg border border-dashed border-arena-border p-6 text-center text-sm text-arena-muted">
+                      !uploading && <div className="rounded-lg border border-dashed border-arena-border p-6 text-center text-sm text-arena-muted">
                         Noch keine Datei gewählt. Lade eine Datei hoch oder wähle sie aus deiner
                         WebDAV-Mediathek.
                       </div>
@@ -1233,6 +1236,7 @@ export default function SocialPublisherClient({ username, platform }: {
                                   type="file"
                                   className="hidden"
                                   accept="image/jpeg,image/png"
+                                  disabled={uploading}
                                   onChange={(e) => {
                                     void handleFilesUpload(e.target.files, "cover");
                                     e.target.value = "";
@@ -1959,12 +1963,14 @@ export default function SocialPublisherClient({ username, platform }: {
                           {asset.kind === "image" ? (
                             <img
                               src={asset.previewUrl}
+                              loading="lazy"
                               alt={asset.originalName}
                               className="h-full w-full object-contain"
                             />
                           ) : (
                             <video
                               src={asset.previewUrl}
+                              preload="none"
                               controls
                               className="h-full w-full object-contain"
                             />
@@ -2183,6 +2189,7 @@ export default function SocialPublisherClient({ username, platform }: {
                         {asset.kind === "image" ? (
                           <img
                             src={asset.previewUrl}
+                            loading="lazy"
                             alt={asset.originalName}
                             className="h-full w-full object-contain"
                           />

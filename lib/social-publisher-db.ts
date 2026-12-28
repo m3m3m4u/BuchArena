@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Collection, ObjectId } from "mongodb";
 import { getDatabase } from "@/lib/mongodb";
+import { davPut } from "@/lib/bucharena-webdav";
 import { getWebdavClient, getWebdavUploadDir } from "@/lib/webdav-storage";
 import {
   inferMediaKindFromMime,
@@ -272,9 +273,10 @@ export async function saveSocialMediaToWebdav(opts: {
   const remoteDir = `/${uploadDir}/social-publisher/${safeUser}`;
   const remotePath = `${remoteDir}/${fileName}`;
 
-  const client = getWebdavClient();
-  await client.createDirectory(remoteDir, { recursive: true });
-  await client.putFileContents(remotePath, opts.buffer, { overwrite: true });
+  // Use the same bounded WebDAV requests and retries as the chunk uploader.
+  if (!(await davPut(remotePath.slice(1), opts.buffer, normalizedMime))) {
+    throw new Error("WebDAV ist nicht konfiguriert.");
+  }
 
   const doc: SocialMediaAssetDoc = {
     ownerUsername: opts.ownerUsername,

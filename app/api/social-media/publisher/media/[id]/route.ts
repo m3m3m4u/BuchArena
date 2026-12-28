@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { Readable } from "node:stream";
+import { openPublisherStream } from "@/lib/social-publisher-stream";
 import { ObjectId } from "mongodb";
 import { requirePublisherAccess } from "@/lib/social-publisher-auth";
 import { verifyMediaAccessParams } from "@/lib/social-publisher-crypto";
@@ -14,10 +14,6 @@ import { getWebdavClient } from "@/lib/webdav-storage";
 export const runtime = "nodejs";
 
 const MAX_RANGE_CHUNK = 4 * 1024 * 1024;
-
-function nodeToWebStream(nodeStream: Readable): ReadableStream<Uint8Array> {
-  return Readable.toWeb(nodeStream) as unknown as ReadableStream<Uint8Array>;
-}
 
 async function authorizeAndLoadAsset(
   request: Request,
@@ -61,7 +57,9 @@ async function handleStreamOrHead(
 
   let totalSize = asset.size;
   try {
-    const stat = (await client.stat(asset.remotePath)) as { size?: number };
+    const stat = (await client.stat(asset.remotePath, {
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(30_000)]),
+    })) as { size?: number };
     if (typeof stat?.size === "number" && stat.size > 0) {
       totalSize = stat.size;
     }
@@ -102,8 +100,8 @@ async function handleStreamOrHead(
         return new Response(null, { status: 206, headers });
       }
 
-      const stream = client.createReadStream(asset.remotePath, { range: { start, end } });
-      return new Response(nodeToWebStream(stream), { status: 206, headers });
+      const stream = await openPublisherStream(asset.remotePath, request.signal, `bytes=${start}-${end}`);
+      return new Response(stream, { status: 206, headers });
     }
   }
 
@@ -116,8 +114,8 @@ async function handleStreamOrHead(
     return new Response(null, { status: 200, headers });
   }
 
-  const stream = client.createReadStream(asset.remotePath);
-  return new Response(nodeToWebStream(stream), { status: 200, headers });
+  const stream = await openPublisherStream(asset.remotePath, request.signal);
+  return new Response(stream, { status: 200, headers });
 }
 
 export async function GET(
