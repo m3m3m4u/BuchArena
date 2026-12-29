@@ -98,6 +98,12 @@ export default function ReviewVideosPage() {
     setLoading(true);
     try {
       const res = await fetch("/api/bucharena/videos");
+      if (res.status === 401) {
+        setVideos([]);
+        setMessage("Bitte melde dich an, um die Kontroll-Videos zu sehen.");
+        setIsError(true);
+        return;
+      }
       const data = (await res.json()) as { videos?: ReviewVideo[] };
       setVideos(data.videos ?? []);
     } catch {
@@ -108,8 +114,11 @@ export default function ReviewVideosPage() {
   }, []);
 
   useEffect(() => {
-    if (accountLoaded) void loadVideos();
-  }, [accountLoaded, loadVideos]);
+    if (accountLoaded) {
+      if (account) void loadVideos();
+      else setLoading(false);
+    }
+  }, [accountLoaded, account, loadVideos]);
 
   const isAdmin = account?.role === "ADMIN" || account?.role === "SUPERADMIN";
 
@@ -276,6 +285,18 @@ export default function ReviewVideosPage() {
     return (
       <main className="centered-main">
         <section className="card"><p>Lade …</p></section>
+      </main>
+    );
+  }
+
+  if (!account) {
+    return (
+      <main className="centered-main">
+        <section className="card gap-3 text-center">
+          <h1 className="page-title">Videos zur Kontrolle</h1>
+          <p className="text-sm text-arena-muted">Bitte melde dich an, um die Videos anzusehen.</p>
+          <Link href="/auth" className="btn btn-primary mx-auto">Zur Anmeldung</Link>
+        </section>
       </main>
     );
   }

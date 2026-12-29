@@ -36,6 +36,7 @@ export function useConsent(): SwConsent | null {
 }
 
 export function saveConsent(youtube: boolean, _analytics = false): boolean {
+  void _analytics;
   try {
     persistConsent(youtube ? "all" : "essential");
     return true;

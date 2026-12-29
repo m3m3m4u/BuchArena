@@ -79,6 +79,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (target.role === "ADMIN" && admin.role !== "SUPERADMIN") {
+      return NextResponse.json(
+        { message: "Nur der SuperAdmin darf Admin-Konten umbenennen." },
+        { status: 403 },
+      );
+    }
+
     // Username in users-Collection ändern
     try {
       await users.updateOne(

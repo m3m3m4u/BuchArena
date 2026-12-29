@@ -4,9 +4,12 @@ import { getBucharenaBooksCollection } from "@/lib/bucharena-db";
 
 export const runtime = "nodejs";
 
-function safeCompare(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(Buffer.from(a), Buffer.from(b));
+function safeCompare(a: unknown, b: string): boolean {
+  if (typeof a !== "string") return false;
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
 }
 
 export async function POST(request: Request) {

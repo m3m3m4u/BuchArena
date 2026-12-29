@@ -79,15 +79,34 @@ export async function sendBuchzirkelDeadlineReminders(): Promise<{ sent: number;
       const email = emailMap.get(teilnahme.teilnehmerUsername);
       if (!email) continue;
 
+      const esc = (v: unknown) =>
+        String(v ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const sectionIds = offeneAbschnitte.map((a: { id: string }) => a.id);
+      // Atomar claimen vor dem Versand, damit parallele Instanzen keine Doppelmails senden
+      const claimRes = await teilnahmenCol.updateOne(
+        {
+          _id: teilnahme._id,
+          erinnerteAbschnitte: { $nin: sectionIds },
+        },
+        { $addToSet: { erinnerteAbschnitte: { $each: sectionIds } } }
+      );
+      if (claimRes.modifiedCount === 0) continue;
+
       const abschnittListe = offeneAbschnitte
-        .map((a) => `<li><strong>${a.titel}</strong> – Deadline: ${new Date(a.deadline).toLocaleDateString("de-AT")}</li>`)
+        .map((a) => `<li><strong>${esc(a.titel)}</strong> – Deadline: ${new Date(a.deadline).toLocaleDateString("de-AT")}</li>`)
         .join("");
 
       const html = `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
-          <h2 style="color: #1d4ed8;">📚 Buchzirkel-Erinnerung: „${zirkel.titel}"</h2>
-          <p>Hallo ${teilnahme.teilnehmerUsername},</p>
-          <p>morgen läuft die Deadline für folgende Leseabschnitte im Buchzirkel <strong>„${zirkel.titel}"</strong> ab:</p>
+          <h2 style="color: #1d4ed8;">📚 Buchzirkel-Erinnerung: „${esc(zirkel.titel)}"</h2>
+          <p>Hallo ${esc(teilnahme.teilnehmerUsername)},</p>
+          <p>morgen läuft die Deadline für folgende Leseabschnitte im Buchzirkel <strong>„${esc(zirkel.titel)}"</strong> ab:</p>
           <ul>${abschnittListe}</ul>
           <p>Vergiss nicht, deinen Fortschritt im Teilnehmer-Bereich zu markieren!</p>
           <p style="margin-top: 24px;">
@@ -109,12 +128,13 @@ export async function sendBuchzirkelDeadlineReminders(): Promise<{ sent: number;
           html
         );
         sent++;
-        await teilnahmenCol.updateOne(
-          { _id: teilnahme._id },
-          { $addToSet: { erinnerteAbschnitte: { $each: offeneAbschnitte.map((a: { id: string }) => a.id) } } }
-        );
       } catch (err) {
         console.error(`[BuchzirkelReminder] Fehler beim Senden an ${email}:`, err);
+        // Rollback Claim bei Versandfehler
+        await teilnahmenCol.updateOne(
+          { _id: teilnahme._id },
+          { $pull: { erinnerteAbschnitte: { $in: sectionIds } } } as Record<string, unknown>
+        );
         errors++;
       }
     }
@@ -126,6 +146,19 @@ export async function sendBuchzirkelDeadlineReminders(): Promise<{ sent: number;
 const CHECK_INTERVAL_MS = 60 * 60 * 1000; // alle 60 Minuten
 
 let workerStarted = false;
+let reminderRunning = false;
+
+async function runRemindersSafely() {
+  if (reminderRunning) return;
+  reminderRunning = true;
+  try {
+    await sendBuchzirkelDeadlineReminders();
+  } catch (err) {
+    console.error("[BuchzirkelReminder] Fehler:", err);
+  } finally {
+    reminderRunning = false;
+  }
+}
 
 export function startBuchzirkelReminderWorker(): void {
   if (workerStarted) return;
@@ -133,15 +166,11 @@ export function startBuchzirkelReminderWorker(): void {
 
   // Initiale Prüfung 15 Sekunden nach Server-Start
   setTimeout(() => {
-    void sendBuchzirkelDeadlineReminders().catch((err) => {
-      console.error("[BuchzirkelReminder] Fehler bei initialer Prüfung:", err);
-    });
+    void runRemindersSafely();
   }, 15000);
 
   // Periodische Prüfung alle 60 Minuten
   setInterval(() => {
-    void sendBuchzirkelDeadlineReminders().catch((err) => {
-      console.error("[BuchzirkelReminder] Fehler bei periodischer Prüfung:", err);
-    });
+    void runRemindersSafely();
   }, CHECK_INTERVAL_MS);
 }

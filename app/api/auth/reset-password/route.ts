@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { getUsersCollection } from "@/lib/mongodb";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 type ResetPayload = {
   token?: string;
@@ -15,6 +16,13 @@ function hashToken(token: string): string {
 
 export async function POST(request: Request) {
   try {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+    if (!checkRateLimit(`reset-password:${ip}`, 10, 60 * 60 * 1000)) {
+      return NextResponse.json(
+        { message: "Zu viele Versuche. Bitte warte eine Stunde." },
+        { status: 429 },
+      );
+    }
     const body = (await request.json()) as ResetPayload;
     const token = body.token?.trim();
     const password = body.password?.trim();

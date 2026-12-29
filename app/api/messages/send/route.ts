@@ -116,7 +116,7 @@ export async function POST(request: Request) {
 
     // ── SPAM-SCHUTZ: Erstkontakt (Cold Outreach) prüfen ──
     const hasPrior = await hasPriorConversation(account.username, recipientUsername);
-    if (!hasPrior && !rawThreadId) {
+    if (!hasPrior) {
       const isTrusted = await isSenderTrusted(account.username, senderUser);
 
       if (!isTrusted) {
@@ -159,10 +159,27 @@ export async function POST(request: Request) {
 
     const messages = await getMessagesCollection();
 
-    // Thread-ID bestimmen: wenn Antwort, existierenden Thread nutzen
+    // Thread-ID bestimmen: nur übernehmen, wenn der Thread zwischen diesen beiden Konten existiert
     let threadId: ObjectId | undefined;
     if (rawThreadId && ObjectId.isValid(rawThreadId)) {
-      threadId = new ObjectId(rawThreadId);
+      const candidateThreadId = new ObjectId(rawThreadId);
+      const threadMsg = await messages.findOne(
+        {
+          $or: [{ _id: candidateThreadId }, { threadId: candidateThreadId }],
+          $and: [
+            {
+              $or: [
+                { senderUsername: account.username, recipientUsername },
+                { senderUsername: recipientUsername, recipientUsername: account.username },
+              ],
+            },
+          ],
+        },
+        { projection: { _id: 1, threadId: 1 } }
+      );
+      if (threadMsg) {
+        threadId = threadMsg.threadId ?? threadMsg._id;
+      }
     }
 
     const now = new Date();

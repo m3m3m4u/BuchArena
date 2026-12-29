@@ -13,6 +13,7 @@ import Youtube from "@tiptap/extension-youtube";
 import { useEffect, useState, useCallback, useRef } from "react";
 import NextLink from "next/link";
 import { getStoredAccount } from "@/lib/client-account";
+import { sanitizeHtml } from "@/lib/sanitize-html";
 
 /* ══════════════════════════════════════════════════════════════
    Erweitertes Image-Node mit width-Attribut
@@ -1098,7 +1099,7 @@ export default function NewsletterAdminPage() {
                   <h3 className="font-semibold text-gray-800 truncate">{previewEntry.subject}</h3>
                   <button type="button" onClick={() => setPreviewEntry(null)} className="text-gray-400 hover:text-gray-600 text-xl leading-none">×</button>
                 </div>
-                <div className="flex-1 overflow-y-auto p-5 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: previewEntry.htmlContent }} />
+                <div className="flex-1 overflow-y-auto p-5 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(previewEntry.htmlContent) }} />
               </div>
             </div>
           )}

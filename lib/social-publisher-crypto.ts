@@ -6,10 +6,18 @@ function getRawSecretMaterial(): string {
   const configured = process.env.SOCIAL_TOKEN_ENCRYPTION_KEY?.trim();
   if (configured) return configured;
 
-  if (process.env.NODE_ENV === "production" && !warnedFallbackKey) {
-    warnedFallbackKey = true;
-    console.warn(
-      "[social-publisher] SOCIAL_TOKEN_ENCRYPTION_KEY ist nicht gesetzt – leite Schlüssel aus JWT_SECRET ab.",
+  if (process.env.NODE_ENV === "production") {
+    if (process.env.JWT_SECRET && process.env.JWT_SECRET.length >= 16) {
+      if (!warnedFallbackKey) {
+        warnedFallbackKey = true;
+        console.warn(
+          "[social-publisher] SOCIAL_TOKEN_ENCRYPTION_KEY ist nicht gesetzt – leite Schlüssel aus JWT_SECRET ab.",
+        );
+      }
+      return `${process.env.JWT_SECRET}:social-publisher-token-key`;
+    }
+    throw new Error(
+      "SOCIAL_TOKEN_ENCRYPTION_KEY (oder JWT_SECRET mit >= 16 Zeichen) muss in Produktion gesetzt sein.",
     );
   }
   return `${process.env.JWT_SECRET || "dev-only-social-publisher-fallback"}:social-publisher-token-key`;
@@ -206,6 +214,13 @@ export function parseMetaSignedRequest(
   const expectedSig = createHmac("sha256", appSecret).update(payloadSegment, "utf8").digest();
   if (sig.length !== expectedSig.length || !timingSafeEqual(sig, expectedSig)) {
     throw new Error("Ungültige signed_request-Signatur.");
+  }
+
+  if (typeof data.issued_at === "number" && Number.isFinite(data.issued_at)) {
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (data.issued_at < nowSec - 86_400 || data.issued_at > nowSec + 300) {
+      throw new Error("signed_request ist abgelaufen.");
+    }
   }
 
   return data;

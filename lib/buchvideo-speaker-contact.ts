@@ -15,6 +15,8 @@ export async function loadBuchvideoSpeakerContacts(usernames: readonly (string |
     { username: { $in: unique } },
     { projection: {
       username: 1,
+      "speakerProfile.name": 1,
+      "speakerProfile.motto": 1,
       "speakerProfile.socialInstagram": 1,
       "speakerProfile.webseite": 1,
       "speakerProfile.socialWebsite": 1,

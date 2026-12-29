@@ -47,13 +47,13 @@ interface AuthTokenPayload extends JWTPayload {
 }
 
 /** Erzeugt ein signiertes JWT für den gegebenen Account. */
-export async function createAuthToken(account: ServerAccount): Promise<string> {
+export async function createAuthToken(account: ServerAccount, expiresIn: string = JWT_EXPIRY): Promise<string> {
   return new SignJWT({ email: account.email, role: account.role, sessionVersion: account.sessionVersion ?? 0, userId: account.userId })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuer(JWT_ISSUER)
     .setSubject(account.username)
     .setIssuedAt()
-    .setExpirationTime(JWT_EXPIRY)
+    .setExpirationTime(expiresIn)
     .sign(getJwtSecret());
 }
 

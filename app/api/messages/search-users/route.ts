@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { getUsersCollection } from "@/lib/mongodb";
 import { getServerAccount } from "@/lib/server-auth";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { getProfileDisplayName } from "@/lib/profile";
 
 /**
  * GET /api/messages/search-users?q=abc
@@ -48,20 +47,31 @@ export async function GET(req: NextRequest) {
             },
           ],
         },
-        { projection: { _id: 0, username: 1, displayName: 1, "profile.name.value": 1, "lektorenProfile.name.value": 1, "verlageProfile.name.value": 1, "testleserProfile.name.value": 1, "bloggerProfile.name.value": 1, "speakerProfile.name.value": 1, "profile.profileImage.value": 1 } },
+        { projection: { _id: 0, username: 1, displayName: 1, "profile.name": 1, "lektorenProfile.name": 1, "verlageProfile.name": 1, "testleserProfile.name": 1, "bloggerProfile.name": 1, "speakerProfile.name": 1, "profile.profileImage": 1 } },
       )
       .sort({ username: 1 })
       .limit(15)
       .toArray();
 
+    const publicVal = (field?: { value?: string; visibility?: string }) =>
+      field?.visibility === "public" && field.value ? field.value : "";
+
     const users = list
       .filter((u) => u.username !== user.username)
       .map((u) => {
+        const displayName =
+          publicVal(u.profile?.name) ||
+          publicVal(u.speakerProfile?.name) ||
+          publicVal(u.bloggerProfile?.name) ||
+          publicVal(u.testleserProfile?.name) ||
+          publicVal(u.lektorenProfile?.name) ||
+          publicVal(u.verlageProfile?.name) ||
+          u.displayName ||
+          u.username;
         return {
           username: u.username,
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          displayName: getProfileDisplayName(u as any) || u.username,
-          profileImage: u.profile?.profileImage?.value ?? "",
+          displayName,
+          profileImage: publicVal(u.profile?.profileImage),
         };
       });
 

@@ -23,23 +23,34 @@ async function checkUnreadMessages(): Promise<void> {
   // Alle User mit aktivierter Benachrichtigung
   type EligibleUser = Pick<import("mongodb").WithId<import("@/lib/mongodb").UserDocument>, "_id" | "username" | "email" | "displayName" | "lastUnreadNotifiedAt" | "emailNotifyFailCount">;
 
+  const MAX_FAIL_COUNT = 3;
+  const now = new Date();
+  const threshold = new Date(now.getTime() - UNREAD_THRESHOLD_MS);
+  const minNotifyBefore = new Date(now.getTime() - MIN_NOTIFY_GAP_MS);
+
   const eligibleUsers: EligibleUser[] = await users
     .find(
-      { emailOnUnreadMessages: true, status: { $ne: "deactivated" } },
+      {
+        emailOnUnreadMessages: true,
+        status: { $ne: "deactivated" },
+        $and: [
+          { $or: [{ emailNotifyFailCount: { $exists: false } }, { emailNotifyFailCount: { $lt: MAX_FAIL_COUNT } }] },
+          { $or: [{ lastUnreadNotifiedAt: { $exists: false } }, { lastUnreadNotifiedAt: { $lt: minNotifyBefore } }] },
+        ],
+      },
       { projection: { username: 1, email: 1, lastUnreadNotifiedAt: 1, displayName: 1, emailNotifyFailCount: 1 } },
     )
     .toArray();
 
-  const now = new Date();
-  const threshold = new Date(now.getTime() - UNREAD_THRESHOLD_MS);
+  const esc = (v: unknown) =>
+    String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
 
   for (const user of eligibleUsers) {
-    // Nicht öfter als einmal pro 24h benachrichtigen
-    if (user.lastUnreadNotifiedAt) {
-      const gap = now.getTime() - new Date(user.lastUnreadNotifiedAt).getTime();
-      if (gap < MIN_NOTIFY_GAP_MS) continue;
-    }
-
     // Ungelesene Nachrichten aus messageConversations – identische Datenquelle wie die UI
     // Nur Konversationen zählen, deren letzte Nachricht älter als 24h ist (Threshold)
     const [resA, resB] = await Promise.all([
@@ -57,12 +68,18 @@ async function checkUnreadMessages(): Promise<void> {
 
     if (unreadCount === 0) continue;
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://bucharena.org";
-    const name = user.displayName || user.username;
+    // Atomar claimen, damit parallele Instanzen keine Doppelmails versenden
+    const claimed = await users.updateOne(
+      {
+        _id: user._id,
+        $or: [{ lastUnreadNotifiedAt: { $exists: false } }, { lastUnreadNotifiedAt: { $lt: minNotifyBefore } }],
+      },
+      { $set: { lastUnreadNotifiedAt: now } },
+    );
+    if (claimed.modifiedCount === 0) continue;
 
-    // Nicht benachrichtigen, wenn E-Mail-Zustellung dauerhaft fehlgeschlagen
-    const MAX_FAIL_COUNT = 3;
-    if ((user.emailNotifyFailCount ?? 0) >= MAX_FAIL_COUNT) continue;
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "https://bucharena.org";
+    const name = esc(user.displayName || user.username);
 
     try {
       await sendMail(
@@ -82,7 +99,7 @@ async function checkUnreadMessages(): Promise<void> {
       // Erfolg: Fehlerzähler zurücksetzen
       await users.updateOne(
         { username: user.username },
-        { $set: { lastUnreadNotifiedAt: now }, $unset: { emailNotifyFailCount: "" } },
+        { $unset: { emailNotifyFailCount: "" } },
       );
 
       console.log(`[UnreadNotify] Benachrichtigung an ${user.username} (${unreadCount} ungelesen)`);

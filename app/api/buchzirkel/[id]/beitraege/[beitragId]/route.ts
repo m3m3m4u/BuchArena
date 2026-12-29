@@ -3,7 +3,6 @@ import { ObjectId } from "mongodb";
 import {
   getBuchzirkelCollection,
   getBuchzirkelBeitraegeCollection,
-  getBuchzirkelTeilnahmenCollection,
   getDiscussionsCollection,
 } from "@/lib/mongodb";
 import { getServerAccount } from "@/lib/server-auth";
@@ -106,23 +105,8 @@ export async function POST(
       return NextResponse.json({ message: "Nicht angemeldet." }, { status: 401 });
     }
 
-    // Zugang prüfen
-    const zirkelCol = await getBuchzirkelCollection();
-    const zirkel = await zirkelCol.findOne(
-      { _id: new ObjectId(id) },
-      { projection: { veranstalterUsername: 1 } }
-    );
-    if (!zirkel) return NextResponse.json({ message: "Nicht gefunden." }, { status: 404 });
-
-    let hasAccess = zirkel.veranstalterUsername === account.username;
-    if (!hasAccess) {
-      const teilnahmen = await getBuchzirkelTeilnahmenCollection();
-      const t = await teilnahmen.findOne({
-        buchzirkelId: new ObjectId(id),
-        teilnehmerUsername: account.username,
-      });
-      hasAccess = !!t;
-    }
+    // Zugang prüfen (inkl. AGB/NDA & nicht abgebrochen)
+    const hasAccess = await checkZugang(id, account.username);
     if (!hasAccess) return NextResponse.json({ message: "Kein Zugang." }, { status: 403 });
 
     const body = (await request.json()) as { emoji?: string };

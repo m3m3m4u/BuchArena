@@ -1,18 +1,17 @@
 import { NextResponse } from "next/server";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { parseBuchArenaCSV } from "@/lib/bucharena-types";
-import { headers } from "next/headers";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   try {
-    const headersList = await headers();
-    const host = headersList.get("host") || "localhost:3000";
-    const protocol = host.includes("localhost") ? "http" : "https";
-    const csvUrl = `${protocol}://${host}/data/bucharena.csv`;
-
-    const csvResponse = await fetch(csvUrl, { next: { revalidate: 60 } });
-    if (!csvResponse.ok) {
+    const csvPath = path.join(process.cwd(), "public", "data", "bucharena.csv");
+    let csvContent: string;
+    try {
+      csvContent = await readFile(csvPath, "utf8");
+    } catch {
       return NextResponse.json(
         {
           success: false,
@@ -23,7 +22,6 @@ export async function GET(request: Request) {
       );
     }
 
-    const csvContent = await csvResponse.text();
     const books = parseBuchArenaCSV(csvContent);
 
     const { searchParams } = new URL(request.url);

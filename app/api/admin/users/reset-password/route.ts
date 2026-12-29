@@ -57,6 +57,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (target.role === "ADMIN" && admin.role !== "SUPERADMIN") {
+      return NextResponse.json(
+        { message: "Nur der SuperAdmin darf Admin-Passwörter zurücksetzen." },
+        { status: 403 },
+      );
+    }
+
     const passwordHash = await bcrypt.hash(newPassword, 10);
     await users.updateOne(
       { username: targetUsername },

@@ -22,7 +22,6 @@ import { DraftGlossaryEditor } from "./draft-glossary-editor";
 import { WorkshopFaq } from "./workshop-faq";
 import { entryKey, lessonSequence } from "@/lib/schreibwerkstatt/domain/lesson-sequence";
 import { getTabSnapshot as getSnapshot, setTabSnapshot as writeSnapshot, draftEvent } from "@/lib/schreibwerkstatt/draft-session";
-import { EditorHelp } from "./editor-help";
 
 function subscribe(onChange: () => void) {
   window.addEventListener(draftEvent, onChange);

@@ -51,10 +51,11 @@ function toSocialUrl(platform: string, raw: string): string {
     case "Linktree":
     case "Newsletter":
     case "WhatsApp-Kanal":
+      return "";
     case "Mailadresse":
-      return platform === "Mailadresse" ? `mailto:${v}` : v;
+      return /^[^\s@<>;"']+@[^\s@<>;"']+\.[^\s@<>;"']+$/.test(v) ? `mailto:${v}` : "";
     default:
-      return v;
+      return "";
   }
 }
 
@@ -237,7 +238,7 @@ export default function AuthorProfileClient({
           </div>
         )}
 
-        {!isUnclaimed && loggedInUsername && loggedInUsername !== username && (
+        {!isUnclaimed && loggedInUsername && loggedInUsername !== actualUsername && (
           <div className="my-3">
             <button className="btn font-sans" onClick={() => { setShowCompose(true); setComposeMsg(""); }}>
               Nachricht senden
@@ -388,7 +389,7 @@ export default function AuthorProfileClient({
           </div>
         )}
 
-        {!isUnclaimed && <KooperationenAnzeige username={username} isAutor={true} />}
+        {!isUnclaimed && <KooperationenAnzeige username={actualUsername} isAutor={true} />}
 
         <h2 className="font-sans text-xl font-bold text-arena-blue tracking-tight mt-6 mb-3">Bücher von {visibleName}</h2>
         {books.length === 0 ? (

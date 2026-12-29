@@ -21,14 +21,17 @@ export function resolveLocale<T extends string = Locale>(
 }
 
 export function formatLocale(_locale: SupportedLocale = defaultLocale): string {
+  void _locale;
   return "de-AT";
 }
 
 export function openGraphLocale(_locale: SupportedLocale = defaultLocale): string {
+  void _locale;
   return "de_DE";
 }
 
 export function formatMoney(amountInCents: number, _locale: SupportedLocale = defaultLocale) {
+  void _locale;
   if (!Number.isSafeInteger(amountInCents) || amountInCents < 0) {
     throw new RangeError("invalid_amount");
   }

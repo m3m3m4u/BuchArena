@@ -34,11 +34,14 @@ export async function GET(request: Request) {
 
       const query: Record<string, unknown> = { offerId: { $in: offerIds } };
       if (offerIdParam) {
-        try {
-          query.offerId = new ObjectId(offerIdParam);
-        } catch {
-          /* ignore */
+        if (!ObjectId.isValid(offerIdParam)) {
+          return NextResponse.json({ success: false, message: "Ungültige Angebots-ID." }, { status: 400 });
         }
+        const requestedOfferId = new ObjectId(offerIdParam);
+        if (!offerIds.some((id) => id.equals(requestedOfferId))) {
+          return NextResponse.json({ success: false, message: "Kein Zugriff auf dieses Angebot." }, { status: 403 });
+        }
+        query.offerId = requestedOfferId;
       }
 
       const applications = await appsCol.find(query).sort({ createdAt: -1 }).toArray();
@@ -393,12 +396,22 @@ export async function PATCH(request: Request) {
       if (!publishedUrl || typeof publishedUrl !== "string") {
         return NextResponse.json({ success: false, message: "Bitte eine gültige URL angeben." }, { status: 400 });
       }
+      let safePublishedUrl: string;
+      try {
+        const parsed = new URL(publishedUrl.trim());
+        if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+          return NextResponse.json({ success: false, message: "Nur http:// oder https:// URLs sind erlaubt." }, { status: 400 });
+        }
+        safePublishedUrl = parsed.toString();
+      } catch {
+        return NextResponse.json({ success: false, message: "Bitte eine gültige URL angeben." }, { status: 400 });
+      }
 
       const updateField = isOfferOwner ? "publishedUrlOwner" : "publishedUrlApplicant";
       const now = new Date();
 
       const updateData: Record<string, unknown> = {
-        [updateField]: publishedUrl.trim(),
+        [updateField]: safePublishedUrl,
         updatedAt: now,
       };
 

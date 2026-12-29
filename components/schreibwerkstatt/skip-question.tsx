@@ -13,12 +13,13 @@ export function SkipQuestion({ disabled, preview = false, onConfirm }: { disable
   const t = getDictionary(locale).feedbackUi.skipAndDeferred;
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const portalTarget = open && typeof document !== "undefined"
-    ? (triggerRef.current?.closest(".sw-scope") ?? document.querySelector(".sw-scope") ?? document.body)
-    : null;
+  const [portalTarget, setPortalTarget] = useState<Element | null>(null);
   return <>
-    <button ref={triggerRef} type="button" className="text-button" disabled={disabled} onClick={() => setOpen(true)}>{t.stuckButton}</button>
-    {portalTarget && createPortal(<ProblemDialog disabled={disabled} preview={preview} onClose={() => setOpen(false)} onConfirm={onConfirm} />, portalTarget)}
+    <button ref={triggerRef} type="button" className="text-button" disabled={disabled} onClick={() => {
+      setPortalTarget(triggerRef.current?.closest(".sw-scope") ?? document.querySelector(".sw-scope") ?? document.body);
+      setOpen(true);
+    }}>{t.stuckButton}</button>
+    {open && portalTarget && createPortal(<ProblemDialog disabled={disabled} preview={preview} onClose={() => setOpen(false)} onConfirm={onConfirm} />, portalTarget)}
   </>;
 }
 

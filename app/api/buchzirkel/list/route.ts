@@ -9,9 +9,9 @@ export async function GET(request: Request) {
     const typ = searchParams.get("typ");
     const status = searchParams.get("status") ?? "bewerbung";
     const genre = searchParams.get("genre");
-    // limit=0 → alle Treffer (ohne Obergrenze); fehlender/ungültiger Wert → 100
+    // Begrenze limit sauber auf [1, 100] (kein unbegrenztes limit=0 für öffentliche Abfragen)
     const rawLimit = Number.parseInt(searchParams.get("limit") ?? "100", 10);
-    const limit = rawLimit === 0 ? 0 : Number.isFinite(rawLimit) && rawLimit > 0 ? rawLimit : 100;
+    const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 100) : 100;
     const nurMeine = searchParams.get("meine") === "1";
     const nurTeilnehmer = searchParams.get("teilnehmer") === "1";
 

@@ -102,7 +102,7 @@ function extractProfileData(user: UserDocument, role: ProfileRole): ExtractedPro
     getField(rawProfile.motto) ||
     (typeof rawProfile.motto === "string" ? rawProfile.motto : "");
 
-  const imageUrl = getField(rawProfile.profileImage);
+  const imageUrl = user.isUnclaimed ? "" : getField(rawProfile.profileImage);
 
   const city = getField(rawProfile.city) || getField(rawProfile.ort);
   const country = getField(rawProfile.country);

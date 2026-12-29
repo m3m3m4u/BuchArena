@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getUsersCollection } from "@/lib/mongodb";
-import { getServerAccount } from "@/lib/server-auth";
+import { getBuchvideoSpeaker } from "@/lib/buchvideo-access";
 
 export const runtime = "nodejs";
 
@@ -15,8 +15,8 @@ function valueOrPublic(value: unknown, visibility: unknown): string {
 
 export async function GET() {
   try {
-    const account = await getServerAccount();
-    if (!account) return NextResponse.json({ success: false, error: "Bitte melde dich an." }, { status: 401 });
+    const account = await getBuchvideoSpeaker();
+    if (!account) return NextResponse.json({ success: false, error: "Kein Zugriff als Sprecher." }, { status: 403 });
 
     const users = await getUsersCollection();
     const user = await users.findOne({ username: account.username }, { projection: { speakerProfile: 1 } });
@@ -39,10 +39,10 @@ export async function GET() {
 
 export async function PUT(request: Request) {
   try {
-    const account = await getServerAccount();
-    if (!account) return NextResponse.json({ success: false, error: "Bitte melde dich an." }, { status: 401 });
+    const account = await getBuchvideoSpeaker();
+    if (!account) return NextResponse.json({ success: false, error: "Kein Zugriff als Sprecher." }, { status: 403 });
 
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       return NextResponse.json({ success: false, error: "Ungültige Angaben." }, { status: 400 });
     }

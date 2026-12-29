@@ -107,9 +107,12 @@ async function loadImageFromSrc(src?: string): Promise<CanvasImage | null> {
     }
     if (src.startsWith("/api/profile/image")) {
       const remotePath = new URL(src, "http://localhost").searchParams.get("path") ?? "";
-      if (!remotePath) return null;
+      if (!remotePath || remotePath.includes("..") || remotePath.includes("\\")) return null;
+      const normalized = remotePath.startsWith("/") ? remotePath : `/${remotePath}`;
+      const uploadDir = (process.env.WEBDAV_UPLOAD_DIR || "bucharena").replace(/^\/+|\/+$/g, "");
+      if (!normalized.startsWith(`/${uploadDir}/`)) return null;
       const client = getWebdavClient();
-      const data = await client.getFileContents(remotePath);
+      const data = await client.getFileContents(normalized);
       return await loadImage(Buffer.from(data as ArrayBuffer));
     }
     return null;

@@ -11,7 +11,8 @@ export async function POST(request: Request) {
     const parsed = voucherPreviewInputSchema.safeParse(await readBody(request, 2048));
     if (!parsed.success) throw new RequestError(400);
     const user = await currentSwUser(request.headers);
-    const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    const ipHeader = process.env.AUTH_TRUSTED_IP_HEADER;
+    const forwarded = ipHeader ? request.headers.get(ipHeader)?.split(",")[0]?.trim() : undefined;
     const rateKey = user?._id ?? (forwarded ? `ip:${forwarded.slice(0, 64)}` : "anon");
     const voucher = await previewCourseVoucher(
       await getSwDatabase(),

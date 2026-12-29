@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPublicAppBaseUrl, requirePublisherAccess } from "@/lib/social-publisher-auth";
 import { encryptSecret, verifyOAuthStateToken } from "@/lib/social-publisher-crypto";
-import { getSocialAccountsCollection } from "@/lib/social-publisher-db";
-import { connectYouTube, youtubeCallback, youtubeNonce, youtubePendingSelection, youtubeScopes } from "@/lib/social-publisher-youtube";
+import { connectYouTube, saveYouTubeChannel, youtubeCallback, youtubeNonce, youtubePendingSelection } from "@/lib/social-publisher-youtube";
 
 export async function GET(request: NextRequest) {
   const base = getPublicAppBaseUrl(request);
@@ -36,13 +35,4 @@ export async function GET(request: NextRequest) {
   } catch {
     return back("YouTube-Verbindung fehlgeschlagen. Bitte einen Kanal wählen und beide Berechtigungen erteilen.");
   }
-}
-
-export async function saveYouTubeChannel(username: string, refreshToken: string, channel: { id: string; name: string }) {
-  const accounts = await getSocialAccountsCollection();
-  const now = new Date();
-  await accounts.updateOne({ ownerUsername: username, platform: "youtube", externalAccountId: channel.id }, {
-    $set: { username: channel.name, displayName: channel.name, authProvider: "google", encryptedAccessToken: encryptSecret(refreshToken), scopes: youtubeScopes, status: "active", lastError: null, updatedAt: now },
-    $setOnInsert: { createdAt: now },
-  }, { upsert: true });
 }

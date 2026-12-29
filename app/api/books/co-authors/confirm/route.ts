@@ -22,8 +22,7 @@ export async function POST(request: Request) {
     const result = await books.updateOne(
       {
         _id: new ObjectId(bookId),
-        "coAuthors.username": account.username,
-        "coAuthors.status": "pending",
+        coAuthors: { $elemMatch: { username: account.username, status: "pending" } },
       },
       {
         $set: {

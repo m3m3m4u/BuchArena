@@ -33,9 +33,19 @@ export async function POST() {
 
     await users.updateOne({ username }, { $set: { status: "deactivated" }, $inc: { sessionVersion: 1 } });
 
-    return NextResponse.json({
+    const res = NextResponse.json({
       message: "Dein Konto wurde deaktiviert. Du wirst jetzt ausgeloggt.",
     });
+    const cookieOpts = {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax" as const,
+      path: "/",
+      maxAge: 0,
+    };
+    res.cookies.set("auth_token", "", cookieOpts);
+    res.cookies.set("logged_in_account", "", { ...cookieOpts, httpOnly: false });
+    return res;
   } catch {
     return NextResponse.json(
       { message: "Deaktivierung fehlgeschlagen." },

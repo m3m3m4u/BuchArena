@@ -72,10 +72,10 @@ export async function POST(request: Request) {
       uploadedAt: new Date().toISOString(),
     };
 
-    // Add sample to user's speakerProfile
+    // Add sample to user's speakerProfile using exact account username
     const users = await getUsersCollection();
     await users.updateOne(
-      { username },
+      { username: account.username },
       { $push: { "speakerProfile.sprechproben": sample } }
     );
 

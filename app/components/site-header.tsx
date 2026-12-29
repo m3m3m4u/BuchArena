@@ -67,10 +67,16 @@ export default function SiteHeader() {
         if (!cancelled) setHasPublisherAccess(false);
       });
 
-    const fetchCount = (force = false) =>
+    const fetchCount = (force = false) => {
+      if (force && typeof document !== "undefined" && document.visibilityState !== "visible") {
+        return;
+      }
       fetchUnreadCountShared(force)
-        .then((count) => setUnreadCount(count))
+        .then((count) => {
+          if (!cancelled) setUnreadCount(count);
+        })
         .catch(() => {});
+    };
     fetchCount(false);
     const interval = setInterval(() => fetchCount(true), 30_000);
     return () => {
@@ -110,13 +116,21 @@ export default function SiteHeader() {
   const toggle = useCallback(() => setMenuOpen((v) => !v), []);
 
   async function stopImpersonate() {
-    const res = await fetch("/api/admin/users/stop-impersonate", { method: "POST" });
-    const data = await res.json() as { user?: { username: string; email: string; role: string } };
-    if (res.ok && data.user) {
-      const { setStoredAccount } = await import("@/lib/client-account");
-      setStoredAccount(data.user as import("@/lib/client-account").LoggedInAccount);
-      setImpersonating(null);
-      window.location.href = "/admin";
+    try {
+      const res = await fetch("/api/admin/users/stop-impersonate", { method: "POST" });
+      if (!res.ok) {
+        alert("Rückkehr zum Admin-Konto fehlgeschlagen.");
+        return;
+      }
+      const data = await res.json() as { user?: { username: string; email: string; role: string } };
+      if (data.user) {
+        const { setStoredAccount } = await import("@/lib/client-account");
+        setStoredAccount(data.user as import("@/lib/client-account").LoggedInAccount);
+        setImpersonating(null);
+        window.location.href = "/admin";
+      }
+    } catch {
+      alert("Netzwerkfehler beim Beenden der Imitation.");
     }
   }
 

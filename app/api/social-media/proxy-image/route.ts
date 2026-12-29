@@ -57,7 +57,17 @@ export async function GET(req: NextRequest) {
         await upstream.body?.cancel();
         return NextResponse.json({ message: "Kein unterstütztes Bild." }, { status: 400 });
       }
-      return new NextResponse(await upstream.arrayBuffer(), {
+      const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+      const contentLength = Number(upstream.headers.get("content-length") ?? "0");
+      if (Number.isFinite(contentLength) && contentLength > MAX_IMAGE_BYTES) {
+        await upstream.body?.cancel();
+        return NextResponse.json({ message: "Bild ist zu groß (max. 15 MB)." }, { status: 413 });
+      }
+      const data = await upstream.arrayBuffer();
+      if (data.byteLength > MAX_IMAGE_BYTES) {
+        return NextResponse.json({ message: "Bild ist zu groß (max. 15 MB)." }, { status: 413 });
+      }
+      return new NextResponse(data, {
         headers: {
           "Content-Type": contentType,
           "Cache-Control": "private, max-age=31536000, immutable",

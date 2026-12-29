@@ -31,7 +31,14 @@ export async function GET(request: NextRequest) {
       const match = rangeHeader.match(/bytes=(\d+)-(\d*)/);
       if (match) {
         const start = parseInt(match[1], 10);
-        const end = match[2] ? parseInt(match[2], 10) : total - 1;
+        const requestedEnd = match[2] ? parseInt(match[2], 10) : total - 1;
+        const end = Math.min(requestedEnd, total - 1);
+        if (start >= total || end < start) {
+          return new NextResponse(null, {
+            status: 416,
+            headers: { "Content-Range": `bytes */${total}` },
+          });
+        }
         const chunk = content.slice(start, end + 1);
         return new NextResponse(new Uint8Array(chunk), {
           status: 206,

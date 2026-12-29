@@ -850,3 +850,17 @@ test("authorSaleSchema accepts optional affiliateId snapshot", () => {
   assert.equal(authorSaleSchema.safeParse({ ...baseSale, affiliateId: null }).success, true);
   assert.equal(authorSaleSchema.safeParse({ ...baseSale, affiliateId: "invalid" }).success, false);
 });
+
+test("isValidSwStorageKey allows storage keys for all 24 supported upload extensions", async () => {
+  const { isValidSwStorageKey } = await import("./domain/media-storage");
+  const { uploadTypes } = await import("./domain/media-upload");
+  const id = "11111111-1111-4111-8111-111111111111";
+  const fileId = "22222222-2222-4222-8222-222222222222";
+  assert.equal(isValidSwStorageKey(""), true);
+  for (const entry of Object.values(uploadTypes)) {
+    const key = `${entry.directory}/${id}/${fileId}.${entry.extension}`;
+    assert.equal(isValidSwStorageKey(key), true, `Expected ${key} to be accepted`);
+  }
+  assert.equal(isValidSwStorageKey(`documents/${id}/${fileId}.exe`), false);
+  assert.equal(isValidSwStorageKey(`documents/../${id}/${fileId}.pdf`), false);
+});

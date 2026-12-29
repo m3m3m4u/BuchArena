@@ -1,11 +1,25 @@
 import { NextResponse } from "next/server";
 import { getDatabase } from "@/lib/mongodb";
+import { checkRateLimit } from "@/lib/rate-limit";
 
+const MAX_GEOCODE_CACHE = 2000;
 const memCache = new Map<string, { lat: number; lon: number } | null>();
 
+function setMemCache(key: string, value: { lat: number; lon: number } | null) {
+  if (memCache.size >= MAX_GEOCODE_CACHE && !memCache.has(key)) {
+    const oldest = memCache.keys().next().value;
+    if (oldest !== undefined) memCache.delete(oldest);
+  }
+  memCache.set(key, value);
+}
+
 export async function GET(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+  if (!checkRateLimit(`geocode:${ip}`, 30, 60_000)) {
+    return NextResponse.json({ coords: null, message: "Zu viele Anfragen." }, { status: 429 });
+  }
   const { searchParams } = new URL(request.url);
-  const q = searchParams.get("q")?.trim();
+  const q = searchParams.get("q")?.trim().slice(0, 200);
 
   if (!q) {
     return NextResponse.json({ coords: null });
@@ -25,7 +39,7 @@ export async function GET(request: Request) {
       const coords = cached.lat !== null && cached.lat !== undefined
         ? { lat: cached.lat as number, lon: cached.lon as number }
         : null;
-      memCache.set(key, coords);
+      setMemCache(key, coords);
       return NextResponse.json({ coords });
     }
   } catch { /* weiter zu Nominatim */ }
@@ -38,13 +52,13 @@ export async function GET(request: Request) {
     });
 
     if (!res.ok) {
-      memCache.set(key, null);
+      setMemCache(key, null);
       return NextResponse.json({ coords: null });
     }
 
     const data = (await res.json()) as { lat: string; lon: string }[];
     if (data.length === 0) {
-      memCache.set(key, null);
+      setMemCache(key, null);
       // Auch Fehlschläge cachen
       getDatabase().then(db =>
         db.collection("geocode_cache").updateOne(

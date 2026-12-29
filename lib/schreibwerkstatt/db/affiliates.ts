@@ -69,10 +69,20 @@ export async function setAffiliateAlias(db: Db, user: User, value: string) {
   // Legacy opaque codes remain reserved, even when their owner pauses the program.
   if (await affiliates.findOne({ code: { $regex: `^${alias}$`, $options: "i" } })) throw new AffiliateError(409, "Dieser Linkname ist bereits vergeben. Wähle bitte einen anderen.");
   const aliases = db.collection<AffiliateAlias>("sw_affiliate_aliases");
-  try { await aliases.insertOne({ _id: alias, affiliateId: user._id, createdAt: new Date() }); }
-  catch (error) {
-    if (!duplicate(error)) throw error;
-    if (!(await aliases.findOne({ _id: alias, affiliateId: user._id }))) throw new AffiliateError(409, "Dieser Linkname ist bereits vergeben. Wähle bitte einen anderen.");
+  const existingAlias = await aliases.findOne({ _id: alias });
+  if (existingAlias && existingAlias.affiliateId !== user._id) {
+    throw new AffiliateError(409, "Dieser Linkname ist bereits vergeben. Wähle bitte einen anderen.");
+  }
+  if (!existingAlias) {
+    const ownedCount = await aliases.countDocuments({ affiliateId: user._id });
+    if (ownedCount >= 10) {
+      throw new AffiliateError(409, "Du kannst höchstens 10 Linknamen anlegen.");
+    }
+    try { await aliases.insertOne({ _id: alias, affiliateId: user._id, createdAt: new Date() }); }
+    catch (error) {
+      if (!duplicate(error)) throw error;
+      if (!(await aliases.findOne({ _id: alias, affiliateId: user._id }))) throw new AffiliateError(409, "Dieser Linkname ist bereits vergeben. Wähle bitte einen anderen.");
+    }
   }
   // Keep previous names permanently assigned so already shared links keep their owner.
   await affiliates.updateOne({ _id: user._id }, { $set: { alias, updatedAt: new Date() } });
@@ -173,7 +183,7 @@ export async function resolveActiveAffiliateForPurchase(
   const winner = pickLatestAffiliateCandidate([visit, referral], userId, now);
   if (!winner) return null;
   const [affiliate, owner] = await Promise.all([
-    db.collection<Affiliate>("sw_affiliates").findOne({ _id: winner.affiliateId }, { projection: { _id: 1 } }),
+    db.collection<Affiliate>("sw_affiliates").findOne({ _id: winner.affiliateId, active: true }, { projection: { _id: 1 } }),
     db.collection<User>("sw_users").findOne(
       { _id: winner.affiliateId, disabledAt: { $exists: false }, deletedAt: { $exists: false }, managedByUserId: { $exists: false } },
       { projection: { _id: 1 } },

@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import type { Db } from "mongodb";
 import { z } from "zod";
-import { supportedLocales } from "../i18n/config";
 import { getDictionary } from "../i18n/dictionary";
 import { resolveLegalDetails } from "../domain/legal";
 

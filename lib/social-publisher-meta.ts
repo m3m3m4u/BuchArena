@@ -186,7 +186,7 @@ async function graphRequest<T>(
   const init: RequestInit = {
     method: opts?.method ?? "GET",
     cache: "no-store",
-    signal: opts?.signal,
+    signal: opts?.signal ?? AbortSignal.timeout(30_000),
   };
 
   if (opts?.form) {
@@ -1424,7 +1424,7 @@ export async function handleMetaDeauthorize(metaUserId: string): Promise<void> {
   if (!metaUserId) return;
   const accountsCol = await getSocialAccountsCollection();
   const postsCol = await getSocialPostsCollection();
-  const accountMatch = { $or: [{ metaUserId }, { externalAccountId: metaUserId }] };
+  const accountMatch = { platform: { $in: ["instagram", "facebook"] as const }, $or: [{ metaUserId }, { externalAccountId: metaUserId }] };
 
   const matchingAccounts = await accountsCol
     .find(accountMatch, { projection: { _id: 1 } })
@@ -1458,7 +1458,7 @@ export async function handleMetaDataDeletion(
   const logsCol = await getSocialDeletionLogsCollection();
 
   const requestedAt = new Date();
-  const accountMatch = { $or: [{ metaUserId }, { externalAccountId: metaUserId }] };
+  const accountMatch = { platform: { $in: ["instagram", "facebook"] as const }, $or: [{ metaUserId }, { externalAccountId: metaUserId }] };
   const matchingAccounts = await accountsCol
     .find(accountMatch, { projection: { _id: 1, ownerUsername: 1 } })
     .toArray();

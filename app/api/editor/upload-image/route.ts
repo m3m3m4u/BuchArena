@@ -9,17 +9,6 @@ import { getServerAccount } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 
-function inferExtension(fileName: string, mimeType: string) {
-  const fromName = fileName.split(".").pop()?.toLowerCase();
-  if (fromName && /^[a-z0-9]+$/.test(fromName)) {
-    return fromName;
-  }
-  if (mimeType === "image/png") return "png";
-  if (mimeType === "image/webp") return "webp";
-  if (mimeType === "image/gif") return "gif";
-  return "jpg";
-}
-
 export async function POST(request: Request) {
   try {
     const account = await getServerAccount();
@@ -77,7 +66,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const extension = inferExtension(file.name, file.type);
+    const extension = isPng ? "png" : isWebp ? "webp" : isGif ? "gif" : "jpg";
     const fileName = `${Date.now()}-${randomUUID()}.${extension}`;
     const uploadDir = getWebdavUploadDir();
     const remoteDirPath = `/${uploadDir}/editor-images`;

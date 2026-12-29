@@ -26,9 +26,9 @@ export async function POST(request: Request) {
     const originalName = formData.get("originalName") as string | null;
     const fileSize = parseInt(formData.get("fileSize") as string) || 0;
 
-    if (!uploadId || isNaN(chunkIndex) || isNaN(totalChunks) || !chunk) {
+    if (!uploadId || !/^[a-zA-Z0-9_-]{1,128}$/.test(uploadId) || isNaN(chunkIndex) || isNaN(totalChunks) || !chunk) {
       return NextResponse.json(
-        { message: "Fehlende Chunk-Daten." },
+        { message: "Fehlende oder ungültige Chunk-Daten." },
         { status: 400 },
       );
     }
@@ -96,6 +96,12 @@ async function assembleVideo(uploadId: string, totalChunks: number) {
     }
 
     const totalSize = chunks.reduce((sum, c) => sum + c.length, 0);
+    if (totalSize > MAX_SIZE) {
+      return NextResponse.json(
+        { message: "Die Datei darf maximal 500 MB groß sein." },
+        { status: 400 },
+      );
+    }
     const combined = new Uint8Array(totalSize);
     let offset = 0;
     for (const c of chunks) {

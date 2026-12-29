@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import { getUsersCollection } from "@/lib/mongodb";
 import { getServerAccount, createAuthToken } from "@/lib/server-auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 type UpdatePayload = {
   currentPassword: string;
@@ -17,6 +18,13 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { message: "Nicht authentifiziert." },
         { status: 401 }
+      );
+    }
+
+    if (!checkRateLimit(`update-account:${account.username}`, 10, 60 * 60 * 1000)) {
+      return NextResponse.json(
+        { message: "Zu viele Versuche. Bitte warte eine Stunde." },
+        { status: 429 }
       );
     }
 
@@ -205,8 +213,8 @@ export async function POST(request: Request) {
         { $set: { username: updatedUsername } }
       );
       await database.collection("support").updateMany(
-        { username: oldUsername },
-        { $set: { username: updatedUsername } }
+        { authorUsername: oldUsername },
+        { $set: { authorUsername: updatedUsername } }
       );
       await database.collection("kalender_events").updateMany(
         { createdBy: oldUsername },
@@ -251,6 +259,20 @@ export async function POST(request: Request) {
         { $set: { "readBy.$[elem]": updatedUsername } },
         { arrayFilters: [{ elem: oldUsername }] }
       );
+    }
+
+    // Sync email changes to Schreibwerkstatt sw_users (best-effort)
+    if (updateFields.email) {
+      try {
+        const { getSwDatabase } = await import("@/lib/schreibwerkstatt/db/client");
+        const swDb = await getSwDatabase();
+        await swDb.collection("sw_users").updateOne(
+          { bucharenaUserId: updatedUser._id.toString() },
+          { $set: { email: updateFields.email, updatedAt: new Date() } }
+        );
+      } catch {
+        // Non-fatal
+      }
     }
 
     // Issue new JWT with updated info

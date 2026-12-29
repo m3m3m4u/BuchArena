@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
-import { getPublicAppBaseUrl, requirePublisherAccess } from "@/lib/social-publisher-auth";
+import { getPublicAppBaseUrl, INSTAGRAM_OAUTH_NONCE_COOKIE, requirePublisherAccess } from "@/lib/social-publisher-auth";
 import { createOAuthStateToken } from "@/lib/social-publisher-crypto";
 import {
   buildInstagramOAuthUrl,
@@ -10,8 +10,6 @@ import {
 } from "@/lib/social-publisher-meta";
 
 export const runtime = "nodejs";
-
-export const INSTAGRAM_OAUTH_NONCE_COOKIE = "social_ig_oauth_nonce";
 
 export async function GET(request: Request) {
   const account = await requirePublisherAccess();
@@ -55,7 +53,7 @@ export async function GET(request: Request) {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    path: "/",
+    path: "/api/social-media/publisher/instagram/callback",
     maxAge: 900,
   });
   return response;

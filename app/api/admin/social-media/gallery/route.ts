@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: "Ungültiges Bildformat. Erlaubt: JPEG, PNG, WebP." }, { status: 400 });
   }
 
-  const ext = file.name.split(".").pop()?.toLowerCase() ?? (isJpeg ? "jpg" : isPng ? "png" : "webp");
+  const ext = isPng ? "png" : isWebp ? "webp" : "jpg";
   const uploadDir = getWebdavUploadDir();
   const remoteDirPath  = `/${uploadDir}/social-media-gallery`;
   const remoteFilePath = `${remoteDirPath}/${Date.now()}-${randomUUID()}.${ext}`;

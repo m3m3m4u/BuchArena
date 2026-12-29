@@ -7,15 +7,14 @@ export async function GET() {
     const db = await getDatabase();
     const users = db.collection("users");
 
-    const notDeactivated = { status: { $ne: "deactivated" } };
     const activeOnly = { $or: [{ status: { $exists: false } }, { status: "active" }] };
 
     const [bookCount, authorCount, bloggerCount, speakerCount, testleserCount, lektorenCount, verlageCount] = await Promise.all([
       db.collection("books").countDocuments({}),
-      users.countDocuments({ ...notDeactivated, "profile.name.value": { $exists: true, $ne: "" } }),
-      users.countDocuments({ ...notDeactivated, "bloggerProfile.name.value": { $exists: true, $ne: "" } }),
-      users.countDocuments({ ...notDeactivated, "speakerProfile.name.value": { $exists: true, $ne: "" } }),
-      users.countDocuments({ ...notDeactivated, "testleserProfile.name.value": { $exists: true, $ne: "" } }),
+      users.countDocuments({ ...activeOnly, "profile.name.value": { $exists: true, $ne: "" }, "profile.deaktiviert": { $ne: true } }),
+      users.countDocuments({ ...activeOnly, "bloggerProfile.name.value": { $exists: true, $ne: "" }, "bloggerProfile.deaktiviert": { $ne: true } }),
+      users.countDocuments({ ...activeOnly, "speakerProfile.name.value": { $exists: true, $ne: "" }, "speakerProfile.deaktiviert": { $ne: true } }),
+      users.countDocuments({ ...activeOnly, "testleserProfile.name.value": { $exists: true, $ne: "" }, "testleserProfile.deaktiviert": { $ne: true } }),
       users.countDocuments({ ...activeOnly, "lektorenProfile.name.value": { $exists: true, $ne: "" }, "lektorenProfile.deaktiviert": { $ne: true } }),
       users.countDocuments({ ...activeOnly, "verlageProfile.name.value": { $exists: true, $ne: "" }, "verlageProfile.deaktiviert": { $ne: true } }),
     ]);

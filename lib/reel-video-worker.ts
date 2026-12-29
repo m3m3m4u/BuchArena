@@ -136,7 +136,26 @@ async function renderSingleVorlage(vorlageId: ObjectId): Promise<void> {
       submissionId = undefined;
     }
 
-    if (!submissionId) {
+    // Re-read vorlage to avoid inserting a duplicate submission or uploading orphaned MP4s if deleted/submitted meanwhile.
+    const latestDoc = await col.findOne(
+      { _id: vorlageId },
+      { projection: { submissionId: 1 } },
+    );
+    if (!latestDoc) {
+      await deleteReelVideoAsset(storageKey);
+      return;
+    }
+    if (latestDoc.submissionId && ObjectId.isValid(latestDoc.submissionId)) {
+      submissionId = latestDoc.submissionId;
+      await subCol.updateOne(
+        { _id: new ObjectId(submissionId) },
+        {
+          $set: {
+            ...sharedSubFields,
+          },
+        },
+      );
+    } else if (!submissionId) {
       const inserted = await subCol.insertOne({
         ...sharedSubFields,
         ageRange: "Alle Altersgruppen",
@@ -197,23 +216,26 @@ export async function processReelVideoQueue(): Promise<void> {
     const staleBefore = new Date(Date.now() - STALE_RENDER_MS);
 
     for (;;) {
-      const next = await col.findOne(
+      const activeIds = Array.from(activePromises.keys()).map((hex) => new ObjectId(hex));
+      const claimed = await col.findOneAndUpdate(
         {
           "renderedVideo.status": "rendering",
+          ...(activeIds.length ? { _id: { $nin: activeIds } } : {}),
           $or: [
-            { "renderedVideo.renderedAt": { $exists: false } },
-            { "renderedVideo.renderedAt": { $lt: new Date(Date.now() - 500) } },
-            { updatedAt: { $lt: staleBefore } },
+            { "renderedVideo.claimedAt": { $exists: false } },
+            { "renderedVideo.claimedAt": { $lt: staleBefore } },
           ],
         },
-        { sort: { updatedAt: 1 }, projection: { _id: 1 } },
+        {
+          $set: { "renderedVideo.claimedAt": new Date() },
+        },
+        { sort: { updatedAt: 1 }, projection: { _id: 1 }, returnDocument: "after" },
       );
 
-      if (!next?._id) break;
-      const idHex = next._id.toHexString();
-      if (activePromises.has(idHex)) break;
+      if (!claimed?._id) break;
+      const idHex = claimed._id.toHexString();
 
-      const promise = renderSingleVorlage(next._id).finally(() => {
+      const promise = renderSingleVorlage(claimed._id).finally(() => {
         activePromises.delete(idHex);
         notifyWaiters(idHex);
       });
@@ -266,12 +288,17 @@ export async function enqueueAndRenderReelVorlage(
           "renderedVideo.renderedAt": now,
           updatedAt: now,
         },
+        $unset: {
+          "renderedVideo.claimedAt": "",
+        },
       },
     );
   }
 
   const waitMs = options?.waitMs ?? 25_000;
+  let resolver: (() => void) | null = null;
   const donePromise = new Promise<void>((resolve) => {
+    resolver = resolve;
     const list = waiters.get(idHex) ?? [];
     list.push(resolve);
     waiters.set(idHex, list);
@@ -283,10 +310,23 @@ export async function enqueueAndRenderReelVorlage(
   }, 10);
 
   if (waitMs > 0) {
-    await Promise.race([
-      donePromise,
-      new Promise<void>((resolve) => setTimeout(resolve, waitMs)),
-    ]);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        donePromise,
+        new Promise<void>((resolve) => { timer = setTimeout(resolve, waitMs); }),
+      ]);
+    } finally {
+      if (timer) clearTimeout(timer);
+      if (resolver) {
+        const list = waiters.get(idHex);
+        if (list) {
+          const next = list.filter((fn) => fn !== resolver);
+          if (next.length) waiters.set(idHex, next);
+          else waiters.delete(idHex);
+        }
+      }
+    }
   }
 
   return col.findOne({ _id: oid });

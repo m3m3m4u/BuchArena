@@ -75,7 +75,8 @@ export async function ensureSwUser(
     ? await users.findOne({ bucharenaUserId: baUserId })
     : null;
   if (!existing) {
-    existing = await users.findOne({ email });
+    // Only link legacy unlinked sw_users by email to prevent takeover on stale email reuse.
+    existing = await users.findOne({ email, bucharenaUserId: { $exists: false } });
   }
 
   const desiredRoles = resolveSwAccountRoles(account.role, creatorApproved, existing?.roles);
@@ -101,7 +102,7 @@ export async function ensureSwUser(
     } catch (error) {
       if (!(error && typeof error === "object" && "code" in error && error.code === 11000)) throw error;
       existing = (baUserId ? await users.findOne({ bucharenaUserId: baUserId }) : null)
-        ?? (await users.findOne({ email }));
+        ?? (await users.findOne({ email, bucharenaUserId: { $exists: false } }));
     }
   }
 
@@ -165,8 +166,8 @@ export async function ensureSwUser(
       try {
         await creators.insertOne(creator);
       } catch (error) {
-        if (!(error && typeof error === "object" && "code" in error && error.code === 11000)) {
-          // Retry once with guaranteed-unique UUID slug
+        if (error && typeof error === "object" && "code" in error && error.code === 11000) {
+          // Retry once with guaranteed-unique UUID slug on slug collision
           const fallbackCreator = { ...creator, slug: `creator-${existing._id}` };
           try {
             await creators.insertOne(fallbackCreator);
@@ -175,6 +176,8 @@ export async function ensureSwUser(
               throw retryError;
             }
           }
+        } else {
+          throw error;
         }
       }
     }
@@ -189,7 +192,11 @@ function readAuthTokenFromHeaders(headers?: Headers): string | null {
   for (const part of cookieHeader.split(";")) {
     const trimmed = part.trim();
     if (trimmed.startsWith("auth_token=")) {
-      return decodeURIComponent(trimmed.slice("auth_token=".length));
+      try {
+        return decodeURIComponent(trimmed.slice("auth_token=".length));
+      } catch {
+        return null;
+      }
     }
   }
   return null;

@@ -35,7 +35,10 @@ export async function POST(request: Request) {
     const discussions = await getDiscussionsCollection();
 
     const result = await discussions.updateOne(
-      { _id: new ObjectId(discussionId) },
+      {
+        _id: new ObjectId(discussionId),
+        replies: { $elemMatch: { _id: new ObjectId(replyId), authorUsername } },
+      },
       {
         $pull: {
           replies: { _id: new ObjectId(replyId), authorUsername },

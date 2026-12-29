@@ -1,10 +1,18 @@
 import { NextResponse } from "next/server";
 import { getDatabase, getUsersCollection, getBooksCollection } from "@/lib/mongodb";
 import { requireAdmin } from "@/lib/server-auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { ObjectId } from "mongodb";
 
 export async function POST(request: Request) {
   try {
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+    if (!checkRateLimit(`author-claim:${ip}`, 5, 60 * 60 * 1000)) {
+      return NextResponse.json(
+        { message: "Zu viele Beanspruchungsanfragen. Bitte warte eine Stunde." },
+        { status: 429 }
+      );
+    }
     const body = await request.json();
     const authorUsername = (body.authorUsername || "").trim();
     const requesterName = (body.requesterName || "").trim();

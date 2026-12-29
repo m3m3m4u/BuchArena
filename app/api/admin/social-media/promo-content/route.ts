@@ -157,8 +157,16 @@ export async function POST(request: NextRequest) {
 
   const storedFiles: StoredPromoFile[] = [];
   for (const { file, buffer, image } of preparedFiles) {
-    const ext = file.name.includes(".") ? file.name.split(".").pop()?.toLowerCase() : undefined;
-    const safeExt = ext || (image ? "jpg" : "mp4");
+    let safeExt: string;
+    if (image) {
+      const isPng = buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47;
+      const isWebp = buffer[0] === 0x52 && buffer[1] === 0x49 && buffer[2] === 0x46 && buffer[3] === 0x46
+        && buffer[8] === 0x57 && buffer[9] === 0x45 && buffer[10] === 0x42 && buffer[11] === 0x50;
+      safeExt = isPng ? "png" : isWebp ? "webp" : "jpg";
+    } else {
+      const rawExt = file.name.includes(".") ? file.name.split(".").pop()?.toLowerCase() : "";
+      safeExt = rawExt && ["mp4", "webm", "mov"].includes(rawExt) ? rawExt : "mp4";
+    }
     const webdavKey = `social-media-promo-content/${Date.now()}-${randomUUID()}.${safeExt}`;
     const uploaded = await davPut(webdavKey, buffer, file.type || undefined);
     if (!uploaded) {

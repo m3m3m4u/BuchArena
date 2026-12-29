@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getPublicBookRecord } from "@/lib/book-detail";
+import { getUsersCollection } from "@/lib/mongodb";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -66,8 +67,24 @@ export default async function BookDetailLayout({ params, children }: Props) {
       { "@type": "Person", name: authorName },
     ];
 
-    for (const ca of confirmedCoAuthors) {
-      authorList.push({ "@type": "Person", name: ca.username });
+    if (confirmedCoAuthors.length > 0) {
+      const users = await getUsersCollection();
+      const coAuthorDocs = await users
+        .find(
+          { username: { $in: confirmedCoAuthors.map((c) => c.username) }, status: { $ne: "deactivated" } },
+          { projection: { username: 1, displayName: 1, "profile.name": 1 } },
+        )
+        .toArray();
+      const coNameMap = new Map(
+        coAuthorDocs.map((u) => {
+          const pubName = u.profile?.name?.visibility === "public" ? u.profile.name.value : "";
+          return [u.username, pubName || u.displayName || u.username];
+        }),
+      );
+      for (const ca of confirmedCoAuthors) {
+        const publicName = coNameMap.get(ca.username);
+        if (publicName) authorList.push({ "@type": "Person", name: publicName });
+      }
     }
 
     jsonLd = {

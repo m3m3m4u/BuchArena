@@ -15,8 +15,9 @@ export async function getBuchvideoSpeaker() {
   if (!account) return null;
   const users = await getUsersCollection();
   const user = await users.findOne({ username: account.username }, {
-    projection: { "speakerProfile.name.value": 1, "profile.name.value": 1, displayName: 1 },
+    projection: { "speakerProfile.name.value": 1, "speakerProfile.deaktiviert": 1, "profile.name.value": 1, displayName: 1 },
   });
+  if (user?.speakerProfile?.deaktiviert === true && !isBuchvideoAdmin(account)) return null;
   const speakerName = user?.speakerProfile?.name?.value?.trim();
   if (!speakerName && !isBuchvideoAdmin(account)) return null;
   return { ...account, speakerName: (speakerName || user?.displayName || user?.profile?.name?.value?.trim() || account.username).slice(0, 120) };

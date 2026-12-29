@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { davGet } from "@/lib/bucharena-webdav";
+import { getServerAccount } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 
@@ -14,6 +15,10 @@ export const runtime = "nodejs";
  */
 export async function GET(request: Request) {
   try {
+    const account = await getServerAccount();
+    if (!account) {
+      return NextResponse.json({ success: false, error: "Nicht angemeldet." }, { status: 401 });
+    }
     const { searchParams } = new URL(request.url);
     const path = searchParams.get("path") ?? "";
     const downloadName = searchParams.get("name") ?? "";

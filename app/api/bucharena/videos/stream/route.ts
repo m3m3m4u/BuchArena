@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Readable } from "node:stream";
+import { getServerAccount } from "@/lib/server-auth";
 
 import {
   getWebdavClient,
@@ -22,6 +23,10 @@ function nodeToWeb(nodeStream: Readable): ReadableStream<Uint8Array> {
  */
 export async function GET(request: Request) {
   try {
+    const account = await getServerAccount();
+    if (!account) {
+      return NextResponse.json({ message: "Nicht angemeldet." }, { status: 401 });
+    }
     const { searchParams } = new URL(request.url);
     const fileName = searchParams.get("file")?.trim() ?? "";
 
@@ -69,6 +74,12 @@ export async function GET(request: Request) {
           requestedEnd ?? start + MAX_CHUNK - 1,
           totalSize - 1,
         );
+        if (start >= totalSize || end < start) {
+          return new Response(null, {
+            status: 416,
+            headers: { "Content-Range": `bytes */${totalSize}` },
+          });
+        }
         const chunkSize = end - start + 1;
 
         const nodeStream = client.createReadStream(remotePath, {

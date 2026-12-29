@@ -58,6 +58,19 @@ export async function runBuchDerWocheSelection(options?: {
   try {
     const db = await getDatabase();
     const cycleInfo = getBdwCycleInfo();
+    const lockUntil = new Date(Date.now() + 2 * 60_000);
+    // Verteiltes Atomar-Lock für Multi-Replica-Umgebungen
+    const lockRes = await db.collection("settings").updateOne(
+      {
+        key: "buchDerWocheLock",
+        $or: [{ lockedUntil: { $lt: new Date() } }, { lockedUntil: { $exists: false } }],
+      },
+      { $set: { key: "buchDerWocheLock", lockedUntil: lockUntil, cycleKey: cycleInfo.currentCycleKey } },
+      { upsert: true },
+    ).catch(() => null);
+    if (!lockRes || (lockRes.matchedCount === 0 && lockRes.upsertedCount === 0)) {
+      return { success: false, message: "Auslosung läuft bereits auf einer anderen Instanz." };
+    }
     const subsCol = await getBdwSubmissionsCollection();
     const lzCol = await getLesezeichenCollection();
 
@@ -261,7 +274,17 @@ export async function runBuchDerWocheSelection(options?: {
 
         if (userDoc?.email) {
           const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || process.env.NEXT_PUBLIC_BASE_URL || "https://bucharena.org").replace(/\/+$/, "");
-          const salutation = userDoc.displayName || targetDisplayName || targetUsername;
+          const escHtml = (v: unknown) =>
+            String(v ?? "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#39;");
+          const salutation = escHtml(userDoc.displayName || targetDisplayName || targetUsername);
+          const safeTitle = escHtml(winner.title);
+          const safeAuthor = escHtml(winner.author);
+          const safeSpeaker = escHtml(winner.speaker);
           const emailSubject = `BuchArena – Dein Buch „${winner.title}“ ist Buch der Woche! 🎉`;
           const emailHtml = `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
@@ -278,12 +301,12 @@ export async function runBuchDerWocheSelection(options?: {
 
                 <div style="background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 0 8px 8px 0; padding: 18px 20px; margin: 24px 0;">
                   <div style="font-size: 18px; font-weight: bold; color: #0f172a; margin-bottom: 6px;">
-                    📖 ${winner.title}
+                    📖 ${safeTitle}
                   </div>
                   <div style="font-size: 14px; color: #475569; line-height: 1.6;">
-                    ✍️ <strong>Autor:</strong> ${winner.author}<br/>
-                    ${winner.speaker ? `🎙️ <strong>Sprecher:</strong> ${winner.speaker}<br/>` : ""}
-                    <span style="display:inline-block; margin-top: 6px; font-size: 12px; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 4px; font-weight: 600;">Rolle: ${role}</span>
+                    ✍️ <strong>Autor:</strong> ${safeAuthor}<br/>
+                    ${winner.speaker ? `🎙️ <strong>Sprecher:</strong> ${safeSpeaker}<br/>` : ""}
+                    <span style="display:inline-block; margin-top: 6px; font-size: 12px; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 4px; font-weight: 600;">Rolle: ${escHtml(role)}</span>
                   </div>
                 </div>
 
@@ -332,6 +355,13 @@ export async function runBuchDerWocheSelection(options?: {
     };
   } finally {
     isSelectingLock = false;
+    try {
+      const db = await getDatabase();
+      await db.collection("settings").updateOne(
+        { key: "buchDerWocheLock" },
+        { $unset: { lockedUntil: "" } },
+      );
+    } catch { /* non-fatal */ }
   }
 }
 

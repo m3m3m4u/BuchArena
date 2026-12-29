@@ -75,13 +75,13 @@ export async function DELETE(request: Request) {
 
     const { searchParams } = new URL(request.url);
     const id = searchParams.get("id");
-    if (!id) return NextResponse.json({ success: false, error: "ID ist erforderlich" }, { status: 400 });
+    if (!id || !ObjectId.isValid(id)) return NextResponse.json({ success: false, error: "Gültige ID ist erforderlich" }, { status: 400 });
 
     const col = await getBucharenaSnippetsCollection();
     const snippet = await col.findOne({ _id: new ObjectId(id) });
     if (!snippet) return NextResponse.json({ success: false, error: "Schnipsel nicht gefunden" }, { status: 404 });
 
-    if (snippet.audioFilePath) {
+    if (snippet.audioFilePath && snippet.audioFilePath.startsWith("bucharena-snippets/") && !snippet.audioFilePath.includes("..")) {
       try { await davDelete(snippet.audioFilePath); } catch (e) { console.error("Fehler beim Löschen der Audio-Datei:", e); }
     }
 

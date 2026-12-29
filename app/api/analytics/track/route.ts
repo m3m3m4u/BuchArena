@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDatabase } from "@/lib/mongodb";
 import { createHash } from "crypto";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(request: NextRequest) {
   try {
+    const rateIp = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+      || request.headers.get("x-real-ip")
+      || "unknown";
+    if (!checkRateLimit(`analytics:${rateIp}`, 120, 60_000)) {
+      return NextResponse.json({ ok: true }, { status: 200 });
+    }
     const body = await request.json();
     const { page, referrer, username } = body as { page?: string; referrer?: string; username?: string };
 

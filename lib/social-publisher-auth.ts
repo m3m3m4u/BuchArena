@@ -1,5 +1,8 @@
 import { getServerAccount, type ServerAccount } from "@/lib/server-auth";
 
+export const META_OAUTH_NONCE_COOKIE = "social_meta_oauth_nonce";
+export const INSTAGRAM_OAUTH_NONCE_COOKIE = "social_ig_oauth_nonce";
+
 /**
  * Zentrale Zugriffsprüfung für den Social-Media-Planer.
  * Während der Testphase auf ADMIN / SUPERADMIN beschränkt.

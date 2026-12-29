@@ -37,8 +37,8 @@ export async function POST(request: Request) {
     const fileName = formData.get("fileName") as string;
     const fileSize = parseInt(formData.get("fileSize") as string) || 0;
 
-    if (!uploadId || chunkIndex === undefined || !totalChunks || !chunk) {
-      return NextResponse.json({ success: false, error: "Fehlende Chunk-Daten" }, { status: 400 });
+    if (!uploadId || !/^[a-zA-Z0-9_-]{1,128}$/.test(uploadId) || Number.isNaN(chunkIndex) || !totalChunks || !chunk) {
+      return NextResponse.json({ success: false, error: "Fehlende oder ungültige Chunk-Daten" }, { status: 400 });
     }
 
     const chunkKey = `bucharena-temp/${uploadId}/chunk_${chunkIndex.toString().padStart(4, "0")}`;

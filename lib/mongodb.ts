@@ -172,7 +172,7 @@ function getUri(): string {
 
 const globalWithMongo = globalThis as typeof globalThis & {
   _mongoClientPromise?: Promise<MongoClient>;
-  _mongoSetupDone?: boolean;
+  _mongoSetupPromise?: Promise<void>;
 };
 
 function getClientPromise(): Promise<MongoClient> {
@@ -181,6 +181,9 @@ function getClientPromise(): Promise<MongoClient> {
     const client = new MongoClient(uri, {
       connectTimeoutMS: 10_000,
       serverSelectionTimeoutMS: 10_000,
+      maxPoolSize: 20,
+      maxIdleTimeMS: 60_000,
+      socketTimeoutMS: 45_000,
     });
     globalWithMongo._mongoClientPromise = client.connect().catch((err) => {
       // Reset so next call retries instead of caching a rejected promise
@@ -309,6 +312,22 @@ async function initializeDatabase(db: Db) {
     db.collection("tausch_bewerbungen").createIndex({ tauschAuthorUsername: 1, createdAt: -1 }),
     messageReports.createIndex({ reportedUsername: 1, createdAt: -1 }),
     messageReports.createIndex({ reporterUsername: 1, reportedUsername: 1 }, { unique: true }),
+    users.createIndex({ status: 1 }),
+    users.createIndex({ emailOnUnreadMessages: 1 }),
+    books.createIndex({ createdAt: -1 }),
+    discussions.createIndex({ isPinned: -1, lastActivityAt: -1 }),
+    messages.createIndex({ threadId: 1, createdAt: 1 }),
+    analytics.createIndex({ timestamp: 1 }, { expireAfterSeconds: 400 * 86400 }),
+    db.collection("settings").createIndex({ key: 1 }, { unique: true }),
+    db.collection("geocode_cache").createIndex({ query: 1 }, { unique: true }),
+    db.collection("polls").createIndex({ createdAt: -1 }),
+    db.collection("tausch").createIndex({ createdAt: -1 }),
+    db.collection("buchmatch_offers").createIndex({ authorUsername: 1, createdAt: -1 }),
+    db.collection("buchmatch_applications").createIndex({ offerId: 1, createdAt: -1 }),
+    db.collection("buchmatch_applications").createIndex({ applicantUsername: 1, createdAt: -1 }),
+    db.collection("buchvideo_projects").createIndex({ ownerUsername: 1, updatedAt: -1 }),
+    db.collection("buchvideo_projects").createIndex({ status: 1, updatedAt: -1 }),
+    db.collection("buchvideo_render_jobs").createIndex({ status: 1, createdAt: 1 }),
   ]);
 
   // Superadmin beim Serverstart anlegen / Passwort synchronisieren
@@ -373,16 +392,15 @@ export async function getDatabase(): Promise<Db> {
   const activeClient = await getClientPromise();
   const db = activeClient.db(dbName);
 
-  if (!globalWithMongo._mongoSetupDone) {
-    try {
-      await initializeDatabase(db);
-      globalWithMongo._mongoSetupDone = true;
-    } catch (err) {
+  if (!globalWithMongo._mongoSetupPromise) {
+    globalWithMongo._mongoSetupPromise = initializeDatabase(db).catch((err) => {
       // Don't cache setup failures – allow retries
+      globalWithMongo._mongoSetupPromise = undefined;
       console.error("MongoDB setup error:", err);
       throw err;
-    }
+    });
   }
+  await globalWithMongo._mongoSetupPromise;
 
   return db;
 }

@@ -9,6 +9,7 @@ import { useEffect, useState, useCallback, useRef, Suspense } from "react";
 import { getStoredAccount, clearStoredAccount, type AccountRole } from "@/lib/client-account";
 import { toProxyUrl } from "@/app/components/progressive-image";
 import { ChatComposer } from "@/app/components/chat-composer";
+import { invalidateUnreadCountClientCache } from "@/lib/client-unread-count";
 
 /* ── Typen ── */
 type ConversationItem = {
@@ -267,7 +268,7 @@ function NachrichtenPageInner() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ partner }),
-          }).catch(() => {});
+          }).then(() => invalidateUnreadCountClientCache()).catch(() => {});
           setChatMessages((prev) =>
             prev.map((m) =>
               m.recipientUsername === username && !m.read
@@ -418,7 +419,6 @@ function NachrichtenPageInner() {
     if (!bzInput.trim() || !activeBzId || bzSending) return;
     setBzSending(true);
     const text = bzInput.trim();
-    setBzInput("");
     try {
       const res = await fetch(`/api/buchzirkel/${activeBzId}/chat`, {
         method: "POST",
@@ -427,6 +427,7 @@ function NachrichtenPageInner() {
       });
       const data = (await res.json()) as { message?: BzMsg };
       if (res.ok && data.message) {
+        setBzInput("");
         setBzMessages((prev) => [...prev, data.message!]);
         void loadConversations();
       }
@@ -458,7 +459,7 @@ function NachrichtenPageInner() {
       if (!res.ok) throw new Error(data.message ?? "Fehler beim Senden");
       setInputText("");
       // Chat neu laden
-      await openChat(activePartner);
+      await openChat(activePartner, activePartnerDisplayName, activePartnerImage);
       void loadConversations();
     } catch (err) {
       alert((err as Error).message || "Fehler beim Senden.");

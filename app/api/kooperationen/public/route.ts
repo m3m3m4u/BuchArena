@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
     const userDocs = await users
       .find(
         { username: { $in: [...partnerUsernames] } },
-        { projection: { username: 1, displayName: 1, "profile.name.value": 1, "lektorenProfile.name.value": 1, "verlageProfile.name.value": 1, "testleserProfile.name.value": 1, "bloggerProfile.name.value": 1, "speakerProfile.name.value": 1, "profile.profileImage.value": 1, profileSlug: 1 } },
+        { projection: { username: 1, displayName: 1, "profile.name": 1, "lektorenProfile.name": 1, "verlageProfile.name": 1, "testleserProfile.name": 1, "bloggerProfile.name": 1, "speakerProfile.name": 1, "profile.profileImage": 1, profileSlug: 1 } },
       )
       .toArray();
 
@@ -46,9 +46,10 @@ export async function GET(req: NextRequest) {
     for (const u of userDocs) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const dn = getProfileDisplayName(u as any) || (u.username as string);
+      const isImagePublic = u.profile?.profileImage?.visibility === "public";
       userMap.set(u.username, {
         displayName: dn,
-        profileImage: u.profile?.profileImage?.value ?? "",
+        profileImage: isImagePublic ? (u.profile?.profileImage?.value ?? "") : "",
         profileSlug: u.profileSlug ?? "",
       });
     }

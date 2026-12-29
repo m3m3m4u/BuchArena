@@ -23,6 +23,13 @@ export async function sendMail(
   const safeSubject = subject.replace(/[\r\n]+/g, " ").slice(0, 998);
   const safeTo = to.replace(/[\r\n]+/g, "").trim();
 
+  if (!process.env.RESEND_API_KEY?.trim()) {
+    throw new Error("RESEND_API_KEY ist nicht konfiguriert.");
+  }
+  if (!safeTo) {
+    throw new Error("Empfänger-E-Mail-Adresse fehlt.");
+  }
+
   const { error } = await getResend().emails.send({
     from: process.env.MAIL_FROM ?? "BuchArena <noreply@bucharena.org>",
     to: safeTo,

@@ -1,3 +1,16 @@
+import { uploadTypes } from "./media-upload";
+
+const allowedKeyExtensions = Array.from(
+  new Set(Object.values(uploadTypes).map((entry) => entry.extension)),
+).join("|");
+const swStorageKeyPattern = new RegExp(
+  `^(?:videos|images|documents)/(?:[a-f0-9-]{36}/(?:[a-f0-9-]{36}\\.(?:${allowedKeyExtensions}))?)?$`,
+);
+
+export function isValidSwStorageKey(key: string): boolean {
+  return key === "" || swStorageKeyPattern.test(key);
+}
+
 export const mediaStorageUnavailable = "Der Dateispeicher ist gerade nicht erreichbar. Bitte versuche das Hochladen später erneut. Dein bisheriger Inhalt bleibt erhalten.";
 export const mediaQuotaMessages = {
   storage: "Dein Speicherplatz ist ausgeschöpft oder für laufende Uploads reserviert. Bitte verwende vorhandene Dateien oder kontaktiere den Betreiber.",

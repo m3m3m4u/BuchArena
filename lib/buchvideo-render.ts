@@ -203,7 +203,7 @@ async function getNarrationEndSec(audioPath: string): Promise<number> {
       `asetpts=PTS-STARTPTS,apad=pad_dur=${analysisPaddingSec},silencedetect=noise=-48dB:d=0.15`,
       "-f", "null", "-",
     ],
-    { timeout: 45_000 },
+    { timeout: 45_000, maxBuffer: 16 * 1024 * 1024, killSignal: "SIGKILL" },
   );
 
   const endTimes = Array.from(stdout.matchAll(/^out_time_us=(\d+)\s*$/gm));
@@ -236,8 +236,10 @@ export async function runBuchvideoExportProcess(
   let timedOut = false;
   let stderr = "";
 
-  // Long reels may take more than five minutes. Stop only when no frames are being encoded.
+  // Long reels may take more than five minutes. Stop when no frames are being encoded or hard cap (20 min) is hit.
+  const maxTotalMs = Math.max(idleTimeoutMs, 20 * 60_000);
   const idleTimer = setTimeout(() => { timedOut = child.kill("SIGKILL"); }, idleTimeoutMs);
+  const totalTimer = setTimeout(() => { timedOut = child.kill("SIGKILL"); }, maxTotalMs);
   progress.on("line", (line) => {
     if (!line.startsWith("frame=")) return;
     const frame = Number(line.slice("frame=".length));
@@ -266,6 +268,7 @@ export async function runBuchvideoExportProcess(
     throw new Error(`MP4-Export fehlgeschlagen: ${detail}${stderr.trim() ? `\n${stderr.trim()}` : ""}`);
   } finally {
     clearTimeout(idleTimer);
+    clearTimeout(totalTimer);
     progress.close();
   }
 }

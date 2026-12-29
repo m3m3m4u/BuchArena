@@ -9,15 +9,6 @@ function sanitizeUsername(input: string) {
   return input.replace(/[^a-zA-Z0-9_-]/g, "-");
 }
 
-function inferExtension(fileName: string, mimeType: string) {
-  const fromName = fileName.split(".").pop()?.toLowerCase();
-  if (fromName && /^[a-z0-9]+$/.test(fromName)) return fromName;
-  if (mimeType === "image/png") return "png";
-  if (mimeType === "image/webp") return "webp";
-  if (mimeType === "image/gif") return "gif";
-  return "jpg";
-}
-
 export async function POST(request: Request) {
   try {
     const account = await getServerAccount();
@@ -54,7 +45,7 @@ export async function POST(request: Request) {
     }
 
     const username = sanitizeUsername(account.username);
-    const ext = inferExtension(file.name, file.type);
+    const ext = isPng ? "png" : isWebp ? "webp" : isGif ? "gif" : "jpg";
     const fileName = `${Date.now()}-${randomUUID()}.${ext}`;
     const uploadDir = getWebdavUploadDir();
     const remoteDirPath = `/${uploadDir}/buchzirkel-media/${username}`;

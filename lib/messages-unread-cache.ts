@@ -3,6 +3,7 @@ type CacheEntry = {
   expiresAt: number;
 };
 
+const MAX_CACHE_ENTRIES = 5_000;
 const unreadCache = new Map<string, CacheEntry>();
 
 const DEFAULT_TTL_MS = 15_000;
@@ -21,9 +22,20 @@ export function getCachedUnreadCount(username: string): number | null {
 }
 
 export function setCachedUnreadCount(username: string, count: number, ttlMs = DEFAULT_TTL_MS): void {
-  unreadCache.set(username.toLowerCase(), {
+  const now = Date.now();
+  const key = username.toLowerCase();
+  if (unreadCache.size >= MAX_CACHE_ENTRIES && !unreadCache.has(key)) {
+    for (const [k, v] of unreadCache) {
+      if (v.expiresAt <= now) unreadCache.delete(k);
+    }
+    if (unreadCache.size >= MAX_CACHE_ENTRIES) {
+      const oldest = unreadCache.keys().next().value;
+      if (oldest !== undefined) unreadCache.delete(oldest);
+    }
+  }
+  unreadCache.set(key, {
     count,
-    expiresAt: Date.now() + ttlMs,
+    expiresAt: now + ttlMs,
   });
 }
 

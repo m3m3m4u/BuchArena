@@ -1,6 +1,6 @@
 import "server-only";
 import { createStorageDispatcher } from "./webdav-connection";
-import { MediaStorageError } from "./domain/media-storage";
+import { isValidSwStorageKey, MediaStorageError } from "./domain/media-storage";
 import { fetchStorage } from "./webdav-request";
 
 // Reuse connections during development hot reloads, without changing other fetches.
@@ -26,9 +26,8 @@ export async function webdavRequest(key: string, init: RequestInit & { duplex?: 
     throw new Error("WEBDAV_CONFIGURATION");
   }
   const prefix = getPrefix();
-  const keyPattern = /^(?:videos|images|documents)\/(?:[a-f0-9-]{36}\/(?:[a-f0-9-]{36}\.(?:mp4|webm|jpg|png|webp|gif|pdf|mp3))?)?$/;
   const prefixedKey = key === "" ? `${prefix}/` : `${prefix}/${key}`;
-  if (key !== "" && !keyPattern.test(key)) throw new Error("INVALID_STORAGE_KEY");
+  if (!isValidSwStorageKey(key)) throw new Error("INVALID_STORAGE_KEY");
   if (!base.pathname.endsWith("/")) base.pathname += "/";
   const options = {
     ...init,

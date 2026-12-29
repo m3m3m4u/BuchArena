@@ -58,6 +58,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (target.role === "ADMIN" && admin.role !== "SUPERADMIN") {
+      return NextResponse.json(
+        { message: "Nur der SuperAdmin darf Admin-Konten ändern." },
+        { status: 403 }
+      );
+    }
+
     if (action === "clear_spam") {
       // 1. Account vom Spam-Verdacht freisprechen, Zähler zurücksetzen und Whitelist aktivieren
       await users.updateOne(
@@ -130,7 +137,7 @@ export async function POST(request: Request) {
       await books.deleteMany({ ownerUsername: targetUsername });
 
       const support = await getSupportCollection();
-      await support.deleteMany({ username: targetUsername });
+      await support.deleteMany({ authorUsername: targetUsername });
 
       // Auch Nachrichten und Konversationen aufräumen
       const messages = await getMessagesCollection();

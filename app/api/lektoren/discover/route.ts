@@ -17,19 +17,28 @@ type LektorenDiscoverItem = {
 export async function GET(request: Request) {
   try {
     const usersCollection = await getUsersCollection();
-    const q = new URL(request.url).searchParams.get("q")?.trim();
+    const q = new URL(request.url).searchParams.get("q")?.trim().slice(0, 100);
+    const escapedQ = q ? q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : "";
 
-    const baseFilter: Record<string, unknown> = {
-      lektorenProfile: { $exists: true },
-      $or: [{ status: { $exists: false } }, { status: "active" }],
-    };
-    if (q) {
-      baseFilter.$or = [
-        { username: { $regex: q, $options: "i" } },
-        { displayName: { $regex: q, $options: "i" } },
-        { "lektorenProfile.name.value": { $regex: q, $options: "i" } },
-      ];
-    }
+    const statusFilter = { $or: [{ status: { $exists: false } }, { status: "active" }] };
+    const baseFilter: Record<string, unknown> = escapedQ
+      ? {
+          lektorenProfile: { $exists: true },
+          $and: [
+            statusFilter,
+            {
+              $or: [
+                { username: { $regex: escapedQ, $options: "i" } },
+                { displayName: { $regex: escapedQ, $options: "i" } },
+                { "lektorenProfile.name.value": { $regex: escapedQ, $options: "i" } },
+              ],
+            },
+          ],
+        }
+      : {
+          lektorenProfile: { $exists: true },
+          ...statusFilter,
+        };
 
     const users = await usersCollection
       .find(baseFilter, { projection: { username: 1, profile: 1, lektorenProfile: 1, displayName: 1, profileSlug: 1 } })

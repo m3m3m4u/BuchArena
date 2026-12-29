@@ -65,22 +65,27 @@ export async function getOrCreateDoc(
   username: string,
 ): Promise<LesezeichenDocument> {
   const col = await getLesezeichenCollection();
-  const doc = await col.findOne({ username });
+  const doc = await col.findOneAndUpdate(
+    { username },
+    {
+      $setOnInsert: {
+        username,
+        total: 0,
+        entries: [],
+        loginDays: [],
+        quizDays: [],
+        treffpunktDays: [],
+        empfehlungenHeute: {},
+        termineHeute: {},
+        updatedAt: new Date(),
+      },
+    },
+    { upsert: true, returnDocument: "after" },
+  );
   if (doc) return doc;
-
-  const newDoc: LesezeichenDocument = {
-    username,
-    total: 0,
-    entries: [],
-    loginDays: [],
-    quizDays: [],
-    treffpunktDays: [],
-    empfehlungenHeute: {},
-    termineHeute: {},
-    updatedAt: new Date(),
-  };
-  await col.insertOne(newDoc);
-  return newDoc;
+  const fallback = await col.findOne({ username });
+  if (!fallback) throw new Error("Lesezeichen-Dokument konnte nicht angelegt werden.");
+  return fallback;
 }
 
 async function addLesezeichen(
@@ -357,25 +362,30 @@ export async function getLesezeichenHighscores(
   const users = await getUsersCollection();
   const userDocs = await users
     .find(
-      { username: { $in: rows.map((r) => r.username) } },
+      { username: { $in: rows.map((r) => r.username) }, status: { $ne: "deactivated" } },
       { projection: { username: 1, profile: 1, speakerProfile: 1, bloggerProfile: 1, displayName: 1 } },
     )
     .toArray();
 
-  const nameMap = new Map<string, string>();
+  const publicField = (field?: { value?: string; visibility?: string }) =>
+    field?.visibility === "public" && field.value ? field.value : "";
+
+  const activeUsers = new Map<string, string>();
   for (const u of userDocs) {
     const name =
       u.displayName ||
-      u.profile?.name?.value ||
-      u.speakerProfile?.name?.value ||
-      u.bloggerProfile?.name?.value ||
+      publicField(u.profile?.name) ||
+      publicField(u.speakerProfile?.name) ||
+      publicField(u.bloggerProfile?.name) ||
       u.username;
-    nameMap.set(u.username, name);
+    activeUsers.set(u.username, name);
   }
 
-  return rows.map((r) => ({
-    username: r.username,
-    displayName: nameMap.get(r.username) ?? r.username,
-    total: r.total,
-  }));
+  return rows
+    .filter((r) => activeUsers.has(r.username))
+    .map((r) => ({
+      username: r.username,
+      displayName: activeUsers.get(r.username) ?? r.username,
+      total: r.total,
+    }));
 }

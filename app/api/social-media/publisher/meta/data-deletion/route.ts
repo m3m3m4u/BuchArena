@@ -27,7 +27,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const payload = verifyMetaSignedRequestAnySecret(signedRequest);
+    let payload;
+    try {
+      payload = verifyMetaSignedRequestAnySecret(signedRequest);
+    } catch {
+      return NextResponse.json({ message: "Ungültiger signed_request." }, { status: 400 });
+    }
     const metaUserId =
       payload.user_id !== undefined && payload.user_id !== null
         ? String(payload.user_id).trim()
@@ -45,8 +50,8 @@ export async function POST(request: Request) {
   } catch (err) {
     console.error("[social-publisher] Data deletion callback error:", err);
     return NextResponse.json(
-      { message: err instanceof Error ? err.message : "Ungültige Anfrage." },
-      { status: 400 },
+      { message: "Interner Serverfehler." },
+      { status: 500 },
     );
   }
 }

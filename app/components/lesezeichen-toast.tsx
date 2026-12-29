@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookmarkIcon } from "@heroicons/react/24/solid";
 
 export const LESEZEICHEN_EVENT = "bucharena:lesezeichen";
@@ -19,19 +19,27 @@ export function showLesezeichenToast(amount: number) {
 
 export default function LesezeichenToast() {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const timersRef = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
 
   useEffect(() => {
+    const timers = timersRef.current;
     function onEvent(e: Event) {
       const { amount } = (e as CustomEvent).detail as { amount: number };
       const id = ++nextId;
       setToasts((prev) => [...prev, { id, amount }]);
-      setTimeout(() => {
+      const timer = setTimeout(() => {
+        timers.delete(timer);
         setToasts((prev) => prev.filter((t) => t.id !== id));
       }, 3000);
+      timers.add(timer);
     }
 
     window.addEventListener(LESEZEICHEN_EVENT, onEvent);
-    return () => window.removeEventListener(LESEZEICHEN_EVENT, onEvent);
+    return () => {
+      window.removeEventListener(LESEZEICHEN_EVENT, onEvent);
+      for (const timer of timers) clearTimeout(timer);
+      timers.clear();
+    };
   }, []);
 
   if (toasts.length === 0) return null;

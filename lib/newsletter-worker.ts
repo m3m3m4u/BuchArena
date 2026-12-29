@@ -104,36 +104,39 @@ function appendUnsubscribeFooter(html: string, email: string): string {
   return html + footer;
 }
 
-/** Millisekunden bis zum nächsten 8:00 Uhr Europe/Berlin */
+import { getZonedDateParts, zonedDateTimeToUtc } from "@/lib/social-publisher";
+
+/** Millisekunden bis zum nächsten 8:00 Uhr Europe/Berlin (DST-sicher) */
 function msUntil8amBerlin(): number {
   const now = new Date();
-  // Aktuelle Uhrzeit in Europe/Berlin ermitteln
-  const berlinNow = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Berlin" }));
-  const berlinTarget = new Date(berlinNow);
-  berlinTarget.setHours(8, 0, 0, 0);
-  if (berlinTarget <= berlinNow) {
-    berlinTarget.setDate(berlinTarget.getDate() + 1);
+  const parts = getZonedDateParts(now, "Europe/Berlin");
+  let target = zonedDateTimeToUtc(parts.year, parts.month, parts.day, 8, 0, "Europe/Berlin");
+  if (target <= now) {
+    const tomorrow = new Date(Date.UTC(parts.year, parts.month - 1, parts.day + 1));
+    target = zonedDateTimeToUtc(tomorrow.getUTCFullYear(), tomorrow.getUTCMonth() + 1, tomorrow.getUTCDate(), 8, 0, "Europe/Berlin");
   }
-  // UTC-Offset kompensieren
-  const offsetMs = now.getTime() - berlinNow.getTime();
-  return berlinTarget.getTime() + offsetMs - now.getTime();
+  return Math.max(1000, target.getTime() - now.getTime());
 }
 
-/** Anzahl der seit dem letzten 8-Uhr-Slot (Europe/Berlin) gesendeten E-Mails */
+/** Anzahl der seit dem letzten 8-Uhr-Slot (Europe/Berlin) gesendeten/laufenden E-Mails */
 async function countSentToday(): Promise<number> {
   const queue = await getNewsletterQueueCollection();
   const now = new Date();
-  const berlinNow = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Berlin" }));
-  const berlinSlot = new Date(berlinNow);
-  berlinSlot.setHours(8, 0, 0, 0);
-  if (berlinSlot > berlinNow) {
-    // Vor 8 Uhr: letzten 8-Uhr-Slot (gestern) nehmen
-    berlinSlot.setDate(berlinSlot.getDate() - 1);
+  const parts = getZonedDateParts(now, "Europe/Berlin");
+  let slot = zonedDateTimeToUtc(parts.year, parts.month, parts.day, 8, 0, "Europe/Berlin");
+  if (slot > now) {
+    const yesterday = new Date(Date.UTC(parts.year, parts.month - 1, parts.day - 1));
+    slot = zonedDateTimeToUtc(yesterday.getUTCFullYear(), yesterday.getUTCMonth() + 1, yesterday.getUTCDate(), 8, 0, "Europe/Berlin");
   }
-  const offsetMs = now.getTime() - berlinNow.getTime();
-  const since = new Date(berlinSlot.getTime() + offsetMs);
-  return queue.countDocuments({ status: "sent", sentAt: { $gte: since } });
+  return queue.countDocuments({
+    $or: [
+      { status: "sent", sentAt: { $gte: slot } },
+      { status: "processing", processingStartedAt: { $gte: slot } },
+    ],
+  });
 }
+
+const STALE_PROCESSING_MS = 15 * 60 * 1000;
 
 /**
  * Gibt zurück:
@@ -144,6 +147,19 @@ async function countSentToday(): Promise<number> {
 async function processNextQueueEntry(): Promise<boolean | "limit"> {
   const queue = await getNewsletterQueueCollection();
 
+  // Abgestürzte processing-Einträge zurücksetzen
+  const staleBefore = new Date(Date.now() - STALE_PROCESSING_MS);
+  await queue.updateMany(
+    {
+      status: "processing",
+      $or: [
+        { processingStartedAt: { $lt: staleBefore } },
+        { processingStartedAt: { $exists: false } },
+      ],
+    },
+    { $set: { status: "pending" }, $unset: { processingStartedAt: "" } },
+  );
+
   const sentToday = await countSentToday();
   if (sentToday >= DAILY_LIMIT) {
     return "limit";
@@ -151,7 +167,7 @@ async function processNextQueueEntry(): Promise<boolean | "limit"> {
 
   const entry = await queue.findOneAndUpdate(
     { status: "pending" },
-    { $set: { status: "processing" as const } },
+    { $set: { status: "processing" as const, processingStartedAt: new Date() } },
     { sort: { createdAt: 1 }, returnDocument: "after" }
   );
 

@@ -48,9 +48,18 @@ export async function POST(request: Request) {
     let audioFileSizeFinal: number | undefined;
 
     if (audioFileName && audioFilePath && audioFileSize) {
-      audioFileNameFinal = audioFileName;
-      audioFilePathFinal = audioFilePath;
-      audioFileSizeFinal = parseInt(audioFileSize, 10);
+      const normalizedPath = audioFilePath.trim();
+      if (!/^bucharena-snippets\/[a-zA-Z0-9._-]+$/.test(normalizedPath) || normalizedPath.includes("..")) {
+        return NextResponse.json({ success: false, error: "Ungültiger Audio-Dateipfad" }, { status: 400 });
+      }
+      const safeName = audioFileName.replace(/[\r\n"/\\]+/g, "_").trim().slice(0, 200);
+      if (!safeName) {
+        return NextResponse.json({ success: false, error: "Ungültiger Audio-Dateiname" }, { status: 400 });
+      }
+      const parsedSize = parseInt(audioFileSize, 10);
+      audioFileNameFinal = safeName;
+      audioFilePathFinal = normalizedPath;
+      audioFileSizeFinal = Number.isFinite(parsedSize) && parsedSize >= 0 ? parsedSize : 0;
     } else if (audioFile && audioFile.size > 0) {
       const fileName = audioFile.name.toLowerCase();
       if (!fileName.endsWith(".mp3") && !audioFile.type.includes("audio/mpeg")) {

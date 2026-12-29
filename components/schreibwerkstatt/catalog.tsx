@@ -48,7 +48,7 @@ export function CatalogBrowser({ courses: initialCourses, creators: initialCreat
       void fetch(`/api/schreibwerkstatt/catalog?${params}`, { cache: "no-store", signal: controller.signal }).then(async (response) => { if (!response.ok) throw new Error(); const value = await response.json(); if (!controller.signal.aborted) { selectionSeed.current = value.selectionSeed; setLoadedKey(filterKey); setData(value); } }).catch(() => { if (!controller.signal.aborted) setError(labels.catalog.unavailableDescription); }).finally(() => { if (request.current === controller) setPending(false); });
     }, 200);
     return () => { clearTimeout(timer); controller.abort(); };
-  }, [filters, filterKey, loadedKey, live, creatorSlug, labels.catalog.unavailableDescription, retry]);
+  }, [filters, filterKey, loadedKey, live, creatorSlug, activeLocale, labels.catalog.unavailableDescription, retry]);
   useEffect(() => () => request.current?.abort(), []);
   async function more() {
     if (pending || loadedKey !== filterKey || data.nextOffset == null) return; request.current?.abort(); const controller = new AbortController(); request.current = controller; setPending(true); setError("");

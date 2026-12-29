@@ -359,7 +359,13 @@ export async function deleteCreatorVoucher(db: Db, actor: Actor, id: string) {
       "Bereits eingelöste oder reservierte Codes können nicht gelöscht werden. Du kannst den Code stattdessen deaktivieren.",
     );
   }
-  await vouchers.deleteOne({ _id: id, creatorId, redeemedCount: 0 });
+  const deleted = await vouchers.deleteOne({ _id: id, creatorId, redeemedCount: 0 });
+  if (deleted.deletedCount === 0) {
+    throw new VoucherError(
+      409,
+      "Bereits eingelöste oder reservierte Codes können nicht gelöscht werden. Du kannst den Code stattdessen deaktivieren.",
+    );
+  }
 }
 
 async function publishedCourseForVoucher(db: Db, courseId: string) {
@@ -621,6 +627,23 @@ export async function reserveDiscountVoucherForCheckout(
     throw new VoucherError(409, "Du hast diesen Gutscheincode für diesen Kurs bereits eingelöst.");
   }
 
+  const activeReservation = await db
+    .collection<PendingVoucherOrder>(SW_COLLECTIONS.paymentOrders)
+    .findOne(
+      {
+        userId,
+        "voucherReservation.voucherId": voucher._id,
+        "voucherReservation.slotHeld": true,
+        paidAt: { $exists: false },
+        terminalState: { $exists: false },
+        expiresAt: { $gt: new Date() },
+      },
+      { projection: { _id: 1 } },
+    );
+  if (activeReservation) {
+    throw new VoucherError(409, "Für diesen Gutscheincode läuft bereits ein offener Bezahlvorgang.");
+  }
+
   const pricing = calculateVoucherPricing(voucher, course.priceCents);
   if (!pricing.ok) {
     if (pricing.reason === "below_stripe_minimum") {
@@ -684,7 +707,19 @@ export async function recordPaidOrderVoucherRedemption(
   } catch (error) {
     if (!duplicate(error)) throw error;
   }
-  await db
-    .collection<PendingVoucherOrder>(SW_COLLECTIONS.paymentOrders)
-    .updateOne({ _id: order._id }, { $set: { "voucherReservation.slotHeld": false } });
+  const orders = db.collection<PendingVoucherOrder & { voucherReservation?: NonNullable<PendingVoucherOrder["voucherReservation"]> & { redemptionCounted?: boolean } }>(SW_COLLECTIONS.paymentOrders);
+  const previous = await orders.findOneAndUpdate(
+    { _id: order._id, "voucherReservation.redemptionCounted": { $ne: true } },
+    { $set: { "voucherReservation.slotHeld": false, "voucherReservation.redemptionCounted": true } },
+    { returnDocument: "before" },
+  );
+  // If reservation expired before async payment settled, re-increment redeemedCount so maxRedemptions stays accurate.
+  if (previous?.voucherReservation && previous.voucherReservation.slotHeld === false) {
+    await db
+      .collection<Voucher>(SW_COLLECTIONS.vouchers)
+      .updateOne(
+        { _id: reservation.voucherId },
+        { $inc: { redeemedCount: 1 }, $set: { updatedAt: paidAt } },
+      );
+  }
 }

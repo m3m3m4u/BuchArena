@@ -4,6 +4,12 @@ import { requireAdmin } from "@/lib/server-auth";
 
 export const runtime = "nodejs";
 
+function escapeSpreadsheetCell(value: unknown): string {
+  const s = String(value ?? "").replace(/\r?\n/g, " ");
+  const neutralized = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+  return `"${neutralized.replace(/"/g, '""')}"`;
+}
+
 export async function GET(request: Request) {
   try {
     const admin = await requireAdmin();
@@ -26,7 +32,7 @@ export async function GET(request: Request) {
       r.review,
     ]);
 
-    const csvContent = [headers.join("\t"), ...rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""').replace(/\n/g, " ")}"`).join("\t"))].join("\n");
+    const csvContent = [headers.join("\t"), ...rows.map((row) => row.map(escapeSpreadsheetCell).join("\t"))].join("\n");
     const bom = "\uFEFF";
     const timestamp = new Date().toISOString().split("T")[0];
     const filenameSuffix = statusFilter === "pending" ? "-ausstehend" : statusFilter === "processed" ? "-bearbeitet" : "";

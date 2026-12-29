@@ -20,18 +20,27 @@ const DEFAULT_SETTINGS: CatalogSettings = {
   hideUnclaimedAuthors: false,
 };
 
+const SETTINGS_CACHE_TTL_MS = 30_000;
+let cachedSettings: { value: CatalogSettings; expiresAt: number } | null = null;
+
 /**
  * Liest die globalen Katalog-Einstellungen aus der Datenbank (settings.catalogSettings).
  */
 export async function getCatalogSettings(): Promise<CatalogSettings> {
+  if (cachedSettings && cachedSettings.expiresAt > Date.now()) {
+    return cachedSettings.value;
+  }
   try {
     const db = await getDatabase();
     const doc = await db.collection("settings").findOne({ key: "catalogSettings" });
-    if (!doc || !doc.value) return DEFAULT_SETTINGS;
-    return {
-      hideUnclaimedBooks: Boolean(doc.value.hideUnclaimedBooks),
-      hideUnclaimedAuthors: Boolean(doc.value.hideUnclaimedAuthors),
-    };
+    const value: CatalogSettings = !doc || !doc.value
+      ? DEFAULT_SETTINGS
+      : {
+          hideUnclaimedBooks: Boolean(doc.value.hideUnclaimedBooks),
+          hideUnclaimedAuthors: Boolean(doc.value.hideUnclaimedAuthors),
+        };
+    cachedSettings = { value, expiresAt: Date.now() + SETTINGS_CACHE_TTL_MS };
+    return value;
   } catch (error) {
     console.error("Fehler beim Laden der Katalog-Einstellungen:", error);
     return DEFAULT_SETTINGS;
@@ -54,6 +63,7 @@ export async function updateCatalogSettings(newSettings: Partial<CatalogSettings
     { $set: { key: "catalogSettings", value: updated, updatedAt: new Date() } },
     { upsert: true }
   );
+  cachedSettings = { value: updated, expiresAt: Date.now() + SETTINGS_CACHE_TTL_MS };
 
   return updated;
 }

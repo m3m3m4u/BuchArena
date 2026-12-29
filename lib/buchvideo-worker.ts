@@ -79,7 +79,7 @@ async function notifyBuchvideoAuthor() {
   await projects.updateOne({ _id: project._id }, { $set: { recordingsNotifiedAt: new Date() } });
 }
 
-async function processSingleRenderJob(jobId: ObjectId): Promise<void> {
+async function processSingleRenderJob(jobId: ObjectId, jobAttempts: number): Promise<void> {
   const jobsCol = await getBuchvideoRenderJobsCollection();
   const projectsCol = await getBuchvideoProjectsCollection();
 
@@ -190,7 +190,7 @@ async function processSingleRenderJob(jobId: ObjectId): Promise<void> {
 
   const finishedAt = new Date();
   await jobsCol.updateOne(
-    { _id: jobId },
+    { _id: jobId, attempts: jobAttempts },
     {
       $set: {
         status: anyFailed ? "failed" : "done",
@@ -200,6 +200,13 @@ async function processSingleRenderJob(jobId: ObjectId): Promise<void> {
       },
     },
   );
+
+  // Skip project status update if lease was lost to another worker
+  const stillOwner = await jobsCol.findOne(
+    { _id: jobId, attempts: jobAttempts },
+    { projection: { _id: 1 } },
+  );
+  if (!stillOwner) return;
 
   // Refresh project status based on renderedVideos + current status
   const latestProj = await projectsCol.findOne({ _id: projectDoc._id });
@@ -233,11 +240,30 @@ export async function processBuchvideoQueue(): Promise<void> {
     const now = new Date();
     const staleThreshold = new Date(now.getTime() - STALE_PROCESSING_MS);
 
+    const MAX_RENDER_ATTEMPTS = 5;
+    // Mark permanently stalled jobs that exceeded MAX_RENDER_ATTEMPTS as failed to prevent infinite crash-loops.
+    await jobsCol.updateMany(
+      {
+        status: "processing",
+        updatedAt: { $lt: staleThreshold },
+        attempts: { $gte: MAX_RENDER_ATTEMPTS },
+      },
+      {
+        $set: {
+          status: "failed",
+          error: `Maximale Anzahl an Render-Versuchen (${MAX_RENDER_ATTEMPTS}) erreicht.`,
+          finishedAt: now,
+          updatedAt: now,
+        },
+      },
+    );
+
     // A long export can still be active long after it started. Recover only jobs whose lease stopped renewing.
     await jobsCol.updateMany(
       {
         status: "processing",
         updatedAt: { $lt: staleThreshold },
+        $or: [{ attempts: { $lt: MAX_RENDER_ATTEMPTS } }, { attempts: { $exists: false } }],
       },
       {
         $set: {
@@ -263,7 +289,7 @@ export async function processBuchvideoQueue(): Promise<void> {
           .catch((err) => console.error(`[buchvideo-worker] Render-Heartbeat für ${_id}:`, err));
       }, JOB_HEARTBEAT_MS);
       try {
-        await processSingleRenderJob(_id);
+        await processSingleRenderJob(_id, attempts ?? 1);
       } finally {
         clearInterval(heartbeat);
       }

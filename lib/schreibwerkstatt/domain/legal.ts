@@ -49,6 +49,7 @@ export function resolveLegalDetails(
   env: Record<string, string | undefined> = process.env,
   locale: SupportedLocale = defaultLocale,
 ): LegalDetails {
+  void locale;
   const defaults = DEFAULT_LEGAL_DETAILS;
   const text = (key: string, fallback = "") => env[key]?.trim() || fallback;
   const email = text("LEGAL_EMAIL", DEFAULT_LEGAL_DETAILS.email);
@@ -78,6 +79,7 @@ export function missingLegalDetails(
   privacy = false,
   locale: SupportedLocale = defaultLocale,
 ): string[] {
+  void locale;
   const labels = { operator: "Betreiber", address: "Anschrift", country: "Land", email: "E-Mail", hosting: "Hosting", database: "Datenbank", storage: "Speicher", ai: "KI", retention: "Speicherdauer" };
   const required: [keyof LegalDetails, string][] = [
     ["operator", labels.operator],

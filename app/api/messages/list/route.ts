@@ -69,8 +69,11 @@ export async function GET(request: Request) {
         .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
         .slice(0, limit);
 
-      // hasMore: wenn beide Richtungen `limit` zurückgaben, gibt es potenziell ältere
-      const hasMore = sentDocs.length === limit || receivedDocs.length === limit;
+      // hasMore: sobald mehr als `limit` Nachrichten insgesamt oder eine Richtung voll ist
+      const hasMore =
+        sentDocs.length === limit ||
+        receivedDocs.length === limit ||
+        sentDocs.length + receivedDocs.length > limit;
 
       const merged = mergedDesc.slice().reverse();
 

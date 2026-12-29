@@ -3,16 +3,32 @@
 import { useEffect } from "react";
 import { parse } from "twemoji-parser";
 
+const TWEMOJI_BASE = "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/";
+
+function buildTwemojiUrl(icon: string): string {
+  return `${TWEMOJI_BASE}${icon}.svg`;
+}
+
 /**
- * Globaler Twemoji-Provider: ersetzt automatisch ALLE Unicode-Emojis
- * im gesamten DOM durch Twemoji-SVG-Bilder (plattformübergreifend einheitlich).
- * Einmal in layout.tsx einbinden – fertig.
+ * Globaler Twemoji-Provider: ersetzt Unicode-Emojis im DOM durch Twemoji-SVG-Bilder.
  */
 
 function replaceEmojisInNode(node: Node) {
   if (node.nodeType === Node.TEXT_NODE) {
+    const parent = node.parentElement;
+    if (!parent || parent.isContentEditable) return;
+    const parentTag = parent.tagName;
+    if (
+      parentTag === "SCRIPT" ||
+      parentTag === "STYLE" ||
+      parentTag === "TEXTAREA" ||
+      parentTag === "INPUT" ||
+      parentTag === "CODE" ||
+      parentTag === "PRE" ||
+      parentTag === "NOSCRIPT"
+    ) return;
     const text = node.textContent || "";
-    const entities = parse(text, { assetType: "svg" });
+    const entities = parse(text, { assetType: "svg", buildUrl: buildTwemojiUrl });
     if (entities.length === 0) return;
 
     const frag = document.createDocumentFragment();
@@ -44,15 +60,22 @@ function replaceEmojisInNode(node: Node) {
     return;
   }
 
-  // Keine Emojis in Script/Style/Textarea/Input/bereits verarbeiteten Nodes
+  // Keine Emojis in Script/Style/Textarea/Input/Code/Pre/SVG/bereits verarbeiteten Nodes
   if (node.nodeType !== Node.ELEMENT_NODE) return;
-  const tag = (node as Element).tagName;
+  const el = node as Element;
+  const tag = el.tagName;
   if (
     tag === "SCRIPT" ||
     tag === "STYLE" ||
     tag === "TEXTAREA" ||
     tag === "INPUT" ||
-    tag === "IMG"
+    tag === "IMG" ||
+    tag === "CODE" ||
+    tag === "PRE" ||
+    tag === "SVG" ||
+    tag === "NOSCRIPT" ||
+    (el as HTMLElement).isContentEditable ||
+    el.classList.contains("twemoji")
   )
     return;
 

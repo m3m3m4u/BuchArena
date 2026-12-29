@@ -55,6 +55,20 @@ export async function POST(request: Request) {
       );
     }
 
+    // Zuerst Eigentümerschaft prüfen, bevor Dateien hochgeladen werden
+    const books = await getBooksCollection();
+    const bookOid = new ObjectId(bookId.trim());
+    const ownedBook = await books.findOne(
+      { _id: bookOid, ownerUsername: username.trim() },
+      { projection: { _id: 1 } }
+    );
+    if (!ownedBook) {
+      return NextResponse.json(
+        { message: "Buch nicht gefunden." },
+        { status: 404 }
+      );
+    }
+
     const excerpt: BookExcerpt = {
       id: randomUUID(),
       type: excerptType === "mp3" ? "mp3" : "text",
@@ -87,6 +101,16 @@ export async function POST(request: Request) {
         );
       }
 
+      const fileBuffer = Buffer.from(await file.arrayBuffer());
+      const hasId3 = fileBuffer.length >= 3 && fileBuffer[0] === 0x49 && fileBuffer[1] === 0x44 && fileBuffer[2] === 0x33;
+      const hasMpegSync = fileBuffer.length >= 2 && fileBuffer[0] === 0xff && (fileBuffer[1] & 0xe0) === 0xe0;
+      if (!hasId3 && !hasMpegSync) {
+        return NextResponse.json(
+          { message: "Die Datei ist keine gültige MP3-Audiodatei." },
+          { status: 400 }
+        );
+      }
+
       const safeUsername = sanitizeUsername(username.trim());
       const fileName = `${Date.now()}-${randomUUID()}.mp3`;
       const uploadDir = getWebdavUploadDir();
@@ -95,8 +119,6 @@ export async function POST(request: Request) {
 
       const client = getWebdavClient();
       await client.createDirectory(remoteDirPath, { recursive: true });
-
-      const fileBuffer = Buffer.from(await file.arrayBuffer());
       await client.putFileContents(remoteFilePath, fileBuffer, {
         overwrite: true,
       });
@@ -114,9 +136,8 @@ export async function POST(request: Request) {
       excerpt.content = content.trim().slice(0, 10000);
     }
 
-    const books = await getBooksCollection();
     const result = await books.updateOne(
-      { _id: new ObjectId(bookId.trim()), ownerUsername: username.trim() },
+      { _id: bookOid, ownerUsername: username.trim() },
       { $push: { excerpts: excerpt } }
     );
 

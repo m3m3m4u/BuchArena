@@ -90,19 +90,35 @@ export async function POST(req: NextRequest) {
   }
 
   // HTML-Bericht
+  const escHtml = (v: unknown) =>
+    String(v ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  const safeHref = (raw: unknown) => {
+    try {
+      const u = new URL(String(raw ?? ""));
+      return u.protocol === "https:" || u.protocol === "http:" ? escHtml(u.toString()) : "#";
+    } catch {
+      return "#";
+    }
+  };
+  const safeProjectName = escHtml(body.projectName ?? "Beitrag");
   const htmlRows = summary.map((item) => {
     const checks = item.checks as Record<string, string>;
     const showCheck = (s: string) => !s.includes("Eingeschränkt") && !s.includes("Nicht durchgeführt") && !s.includes("Hinweis");
-    const cell = (s: string) => showCheck(s) ? `<span style="color:#22c55e">${s}</span>` : `<span style="color:#94a3b8">–</span>`;
+    const cell = (s: string) => showCheck(s) ? `<span style="color:#22c55e">${escHtml(s)}</span>` : `<span style="color:#94a3b8">–</span>`;
     return `
     <tr>
-      <td><a href="${String(item.pageUrl)}" target="_blank">${String(item.imageId)}</a></td>
-      <td>${String(item.uploader)}</td>
+      <td><a href="${safeHref(item.pageUrl)}" target="_blank" rel="noopener noreferrer">${escHtml(item.imageId)}</a></td>
+      <td>${escHtml(item.uploader)}</td>
       <td>${cell(checks.lizenz)}</td>
       <td>${cell(checks.uploader)}</td>
       <td>${cell(checks.copyfraud)}</td>
-      <td><code style="font-size:0.7em">${String(item.packageHash).substring(0, 16)}…</code></td>
-      <td>${new Date(String(item.createdAt)).toLocaleString("de-DE")}</td>
+      <td><code style="font-size:0.7em">${escHtml(String(item.packageHash).substring(0, 16))}…</code></td>
+      <td>${escHtml(new Date(String(item.createdAt)).toLocaleString("de-DE"))}</td>
     </tr>`;
   }).join("\n");
 
@@ -111,7 +127,7 @@ export async function POST(req: NextRequest) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bildquellen-Nachweis – ${body.projectName ?? "Beitrag"}</title>
+<title>Bildquellen-Nachweis – ${safeProjectName}</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 2rem; color: #1e293b; background: #f8fafc; }
   h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
@@ -128,7 +144,7 @@ export async function POST(req: NextRequest) {
 </head>
 <body>
 <h1>Bildquellen-Nachweis</h1>
-<p class="meta">Projekt: <strong>${body.projectName ?? "Beitrag"}</strong> &nbsp;|&nbsp; Erstellt: ${new Date().toLocaleString("de-DE")} &nbsp;|&nbsp; Bilder: ${summary.length}</p>
+<p class="meta">Projekt: <strong>${safeProjectName}</strong> &nbsp;|&nbsp; Erstellt: ${new Date().toLocaleString("de-DE")} &nbsp;|&nbsp; Bilder: ${summary.length}</p>
 <table>
   <thead>
     <tr>

@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getGewinnspieleCollection, getGewinnspielteilnahmenCollection, getUsersCollection } from "@/lib/mongodb";
 import { getServerAccount } from "@/lib/server-auth";
@@ -5,6 +6,15 @@ import { ObjectId } from "mongodb";
 import { sendMail } from "@/lib/mail";
 
 type Params = { params: Promise<{ id: string }> };
+
+function escapeHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 // POST /api/gewinnspiele/[id]/verlosen – Autor oder Admin führt die Ziehung durch
 export async function POST(req: Request, { params }: Params) {
@@ -25,7 +35,7 @@ export async function POST(req: Request, { params }: Params) {
   const isAutor = account.username === doc.autorUsername;
   if (!isAdmin && !isAutor) return NextResponse.json({ message: "Kein Zugriff." }, { status: 403 });
 
-  if (doc.status !== "anmeldung" && doc.status !== "verlost") {
+  if (doc.status !== "anmeldung" && !(isAdmin && doc.status === "verlost")) {
     return NextResponse.json({ message: "Dieses Gewinnspiel kann nicht mehr verlost werden." }, { status: 400 });
   }
 
@@ -56,16 +66,14 @@ export async function POST(req: Request, { params }: Params) {
   let body: { gewinnerUsername?: string } = {};
   try { body = await req.json(); } catch { /* kein Body */ }
 
-  if (body.gewinnerUsername) {
+  if (isAdmin && body.gewinnerUsername) {
     const found = teilnehmer.find((t) => t.username === body.gewinnerUsername);
     if (!found) {
       return NextResponse.json({ message: "Der angegebene Gewinner ist kein Teilnehmer dieses Gewinnspiels." }, { status: 400 });
     }
     gewinner = found;
   } else {
-    const arr = new Uint32Array(1);
-    crypto.getRandomValues(arr);
-    gewinner = teilnehmer[arr[0] % teilnehmer.length];
+    gewinner = teilnehmer[randomInt(0, teilnehmer.length)];
   }
 
   const now = new Date();
@@ -101,8 +109,8 @@ export async function POST(req: Request, { params }: Params) {
     await sendMail(
       gewinner.email,
       `🎉 Du hast gewonnen! – ${doc.buchTitel}`,
-      `<p>Herzlichen Glückwunsch, <strong>${gewinner.displayName}</strong>!</p>
-       <p>Du hast das Gewinnspiel für das Buch <strong>${doc.buchTitel}</strong> von ${doc.autorName} gewonnen!</p>
+      `<p>Herzlichen Glückwunsch, <strong>${escapeHtml(gewinner.displayName)}</strong>!</p>
+       <p>Du hast das Gewinnspiel für das Buch <strong>${escapeHtml(doc.buchTitel)}</strong> von ${escapeHtml(doc.autorName)} gewonnen!</p>
        ${versandInfo}
        <p>Viel Spaß beim Lesen! 📚</p>
        <p>Dein BuchArena-Team</p>`
@@ -118,10 +126,11 @@ export async function POST(req: Request, { params }: Params) {
     if (autorUser?.email) {
       const isEbook = doc.format === "ebook";
       const isBoth = doc.format === "both";
+      const safeEmail = escapeHtml(gewinner.email);
 
-      const emailBlock = `<p><strong>E-Mail-Adresse für E-Book-Versand:</strong> <a href="mailto:${gewinner.email}">${gewinner.email}</a></p>`;
+      const emailBlock = `<p><strong>E-Mail-Adresse für E-Book-Versand:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>`;
       const adresseBlock = gewinner.adresse
-        ? `<p><strong>Versandadresse:</strong><br>${gewinner.name ? gewinner.name + "<br>" : ""}${gewinner.adresse}${gewinner.ort ? ", " + gewinner.ort : ""}${gewinner.land ? ", " + gewinner.land : ""}</p>`
+        ? `<p><strong>Versandadresse:</strong><br>${gewinner.name ? escapeHtml(gewinner.name) + "<br>" : ""}${escapeHtml(gewinner.adresse)}${gewinner.ort ? ", " + escapeHtml(gewinner.ort) : ""}${gewinner.land ? ", " + escapeHtml(gewinner.land) : ""}</p>`
         : "";
 
       const kontaktHtml = isBoth
@@ -139,9 +148,9 @@ export async function POST(req: Request, { params }: Params) {
       await sendMail(
         autorUser.email,
         `Gewinnspiel-Ergebnis: ${doc.buchTitel}`,
-        `<p>Hallo ${doc.autorName},</p>
-         <p>die Ziehung für dein Gewinnspiel <strong>${doc.buchTitel}</strong> hat stattgefunden.</p>
-         <p><strong>Gewinner:</strong> ${gewinner.displayName}</p>
+        `<p>Hallo ${escapeHtml(doc.autorName)},</p>
+         <p>die Ziehung für dein Gewinnspiel <strong>${escapeHtml(doc.buchTitel)}</strong> hat stattgefunden.</p>
+         <p><strong>Gewinner:</strong> ${escapeHtml(gewinner.displayName)}</p>
          ${kontaktHtml}
          <p>${anweisung}</p>
          <p>Danke und viel Erfolg!<br>Dein BuchArena-Team</p>`

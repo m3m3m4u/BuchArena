@@ -1,6 +1,13 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import { ObjectId } from "mongodb";
 import { getBlogCollection, extractExcerpt } from "@/lib/blog";
+
+const getApprovedBlogPost = cache(async (id: string) => {
+  if (!id || !ObjectId.isValid(id)) return null;
+  const col = await getBlogCollection();
+  return col.findOne({ _id: new ObjectId(id), status: "approved" });
+});
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -14,8 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   try {
-    const col = await getBlogCollection();
-    const post = await col.findOne({ _id: new ObjectId(id), status: "approved" });
+    const post = await getApprovedBlogPost(id);
     if (!post) {
       return { title: "Blogartikel nicht gefunden" };
     }
@@ -58,8 +64,7 @@ export default async function BlogPostLayout({ params, children }: Props) {
 
   if (id && ObjectId.isValid(id)) {
     try {
-      const col = await getBlogCollection();
-      const post = await col.findOne({ _id: new ObjectId(id), status: "approved" });
+      const post = await getApprovedBlogPost(id);
       if (post) {
         const canonicalUrl = `https://bucharena.org/blog/${id}`;
         jsonLd = {

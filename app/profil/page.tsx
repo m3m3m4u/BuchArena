@@ -228,15 +228,18 @@ function ProfilPageInner() {
     );
   }
 
+  const isDirtyRef = useRef(false);
+  isDirtyRef.current = isAnyTabDirty();
+
   useEffect(() => {
     function handleBeforeUnload(e: BeforeUnloadEvent) {
-      if (isAnyTabDirty()) {
+      if (isDirtyRef.current) {
         e.preventDefault();
       }
     }
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
-  });
+  }, []);
 
   function handleTabSwitch(tab: ProfileTab) {
     if (tab === activeTab) return;

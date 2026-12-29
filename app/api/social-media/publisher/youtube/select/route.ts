@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requirePublisherAccess } from "@/lib/social-publisher-auth";
 import { decryptSecret } from "@/lib/social-publisher-crypto";
-import { youtubePendingSelection } from "@/lib/social-publisher-youtube";
-import { saveYouTubeChannel } from "../callback/route";
+import { saveYouTubeChannel, youtubePendingSelection } from "@/lib/social-publisher-youtube";
 
 export async function POST(request: NextRequest) {
   const account = await requirePublisherAccess();
@@ -18,7 +17,11 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({ connected: channel.name });
     response.cookies.set(youtubePendingSelection, "", { path: "/api/social-media/publisher/youtube/select", maxAge: 0 });
     return response;
-  } catch {
+  } catch (err) {
+    console.error("[youtube/select]", err);
+    if (err instanceof SyntaxError) {
+      return NextResponse.json({ message: "Ungültige Anfrage." }, { status: 400 });
+    }
     return NextResponse.json({ message: "Kanal-Auswahl abgelaufen. Bitte erneut verbinden." }, { status: 401 });
   }
 }

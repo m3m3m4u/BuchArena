@@ -7,13 +7,14 @@ export async function GET(request: Request) {
   if (!admin) return NextResponse.json({ message: "Kein Zugriff." }, { status: 403 });
 
   const url = new URL(request.url);
-  const q = url.searchParams.get("q")?.trim() ?? "";
-  const filter = q
+  const q = (url.searchParams.get("q")?.trim() ?? "").slice(0, 100);
+  const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const filter = escapedQ
     ? { $or: [
-        { title: { $regex: q, $options: "i" } },
-        { ownerUsername: { $regex: q, $options: "i" } },
-        { isbn: { $regex: q, $options: "i" } },
-        { genre: { $regex: q, $options: "i" } },
+        { title: { $regex: escapedQ, $options: "i" } },
+        { ownerUsername: { $regex: escapedQ, $options: "i" } },
+        { isbn: { $regex: escapedQ, $options: "i" } },
+        { genre: { $regex: escapedQ, $options: "i" } },
       ] }
     : {};
   const books = await getBooksCollection();

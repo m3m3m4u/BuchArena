@@ -32,6 +32,7 @@ export default function SessionGuard() {
         if (res.ok) {
           // Daten synchronisieren falls sich Rolle o.ä. geändert hat
           const data = await res.json();
+          if (cancelled) return;
           if (
             data.username !== account.username ||
             data.email !== account.email ||

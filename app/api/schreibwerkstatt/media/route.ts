@@ -2,7 +2,7 @@ export const runtime = "nodejs";
 import { apiError, RequestError, requireOrigin, requireUser } from "@/lib/schreibwerkstatt/api";
 import { hasPermission } from "@/lib/schreibwerkstatt/domain/access";
 import { mediaSchema } from "@/lib/schreibwerkstatt/domain/schemas";
-import { hasMediaSignature, resolveUploadMime, uploadTypes, type UploadMime } from "@/lib/schreibwerkstatt/domain/media-upload";
+import { hasMediaSignature, resolveUploadMime, uploadTypes } from "@/lib/schreibwerkstatt/domain/media-upload";
 import { MediaStorageError } from "@/lib/schreibwerkstatt/domain/media-storage";
 import { getCollections } from "@/lib/schreibwerkstatt/db/collections";
 import { ensureMediaDirectory, webdavRequest } from "@/lib/schreibwerkstatt/webdav";

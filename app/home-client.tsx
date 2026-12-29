@@ -6,6 +6,7 @@ import { useEffect, useState, useCallback } from "react";
 import { getStoredAccount, ACCOUNT_CHANGED_EVENT, type LoggedInAccount } from "@/lib/client-account";
 import { extractYouTubeId, isYouTubeShort } from "@/lib/bucharena-types";
 import { fetchUnreadCountShared } from "@/lib/client-unread-count";
+import { useStoredConsent } from "@/lib/client-state";
 import { normalizeBuyLinkUrl, toAmazonAffiliateUrl } from "@/lib/books";
 import { 
   BookmarkIcon, 
@@ -29,6 +30,9 @@ type Stats = { bookCount: number; authorCount: number; bloggerCount: number; spe
 export default function HomeClient() {
   const [account, setAccount] = useState<LoggedInAccount | null>(null);
   const [showVideo, setShowVideo] = useState(false);
+  const consentGiven = useStoredConsent() === "all";
+  const [ytAccepted, setYtAccepted] = useState(false);
+  const canLoadYouTube = consentGiven || ytAccepted;
   const [lesezeichen, setLesezeichen] = useState<{ total: number; loginDays: number } | null>(null);
   const [unreadMessages, setUnreadMessages] = useState(0);
   const [bdw, setBdw] = useState<BuchDerWoche | null>(null);
@@ -61,16 +65,33 @@ export default function HomeClient() {
   // Dashboard data loading
   useEffect(() => {
     if (!account) return;
-    fetch("/api/lesezeichen").then(r => r.json()).then(d => setLesezeichen(d)).catch(() => {});
-    fetchUnreadCountShared(false).then((count) => setUnreadMessages(count)).catch(() => {});
+    let cancelled = false;
+    fetch("/api/lesezeichen")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled && d) setLesezeichen(d); })
+      .catch(() => {});
+    fetchUnreadCountShared(false)
+      .then((count) => { if (!cancelled) setUnreadMessages(count); })
+      .catch(() => {});
     fetch("/api/profile/get", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
-      .then(r => r.json()).then(d => setNewsletterOptIn(!!d.newsletterOptIn)).catch(() => {});
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled && d) setNewsletterOptIn(!!d.newsletterOptIn); })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, [account]);
 
   // Public data (stats + BdW)
   useEffect(() => {
-    fetch("/api/stats").then(r => r.json()).then(d => setStats(d)).catch(() => {});
-    fetch("/api/buch-der-woche", { cache: "no-store" }).then(r => r.json()).then(d => setBdw(d.buchDerWoche ?? null)).catch(() => {});
+    let cancelled = false;
+    fetch("/api/stats")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled && d) setStats(d); })
+      .catch(() => {});
+    fetch("/api/buch-der-woche", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (!cancelled && d) setBdw(d.buchDerWoche ?? null); })
+      .catch(() => {});
+    return () => { cancelled = true; };
   }, []);
 
   // Logged-in: Dashboard
@@ -264,13 +285,24 @@ export default function HomeClient() {
                     }`}
                     style={{ aspectRatio: isShort ? "9/16" : "16/9", maxHeight: isShort ? "540px" : undefined }}
                   >
-                    <iframe
-                      className="w-full h-full rounded-lg"
-                      src={`https://www.youtube-nocookie.com/embed/${ytId}`}
-                      title={bdw.title}
-                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
+                    {canLoadYouTube ? (
+                      <iframe
+                        className="w-full h-full rounded-lg"
+                        src={`https://www.youtube-nocookie.com/embed/${ytId}`}
+                        title={bdw.title}
+                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <div className="w-full h-full rounded-lg bg-slate-900 text-white flex flex-col items-center justify-center gap-3 p-4 text-center">
+                        <p className="font-sans text-xs sm:text-sm max-w-[360px] m-0">
+                          Mit dem Laden wird eine Verbindung zu YouTube (Google LLC) hergestellt.
+                        </p>
+                        <button type="button" className="btn bg-white text-gray-900 hover:bg-gray-100 btn-sm" onClick={() => setYtAccepted(true)}>
+                          Video laden
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ) : null;
               })()}
@@ -436,13 +468,24 @@ export default function HomeClient() {
                 }`}
                 style={{ aspectRatio: isShort ? "9/16" : "16/9", maxHeight: isShort ? "540px" : undefined }}
               >
-                <iframe
-                  className="w-full h-full rounded-lg"
-                  src={`https://www.youtube-nocookie.com/embed/${ytId}`}
-                  title={bdw.title}
-                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                {canLoadYouTube ? (
+                  <iframe
+                    className="w-full h-full rounded-lg"
+                    src={`https://www.youtube-nocookie.com/embed/${ytId}`}
+                    title={bdw.title}
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className="w-full h-full rounded-lg bg-slate-900 text-white flex flex-col items-center justify-center gap-3 p-4 text-center">
+                    <p className="font-sans text-xs sm:text-sm max-w-[360px] m-0">
+                      Mit dem Laden wird eine Verbindung zu YouTube (Google LLC) hergestellt.
+                    </p>
+                    <button type="button" className="btn bg-white text-gray-900 hover:bg-gray-100 btn-sm" onClick={() => setYtAccepted(true)}>
+                      Video laden
+                    </button>
+                  </div>
+                )}
               </div>
             ) : null;
           })()}
@@ -530,14 +573,19 @@ function BuchzirkelBanner() {
 
   useEffect(() => {
     if (zirkel.length < 2) return;
+    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
     const interval = setInterval(() => {
       setVisible(false);
-      setTimeout(() => {
+      if (fadeTimer) clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => {
         setIndex((i) => (i + 1) % zirkel.length);
         setVisible(true);
       }, 500);
     }, 4000);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (fadeTimer) clearTimeout(fadeTimer);
+    };
   }, [zirkel]);
 
   if (zirkel.length === 0) return null;

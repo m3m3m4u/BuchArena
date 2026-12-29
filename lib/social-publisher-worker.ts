@@ -111,11 +111,24 @@ async function processSocialPublisherQueue(): Promise<void> {
             },
           );
         } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
           console.warn(
             "[SocialPublisher-Worker] Token-Refresh fehlgeschlagen:",
             acc.username,
-            err instanceof Error ? err.message : err,
+            message,
           );
+          if (/\[Code 190\b|invalid_grant|expired|revoked/i.test(message)) {
+            await accountsCol.updateOne(
+              { _id: acc._id },
+              {
+                $set: {
+                  status: "needs_reconnect",
+                  lastError: "Zugang abgelaufen oder widerrufen. Bitte Konto erneut verbinden.",
+                  updatedAt: new Date(),
+                },
+              },
+            );
+          }
         }
       }
     }

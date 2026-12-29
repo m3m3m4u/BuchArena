@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireAdmin } from "@/lib/server-auth";
+import { getServerAccount, requireAdmin } from "@/lib/server-auth";
 import {
   getWebdavClient,
   getWebdavUploadDir,
@@ -22,6 +22,10 @@ type VideoMeta = {
 
 export async function GET() {
   try {
+    const account = await getServerAccount();
+    if (!account) {
+      return NextResponse.json({ message: "Nicht angemeldet." }, { status: 401 });
+    }
     const client = getWebdavClient();
     const uploadDir = getWebdavUploadDir();
     const dirPath = `/${uploadDir}/review-videos`;

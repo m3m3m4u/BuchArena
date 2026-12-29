@@ -97,7 +97,7 @@ export async function PATCH(req: Request, { params }: Params) {
     allowed.status = body.status;
   }
   // Autor darf Beschreibung ändern (solange noch Vorschlag)
-  if (body.beschreibung !== undefined && (isAutor || isAdmin)) {
+  if (body.beschreibung !== undefined && (isAdmin || (isAutor && doc.status === "vorschlag"))) {
     allowed.beschreibung = (body.beschreibung as string).trim();
   }
   // Autor markiert als versendet

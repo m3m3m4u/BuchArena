@@ -86,7 +86,7 @@ test("createOAuthStateToken / verifyOAuthStateToken roundtrip", () => {
 test("parseMetaSignedRequest validates HMAC-SHA256 and rejects invalid signatures", () => {
   const secret = "test_meta_app_secret_12345";
   const payload = Buffer.from(
-    JSON.stringify({ user_id: "1234567890", algorithm: "HMAC-SHA256", issued_at: 1700000000 }),
+    JSON.stringify({ user_id: "1234567890", algorithm: "HMAC-SHA256", issued_at: Math.floor(Date.now() / 1000) }),
     "utf8",
   ).toString("base64url");
   const sig = createHmac("sha256", secret).update(payload, "utf8").digest("base64url");
@@ -96,6 +96,13 @@ test("parseMetaSignedRequest validates HMAC-SHA256 and rejects invalid signature
   assert.equal(parsed.user_id, "1234567890");
 
   assert.throws(() => parseMetaSignedRequest(signedRequest, "wrong_secret"));
+
+  const expiredPayload = Buffer.from(
+    JSON.stringify({ user_id: "1234567890", algorithm: "HMAC-SHA256", issued_at: 1700000000 }),
+    "utf8",
+  ).toString("base64url");
+  const expiredSig = createHmac("sha256", secret).update(expiredPayload, "utf8").digest("base64url");
+  assert.throws(() => parseMetaSignedRequest(`${expiredSig}.${expiredPayload}`, secret));
 
   const wrongAlgoPayload = Buffer.from(
     JSON.stringify({ user_id: "123", algorithm: "MD5" }),
@@ -526,7 +533,10 @@ test("YouTube: OAuth benötigt beide Berechtigungen und ordnet den eigenen Kanal
   });
   await assert.rejects(connectYouTube("code", "callback"), /Berechtigungen/);
   scope = youtubeScopes.join(" ");
-  assert.deepEqual(await connectYouTube("code", "callback"), { id: "channel", name: "BuchArena", refreshToken: "refresh" });
+  assert.deepEqual(await connectYouTube("code", "callback"), {
+    channels: [{ id: "channel", name: "BuchArena" }],
+    refreshToken: "refresh",
+  });
 });
 
 test("YouTube: Refresh, Metadaten, WebDAV-Stream und erzwungene private Sichtbarkeit", async t => {

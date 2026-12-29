@@ -172,6 +172,7 @@ function buchvideoStudioHarness({ role = "ADMIN", status = "rendered", conflict 
   const route = load("app/api/buchvideo/projects/[id]/route.ts", {
     "@/lib/buchvideo-types": types,
     "@/lib/buchvideo-validation": validation,
+    "@/lib/buchvideo-speaker-contact": { addBuchvideoSpeakerContact: async (project) => project },
     "@/lib/buchvideo-storage": { deleteBuchvideoAsset: () => { throw new Error("Edits must preserve media files"); } },
     "@/lib/server-auth": { getServerAccount: async () => ({ username: "Test", role }) },
     "@/lib/buchvideo-access": { canManageBuchvideo: () => true, isBuchvideoAdmin: (account) => account.role === "ADMIN" },
@@ -666,4 +667,111 @@ test("sitemap Stage 1 cleanup excludes legal pages, merged accounts, thin books,
   assert.ok(!paths.includes("/blogger/empty-roles"));
   assert.ok(paths.includes("/testleser/filled-roles"));
   assert.ok(paths.includes("/blogger/filled-roles"));
+});
+
+test("snippets reject arbitrary WebDAV paths and sanitize filenames", async () => {
+  const inserted = [];
+  const route = load("app/api/bucharena/snippets/route.ts", {
+    "@/lib/server-auth": { getServerAccount: async () => ({ username: "User", role: "USER" }) },
+    "@/lib/rate-limit": { checkRateLimit: () => true },
+    "@/lib/bucharena-db": {
+      getBucharenaSnippetsCollection: async () => ({
+        insertOne: async (doc) => { inserted.push(doc); return { insertedId: new ObjectId() }; },
+      }),
+    },
+    "@/lib/bucharena-webdav": { davPut: async () => ({ url: "https://example.invalid/x.mp3" }) },
+  });
+  const fd = new FormData();
+  fd.set("bookTitle", "Testbuch");
+  fd.set("text", "Leseprobe");
+  fd.set("audioFileName", 'ok"bad\r\n.mp3');
+  fd.set("audioFilePath", "buchzirkel/secret.pdf");
+  fd.set("audioFileSize", "123");
+  const badRes = await route.POST(new Request("http://test.invalid/api/bucharena/snippets", { method: "POST", body: fd }));
+  assert.equal(badRes.status, 400);
+  assert.equal(inserted.length, 0);
+});
+
+test("buch-match incoming applications reject foreign offerId", async () => {
+  const ownOfferId = new ObjectId();
+  const foreignOfferId = new ObjectId();
+  const route = load("app/api/social-media/buch-match/applications/route.ts", {
+    "@/lib/server-auth": { getServerAccount: async () => ({ username: "Alice", role: "USER" }) },
+    "@/lib/buchmatch-db": {
+      getBuchMatchOffersCollection: async () => ({
+        find: () => ({ toArray: async () => [{ _id: ownOfferId, authorUsername: "Alice" }] }),
+      }),
+      getBuchMatchApplicationsCollection: async () => ({
+        find: () => ({ sort: () => ({ toArray: async () => [] }) }),
+      }),
+    },
+    "@/lib/mongodb": {
+      getMessagesCollection: async () => ({}),
+      getMessageConversationsCollection: async () => ({}),
+    },
+    "@/lib/messages-unread-cache": { invalidateUnreadCountCache: () => {} },
+  });
+  const res = await route.GET(new Request(`http://test.invalid/api/social-media/buch-match/applications?role=incoming&offerId=${foreignOfferId.toHexString()}`));
+  assert.equal(res.status, 403);
+});
+
+test("buchvideo-speaker-contact projects speakerProfile.name and motto for fallback", async () => {
+  let capturedProjection = null;
+  const mod = load("lib/buchvideo-speaker-contact.ts", {
+    "@/lib/mongodb": {
+      getUsersCollection: async () => ({
+        find: (_query, opts) => {
+          capturedProjection = opts?.projection;
+          return {
+            toArray: async () => [{
+              username: "Speaker1",
+              speakerProfile: {
+                name: { value: "Max Sprecher", visibility: "public" },
+                motto: { value: "Klare Stimmen", visibility: "public" },
+              },
+            }],
+          };
+        },
+      }),
+    },
+  });
+  const contacts = await mod.loadBuchvideoSpeakerContacts(["Speaker1"]);
+  assert.equal(capturedProjection["speakerProfile.name"], 1);
+  assert.equal(capturedProjection["speakerProfile.motto"], 1);
+  assert.equal(contacts.get("Speaker1")?.speakerName, "Max Sprecher");
+  assert.equal(contacts.get("Speaker1")?.motto, "Klare Stimmen");
+});
+
+test("messages/send enforces cold-outreach URL filter even when a fake threadId is supplied", async () => {
+  const route = load("app/api/messages/send/route.ts", {
+    "@/lib/server-auth": { getServerAccount: async () => ({ username: "NewUser", role: "USER" }) },
+    "@/lib/rate-limit": { checkRateLimit: () => true },
+    "@/lib/spam-protection": {
+      hasPriorConversation: async () => false,
+      isSenderTrusted: async () => false,
+      containsUrl: (text) => /https?:\/\//i.test(text),
+      getColdOutreachCount24h: async () => 0,
+    },
+    "@/lib/mongodb": {
+      getUsersCollection: async () => ({
+        findOne: async ({ username }) => ({ username, status: "active" }),
+      }),
+      getMessagesCollection: async () => ({
+        findOne: async () => null,
+        insertOne: async () => { throw new Error("Should have been blocked"); },
+      }),
+      getMessageConversationsCollection: async () => ({}),
+    },
+    "@/lib/messages-unread-cache": { invalidateUnreadCountCache: () => {} },
+  });
+  const res = await route.POST(new Request("http://test.invalid/api/messages/send", {
+    method: "POST",
+    body: JSON.stringify({
+      recipientUsername: "Victim",
+      subject: "Hallo",
+      body: "Schau mal https://spam.example",
+      threadId: new ObjectId().toHexString(),
+    }),
+  }));
+  assert.equal(res.status, 400);
 });

@@ -1,12 +1,11 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { getPublicAppBaseUrl, requirePublisherAccess } from "@/lib/social-publisher-auth";
+import { getPublicAppBaseUrl, INSTAGRAM_OAUTH_NONCE_COOKIE, requirePublisherAccess } from "@/lib/social-publisher-auth";
 import { verifyOAuthStateToken } from "@/lib/social-publisher-crypto";
 import {
   completeInstagramOAuth,
   upsertDirectInstagramAccount,
 } from "@/lib/social-publisher-meta";
-import { INSTAGRAM_OAUTH_NONCE_COOKIE } from "@/app/api/social-media/publisher/instagram/connect/route";
 
 export const runtime = "nodejs";
 
@@ -21,7 +20,7 @@ function buildPlanerRedirect(baseUrl: string, params: Record<string, string>) {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    path: "/",
+    path: "/api/social-media/publisher/instagram/callback",
     maxAge: 0,
   });
   return response;
@@ -63,7 +62,8 @@ export async function GET(request: Request) {
     !verifiedState ||
     !cookieNonce ||
     verifiedState.nonce !== cookieNonce ||
-    verifiedState.username !== account.username
+    verifiedState.username !== account.username ||
+    verifiedState.userId !== account.userId
   ) {
     return buildPlanerRedirect(baseUrl, {
       error: "Ungültiger oder abgelaufener OAuth-Sicherheitsstatus. Bitte erneut verbinden.",

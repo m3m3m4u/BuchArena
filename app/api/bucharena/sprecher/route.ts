@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { getBucharenaSprecherCollection } from "@/lib/bucharena-db";
-import { requireAdmin } from "@/lib/server-auth";
+import { getServerAccount, requireAdmin } from "@/lib/server-auth";
 import { davPut, davDelete } from "@/lib/bucharena-webdav";
 
 export const runtime = "nodejs";
@@ -10,6 +10,8 @@ const MAX_PDF_SIZE = 20 * 1024 * 1024;
 
 export async function GET(request: Request) {
   try {
+    const account = await getServerAccount();
+    if (!account) return NextResponse.json({ success: false, error: "Nicht angemeldet." }, { status: 401 });
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
 

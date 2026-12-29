@@ -48,7 +48,8 @@ const NAV_ITEMS: NavItem[] = [
 export function SchreibwerkstattNav() {
   const pathname = usePathname();
   const [account, setAccount] = useState<LoggedInAccount | null>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const menuOpen = openPath === pathname;
   const [headerHeight, setHeaderHeight] = useState(56);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -73,23 +74,19 @@ export function SchreibwerkstattNav() {
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!menuOpen) return;
     const content = document.getElementById("main-content");
     const previousOverflow = content?.style.overflowY ?? "";
     if (content) content.style.overflowY = "hidden";
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setMenuOpen(false);
+        setOpenPath(null);
         menuButtonRef.current?.focus();
       }
     }
     const desktop = window.matchMedia("(min-width: 1024px)");
     const closeOnDesktop = () => {
-      if (desktop.matches) setMenuOpen(false);
+      if (desktop.matches) setOpenPath(null);
     };
     desktop.addEventListener("change", closeOnDesktop);
     window.addEventListener("keydown", onKeyDown);
@@ -100,7 +97,7 @@ export function SchreibwerkstattNav() {
     };
   }, [menuOpen]);
 
-  const toggle = useCallback(() => setMenuOpen((v) => !v), []);
+  const toggle = useCallback(() => setOpenPath((current) => (current === pathname ? null : pathname)), [pathname]);
 
   if (isFullscreenCourseStudyPath(pathname)) {
     return null;

@@ -30,11 +30,23 @@ export async function POST(request: Request, context: RouteContext) {
     const text = await col.findOne({ _id: new ObjectId(id) });
     if (!text) return NextResponse.json({ success: false, error: "Text nicht gefunden" }, { status: 404 });
 
+    const isAdmin = account.role === "ADMIN" || account.role === "SUPERADMIN";
+    const bookedBy = (text as { bookedBy?: string }).bookedBy;
+    if (!isAdmin && text.status !== "offen" && bookedBy && bookedBy !== account.username) {
+      return NextResponse.json({ success: false, error: "Nur die buchende Person oder ein Admin darf MP3-Dateien hochladen." }, { status: 403 });
+    }
+
     const timestamp = Date.now();
     const sanitizedName = file.name.replace(/[^a-zA-Z0-9äöüÄÖÜß._-]/g, "_");
     const mp3Path = `bucharena-sprecher/mp3/${id}/${timestamp}_${sanitizedName}`;
 
     const bytes = new Uint8Array(await file.arrayBuffer());
+    const hasId3 = bytes.length >= 3 && bytes[0] === 0x49 && bytes[1] === 0x44 && bytes[2] === 0x33;
+    const hasMpegSync = bytes.length >= 2 && bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
+    if (!hasId3 && !hasMpegSync) {
+      return NextResponse.json({ success: false, error: "Die Datei ist keine gültige MP3-Audiodatei." }, { status: 400 });
+    }
+
     const result = await davPut(mp3Path, bytes, "audio/mpeg");
     if (!result) return NextResponse.json({ success: false, error: "Fehler beim Speichern der Datei" }, { status: 500 });
 

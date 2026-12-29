@@ -465,7 +465,7 @@ const WEEKDAY_SHORT_MAP: Record<string, number> = {
   Sat: 6,
 };
 
-function getZonedDateParts(
+export function getZonedDateParts(
   date: Date,
   timeZone: string,
 ): { year: number; month: number; day: number; hour: number; minute: number; second: number; weekday: number } {

@@ -93,6 +93,10 @@ export async function GET(
             },
           });
         }
+        return new Response(null, {
+          status: 416,
+          headers: { "Content-Range": `bytes */${totalSize}` },
+        });
       }
     }
 

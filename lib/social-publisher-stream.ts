@@ -11,7 +11,7 @@ export async function openPublisherStream(path: string, signal: AbortSignal, ran
     signal: AbortSignal.any([signal, controller.signal]),
   });
   const body = response.body;
-  if (!(body instanceof Readable) || (range && response.status !== 206)) {
+  if (!(body instanceof Readable) || (range ? response.status !== 206 : response.status !== 200)) {
     controller.abort();
     throw new Error("Ungültige WebDAV-Antwort für die Medienvorschau.");
   }

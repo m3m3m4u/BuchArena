@@ -41,6 +41,19 @@ export async function POST(request: Request) {
       );
     }
 
+    if (username.length < 3 || username.length > 30) {
+      return NextResponse.json(
+        { message: "Der Benutzername muss zwischen 3 und 30 Zeichen lang sein." },
+        { status: 400 }
+      );
+    }
+    if (!/^[a-zA-Z0-9_-]+$/.test(username)) {
+      return NextResponse.json(
+        { message: "Der Benutzername darf nur Buchstaben, Zahlen, - und _ enthalten." },
+        { status: 400 }
+      );
+    }
+
     const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
     if (!emailRegex.test(email) || email.length > 254) {
       return NextResponse.json(

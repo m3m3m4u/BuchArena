@@ -81,7 +81,7 @@ async function handleStreamOrHead(
     if (match) {
       const start = Number.parseInt(match[1], 10);
       const reqEnd = match[2] ? Number.parseInt(match[2], 10) : undefined;
-      if (start >= totalSize) {
+      if (start >= totalSize || (reqEnd !== undefined && reqEnd < start)) {
         return new Response(null, {
           status: 416,
           headers: { "Content-Range": `bytes */${totalSize}` },
@@ -100,8 +100,13 @@ async function handleStreamOrHead(
         return new Response(null, { status: 206, headers });
       }
 
-      const stream = await openPublisherStream(asset.remotePath, request.signal, `bytes=${start}-${end}`);
-      return new Response(stream, { status: 206, headers });
+      try {
+        const stream = await openPublisherStream(asset.remotePath, request.signal, `bytes=${start}-${end}`);
+        return new Response(stream, { status: 206, headers });
+      } catch (err) {
+        console.error("[publisher/media] Stream-Fehler:", err);
+        return NextResponse.json({ message: "Medium konnte nicht geladen werden." }, { status: 502 });
+      }
     }
   }
 
@@ -114,8 +119,13 @@ async function handleStreamOrHead(
     return new Response(null, { status: 200, headers });
   }
 
-  const stream = await openPublisherStream(asset.remotePath, request.signal);
-  return new Response(stream, { status: 200, headers });
+  try {
+    const stream = await openPublisherStream(asset.remotePath, request.signal);
+    return new Response(stream, { status: 200, headers });
+  } catch (err) {
+    console.error("[publisher/media] Stream-Fehler:", err);
+    return NextResponse.json({ message: "Medium konnte nicht geladen werden." }, { status: 502 });
+  }
 }
 
 export async function GET(

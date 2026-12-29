@@ -4,6 +4,7 @@ import { getServerAccount } from "@/lib/server-auth";
 import {
   getUsersCollection,
   getMessageReportsCollection,
+  getMessagesCollection,
 } from "@/lib/mongodb";
 import { checkRateLimit } from "@/lib/rate-limit";
 
@@ -42,7 +43,10 @@ export async function POST(request: Request) {
     }
 
     const users = await getUsersCollection();
-    const target = await users.findOne({ username: reportedUsername }, { projection: { role: 1 } });
+    const target = await users.findOne(
+      { username: reportedUsername },
+      { projection: { role: 1, spamWhitelisted: 1 } }
+    );
     if (!target) {
       return NextResponse.json({ message: "Benutzer nicht gefunden." }, { status: 404 });
     }
@@ -54,12 +58,34 @@ export async function POST(request: Request) {
       );
     }
 
-    const reportsCol = await getMessageReportsCollection();
-
+    const messagesCol = await getMessagesCollection();
     let messageId: ObjectId | undefined;
     if (rawMessageId && ObjectId.isValid(rawMessageId)) {
       messageId = new ObjectId(rawMessageId);
+      const received = await messagesCol.findOne(
+        { _id: messageId, senderUsername: reportedUsername, recipientUsername: account.username },
+        { projection: { _id: 1 } }
+      );
+      if (!received) {
+        return NextResponse.json(
+          { message: "Die angegebene Nachricht konnte dir nicht zugeordnet werden." },
+          { status: 400 }
+        );
+      }
+    } else {
+      const received = await messagesCol.findOne(
+        { senderUsername: reportedUsername, recipientUsername: account.username },
+        { projection: { _id: 1 } }
+      );
+      if (!received) {
+        return NextResponse.json(
+          { message: "Du kannst nur Benutzer melden, von denen du eine Nachricht erhalten hast." },
+          { status: 400 }
+        );
+      }
     }
+
+    const reportsCol = await getMessageReportsCollection();
 
     // Prüfen ob dieser Nutzer denselben Account bereits gemeldet hat
     const existing = await reportsCol.findOne({
@@ -82,12 +108,14 @@ export async function POST(request: Request) {
       status: "pending",
     });
 
-    // Zähle unterschiedliche Reporter für den gemeldeten Benutzer
+    // Nur offene Meldungen unterschiedlicher Reporter zählen und Whitelist respektieren
     const distinctReporters = await reportsCol.distinct("reporterUsername", {
       reportedUsername,
+      status: "pending",
     });
 
-    const isAutoFlagged = distinctReporters.length >= 2;
+    const isWhitelisted = Boolean((target as { spamWhitelisted?: boolean }).spamWhitelisted);
+    const isAutoFlagged = !isWhitelisted && distinctReporters.length >= 2;
 
     await users.updateOne(
       { username: reportedUsername },

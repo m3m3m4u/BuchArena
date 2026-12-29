@@ -36,8 +36,8 @@ export async function GET(req: Request, { params }: Params) {
       username: t.username,
       displayName: t.displayName,
       angemeldetAt: t.angemeldetAt,
-      // Adresse nur für Admin und Autor nach Ziehung
-      adresse: isAdmin || (isAutor && doc.status !== "anmeldung")
+      // Adresse nur für Admin oder für den Autor ausschließlich beim gezogenen Gewinner
+      adresse: isAdmin || (isAutor && doc.status !== "anmeldung" && doc.gewinnerUsername && t.username === doc.gewinnerUsername)
         ? [t.name, t.adresse, t.ort, t.land].filter(Boolean).join(", ")
         : undefined,
     }))

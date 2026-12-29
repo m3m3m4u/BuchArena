@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getDatabase } from "@/lib/mongodb";
 import { getServerAccount } from "@/lib/server-auth";
 import { awardQuizTag, awardMcQuiz10Punkte } from "@/lib/lesezeichen";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 type HighscoreDoc = {
   username: string;
@@ -42,6 +43,9 @@ export async function POST(request: Request) {
     const account = await getServerAccount();
     if (!account) {
       return NextResponse.json({ message: "Nicht angemeldet." }, { status: 401 });
+    }
+    if (!checkRateLimit(`quiz-highscore:${account.username}`, 10, 60_000)) {
+      return NextResponse.json({ message: "Zu viele Anfragen. Bitte kurz warten." }, { status: 429 });
     }
 
     const body = (await request.json()) as { score?: number; total?: number };

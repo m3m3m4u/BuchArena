@@ -16,6 +16,7 @@ import {
   reserveDiscountVoucherForCheckout,
 } from "./vouchers";
 import { resolveActiveAffiliateForPurchase } from "./affiliates";
+import { SW_COLLECTIONS } from "./collection-names";
 
 type Gateway = Pick<Stripe, "checkout" | "paymentIntents" | "refunds" | "charges">;
 type OrderLine = { saleId: string; enrollmentId: string; courseId: string; creatorId: string; title: string; slug: string; amountCents: number };
@@ -38,15 +39,16 @@ type ProcessedEvent = { _id: string; processedAt: Date };
 const duplicate = (error: unknown) => Boolean(error && typeof error === "object" && "code" in error && error.code === 11000);
 
 export const paymentIndexes: Record<string, IndexDescription[]> = {
-  paymentOrders: [
+  [SW_COLLECTIONS.paymentOrders]: [
     { key: { userId: 1, requestId: 1 }, unique: true },
     { key: { stripeSessionId: 1 }, unique: true, sparse: true },
     { key: { paymentIntentId: 1 }, unique: true, sparse: true },
     { key: { userId: 1, createdAt: -1 } },
     { key: { "invoice.series": 1, "invoice.sequence": -1 }, unique: true, partialFilterExpression: { "invoice.series": { $exists: true } } },
+    { key: { "voucherReservation.voucherId": 1, "voucherReservation.slotHeld": 1 }, partialFilterExpression: { "voucherReservation.slotHeld": true } },
   ],
-  paymentEvents: [],
-  paymentRateLimits: [{ key: { expiresAt: 1 }, expireAfterSeconds: 0 }],
+  [SW_COLLECTIONS.paymentEvents]: [],
+  [SW_COLLECTIONS.paymentRateLimits]: [{ key: { expiresAt: 1 }, expireAfterSeconds: 0 }],
 };
 
 export async function ensurePaymentIndexes(db: Db) {
@@ -116,6 +118,20 @@ export async function createCheckout(
     const existing = await db.collection<Enrollment>("sw_enrollments").countDocuments({ userId, courseId: { $in: product.courses.map(course => course.courseId) } });
     if (existing === product.courses.length) throw new PaymentError(409);
 
+    // Prevent concurrent open checkouts for the same product by the same user
+    const openOrder = await orders.findOne(
+      {
+        userId,
+        kind: input.kind,
+        productId: input.productId,
+        paidAt: { $exists: false },
+        terminalState: { $exists: false },
+        expiresAt: { $gt: new Date(Date.now() + 60_000) },
+      },
+      { projection: { _id: 1 } },
+    );
+    if (openOrder) throw new PaymentError(409);
+
     let title = product.title;
     let amountCents = product.amountCents;
     let voucherReservation: PaymentOrder["voucherReservation"] | undefined;
@@ -171,20 +187,29 @@ export async function createCheckout(
   ) throw new PaymentError(409);
   if ((order.livemode ?? false) !== livemode) throw new PaymentError(409);
   if (order.stripeUrl) return { orderId: order._id, url: checkoutUrl(order.stripeUrl) };
-  const session = await stripe.checkout.sessions.create({
-    mode: "payment", ui_mode: "hosted_page", locale: "de", currency: "eur", adaptive_pricing: { enabled: false }, managed_payments: { enabled: false },
-    ...(order.buyerEmail ? { billing_address_collection: "required", customer_email: order.buyerEmail } as const : {}),
-    ...(order.collectBusinessTaxId ? { tax_id_collection: { enabled: true } } : {}),
-    ...(order.invoiceTaxCode ? { automatic_tax: { enabled: true } } : {}),
-    line_items: [{ price_data: { currency: "eur", unit_amount: order.amountCents,
-      ...(order.invoiceTaxCode ? { tax_behavior: "inclusive" as const } : {}),
-      product_data: { name: order.title, ...(order.invoiceTaxCode ? { tax_code: order.invoiceTaxCode } : {}) },
-    }, quantity: 1 }],
-    client_reference_id: order._id, metadata: { application: "bucharena_schreibwerkstatt", orderId: order._id },
-    payment_intent_data: { metadata: { application: "bucharena_schreibwerkstatt", orderId: order._id } },
-    success_url: `${order.origin}/schreibwerkstatt/kauf/${order._id}`, cancel_url: `${order.origin}/schreibwerkstatt/kauf/${order._id}?abgebrochen=1`,
-    expires_at: Math.floor(order.expiresAt.getTime() / 1000), integration_identifier: order.integrationIdentifier,
-  }, { idempotencyKey: `bucharena-sw-checkout-${order._id}` });
+  let session: Stripe.Checkout.Session;
+  try {
+    session = await stripe.checkout.sessions.create({
+      mode: "payment", ui_mode: "hosted_page", locale: "de", currency: "eur", adaptive_pricing: { enabled: false }, managed_payments: { enabled: false },
+      ...(order.buyerEmail ? { billing_address_collection: "required", customer_email: order.buyerEmail } as const : {}),
+      ...(order.collectBusinessTaxId ? { tax_id_collection: { enabled: true } } : {}),
+      ...(order.invoiceTaxCode ? { automatic_tax: { enabled: true } } : {}),
+      line_items: [{ price_data: { currency: "eur", unit_amount: order.amountCents,
+        ...(order.invoiceTaxCode ? { tax_behavior: "inclusive" as const } : {}),
+        product_data: { name: order.title, ...(order.invoiceTaxCode ? { tax_code: order.invoiceTaxCode } : {}) },
+      }, quantity: 1 }],
+      client_reference_id: order._id, metadata: { application: "bucharena_schreibwerkstatt", orderId: order._id },
+      payment_intent_data: { metadata: { application: "bucharena_schreibwerkstatt", orderId: order._id } },
+      success_url: `${order.origin}/schreibwerkstatt/kauf/${order._id}`, cancel_url: `${order.origin}/schreibwerkstatt/kauf/${order._id}?abgebrochen=1`,
+      expires_at: Math.floor(order.expiresAt.getTime() / 1000), integration_identifier: order.integrationIdentifier,
+    }, { idempotencyKey: `bucharena-sw-checkout-${order._id}` });
+  } catch (error) {
+    if (order.voucherReservation) {
+      await orders.updateOne({ _id: order._id, paidAt: { $exists: false } }, { $set: { terminalState: "failed" } });
+      await releaseOrderVoucherReservation(db, order._id);
+    }
+    throw error;
+  }
   if (session.livemode !== livemode) throw new PaymentError(503);
   const url = checkoutUrl(session.url);
   await orders.updateOne({ _id: order._id }, { $set: { stripeSessionId: session.id, stripeUrl: url } });
@@ -199,7 +224,17 @@ async function reconcileCheckout(db: Db, stripe: Gateway, sessionId: string, liv
   const orders = db.collection<PaymentOrder>("sw_payment_orders");
   const order = await orders.findOne({ _id: session.metadata.orderId });
   if (!order) return;
-  if ((order.livemode ?? false) !== livemode || session.livemode !== livemode || session.mode !== "payment" || session.client_reference_id !== order._id || session.currency !== "eur" || session.amount_total !== order.amountCents || order.stripeSessionId && order.stripeSessionId !== session.id) throw new PaymentError(400);
+  if ((order.livemode ?? false) !== livemode || session.livemode !== livemode || session.mode !== "payment" || session.client_reference_id !== order._id || session.currency !== "eur" || order.stripeSessionId && order.stripeSessionId !== session.id) throw new PaymentError(400);
+  const reverseCharge =
+    session.automatic_tax?.status === "complete" &&
+    (session.total_details?.amount_tax ?? 0) === 0 &&
+    (session.customer_details?.tax_exempt === "reverse" ||
+      Boolean(session.total_details?.breakdown?.taxes?.some(tax => tax.taxability_reason === "reverse_charge")));
+  const settledAmountCents = session.amount_total ?? -1;
+  const amountValid = reverseCharge
+    ? settledAmountCents > 0 && settledAmountCents <= order.amountCents
+    : settledAmountCents === order.amountCents;
+  if (!amountValid) throw new PaymentError(400);
   // A webhook may arrive before the session-creation response has been saved.
   await orders.updateOne({ _id: order._id }, { $set: { stripeSessionId: session.id } });
   if (session.payment_status !== "paid") {
@@ -210,23 +245,29 @@ async function reconcileCheckout(db: Db, stripe: Gateway, sessionId: string, liv
     return;
   }
   const intent = session.payment_intent;
-  if (!intent || typeof intent === "string" || session.status !== "complete" || intent.status !== "succeeded" || intent.amount_received !== order.amountCents || intent.currency !== "eur" || intent.livemode !== livemode || intent.metadata.application !== "bucharena_schreibwerkstatt" || intent.metadata.orderId !== order._id) throw new PaymentError(400);
+  if (!intent || typeof intent === "string" || session.status !== "complete" || intent.status !== "succeeded" || intent.amount_received !== settledAmountCents || intent.currency !== "eur" || intent.livemode !== livemode || intent.metadata.application !== "bucharena_schreibwerkstatt" || intent.metadata.orderId !== order._id) throw new PaymentError(400);
   let refundedCents = 0;
   for await (const refund of stripe.refunds.list({ payment_intent: intent.id, limit: 100 })) {
     if (refund.status === "succeeded") refundedCents += refund.amount;
   }
-  if (refundedCents > order.amountCents) throw new PaymentError(400);
+  if (refundedCents > settledAmountCents) throw new PaymentError(400);
+  const settledLines = reverseCharge && settledAmountCents !== order.amountCents
+    ? (() => {
+        const allocated = allocateCents(settledAmountCents, order.lines.map(line => line.amountCents));
+        return order.lines.map((line, index) => ({ ...line, amountCents: allocated[index] }));
+      })()
+    : order.lines;
   const charge = intent.latest_charge;
   const paidAt = new Date((charge && typeof charge !== "string" ? charge.created : session.created) * 1000);
-  await orders.updateOne({ _id: order._id }, { $set: { paidAt, paymentIntentId: intent.id }, $max: { refundedCents } });
+  await orders.updateOne({ _id: order._id }, { $set: { paidAt, paymentIntentId: intent.id, amountCents: settledAmountCents, lines: settledLines }, $max: { refundedCents } });
   const current = await orders.findOne({ _id: order._id });
   if (!current) throw new PaymentError(503);
   const invoice = await issueInvoice(db, current, paidAt, session);
-  const orderTaxCents = Math.max(0, Math.min(order.amountCents, invoice.taxCents ?? 0));
-  const taxes = allocateCents(orderTaxCents, order.lines.map(line => line.amountCents));
-  const refunds = allocateRefund(current.refundedCents, order.lines.map(line => line.amountCents));
+  const orderTaxCents = Math.max(0, Math.min(settledAmountCents, invoice.taxCents ?? 0));
+  const taxes = allocateCents(orderTaxCents, settledLines.map(line => line.amountCents));
+  const refunds = allocateRefund(current.refundedCents, settledLines.map(line => line.amountCents));
   const userExists = Boolean(await db.collection<User>("sw_users").findOne({ _id: order.userId, deletedAt: { $exists: false } }, { projection: { _id: 1 } }));
-  for (const [index, line] of order.lines.entries()) {
+  for (const [index, line] of settledLines.entries()) {
     const sale = authorSaleSchema.parse({ _id: line.saleId, creatorId: line.creatorId, courseId: line.courseId, userId: order.userId, affiliateId: order.affiliateId ?? null, reference: session.id, purchasedAt: paidAt, currency: "EUR", courseTitle: line.title, amountCents: line.amountCents, taxCents: taxes[index], paymentStatus: "paid", payoutStatus: "pending" });
     try { await db.collection<AuthorSale>("sw_sales").updateOne({ _id: sale._id }, { $setOnInsert: sale }, { upsert: true }); }
     catch (error) { if (!duplicate(error)) throw error; }

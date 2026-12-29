@@ -57,6 +57,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (target.role === "ADMIN" && admin.role !== "SUPERADMIN") {
+      return NextResponse.json(
+        { message: "Nur der SuperAdmin darf Admin-Konten ändern." },
+        { status: 403 },
+      );
+    }
+
     if (target.email === newEmail) {
       return NextResponse.json(
         { message: "Die neue E-Mail ist identisch mit der aktuellen." },
@@ -67,7 +74,7 @@ export async function POST(request: Request) {
     try {
       await users.updateOne(
         { username: targetUsername },
-        { $set: { email: newEmail } },
+        { $set: { email: newEmail }, $inc: { sessionVersion: 1 } },
       );
     } catch (err) {
       if (isDuplicateKeyError(err)) {
@@ -77,6 +84,18 @@ export async function POST(request: Request) {
         );
       }
       throw err;
+    }
+
+    // Sync to Schreibwerkstatt sw_users (best-effort)
+    try {
+      const { getSwDatabase } = await import("@/lib/schreibwerkstatt/db/client");
+      const swDb = await getSwDatabase();
+      await swDb.collection("sw_users").updateOne(
+        { bucharenaUserId: target._id.toString() },
+        { $set: { email: newEmail, updatedAt: new Date() } },
+      );
+    } catch {
+      // Non-fatal
     }
 
     return NextResponse.json({

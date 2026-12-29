@@ -10,6 +10,7 @@ export const swCollectionIndexes: Record<string, IndexDescription[]> = {
     { key: { paymentIntentId: 1 }, unique: true, sparse: true },
     { key: { userId: 1, createdAt: -1 } },
     { key: { "invoice.series": 1, "invoice.sequence": -1 }, unique: true, partialFilterExpression: { "invoice.series": { $exists: true } } },
+    { key: { "voucherReservation.voucherId": 1, "voucherReservation.slotHeld": 1 }, partialFilterExpression: { "voucherReservation.slotHeld": true } },
   ],
   [SW_COLLECTIONS.paymentEvents]: [],
   [SW_COLLECTIONS.paymentRateLimits]: [{ key: { expiresAt: 1 }, expireAfterSeconds: 0 }],
@@ -32,6 +33,8 @@ export const swCollectionIndexes: Record<string, IndexDescription[]> = {
     { key: { ownerUserId: 1, updatedAt: -1 } },
     { key: { ownerUserId: 1, deletedAt: -1, _id: -1 } },
     { key: { "publication.status": 1, "publication.publishedAt": -1 } },
+    { key: { "publication.slug": 1 }, sparse: true },
+    { key: { "publication.creatorId": 1, "publication.status": 1 }, sparse: true },
   ],
   [SW_COLLECTIONS.courseTitleAliases]: [
     { key: { slug: 1, base: 1 } },
@@ -46,6 +49,9 @@ export const swCollectionIndexes: Record<string, IndexDescription[]> = {
     { key: { courseGroupId: 1, language: 1 }, unique: true },
     { key: { creatorId: 1, status: 1 } },
     { key: { status: 1, language: 1, category: 1 } },
+  ],
+  [SW_COLLECTIONS.chapters]: [
+    { key: { courseId: 1, order: 1 } },
   ],
   [SW_COLLECTIONS.lessons]: [
     { key: { courseId: 1, order: 1 } },
@@ -90,7 +96,10 @@ export const swCollectionIndexes: Record<string, IndexDescription[]> = {
     { key: { creatorId: 1, reference: 1 }, unique: true },
   ],
   [SW_COLLECTIONS.creatorPayoutLocks]: [{ key: { expiresAt: 1 }, expireAfterSeconds: 0 }],
-  [SW_COLLECTIONS.withdrawals]: [],
+  [SW_COLLECTIONS.withdrawals]: [
+    { key: { receivedAt: -1 } },
+    { key: { nextMailAt: 1 } },
+  ],
   [SW_COLLECTIONS.withdrawalLimits]: [{ key: { expiresAt: 1 }, expireAfterSeconds: 0 }],
   [SW_COLLECTIONS.certificates]: [
     { key: { userId: 1, issuedAt: -1 } },
@@ -112,6 +121,8 @@ export const swCollectionIndexes: Record<string, IndexDescription[]> = {
     { key: { creatorId: 1, courseId: 1, purchasedAt: -1 } },
     { key: { creatorId: 1, reference: 1, courseId: 1 }, unique: true },
     { key: { userId: 1, courseId: 1 } },
+    { key: { affiliateId: 1, purchasedAt: -1 } },
+    { key: { purchasedAt: -1, _id: -1 } },
   ],
   [SW_COLLECTIONS.courseFeedback]: [
     { key: { courseId: 1, userId: 1, lessonId: 1 }, unique: true },

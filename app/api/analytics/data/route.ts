@@ -11,7 +11,10 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { days } = body as { days?: number };
-    const lookbackDays = Math.min(Math.max(days ?? 30, 1), 365);
+    const parsedDays = Number(days);
+    const lookbackDays = Number.isFinite(parsedDays)
+      ? Math.min(Math.max(Math.trunc(parsedDays), 1), 365)
+      : 30;
 
     const db = await getDatabase();
     const collection = db.collection("analytics");

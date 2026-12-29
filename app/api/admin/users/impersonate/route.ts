@@ -40,14 +40,14 @@ export async function POST(request: Request) {
     const cookieStore = await cookies();
     const originalToken = cookieStore.get("auth_token")?.value ?? "";
 
-    // Neues JWT für Zielbenutzer erstellen
+    // Neues JWT für Zielbenutzer erstellen (auf 4 Stunden begrenzt, passend zum Cookie)
     const targetToken = await createAuthToken({
       username: target.username,
       email: target.email,
       role: target.role,
       sessionVersion: target.sessionVersion ?? 0,
       userId: target._id.toString(),
-    });
+    }, "4h");
 
     const res = NextResponse.json({
       message: `Du bist jetzt als „${target.username}" eingeloggt.`,

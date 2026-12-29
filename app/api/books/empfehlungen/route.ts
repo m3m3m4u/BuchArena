@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { getDatabase, getBooksCollection, getUsersCollection, getMessagesCollection, getMessageConversationsCollection } from "@/lib/mongodb";
 import { getServerAccount } from "@/lib/server-auth";
 import { awardBuchempfehlung, awardBuchempfehlungErhalten } from "@/lib/lesezeichen";
+import { invalidateUnreadCountCache } from "@/lib/messages-unread-cache";
 
 export type EmpfehlungDoc = {
   _id?: ObjectId;
@@ -102,7 +103,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Ungültige Buch-ID." }, { status: 400 });
     }
 
-    const book = await books.findOne({ _id: objectId }, { projection: { ownerUsername: 1, title: 1 } });
+    const book = await books.findOne({ _id: objectId }, { projection: { ownerUsername: 1, title: 1, isUnclaimed: 1 } });
     if (!book) {
       return NextResponse.json({ message: "Buch nicht gefunden." }, { status: 404 });
     }
@@ -184,6 +185,7 @@ export async function POST(req: NextRequest) {
           },
           { upsert: true },
         );
+        invalidateUnreadCountCache(book.ownerUsername);
       } catch (msgErr) {
         console.error("Empfehlungs-Benachrichtigung fehlgeschlagen:", msgErr);
       }

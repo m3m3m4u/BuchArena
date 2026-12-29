@@ -40,14 +40,24 @@ export async function DELETE(
 
   // Nur bei Facebook-Login über graph.facebook.com widerrufen (sofern keine weiteren Verknüpfungen bestehen)
   if (target.platform === "youtube") {
-    try {
-      const response = await fetch("https://oauth2.googleapis.com/revoke", {
-        method: "POST", body: new URLSearchParams({ token: decryptSecret(target.encryptedAccessToken) }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!response.ok && response.status !== 400) throw new Error();
-    } catch {
-      return NextResponse.json({ message: "Google konnte den Zugriff nicht widerrufen. Bitte erneut versuchen oder unter myaccount.google.com/permissions trennen." }, { status: 502 });
+    const token = decryptSecret(target.encryptedAccessToken);
+    const siblings = await accountsCol.find(
+      { ownerUsername: account.username, platform: "youtube", _id: { $ne: target._id } },
+      { projection: { encryptedAccessToken: 1 } },
+    ).toArray();
+    const sharedWithSibling = siblings.some((s) => {
+      try { return decryptSecret(s.encryptedAccessToken) === token; } catch { return false; }
+    });
+    if (!sharedWithSibling) {
+      try {
+        const response = await fetch("https://oauth2.googleapis.com/revoke", {
+          method: "POST", body: new URLSearchParams({ token }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok && response.status !== 400) throw new Error();
+      } catch {
+        return NextResponse.json({ message: "Google konnte den Zugriff nicht widerrufen. Bitte erneut versuchen oder unter myaccount.google.com/permissions trennen." }, { status: 502 });
+      }
     }
   } else if (target.authProvider !== "instagram_login" && target.metaUserId) {
     const siblingCount = await accountsCol.countDocuments({
