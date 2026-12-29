@@ -13,6 +13,7 @@ import {
   FilmIcon,
   LinkIcon,
   PaperAirplaneIcon,
+  PencilSquareIcon,
   PhotoIcon,
   PlusIcon,
   SparklesIcon,
@@ -322,6 +323,26 @@ export default function SocialPublisherClient({ username, platform }: {
   const [newSlotTimezone, setNewSlotTimezone] = useState<string>(DEFAULT_PUBLISHER_TIMEZONE);
   const [newSlotLabel, setNewSlotLabel] = useState<string>("");
   const [busyPostId, setBusyPostId] = useState<string | null>(null);
+
+  /* ── Edit Modal State ── */
+  const [editingPost, setEditingPost] = useState<SocialPostItem | null>(null);
+  const [editCaption, setEditCaption] = useState("");
+  const [editScheduledDateTime, setEditScheduledDateTime] = useState("");
+  const [editTimezone, setEditTimezone] = useState<string>(DEFAULT_PUBLISHER_TIMEZONE);
+  const [editInitialScheduledDateTime, setEditInitialScheduledDateTime] = useState("");
+  const [editInitialTimezone, setEditInitialTimezone] = useState<string>(DEFAULT_PUBLISHER_TIMEZONE);
+  const [editFirstComment, setEditFirstComment] = useState("");
+  const [editCollaborators, setEditCollaborators] = useState<string[]>([]);
+  const [editCollabInput, setEditCollabInput] = useState("");
+  const [editIsAiGenerated, setEditIsAiGenerated] = useState(false);
+  const [editShareToFeed, setEditShareToFeed] = useState(true);
+  const [editAltTexts, setEditAltTexts] = useState<string[]>([]);
+  const [editYoutubeTitle, setEditYoutubeTitle] = useState("");
+  const [editYoutubePrivacy, setEditYoutubePrivacy] = useState<YouTubeOptions["privacyStatus"]>("private");
+  const [editYoutubeAudience, setEditYoutubeAudience] = useState<"kids" | "not_kids">("not_kids");
+  const [editYoutubeSynthetic, setEditYoutubeSynthetic] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
 
   const loadAll = useCallback(async (withQuota: boolean = false) => {
     try {
@@ -801,6 +822,129 @@ export default function SocialPublisherClient({ username, platform }: {
       await loadAll(false);
     } finally {
       setBusyPostId(null);
+    }
+  }
+
+  function openEditModal(post: SocialPostItem) {
+    const tz = post.timezone || DEFAULT_PUBLISHER_TIMEZONE;
+    const localDt = post.scheduledFor
+      ? toLocalScheduleInput(new Date(post.scheduledFor), tz)
+      : "";
+    setEditingPost(post);
+    setEditCaption(post.caption);
+    setEditTimezone(tz);
+    setEditInitialTimezone(tz);
+    setEditScheduledDateTime(localDt);
+    setEditInitialScheduledDateTime(localDt);
+    setEditFirstComment(post.firstComment ?? "");
+    setEditCollaborators([...(post.collaborators ?? [])]);
+    setEditCollabInput("");
+    setEditIsAiGenerated(Boolean(post.isAiGenerated));
+    setEditShareToFeed(post.shareToFeed);
+    setEditAltTexts(post.items.map((item) => item.altText ?? ""));
+    setEditYoutubeTitle(post.youtube?.title ?? "");
+    setEditYoutubePrivacy(post.youtube?.privacyStatus ?? "private");
+    setEditYoutubeAudience(post.youtube?.selfDeclaredMadeForKids ? "kids" : "not_kids");
+    setEditYoutubeSynthetic(Boolean(post.youtube?.containsSyntheticMedia));
+    setEditError(null);
+  }
+
+  function addEditCollaboratorsFromInput() {
+    const rawParts = editCollabInput.split(/[\s,;]+/).filter(Boolean);
+    if (rawParts.length === 0) return;
+
+    const next = [...editCollaborators];
+    const invalid: string[] = [];
+
+    for (const part of rawParts) {
+      const cleaned = part.trim().replace(/^@+/, "").toLowerCase();
+      if (!cleaned) continue;
+      if (!/^[a-z0-9._]{1,30}$/.test(cleaned) || cleaned.includes("..")) {
+        invalid.push(part);
+        continue;
+      }
+      if (!next.includes(cleaned)) {
+        if (next.length >= IG_MAX_COLLABORATORS) break;
+        next.push(cleaned);
+      }
+    }
+
+    setEditCollaborators(next);
+    setEditCollabInput("");
+    if (invalid.length > 0) {
+      setEditError(`Ungültige Instagram-Benutzernamen übersprungen: ${invalid.join(", ")}`);
+    }
+  }
+
+  async function handleSaveEdit() {
+    if (!editingPost) return;
+    setEditError(null);
+
+    if (editingPost.platform === "youtube" && !editYoutubeTitle.trim()) {
+      setEditError("Bitte einen Titel für YouTube angeben.");
+      return;
+    }
+
+    const payload: Record<string, unknown> = {
+      caption: editCaption,
+      timezone: editTimezone,
+    };
+
+    const scheduleChanged =
+      editScheduledDateTime !== editInitialScheduledDateTime ||
+      editTimezone !== editInitialTimezone ||
+      editingPost.status !== "scheduled";
+
+    if (editScheduledDateTime.trim() && scheduleChanged) {
+      const iso = scheduleInputToIso(editScheduledDateTime, editTimezone);
+      if (!iso) {
+        setEditError("Bitte wähle ein gültiges Datum und eine Uhrzeit in der gewählten Zeitzone.");
+        return;
+      }
+      payload.scheduledFor = iso;
+    }
+
+    if (editingPost.items.some((item) => item.kind === "image")) {
+      payload.altTexts = editAltTexts;
+    }
+
+    if (editingPost.platform === "instagram") {
+      payload.firstComment = editFirstComment;
+      payload.collaborators = editCollaborators;
+      payload.isAiGenerated = editIsAiGenerated;
+      if (editingPost.format === "reel") {
+        payload.shareToFeed = editShareToFeed;
+      }
+    }
+
+    if (editingPost.platform === "youtube") {
+      payload.youtube = {
+        title: editYoutubeTitle,
+        privacyStatus: editYoutubePrivacy,
+        selfDeclaredMadeForKids: editYoutubeAudience === "kids",
+        containsSyntheticMedia: editYoutubeSynthetic,
+      };
+    }
+
+    setSavingEdit(true);
+    try {
+      const res = await fetch(`/api/social-media/publisher/posts/${editingPost.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = (await res.json()) as { message?: string };
+      if (!res.ok) {
+        setEditError(json.message || "Änderungen konnten nicht gespeichert werden.");
+        return;
+      }
+      setEditingPost(null);
+      setBanner({ type: "success", text: json.message || "Beitrag aktualisiert." });
+      await loadAll(false);
+    } catch {
+      setEditError("Netzwerkfehler beim Speichern der Änderungen.");
+    } finally {
+      setSavingEdit(false);
     }
   }
 
@@ -1755,6 +1899,16 @@ export default function SocialPublisherClient({ username, platform }: {
                                 {post.status === "failed" ? "Erneut posten" : "Jetzt posten"}
                               </button>
                             )}
+                            {post.status !== "publishing" && post.status !== "published" && (
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => openEditModal(post)}
+                                className="btn btn-sm"
+                              >
+                                <PencilSquareIcon className="size-4" /> Bearbeiten
+                              </button>
+                            )}
                             {post.status === "scheduled" && (
                               <button
                                 type="button"
@@ -2142,6 +2296,316 @@ export default function SocialPublisherClient({ username, platform }: {
               </div>
             )}
           </>
+        )}
+
+        {/* Modal: Beitrag bearbeiten */}
+        {editingPost && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+            onClick={() => {
+              if (!savingEdit) setEditingPost(null);
+            }}
+          >
+            <div
+              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-xl bg-white p-5 shadow-xl grid gap-4"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="grid gap-0.5">
+                  <strong className="text-lg text-arena-blue">Beitrag bearbeiten</strong>
+                  <span className="text-xs text-arena-muted">
+                    {editingPost.format === "image"
+                      ? "Einzelbild"
+                      : editingPost.format === "carousel"
+                        ? `Karussell (${editingPost.items.length})`
+                        : editingPost.platform === "youtube"
+                          ? "Video"
+                          : "Reel"}
+                    {editingPost.account && (
+                      <>
+                        {" · "}
+                        {editingPost.platform === "instagram" ? "@" : ""}
+                        {editingPost.account.username}
+                      </>
+                    )}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  disabled={savingEdit}
+                  onClick={() => setEditingPost(null)}
+                  className="btn btn-sm"
+                >
+                  <XMarkIcon className="size-4" /> Schließen
+                </button>
+              </div>
+
+              {editError && (
+                <p className="m-0 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+                  {editError}
+                </p>
+              )}
+
+              {editingPost.platform === "youtube" && (
+                <div className="grid gap-3">
+                  <label className="grid gap-1">
+                    <span className="text-xs font-semibold text-arena-muted">Titel</span>
+                    <input
+                      type="text"
+                      maxLength={100}
+                      className="input-base text-sm"
+                      value={editYoutubeTitle}
+                      onChange={(e) => setEditYoutubeTitle(e.target.value)}
+                    />
+                  </label>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <label className="grid gap-1">
+                      <span className="text-xs font-semibold text-arena-muted">Sichtbarkeit</span>
+                      <select
+                        className="input-base text-sm"
+                        value={editYoutubePrivacy}
+                        onChange={(e) =>
+                          setEditYoutubePrivacy(e.target.value as YouTubeOptions["privacyStatus"])
+                        }
+                      >
+                        <option value="private">Privat</option>
+                        <option value="unlisted">Nicht gelistet</option>
+                        <option value="public">Öffentlich</option>
+                      </select>
+                    </label>
+                    <label className="grid gap-1">
+                      <span className="text-xs font-semibold text-arena-muted">Zielgruppe</span>
+                      <select
+                        className="input-base text-sm"
+                        value={editYoutubeAudience}
+                        onChange={(e) =>
+                          setEditYoutubeAudience(e.target.value as "kids" | "not_kids")
+                        }
+                      >
+                        <option value="not_kids">Nicht speziell für Kinder</option>
+                        <option value="kids">Speziell für Kinder</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label className="flex items-center gap-2 text-sm cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={editYoutubeSynthetic}
+                      onChange={(e) => setEditYoutubeSynthetic(e.target.checked)}
+                    />
+                    <span>Veränderte oder synthetische Inhalte enthalten (KI-Kennzeichnung)</span>
+                  </label>
+                </div>
+              )}
+
+              <label className="grid gap-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-arena-muted">
+                    {editingPost.platform === "youtube" ? "Beschreibung" : "Caption"}
+                  </span>
+                  <span className="text-xs text-arena-muted tabular-nums">
+                    {editingPost.platform === "youtube"
+                      ? `${new TextEncoder().encode(editCaption).length} / 5000 Bytes`
+                      : `${editCaption.length} / ${IG_CAPTION_MAX}`}
+                  </span>
+                </div>
+                <textarea
+                  rows={5}
+                  maxLength={editingPost.platform === "youtube" ? undefined : IG_CAPTION_MAX}
+                  className="input-base text-sm"
+                  value={editCaption}
+                  onChange={(e) => setEditCaption(e.target.value)}
+                />
+              </label>
+
+              <div className="grid gap-2">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="grid gap-1">
+                    <span className="text-xs font-semibold text-arena-muted">
+                      Datum &amp; Uhrzeit
+                    </span>
+                    <input
+                      type="datetime-local"
+                      className="input-base text-sm"
+                      value={editScheduledDateTime}
+                      onChange={(e) => setEditScheduledDateTime(e.target.value)}
+                    />
+                  </label>
+                  <label className="grid gap-1">
+                    <span className="text-xs font-semibold text-arena-muted">Zeitzone</span>
+                    <select
+                      className="input-base text-sm"
+                      value={editTimezone}
+                      onChange={(e) => setEditTimezone(e.target.value)}
+                    >
+                      {TIMEZONES.map((tz) => (
+                        <option key={tz} value={tz}>
+                          {tz}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                {editingPost.status !== "scheduled" && (
+                  <p className="m-0 text-xs text-arena-muted">
+                    Hinweis: Wenn du ein Datum in der Zukunft angibst, wird dieser Beitrag automatisch wieder eingeplant.
+                  </p>
+                )}
+              </div>
+
+              {editingPost.items.some((item) => item.kind === "image") && (
+                <div className="grid gap-2 border-t border-arena-border pt-3">
+                  <strong className="text-sm text-arena-blue">Alt-Texte</strong>
+                  {editingPost.items.map((item, idx) => {
+                    if (item.kind !== "image") return null;
+                    return (
+                      <label key={`${item.mediaId}-${idx}`} className="grid gap-1">
+                        <span className="text-xs text-arena-muted">
+                          Bild {idx + 1}
+                          {item.media?.originalName ? ` (${item.media.originalName})` : ""}
+                        </span>
+                        <input
+                          type="text"
+                          maxLength={IG_ALT_TEXT_MAX}
+                          className="input-base text-sm"
+                          placeholder="Bildbeschreibung (optional)"
+                          value={editAltTexts[idx] ?? ""}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setEditAltTexts((prev) => {
+                              const next = [...prev];
+                              next[idx] = val;
+                              return next;
+                            });
+                          }}
+                        />
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+
+              {editingPost.platform === "instagram" && (
+                <div className="grid gap-3 border-t border-arena-border pt-3">
+                  <label className="grid gap-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-arena-muted">
+                        Erster Kommentar (optional)
+                      </span>
+                      <span className="text-xs text-arena-muted tabular-nums">
+                        {editFirstComment.length} / {IG_FIRST_COMMENT_MAX}
+                      </span>
+                    </div>
+                    <textarea
+                      rows={2}
+                      maxLength={IG_FIRST_COMMENT_MAX}
+                      className="input-base text-sm"
+                      placeholder="z. B. Hashtags oder Zusatzinfos …"
+                      value={editFirstComment}
+                      onChange={(e) => setEditFirstComment(e.target.value)}
+                    />
+                  </label>
+
+                  <div className="grid gap-2">
+                    <span className="text-xs font-semibold text-arena-muted">
+                      Collabpartner (max. {IG_MAX_COLLABORATORS})
+                    </span>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        className="input-base text-sm flex-1"
+                        placeholder="@benutzername"
+                        value={editCollabInput}
+                        onChange={(e) => setEditCollabInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            addEditCollaboratorsFromInput();
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={addEditCollaboratorsFromInput}
+                        className="btn btn-sm"
+                      >
+                        Hinzufügen
+                      </button>
+                    </div>
+                    {editCollaborators.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {editCollaborators.map((c) => (
+                          <span
+                            key={c}
+                            className="inline-flex items-center gap-1 rounded-full bg-arena-bg px-2.5 py-1 text-xs font-semibold text-arena-blue"
+                          >
+                            @{c}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setEditCollaborators((prev) => prev.filter((x) => x !== c))
+                              }
+                              className="bg-transparent border-none cursor-pointer text-arena-muted hover:text-red-600 p-0"
+                              aria-label={`@${c} entfernen`}
+                            >
+                              <XMarkIcon className="size-3.5" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-sm text-arena-blue font-semibold">
+                      Mit KI erstellt (<code>is_ai_generated</code>)
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={editIsAiGenerated}
+                      onClick={() => setEditIsAiGenerated((v) => !v)}
+                      className={`btn btn-sm ${
+                        editIsAiGenerated ? "bg-arena-blue text-white border-arena-blue" : ""
+                      }`}
+                    >
+                      {editIsAiGenerated ? "✓ Mit KI erstellt: EIN" : "Mit KI erstellt: AUS"}
+                    </button>
+                  </div>
+
+                  {editingPost.format === "reel" && (
+                    <label className="flex items-center gap-2 text-sm cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={editShareToFeed}
+                        onChange={(e) => setEditShareToFeed(e.target.checked)}
+                      />
+                      <span>Reel auch im Feed teilen</span>
+                    </label>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap justify-end gap-2 border-t border-arena-border pt-3">
+                <button
+                  type="button"
+                  disabled={savingEdit}
+                  onClick={() => setEditingPost(null)}
+                  className="btn btn-sm"
+                >
+                  Abbrechen
+                </button>
+                <button
+                  type="button"
+                  disabled={savingEdit}
+                  onClick={() => void handleSaveEdit()}
+                  className="btn btn-primary btn-sm"
+                >
+                  {savingEdit ? "Speichert …" : "Änderungen speichern"}
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
         {/* Modal: Aus WebDAV-Mediathek auswählen */}

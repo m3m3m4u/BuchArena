@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import {
+  IG_ALT_TEXT_MAX,
   IG_CAPTION_MAX,
   IG_FIRST_COMMENT_MAX,
   IG_MAX_COLLABORATORS,
   normalizeCollaborators,
+  type YouTubeOptions,
 } from "@/lib/social-publisher";
 import { requirePublisherAccess } from "@/lib/social-publisher-auth";
 import {
@@ -54,6 +56,9 @@ export async function PATCH(
     firstComment?: string;
     shareToFeed?: boolean;
     scheduledFor?: string;
+    timezone?: string;
+    youtube?: YouTubeOptions;
+    altTexts?: string[];
   } | null;
 
   if (!body) {
@@ -86,19 +91,87 @@ export async function PATCH(
   }
 
   const updates: Record<string, unknown> = { updatedAt: new Date() };
+  const unsets: Record<string, ""> = {};
 
   if (typeof body.caption === "string") {
     const caption = body.caption.trim();
-    if (existing.platform === "youtube" && (/[<>]/.test(caption) || Buffer.byteLength(caption) > 5000)) {
-      return NextResponse.json({ message: "Ungültige YouTube-Beschreibung." }, { status: 400 });
-    }
-    if (caption.length > IG_CAPTION_MAX) {
+    if (existing.platform === "youtube") {
+      if (/[<>]/.test(caption) || Buffer.byteLength(caption) > 5000) {
+        return NextResponse.json({ message: "Ungültige YouTube-Beschreibung." }, { status: 400 });
+      }
+    } else if (caption.length > IG_CAPTION_MAX) {
       return NextResponse.json(
         { message: `Die Caption darf maximal ${IG_CAPTION_MAX} Zeichen enthalten.` },
         { status: 400 },
       );
     }
     updates.caption = caption;
+  }
+
+  if (body.youtube !== undefined) {
+    if (existing.platform !== "youtube") {
+      return NextResponse.json(
+        { message: "YouTube-Optionen sind nur für YouTube verfügbar." },
+        { status: 400 },
+      );
+    }
+    const title = typeof body.youtube.title === "string" ? body.youtube.title.trim() : "";
+    if (!title || title.length > 100 || /[<>]/.test(title)) {
+      return NextResponse.json(
+        { message: "YouTube: Titel (1–100 Zeichen) darf kein < oder > enthalten." },
+        { status: 400 },
+      );
+    }
+    if (
+      !["private", "unlisted", "public"].includes(body.youtube.privacyStatus) ||
+      typeof body.youtube.selfDeclaredMadeForKids !== "boolean" ||
+      typeof body.youtube.containsSyntheticMedia !== "boolean"
+    ) {
+      return NextResponse.json(
+        { message: "Bitte Sichtbarkeit, Zielgruppe und KI-Kennzeichnung prüfen." },
+        { status: 400 },
+      );
+    }
+    updates.youtube = {
+      title,
+      privacyStatus: body.youtube.privacyStatus,
+      selfDeclaredMadeForKids: body.youtube.selfDeclaredMadeForKids,
+      containsSyntheticMedia: body.youtube.containsSyntheticMedia,
+    };
+  }
+
+  if (Array.isArray(body.altTexts)) {
+    const updatedItems = [];
+    for (let i = 0; i < existing.items.length; i++) {
+      const item = existing.items[i];
+      if (item.kind === "image" && typeof body.altTexts[i] === "string") {
+        const alt = body.altTexts[i].trim();
+        if (alt.length > IG_ALT_TEXT_MAX) {
+          return NextResponse.json(
+            { message: `Alt-Text bei Medium #${i + 1} darf maximal ${IG_ALT_TEXT_MAX} Zeichen lang sein.` },
+            { status: 400 },
+          );
+        }
+        updatedItems.push({
+          mediaId: item.mediaId,
+          kind: item.kind,
+          ...(alt ? { altText: alt } : {}),
+        });
+      } else {
+        updatedItems.push(item);
+      }
+    }
+    updates.items = updatedItems;
+  }
+
+  if (typeof body.timezone === "string" && body.timezone.trim()) {
+    const tz = body.timezone.trim();
+    try {
+      Intl.DateTimeFormat(undefined, { timeZone: tz });
+    } catch {
+      return NextResponse.json({ message: "Ungültige Zeitzone." }, { status: 400 });
+    }
+    updates.timezone = tz;
   }
 
   if (body.collaborators !== undefined) {
@@ -130,7 +203,11 @@ export async function PATCH(
         { status: 400 },
       );
     }
-    updates.firstComment = fc || undefined;
+    if (fc) {
+      updates.firstComment = fc;
+    } else {
+      unsets.firstComment = "";
+    }
   }
 
   if (typeof body.shareToFeed === "boolean" && existing.format === "reel") {
@@ -153,7 +230,7 @@ export async function PATCH(
 
   const updated = await postsCol.findOneAndUpdate(
     { _id: existing._id, ownerUsername: account.username, status: existing.status },
-    { $set: updates },
+    { $set: updates, ...(Object.keys(unsets).length > 0 ? { $unset: unsets } : {}) },
     { returnDocument: "after" },
   );
 

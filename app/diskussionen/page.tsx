@@ -699,8 +699,10 @@ export default function DiskussionenPage() {
       {openPollId && (() => {
         const poll = polls.find((p) => p.id === openPollId);
         if (!poll) return null;
-        const hasVoted = poll.votes.some((v) => v.username === username);
-        const myVote = poll.votes.find((v) => v.username === username);
+        const isPollAuthor = Boolean(username) && poll.authorUsername === username;
+        const hasVoted = Boolean(username) && poll.votes.some((v) => v.username === username);
+        const myVote = username ? poll.votes.find((v) => v.username === username) : undefined;
+        const canSeeResults = hasVoted || isPollAuthor;
         const total = poll.totalVotes;
 
         return (
@@ -718,6 +720,30 @@ export default function DiskussionenPage() {
                   const count = poll.votes.filter((v) => v.optionIndex === idx).length;
                   const pct = total > 0 ? Math.round((count / total) * 100) : 0;
                   const isMyVote = myVote?.optionIndex === idx;
+
+                  if (canSeeResults && !hasVoted) {
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        disabled={votingPoll === poll.id}
+                        onClick={() => handleVote(poll.id, idx)}
+                        className="relative w-full text-left rounded-lg border border-arena-border hover:border-blue-400 transition-colors cursor-pointer disabled:opacity-50 overflow-hidden"
+                      >
+                        <div
+                          className="absolute inset-0 rounded-lg transition-all"
+                          style={{
+                            width: `${pct}%`,
+                            backgroundColor: "rgb(229 231 235)",
+                          }}
+                        />
+                        <div className="relative flex items-center justify-between px-3 py-2.5">
+                          <span className="text-sm">{opt}</span>
+                          <span className="text-sm font-medium tabular-nums">{pct}%</span>
+                        </div>
+                      </button>
+                    );
+                  }
 
                   if (hasVoted) {
                     return (
@@ -754,7 +780,13 @@ export default function DiskussionenPage() {
                 })}
               </div>
 
-              {hasVoted && <p className="text-xs text-arena-muted m-0">Du hast bereits abgestimmt.</p>}
+              {hasVoted ? (
+                <p className="text-xs text-arena-muted m-0">Du hast bereits abgestimmt.</p>
+              ) : isPollAuthor ? (
+                <p className="text-xs text-arena-muted m-0">
+                  Als Initiator siehst du das Ergebnis jederzeit. Klicke auf eine Option, um selbst abzustimmen.
+                </p>
+              ) : null}
 
               {/* ── Antworten ── */}
               <div className="border-t border-arena-border-light pt-3 grid gap-3">
