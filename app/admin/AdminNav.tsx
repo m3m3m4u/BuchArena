@@ -204,6 +204,15 @@ export const ADMIN_TOOLS: AdminTool[] = [
     icon: FilmIcon,
   },
   {
+    id: "sprechervideos",
+    title: "Sprechervideos Studio (Neu)",
+    shortDesc: "5-Folien-Sprechervorstellungen (16:9 & 9:16) und Sprecheraufnahmen",
+    category: "social",
+    type: "link",
+    href: "/admin/sprechervideos",
+    icon: MicrophoneIcon,
+  },
+  {
     id: "reels",
     title: "Reels Studio (Neu)",
     shortDesc: "Direkt gerenderte 9:16-Reels (MP4 + TXT Download)",
@@ -402,6 +411,7 @@ export function AdminNav({
               </optgroup>
               <optgroup label="Social Media & Einsendungen">
                 <option value="buchvideos">Buchvideos Studio (Neu) ↗</option>
+                <option value="sprechervideos">Sprechervideos Studio (Neu) ↗</option>
                 <option value="reels">Reels Studio (Neu) ↗</option>
                 <option value="einreichungen">Buch-Einreichungen (Alt / PPTX) ↗</option>
                 <option value="reel-einreichungen">Reel-Einreichungen (Alt / PPTX) ↗</option>

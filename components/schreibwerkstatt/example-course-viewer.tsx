@@ -9,7 +9,7 @@ import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { DraftPreview } from "./draft-preview";
 
 const GROUP_HEADINGS: Record<ExampleFormatEntry["group"], string> = {
-  content: "Inhalte zeigen (4 Möglichkeiten)",
+  content: "Inhalte zeigen (5 Möglichkeiten)",
   exercise: "Übungen zum Mitmachen (alle 13 Arten)",
   feature: "Praktische Extras",
 };
@@ -29,6 +29,7 @@ export function ExampleCourseViewer({
 }) {
   const [tab, setTab] = useState<"preview" | "details">("preview");
   const [lessonId, setLessonId] = useState<string | undefined>(draft.lessons[0]?.id);
+  const [blockId, setBlockId] = useState<string | undefined>(undefined);
 
   const groupedFormats = (["content", "exercise", "feature"] as const).map((group) => ({
     group,
@@ -36,8 +37,9 @@ export function ExampleCourseViewer({
     items: formats.filter((item) => item.group === group),
   }));
 
-  function jumpToLesson(targetLessonId: string) {
+  function jumpToLesson(targetLessonId: string, targetBlockId?: string) {
     setLessonId(targetLessonId);
+    setBlockId(targetBlockId);
     setTab("preview");
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -65,7 +67,11 @@ export function ExampleCourseViewer({
         <DraftPreview
           draft={draft}
           lessonId={lessonId}
-          selectLesson={setLessonId}
+          initialBlockId={blockId}
+          selectLesson={(nextId) => {
+            setLessonId(nextId);
+            setBlockId(undefined);
+          }}
           labels={labels}
           playerLabels={playerLabels}
         />
@@ -93,7 +99,7 @@ export function ExampleCourseViewer({
                         <button
                           type="button"
                           className="text-button underlined-link"
-                          onClick={() => jumpToLesson(item.lessonId!)}
+                          onClick={() => jumpToLesson(item.lessonId!, item.blockId)}
                         >
                           Zur Lektion →
                         </button>

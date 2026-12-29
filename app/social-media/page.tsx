@@ -310,6 +310,40 @@ export default function SocialMediaPage() {
               </Link>
 
               <Link
+                href="/social-media/sprechervideo"
+                className={`${optionCls} no-underline text-inherit`}
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
+                  <SparklesIcon className="size-6" />
+                </div>
+                <div className="grid gap-0.5 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <strong className="text-[0.95rem]">Sprechervorstellung erstellen (5 Folien)</strong>
+                    <span className="text-[11px] rounded-full bg-arena-bg text-arena-blue border border-arena-border-light px-2 py-0.5 font-semibold">Neu</span>
+                  </div>
+                  <span className="text-sm text-arena-muted">Gestalte deine 5-Folien-Sprechervorstellung mit Sprechertexten – automatisch als 16:9- und 9:16-Videos (mit Instagram-4:5-Ausschnitt).</span>
+                </div>
+                <span className="text-arena-muted self-center shrink-0">→</span>
+              </Link>
+
+              <Link
+                href="/sprecher-vorstellungen"
+                className={`${optionCls} no-underline text-inherit`}
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
+                  <MicrophoneIcon className="size-6" />
+                </div>
+                <div className="grid gap-0.5 flex-1">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <strong className="text-[0.95rem]">Sprecher-Bereich: Sprechervorstellungen (5 Folien)</strong>
+                    <span className="text-[11px] rounded-full bg-arena-bg text-arena-blue border border-arena-border-light px-2 py-0.5 font-semibold">Neu</span>
+                  </div>
+                  <span className="text-sm text-arena-muted">Lies die Sprechertexte für neue Sprechervorstellungen direkt online und lade deine Aufnahmen für Folien 1–5 hoch.</span>
+                </div>
+                <span className="text-arena-muted self-center shrink-0">→</span>
+              </Link>
+
+              <Link
                 href="/sprecher-texte"
                 className={`${optionCls} no-underline text-inherit`}
               >
@@ -485,6 +519,20 @@ export default function SocialMediaPage() {
                 <div className="grid gap-0.5 flex-1 text-[0.95rem]">
                   <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Buchvideos Studio (Neu)</strong>
                   <span className="font-sans text-sm text-arena-muted">5-Folien-Videos (16:9 &amp; 9:16) verwalten und eigene Versionen rendern.</span>
+                </div>
+                <span className="text-arena-blue shrink-0">→</span>
+              </Link>
+
+              <Link
+                href="/admin/sprechervideos"
+                className="card-base font-sans flex items-center gap-3 no-underline text-inherit hover:border-arena-blue hover:bg-arena-blue/5 transition-colors"
+              >
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-arena-bg text-arena-blue">
+                  <MicrophoneIcon className="size-6" />
+                </div>
+                <div className="grid gap-0.5 flex-1 text-[0.95rem]">
+                  <strong className="font-sans font-bold text-arena-blue text-[0.97rem]">Sprechervideos Studio (Neu)</strong>
+                  <span className="font-sans text-sm text-arena-muted">5-Folien-Sprechervorstellungen (16:9 &amp; 9:16) verwalten und eigene Versionen rendern.</span>
                 </div>
                 <span className="text-arena-blue shrink-0">→</span>
               </Link>

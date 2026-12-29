@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { SW_COLLECTIONS } from "./db/collection-names";
 import { emptyDraft, localDraftSchema } from "./domain/local-draft";
 import { publicationIssues } from "./domain/publication";
@@ -16,7 +18,9 @@ import {
   questionReadinessIssues,
   questionTypes,
 } from "./domain/quiz";
-import { EXAMPLE_COURSE_DRAFT } from "./domain/example-course";
+import { EXAMPLE_COURSE_DRAFT, EXAMPLE_VIDEO_URL } from "./domain/example-course";
+import { videoSource } from "./domain/video-source";
+import { hasVideoSignature } from "./domain/video-upload";
 import { isFullscreenCourseStudyPath } from "./fullscreen-study";
 import { enrollmentSchema } from "./domain/schemas";
 import {
@@ -668,9 +672,28 @@ test("EXAMPLE_COURSE_DRAFT is valid, publication-ready, and covers all block and
 
   // Built-in example asset allowlist rejects traversal/external/other paths.
   assert.equal(isBuiltinExampleAssetUrl("/schreibwerkstatt/beispiel/dramaturgie-spannungskurve.png"), true);
+  assert.equal(isBuiltinExampleAssetUrl(EXAMPLE_VIDEO_URL), true);
   assert.equal(isBuiltinExampleAssetUrl("/schreibwerkstatt/beispiel/../secret.png"), false);
   assert.equal(isBuiltinExampleAssetUrl("/schreibwerkstatt/beispiel/script.js"), false);
   assert.equal(isBuiltinExampleAssetUrl("/api/other/file.png"), false);
+
+  // Both direct MP4 file video and YouTube video are represented and recognized.
+  const videoBlocks = EXAMPLE_COURSE_DRAFT.lessons.flatMap((lesson) =>
+    lesson.blocks.filter((block): block is Extract<typeof block, { type: "video" }> => block.type === "video"),
+  );
+  assert.ok(
+    videoBlocks.some((block) => block.url === EXAMPLE_VIDEO_URL && videoSource(block.url)?.provider === "file"),
+    "Missing direct MP4 example video block",
+  );
+  assert.ok(
+    videoBlocks.some((block) => videoSource(block.url)?.provider === "youtube"),
+    "Missing YouTube example video block",
+  );
+  assert.deepEqual(videoSource(EXAMPLE_VIDEO_URL), { provider: "file", url: EXAMPLE_VIDEO_URL });
+  assert.equal(videoSource("/schreibwerkstatt/beispiel/dramaturgie-spannungskurve.png"), null);
+
+  const mp4Bytes = readFileSync(join(process.cwd(), "public", EXAMPLE_VIDEO_URL.replace(/^\/+/, "")));
+  assert.equal(hasVideoSignature(mp4Bytes, "video/mp4"), true);
 });
 
 test("isFullscreenCourseStudyPath matches only distraction-free study, example, and preview routes", () => {

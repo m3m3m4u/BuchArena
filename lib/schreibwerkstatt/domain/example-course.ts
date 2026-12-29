@@ -4,6 +4,7 @@ import { defaultEvaluationForm } from "./course-evaluation";
 export const EXAMPLE_DIAGRAM_URL = "/schreibwerkstatt/beispiel/dramaturgie-spannungskurve.png";
 export const EXAMPLE_PDF_URL = "/schreibwerkstatt/beispiel/szenen-checkliste.pdf";
 export const EXAMPLE_AUDIO_URL = "/schreibwerkstatt/beispiel/hoerprobe-satzrhythmus.mp3";
+export const EXAMPLE_VIDEO_URL = "/schreibwerkstatt/beispiel/beispiel-video.mp4";
 export const EXAMPLE_YOUTUBE_URL = "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
 
 // Deterministic UUID helper so SSR and client hydration always match 1:1.
@@ -19,6 +20,7 @@ export type ExampleFormatEntry = {
   label: string;
   description: string;
   lessonId?: string;
+  blockId?: string;
 };
 
 const L1 = id(1, 1);
@@ -289,10 +291,19 @@ const rawExampleDraft = {
         {
           id: id(10, 3),
           type: "video" as const,
-          title: "Ein Video zeigen (eigenes Video oder YouTube)",
+          title: "Ein eigenes Video direkt im Kurs abspielen (MP4)",
+          url: EXAMPLE_VIDEO_URL,
+          transcript:
+            "Eigene Videos im Format MP4 oder WebM kannst du direkt hochladen. Sie laufen sofort hier im Kursplayer – ganz ohne YouTube und ohne extra Klick für den Datenschutz. Darunter kannst du den Inhalt jederzeit kurz zum Nachlesen aufschreiben.",
+          durationSeconds: 6,
+        },
+        {
+          id: id(10, 6),
+          type: "video" as const,
+          title: "Ein YouTube-Video einbinden",
           url: EXAMPLE_YOUTUBE_URL,
           transcript:
-            "Unter jedem Video kannst du den Inhalt noch einmal kurz zum Nachlesen aufschreiben. Das ist toll für alle, die lieber lesen oder gerade keinen Ton anmachen können. YouTube-Videos starten aus Datenschutzgründen erst nach einem Klick – oder du lädst einfach dein eigenes Video direkt hoch.",
+            "Auch YouTube-Videos kannst du ganz einfach per Link einbinden. Aus Datenschutzgründen starten sie erst nach einem Klick – danach merkt sich der Kurs auf Wunsch sogar die Stelle, an der du pausiert hast. Und darunter ist wieder Platz für deinen Text zum Nachlesen.",
           durationSeconds: 596,
         },
         {
@@ -736,13 +747,14 @@ const rawExampleDraft = {
 export const EXAMPLE_COURSE_DRAFT: LocalDraft = localDraftSchema.parse(rawExampleDraft);
 
 export const EXAMPLE_FORMAT_CATALOG: ExampleFormatEntry[] = [
-  // Inhalte zeigen (4 Möglichkeiten)
+  // Inhalte zeigen (5 Möglichkeiten)
   {
     id: "block-richText",
     group: "content",
     label: "Texte gestalten",
     description: "Überschriften, fett oder kursiv, Markierungen, Listen, kleine Tabellen, Zitate, Bilder mitten im Text und Links – so einfach wie in Word.",
     lessonId: L1,
+    blockId: id(10, 1),
   },
   {
     id: "block-image",
@@ -750,13 +762,23 @@ export const EXAMPLE_FORMAT_CATALOG: ExampleFormatEntry[] = [
     label: "Einzelnes Bild zeigen",
     description: "Ein Foto, eine Zeichnung oder dein Buchcover mit einer kurzen Erklärung darunter.",
     lessonId: L1,
+    blockId: id(10, 2),
   },
   {
     id: "block-video",
     group: "content",
-    label: "Video einbauen",
-    description: "Ein eigenes Video hochladen oder einen YouTube-Link einfügen – inklusive Text zum Nachlesen darunter.",
+    label: "Eigenes Video direkt einbinden (MP4/WebM)",
+    description: "Ein eigenes Video hochladen und sofort im Kursplayer abspielen – ohne YouTube, inklusive Text zum Nachlesen darunter.",
     lessonId: L1,
+    blockId: id(10, 3),
+  },
+  {
+    id: "block-video-youtube",
+    group: "content",
+    label: "YouTube-Video einbinden",
+    description: "Einfach einen YouTube-Link einfügen – startet datenschutzfreundlich erst nach einem Klick, inklusive Text zum Nachlesen darunter.",
+    lessonId: L1,
+    blockId: id(10, 6),
   },
   {
     id: "block-pdf",
@@ -764,6 +786,7 @@ export const EXAMPLE_FORMAT_CATALOG: ExampleFormatEntry[] = [
     label: "Downloads & Hörproben",
     description: "Checklisten und Arbeitsblätter (PDF, Word usw.) zum Herunterladen oder eine kleine Sprachnachricht zum Anhören.",
     lessonId: L1,
+    blockId: id(10, 4),
   },
   // Übungen zum Mitmachen (alle 13 Arten)
   {

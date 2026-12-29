@@ -1,3 +1,5 @@
+import { isBuiltinExampleAssetUrl } from "./rich-text";
+
 export type VideoSource = { provider: "file"; url: string } | { provider: "youtube"; videoId: string; start: number };
 const youtubeHosts = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be", "www.youtu.be", "youtube-nocookie.com", "www.youtube-nocookie.com"]);
 function seconds(value: string | null): number {
@@ -7,6 +9,9 @@ function seconds(value: string | null): number {
   return match ? Math.min(604800, Number(match[1] || 0) * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0)) : 0;
 }
 export function videoSource(value: string): VideoSource | null {
+  if (isBuiltinExampleAssetUrl(value) && value.endsWith(".mp4")) {
+    return { provider: "file", url: value };
+  }
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" || url.username || url.password || url.port) return null;

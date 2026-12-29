@@ -35,12 +35,14 @@ export function YouTubeVideo({ id, videoId, start, position, title, labels, onPo
   // Any changed decision (including a withdrawal in another tab) cancels a one-time grant.
   const active = consent?.youtube === true || Boolean(oneTimeConsent && oneTimeConsent.savedAt === consent?.savedAt);
   const [error, setError] = useState(false);
+  const [fallback, setFallback] = useState<{ videoId: string; start: number } | null>(null);
+  const fallbackIframe = fallback?.videoId === videoId;
   const container = useRef<HTMLDivElement>(null);
   const initial = useRef(position && position > 0 ? position : start);
   const report = useRef(onPosition);
   useEffect(() => { report.current = onPosition; }, [onPosition]);
   useEffect(() => {
-    if (!active) return;
+    if (!active || fallbackIframe) return;
     let cancelled = false; let player: Player | undefined; let played = false;
     const send = (target: Player) => { const time = target.getCurrentTime(); if (played && Number.isFinite(time) && time >= 0 && time <= 604800) report.current?.(id, time); };
     const timer = setInterval(() => { if (player?.getPlayerState() === 1) send(player); }, 10000);
@@ -52,12 +54,13 @@ export function YouTubeVideo({ id, videoId, start, position, title, labels, onPo
         onStateChange: ({ target, data }) => { if (data === 1) played = true; if (data === 0 || data === 2) send(target); },
         onError: () => { if (!cancelled) setError(true); },
       } });
-    }).catch(() => { if (!cancelled) setError(true); });
+    }).catch(() => { if (!cancelled) setFallback({ videoId, start: Math.floor(initial.current) }); });
     return () => { cancelled = true; clearInterval(timer); player?.destroy(); };
-  }, [active, id, videoId, title]);
+  }, [active, fallbackIframe, id, videoId, title]);
   const href = `https://www.youtube.com/watch?v=${videoId}`;
+  const embedSrc = fallback ? `https://www.youtube-nocookie.com/embed/${videoId}?start=${fallback.start}&rel=0&playsinline=1` : "";
   return <div className="youtube-video">
-    {!active ? <div className="youtube-placeholder"><p>{labels.note} {privacy.youtubeProviderNotice}</p><button className="button button-secondary" type="button" onClick={() => { setError(false); setOneTimeConsent({ savedAt: consent?.savedAt }); }}>{`${labels.load} ${privacy.youtubeLoadOnceSuffix}`}</button><p><Link className="underlined-link" href="/datenschutz#externe-medien">{privacy.privacyLink}</Link></p></div> : <div className="youtube-player" ref={container} />}
+    {!active ? <div className="youtube-placeholder"><p>{labels.note} {privacy.youtubeProviderNotice}</p><button className="button button-secondary" type="button" onClick={() => { setError(false); setFallback(null); setOneTimeConsent({ savedAt: consent?.savedAt }); }}>{`${labels.load} ${privacy.youtubeLoadOnceSuffix}`}</button><p><Link className="underlined-link" href="/datenschutz#externe-medien">{privacy.privacyLink}</Link></p></div> : fallbackIframe ? <div className="youtube-player"><iframe src={embedSrc} title={title} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div> : <div className="youtube-player" ref={container} />}
     {error && <p className="form-error" role="alert">{labels.unavailable}</p>}
     <a className="underlined-link" href={href} target="_blank" rel="noopener noreferrer">{labels.open}</a>
   </div>;

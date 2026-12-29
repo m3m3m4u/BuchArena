@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const BUILTIN_EXAMPLE_ASSET_PATTERN = /^\/schreibwerkstatt\/beispiel\/[a-z0-9-]+\.(?:png|pdf|mp3)$/;
+export const BUILTIN_EXAMPLE_ASSET_PATTERN = /^\/schreibwerkstatt\/beispiel\/[a-z0-9-]+\.(?:png|pdf|mp3|mp4)$/;
 export function isBuiltinExampleAssetUrl(value: string): boolean {
   return BUILTIN_EXAMPLE_ASSET_PATTERN.test(value);
 }

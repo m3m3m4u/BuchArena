@@ -27,6 +27,9 @@ export async function register() {
     const { startBuchvideoWorker } = await import("@/lib/buchvideo-worker");
     startBuchvideoWorker();
 
+    const { startSprechervideoWorker } = await import("@/lib/sprechervideo-worker");
+    startSprechervideoWorker();
+
     const { startReelVideoWorker } = await import("@/lib/reel-video-worker");
     startReelVideoWorker();
   }

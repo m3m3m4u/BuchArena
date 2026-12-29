@@ -7,18 +7,7 @@ import type { LessonReference } from "@/lib/schreibwerkstatt/domain/lesson-seque
 import { getDictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { useImagePrefetch } from "./use-image-prefetch";
 
-/** Show one input or the active question, keeping the quiz mounted between views. */
-export function OrderedLessonStudy({ blocks, sequence, activeQuestionId, complete, answered, contentId, renderBlocks, renderQuiz, onContentComplete }: {
-  blocks: LessonInput[]; sequence: LessonReference[]; activeQuestionId?: string; complete: boolean; answered: boolean; contentId: string;
-  renderBlocks: (blocks: LessonInput[]) => ReactNode; renderQuiz: (hasInformation: boolean) => ReactNode; onContentComplete?: (complete: boolean) => void;
-}) {
-  const locale = ("de" as const);
-  const ui = getDictionary(locale).workshop.overview.editorUi;
-  const information = useRef<HTMLDivElement>(null);
-  const quiz = useRef<HTMLDivElement>(null);
-  const [read, setRead] = useState<string[]>([]);
-  const [position, setPosition] = useState(0);
-  const [reviewing, setReviewing] = useState(false);
+function resolveCurrentBlocks(blocks: LessonInput[], sequence: LessonReference[], activeQuestionId: string | undefined, complete: boolean): LessonInput[] {
   const activeIndex = complete ? sequence.length : sequence.findIndex((entry) => entry.kind === "question" && entry.id === activeQuestionId);
   const preceding = sequence.slice(0, Math.max(0, activeIndex));
   const previousQuestion = preceding.findLastIndex((entry) => entry.kind === "question");
@@ -26,7 +15,31 @@ export function OrderedLessonStudy({ blocks, sequence, activeQuestionId, complet
   const end = preceding.findLastIndex((entry) => entry.kind === "input");
   const start = preceding.slice(0, end).findLastIndex((entry) => entry.kind === "question") + 1;
   const context = fresh.length ? fresh : end < 0 ? [] : preceding.slice(start, end + 1).filter((entry) => entry.kind === "input");
-  const currentBlocks = context.flatMap((entry) => blocks.filter((block) => block.id === entry.id));
+  return context.flatMap((entry) => blocks.filter((block) => block.id === entry.id));
+}
+
+/** Show one input or the active question, keeping the quiz mounted between views. */
+export function OrderedLessonStudy({ blocks, sequence, activeQuestionId, complete, answered, contentId, initialBlockId, renderBlocks, renderQuiz, onContentComplete }: {
+  blocks: LessonInput[]; sequence: LessonReference[]; activeQuestionId?: string; complete: boolean; answered: boolean; contentId: string; initialBlockId?: string;
+  renderBlocks: (blocks: LessonInput[]) => ReactNode; renderQuiz: (hasInformation: boolean) => ReactNode; onContentComplete?: (complete: boolean) => void;
+}) {
+  const locale = ("de" as const);
+  const ui = getDictionary(locale).workshop.overview.editorUi;
+  const information = useRef<HTMLDivElement>(null);
+  const quiz = useRef<HTMLDivElement>(null);
+  const [read, setRead] = useState<string[]>([]);
+  const [position, setPosition] = useState(() => {
+    if (!initialBlockId) return 0;
+    const initialBlocks = resolveCurrentBlocks(blocks, sequence, activeQuestionId, complete);
+    const found = initialBlocks.findIndex((block) => block.id === initialBlockId);
+    return found >= 0 ? found : 0;
+  });
+  const [reviewing, setReviewing] = useState(false);
+  const activeIndex = complete ? sequence.length : sequence.findIndex((entry) => entry.kind === "question" && entry.id === activeQuestionId);
+  const preceding = sequence.slice(0, Math.max(0, activeIndex));
+  const previousQuestion = preceding.findLastIndex((entry) => entry.kind === "question");
+  const fresh = preceding.slice(previousQuestion + 1).filter((entry) => entry.kind === "input");
+  const currentBlocks = resolveCurrentBlocks(blocks, sequence, activeQuestionId, complete);
   const key = complete ? "complete" : activeQuestionId ?? "complete";
   const needsRead = (complete || !answered) && fresh.length > 0 && !read.includes(key);
   const showingInput = currentBlocks.length > 0 && (needsRead || reviewing);
