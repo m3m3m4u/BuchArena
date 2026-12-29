@@ -2184,15 +2184,21 @@ function BeitragToolPage() {
         }
       }
 
+      if (!hasAudio) {
+        await ffmpeg.writeFile("silence.pcm", new Uint8Array(48000 * 2 * 2));
+        cmd.push("-stream_loop", "-1", "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "silence.pcm");
+      }
+
       cmd.push("-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p");
       if (hasAudio) {
         const af: string[] = [];
         if (musikFadeIn)  af.push(`afade=t=in:st=0:d=${musikFadeInDur}`);
         if (musikFadeOut) af.push(`afade=t=out:st=${Math.max(0, totalVideoDuration - musikFadeOutDur)}:d=${musikFadeOutDur}`);
         if (af.length) cmd.push("-af", af.join(","));
-        cmd.push("-c:a", "aac", "-shortest");
+        // AAC wird einheitlich unten ergänzt
       }
-      cmd.push("-t", String(totalVideoDuration), "-movflags", "+faststart", "output.mp4");
+      cmd.push("-c:a", "aac", "-profile:a", "aac_low", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-shortest");
+      cmd.push("-t", String(totalVideoDuration), "-movflags", "+faststart+negative_cts_offsets", "-use_editlist", "0", "output.mp4");
       await ffmpeg.exec(cmd);
 
       const data = await ffmpeg.readFile("output.mp4") as Uint8Array;

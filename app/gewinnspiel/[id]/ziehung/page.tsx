@@ -361,11 +361,13 @@ export default function ZiehungsradPage() {
       }
 
       if (useWebCodecs) {
+        const SAMPLE_RATE = 44100;
         const { Muxer, ArrayBufferTarget } = await import("mp4-muxer");
         const target = new ArrayBufferTarget();
         const muxer = new Muxer({
           target,
           video: { codec: "avc", width: W, height: H },
+          audio: { codec: "aac", sampleRate: SAMPLE_RATE, numberOfChannels: 2 },
           fastStart: "in-memory",
         });
 
@@ -380,6 +382,33 @@ export default function ZiehungsradPage() {
           framerate: FPS,
           avc: { format: "avc" },
         });
+
+        const audioEncoder = new AudioEncoder({
+          output: (chunk, meta) => muxer.addAudioChunk(chunk, meta!),
+          error: (e) => console.error("Audio-Encoder:", e),
+        });
+        audioEncoder.configure({
+          codec: "mp4a.40.2",
+          sampleRate: SAMPLE_RATE,
+          numberOfChannels: 2,
+          bitrate: 128_000,
+        });
+
+        const totalAudioSamples = Math.ceil((TOTAL_MS / 1000) * SAMPLE_RATE);
+        const AUDIO_CHUNK = Math.floor(SAMPLE_RATE / 100); // 441 samples = 10ms
+        for (let i = 0; i < totalAudioSamples; i += AUDIO_CHUNK) {
+          const frames = Math.min(AUDIO_CHUNK, totalAudioSamples - i);
+          const ad = new AudioData({
+            format: "f32-planar",
+            sampleRate: SAMPLE_RATE,
+            numberOfFrames: frames,
+            numberOfChannels: 2,
+            timestamp: Math.floor(i * 1_000_000 / SAMPLE_RATE),
+            data: new Float32Array(frames * 2),
+          });
+          audioEncoder.encode(ad);
+          ad.close();
+        }
 
         for (let frameIdx = 0; frameIdx < TOTAL_FRAMES; frameIdx++) {
           const elapsed = (frameIdx / FPS) * 1000;
@@ -399,6 +428,7 @@ export default function ZiehungsradPage() {
         }
 
         await videoEncoder.flush();
+        await audioEncoder.flush();
         muxer.finalize();
 
         const blob = new Blob([target.buffer], { type: "video/mp4" });

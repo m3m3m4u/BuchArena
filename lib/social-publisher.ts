@@ -19,7 +19,13 @@ export const IG_CAROUSEL_MAX = 10;
 export const DEFAULT_PUBLISHER_TIMEZONE = "Europe/Vienna";
 
 export const ALLOWED_IMAGE_MIMES = ["image/jpeg", "image/png"] as const;
-export const ALLOWED_VIDEO_MIMES = ["video/mp4", "video/quicktime"] as const;
+export const ALLOWED_VIDEO_MIMES = [
+  "video/mp4",
+  "video/quicktime",
+  "video/x-m4v",
+  "video/webm",
+  "video/x-matroska",
+] as const;
 
 export const WEEKDAY_LABELS: Record<number, string> = {
   0: "Sonntag",
@@ -197,7 +203,7 @@ export function validateInstagramPostInput(
       return { ok: false, error: "Ein Reel benötigt genau 1 Video." };
     }
     if (items[0]?.kind !== "video") {
-      return { ok: false, error: "Ein Reel benötigt eine Video-Datei (MP4 oder MOV)." };
+      return { ok: false, error: "Ein Reel benötigt eine Video-Datei." };
     }
   } else {
     if (items.length < IG_CAROUSEL_MIN || items.length > IG_CAROUSEL_MAX) {

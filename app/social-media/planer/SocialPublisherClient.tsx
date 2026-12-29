@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { sendUpload } from "./upload";
+import { sendUpload, type VideoConversionInfo } from "./upload";
 import {
   ArrowPathIcon,
   ArrowUpIcon,
@@ -457,13 +457,24 @@ export default function SocialPublisherClient({ username, platform }: {
 
   /* ── Upload Handler (Direkt <= 20 MB, Chunked > 20 MB) ── */
 
-  async function uploadSingleFile(file: File, signal: AbortSignal, prefix: string): Promise<MediaAsset> {
+  async function uploadSingleFile(
+    file: File,
+    signal: AbortSignal,
+    prefix: string,
+    onConversion?: (info: VideoConversionInfo) => void,
+  ): Promise<MediaAsset> {
+    const isVideo =
+      file.type.startsWith("video/") || /\.(mp4|mov|m4v|webm|mkv)$/i.test(file.name);
     setUploadStatus({ label: prefix + "Datei wird geprüft …" });
     const meta = await readLocalMediaMetadata(file, signal);
     signal.throwIfAborted();
     function report(bytes: number) {
       if (bytes >= file.size) {
-        setUploadStatus({ label: prefix + "Übertragen. Speicherung auf WebDAV wird bestätigt …" });
+        setUploadStatus({
+          label: prefix + (isVideo
+            ? "Übertragen. Video wird für Instagram geprüft, bei Bedarf umgewandelt und gespeichert …"
+            : "Übertragen. Speicherung auf WebDAV wird bestätigt …"),
+        });
       } else {
         const percent = Math.floor(100 * bytes / file.size);
         setUploadStatus({ label: prefix + `Übertragung an BuchArena: ${percent} %`, percent });
@@ -479,7 +490,13 @@ export default function SocialPublisherClient({ username, platform }: {
       if (meta.height) fd.append("height", String(meta.height));
       if (meta.durationSec) fd.append("durationSec", String(meta.durationSec));
 
-      const media = await sendUpload<MediaAsset>(fd, signal, (fraction) => report(fraction * file.size));
+      const media = await sendUpload<MediaAsset>(
+        fd,
+        signal,
+        (fraction) => report(fraction * file.size),
+        false,
+        { isVideo, onConversion },
+      );
       if (!media) throw new Error("Die Speicherbestätigung fehlt.");
       return media;
     }
@@ -508,7 +525,11 @@ export default function SocialPublisherClient({ username, platform }: {
       }
 
       const media = await sendUpload<MediaAsset>(
-        fd, signal, (fraction) => report(start + fraction * slice.size), true,
+        fd,
+        signal,
+        (fraction) => report(start + fraction * slice.size),
+        true,
+        { isVideo, onConversion },
       );
       if (media) return media;
     }
@@ -527,9 +548,14 @@ export default function SocialPublisherClient({ username, platform }: {
     setBanner(null);
 
     try {
+      let convertedCount = 0;
       for (const [index, file] of selected.entries()) {
         const prefix = selected.length > 1 ? `Datei ${index + 1}/${selected.length}: ` : "";
-        const asset = await uploadSingleFile(file, controller.signal, prefix);
+        const asset = await uploadSingleFile(file, controller.signal, prefix, (conversion) => {
+          if (conversion.action === "remux" || conversion.action === "transcode") {
+            convertedCount += 1;
+          }
+        });
         setMediaAssets((prev) => [asset, ...prev]);
         setStorageStats((prev) => ({
           fileCount: prev.fileCount + 1,
@@ -545,6 +571,19 @@ export default function SocialPublisherClient({ username, platform }: {
         } else if (target === "composer") {
           attachAssetsToComposer([asset]);
         }
+      }
+      if (convertedCount > 0) {
+        setBanner((prev) =>
+          prev?.type === "error"
+            ? prev
+            : {
+                type: "info",
+                text:
+                  convertedCount === 1
+                    ? "Video wurde automatisch in das Instagram-Format (MP4, H.264, AAC) umgewandelt."
+                    : `${convertedCount} Videos wurden automatisch in das Instagram-Format (MP4, H.264, AAC) umgewandelt.`,
+              },
+        );
       }
     } catch (err) {
       setBanner(controller.signal.aborted ? {
@@ -1220,8 +1259,8 @@ export default function SocialPublisherClient({ username, platform }: {
                               format === "image"
                                 ? "image/jpeg,image/png"
                                 : format === "reel"
-                                  ? "video/mp4,video/quicktime"
-                                  : "image/jpeg,image/png,video/mp4,video/quicktime"
+                                  ? "video/mp4,video/quicktime,video/x-m4v,video/webm,video/x-matroska"
+                                  : "image/jpeg,image/png,video/mp4,video/quicktime,video/x-m4v,video/webm,video/x-matroska"
                             }
                             disabled={uploading}
                             onChange={(e) => {
@@ -2095,7 +2134,7 @@ export default function SocialPublisherClient({ username, platform }: {
                       type="file"
                       className="hidden"
                       multiple
-                      accept="image/jpeg,image/png,video/mp4,video/quicktime"
+                      accept="image/jpeg,image/png,video/mp4,video/quicktime,video/x-m4v,video/webm,video/x-matroska"
                       disabled={uploading}
                       onChange={(e) => {
                         void handleFilesUpload(e.target.files, "library");

@@ -35,6 +35,7 @@ import {
   renderReelMp4,
   renderReelSlidePngBuffer,
 } from "./reel-video-render";
+import { normalizeVideoForInstagram } from "./social-publisher-video";
 
 const execFileAsync = promisify(execFile);
 
@@ -344,6 +345,9 @@ test("renderReelSlidePngBuffer and renderReelMp4 produce valid 1080x1920 assets"
     assert.equal(video.height, 1920);
     assert.equal(video.r_frame_rate, "30/1");
     assert.equal(audio.codec_name, "aac");
+
+    const check = await normalizeVideoForInstagram(buffer, "reel.mp4");
+    assert.equal(check.action, "keep", `Expected keep, got ${check.action}: ${check.reasons.join(", ")}`);
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   }

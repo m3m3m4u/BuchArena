@@ -38,6 +38,7 @@ import {
   type BuchvideoSlideData,
 } from "./buchvideo-types";
 import { drawBuchvideoSlide, getSlideDimensions, type CanvasContextLike } from "./buchvideo-slide-renderer";
+import { normalizeVideoForInstagram } from "./social-publisher-video";
 import {
   applyBuchvideoAuthorSlide,
   BUCHVIDEO_SLIDE_TEXT_LIMIT,
@@ -668,6 +669,13 @@ test("MP4 export trims trailing MP3 silence, holds the slide, crossfades and sho
     assert.equal(videoStream.width, 1080);
     assert.equal(videoStream.height, 1920);
     assert.equal(audioStream.codec_name, "aac");
+
+    const igCheck = await normalizeVideoForInstagram(buffer, "buchvideo.mp4");
+    assert.equal(
+      igCheck.action,
+      "keep",
+      `Expected Instagram keep, got ${igCheck.action}: ${igCheck.reasons.join(", ")}`,
+    );
 
     const { stdout: pcm } = await execFileAsync("ffmpeg", [
       "-v", "error", "-i", outMp4, "-map", "0:a:0", "-ac", "1", "-ar", "8000", "-f", "s16le", "pipe:1",

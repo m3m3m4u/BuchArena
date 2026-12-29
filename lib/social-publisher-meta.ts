@@ -16,6 +16,7 @@ import {
 } from "@/lib/social-publisher-crypto";
 import {
   deleteWebdavAssetSafe,
+  ensureSocialVideoInstagramReady,
   getSocialAccountsCollection,
   getSocialDeletionLogsCollection,
   getSocialMediaCollection,
@@ -1159,6 +1160,21 @@ export async function publishSocialPost(
     for (const item of claimed.items) {
       if (!mediaMap.has(item.mediaId.toString())) {
         throw new Error("Eine verknüpfte Mediendatei fehlt auf dem WebDAV-Speicher.");
+      }
+    }
+
+    if (
+      claimed.platform === "instagram" ||
+      (claimed.platform === "facebook" && claimed.format === "reel")
+    ) {
+      for (const item of claimed.items) {
+        if (item.kind !== "video") continue;
+        const key = item.mediaId.toString();
+        const mediaDoc = mediaMap.get(key);
+        if (mediaDoc && !mediaDoc.instagramReady) {
+          const ready = await ensureSocialVideoInstagramReady(mediaDoc);
+          mediaMap.set(key, ready);
+        }
       }
     }
 

@@ -43,13 +43,13 @@ export async function POST(request: Request) {
     const mimeType = normalizeMediaMime(file.type, file.name);
     if (!inferMediaKindFromMime(mimeType)) {
       return NextResponse.json(
-        { message: "Der Planer unterstützt JPG, PNG, MP4 und MOV." },
+        { message: "Der Planer unterstützt JPG, PNG, MP4, MOV, M4V, WebM und MKV." },
         { status: 400 },
       );
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const saved = await saveSocialMediaToWebdav({
+    const { asset, videoConversion } = await saveSocialMediaToWebdav({
       ownerUsername: account.username,
       originalName: file.name,
       mimeType,
@@ -59,7 +59,10 @@ export async function POST(request: Request) {
       durationSec: parseOptionalPositiveNumber(formData.get("durationSec")),
     });
 
-    return NextResponse.json({ media: serializeMediaAsset(saved) });
+    return NextResponse.json({
+      media: serializeMediaAsset(asset),
+      ...(videoConversion ? { videoConversion } : {}),
+    });
   } catch (err) {
     console.error("[social-publisher] Media upload error:", err);
     return NextResponse.json(

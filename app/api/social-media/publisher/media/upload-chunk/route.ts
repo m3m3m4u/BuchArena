@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     const normalizedMime = normalizeMediaMime(rawMime, originalName);
     if (chunkIndex === 0 && !inferMediaKindFromMime(normalizedMime)) {
       return NextResponse.json(
-        { message: "Der Planer unterstützt JPG, PNG, MP4 und MOV." },
+        { message: "Der Planer unterstützt JPG, PNG, MP4, MOV, M4V, WebM und MKV." },
         { status: 400 },
       );
     }
@@ -143,7 +143,7 @@ export async function POST(request: Request) {
       }
 
       const combined = Buffer.concat(parts, totalSize);
-      const saved = await saveSocialMediaToWebdav({
+      const { asset, videoConversion } = await saveSocialMediaToWebdav({
         ownerUsername: account.username,
         originalName: meta.originalName || originalName,
         mimeType: meta.mimeType || normalizedMime,
@@ -154,7 +154,10 @@ export async function POST(request: Request) {
       });
 
       await cleanupChunks(prefix, totalChunks);
-      return NextResponse.json({ media: serializeMediaAsset(saved) });
+      return NextResponse.json({
+        media: serializeMediaAsset(asset),
+        ...(videoConversion ? { videoConversion } : {}),
+      });
     } catch (assembleErr) {
       await cleanupChunks(prefix, totalChunks);
       throw assembleErr;

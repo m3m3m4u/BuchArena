@@ -12,6 +12,10 @@ import {
   type SocialPostFormat,
   type SocialPostStatus,
 } from "@/lib/social-publisher";
+import {
+  normalizeVideoForInstagram,
+  type VideoNormalizationSummary,
+} from "@/lib/social-publisher-video";
 
 export type SocialAccountDoc = {
   _id?: ObjectId;
@@ -47,6 +51,7 @@ export type SocialMediaAssetDoc = {
   width?: number;
   height?: number;
   durationSec?: number;
+  instagramReady?: boolean;
   createdAt: Date;
 };
 
@@ -231,12 +236,16 @@ export function sanitizePublisherPathSegment(raw: string): string {
 export function normalizeMediaMime(mimeType: string, fileName: string): string {
   const clean = (mimeType || "").split(";")[0].trim().toLowerCase();
   if (clean === "image/jpg") return "image/jpeg";
+  if (clean === "video/mov") return "video/quicktime";
   if (clean) return clean;
   const ext = fileName.split(".").pop()?.toLowerCase() ?? "";
   if (ext === "jpg" || ext === "jpeg") return "image/jpeg";
   if (ext === "png") return "image/png";
   if (ext === "mp4") return "video/mp4";
   if (ext === "mov") return "video/quicktime";
+  if (ext === "m4v") return "video/x-m4v";
+  if (ext === "webm") return "video/webm";
+  if (ext === "mkv") return "video/x-matroska";
   return "";
 }
 
@@ -245,6 +254,9 @@ function extensionForMime(mimeType: string, originalName: string): string {
   if (mimeType === "image/png") return "png";
   if (mimeType === "video/mp4") return "mp4";
   if (mimeType === "video/quicktime") return "mov";
+  if (mimeType === "video/x-m4v") return "m4v";
+  if (mimeType === "video/webm") return "webm";
+  if (mimeType === "video/x-matroska") return "mkv";
   const ext = originalName.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "");
   return ext || "bin";
 }
@@ -257,24 +269,53 @@ export async function saveSocialMediaToWebdav(opts: {
   width?: number;
   height?: number;
   durationSec?: number;
-}): Promise<SocialMediaAssetDoc> {
+}): Promise<{ asset: SocialMediaAssetDoc; videoConversion?: VideoNormalizationSummary }> {
   const normalizedMime = normalizeMediaMime(opts.mimeType, opts.originalName);
   const kind = inferMediaKindFromMime(normalizedMime);
   if (!kind) {
     throw new Error(
-      "Nicht unterstütztes Dateiformat. Erlaubt sind JPG, PNG, MP4 und MOV.",
+      "Nicht unterstütztes Dateiformat. Erlaubt sind JPG, PNG, MP4, MOV, M4V, WebM und MKV.",
     );
+  }
+
+  let finalBuffer = opts.buffer;
+  let finalMime = normalizedMime;
+  let finalWidth = opts.width;
+  let finalHeight = opts.height;
+  let finalDurationSec = opts.durationSec;
+  let instagramReady: boolean | undefined;
+  let videoConversion: VideoNormalizationSummary | undefined;
+
+  if (kind === "video") {
+    const normalized = await normalizeVideoForInstagram(opts.buffer, opts.originalName);
+    finalBuffer = normalized.buffer;
+    finalMime = normalized.mimeType;
+    finalWidth = normalized.width ?? finalWidth;
+    finalHeight = normalized.height ?? finalHeight;
+    finalDurationSec = normalized.durationSec ?? finalDurationSec;
+    instagramReady = true;
+    videoConversion = { action: normalized.action, reasons: normalized.reasons };
+    if (normalized.action !== "keep") {
+      console.info("[social-publisher] Video für Instagram normalisiert:", {
+        owner: opts.ownerUsername,
+        originalName: opts.originalName,
+        action: normalized.action,
+        reasons: normalized.reasons,
+        inputBytes: opts.buffer.byteLength,
+        outputBytes: finalBuffer.byteLength,
+      });
+    }
   }
 
   const uploadDir = getWebdavUploadDir();
   const safeUser = sanitizePublisherPathSegment(opts.ownerUsername);
-  const ext = extensionForMime(normalizedMime, opts.originalName);
+  const ext = extensionForMime(finalMime, opts.originalName);
   const fileName = `${Date.now()}-${randomUUID()}.${ext}`;
   const remoteDir = `/${uploadDir}/social-publisher/${safeUser}`;
   const remotePath = `${remoteDir}/${fileName}`;
 
   // Use the same bounded WebDAV requests and retries as the chunk uploader.
-  if (!(await davPut(remotePath.slice(1), opts.buffer, normalizedMime))) {
+  if (!(await davPut(remotePath.slice(1), finalBuffer, finalMime))) {
     throw new Error("WebDAV ist nicht konfiguriert.");
   }
 
@@ -284,19 +325,119 @@ export async function saveSocialMediaToWebdav(opts: {
     originalName: opts.originalName || fileName,
     fileName,
     remotePath,
-    mimeType: normalizedMime,
-    size: opts.buffer.byteLength,
-    ...(typeof opts.width === "number" && opts.width > 0 ? { width: Math.round(opts.width) } : {}),
-    ...(typeof opts.height === "number" && opts.height > 0 ? { height: Math.round(opts.height) } : {}),
-    ...(typeof opts.durationSec === "number" && opts.durationSec > 0
-      ? { durationSec: Math.round(opts.durationSec * 10) / 10 }
+    mimeType: finalMime,
+    size: finalBuffer.byteLength,
+    ...(typeof finalWidth === "number" && finalWidth > 0 ? { width: Math.round(finalWidth) } : {}),
+    ...(typeof finalHeight === "number" && finalHeight > 0 ? { height: Math.round(finalHeight) } : {}),
+    ...(typeof finalDurationSec === "number" && finalDurationSec > 0
+      ? { durationSec: Math.round(finalDurationSec * 10) / 10 }
       : {}),
+    ...(instagramReady ? { instagramReady: true } : {}),
     createdAt: new Date(),
   };
 
   const col = await getSocialMediaCollection();
   const res = await col.insertOne(doc);
-  return { ...doc, _id: res.insertedId };
+  return {
+    asset: { ...doc, _id: res.insertedId },
+    ...(videoConversion ? { videoConversion } : {}),
+  };
+}
+
+export async function ensureSocialVideoInstagramReady<T extends SocialMediaAssetDoc>(
+  asset: T,
+): Promise<T> {
+  if (asset.kind !== "video" || asset.instagramReady === true) {
+    return asset;
+  }
+
+  const client = getWebdavClient();
+  const raw = (await client.getFileContents(asset.remotePath, {
+    format: "binary",
+  })) as Buffer | ArrayBuffer | Uint8Array;
+  const sourceBuffer = Buffer.isBuffer(raw)
+    ? raw
+    : raw instanceof ArrayBuffer
+      ? Buffer.from(raw)
+      : Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength);
+
+  const normalized = await normalizeVideoForInstagram(
+    sourceBuffer,
+    asset.originalName || asset.fileName,
+  );
+
+  const mediaCol = await getSocialMediaCollection();
+  if (normalized.action === "keep") {
+    const patch: Partial<SocialMediaAssetDoc> = {
+      instagramReady: true,
+      mimeType: "video/mp4",
+      ...(typeof normalized.width === "number" && normalized.width > 0
+        ? { width: Math.round(normalized.width) }
+        : {}),
+      ...(typeof normalized.height === "number" && normalized.height > 0
+        ? { height: Math.round(normalized.height) }
+        : {}),
+      ...(typeof normalized.durationSec === "number" && normalized.durationSec > 0
+        ? { durationSec: Math.round(normalized.durationSec * 10) / 10 }
+        : {}),
+    };
+    if (asset._id) {
+      await mediaCol.updateOne({ _id: asset._id }, { $set: patch });
+    }
+    return { ...asset, ...patch };
+  }
+
+  const uploadDir = getWebdavUploadDir();
+  const safeUser = sanitizePublisherPathSegment(asset.ownerUsername);
+  const newFileName = `${Date.now()}-${randomUUID()}.mp4`;
+  const newRemotePath = `/${uploadDir}/social-publisher/${safeUser}/${newFileName}`;
+
+  if (!(await davPut(newRemotePath.slice(1), normalized.buffer, "video/mp4"))) {
+    throw new Error("WebDAV ist nicht konfiguriert.");
+  }
+
+  const patch: Partial<SocialMediaAssetDoc> = {
+    fileName: newFileName,
+    remotePath: newRemotePath,
+    mimeType: "video/mp4",
+    size: normalized.buffer.byteLength,
+    instagramReady: true,
+    ...(typeof normalized.width === "number" && normalized.width > 0
+      ? { width: Math.round(normalized.width) }
+      : {}),
+    ...(typeof normalized.height === "number" && normalized.height > 0
+      ? { height: Math.round(normalized.height) }
+      : {}),
+    ...(typeof normalized.durationSec === "number" && normalized.durationSec > 0
+      ? { durationSec: Math.round(normalized.durationSec * 10) / 10 }
+      : {}),
+  };
+
+  if (!asset._id) {
+    return { ...asset, ...patch };
+  }
+
+  const previous = await mediaCol.findOneAndUpdate(
+    { _id: asset._id, remotePath: asset.remotePath },
+    { $set: patch },
+    { returnDocument: "before" },
+  );
+
+  if (!previous) {
+    await deleteWebdavAssetSafe(newRemotePath);
+    const current = await mediaCol.findOne({ _id: asset._id });
+    return (current as T | null) ?? { ...asset, ...patch };
+  }
+
+  await deleteWebdavAssetSafe(previous.remotePath);
+  console.info("[social-publisher] Bestands-Video für Instagram normalisiert:", {
+    mediaId: asset._id.toString(),
+    action: normalized.action,
+    reasons: normalized.reasons,
+    inputBytes: sourceBuffer.byteLength,
+    outputBytes: normalized.buffer.byteLength,
+  });
+  return { ...previous, ...patch } as T;
 }
 
 export function serializeMediaAsset(doc: SocialMediaAssetDoc) {
@@ -311,6 +452,7 @@ export function serializeMediaAsset(doc: SocialMediaAssetDoc) {
     width: doc.width ?? null,
     height: doc.height ?? null,
     durationSec: doc.durationSec ?? null,
+    ...(doc.kind === "video" ? { instagramReady: Boolean(doc.instagramReady) } : {}),
     previewUrl: `/api/social-media/publisher/media/${id}`,
     createdAt: doc.createdAt,
   };

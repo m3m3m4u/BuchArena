@@ -1,16 +1,25 @@
+export interface VideoConversionInfo {
+  action: "keep" | "remux" | "transcode";
+  reasons: string[];
+}
+
 export function sendUpload<T>(
   body: FormData,
   signal: AbortSignal,
   onProgress: (fraction: number) => void,
   chunked = false,
+  options?: {
+    isVideo?: boolean;
+    onConversion?: (conversion: VideoConversionInfo) => void;
+  },
 ): Promise<T | undefined> {
   return new Promise((resolve, reject) => {
     signal.throwIfAborted();
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/social-media/publisher/media/" + (chunked ? "upload-chunk" : "upload"));
     xhr.responseType = "json";
-    // The last video chunk also assembles and saves the entire video.
-    xhr.timeout = chunked ? 600_000 : 180_000;
+    // The last video chunk and direct video uploads may also transcode for Instagram.
+    xhr.timeout = chunked || options?.isVideo ? 600_000 : 180_000;
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable && event.total) onProgress(event.loaded / event.total);
     };
@@ -28,6 +37,9 @@ export function sendUpload<T>(
       if (xhr.status < 200 || xhr.status >= 300 || (!data?.media && !(chunked && data?.received))) {
         reject(new Error(data?.message || `Upload fehlgeschlagen (HTTP ${xhr.status}).`));
         return;
+      }
+      if (data?.videoConversion) {
+        options?.onConversion?.(data.videoConversion as VideoConversionInfo);
       }
       resolve(data.media);
     };

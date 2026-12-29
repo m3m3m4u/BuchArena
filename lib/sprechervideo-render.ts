@@ -386,7 +386,9 @@ export async function renderSprechervideoVariant(
       "-b:a",
       "192k",
       "-movflags",
-      "+faststart",
+      "+faststart+negative_cts_offsets",
+      "-use_editlist",
+      "0",
       outPath,
     );
 
