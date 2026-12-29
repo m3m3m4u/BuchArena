@@ -22,10 +22,12 @@ async function Recommendation({ params, searchParams }: { params: Promise<{ code
   const t = (await getRequestDictionary()).platformUi.affiliates;
   const { code } = await params;
   const { kurs } = await searchParams;
-  const destination = typeof kurs === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(kurs) && kurs.length <= 200 ? `/schreibwerkstatt/kurse/${kurs}` : "/";
+  const destination = typeof kurs === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(kurs) && kurs.length <= 200 ? `/schreibwerkstatt/kurse/${kurs}` : "/schreibwerkstatt";
   const affiliate = await findAffiliate(await getSwDatabase(), code);
   if (!affiliate) return <><h1>{t.recInactiveTitle}</h1><Link className="button button-primary" href={destination}>{t.recDiscoverCourses}</Link></>;
-  if (await currentUser(await headers())) return <><h1>{t.recSignedInTitle}</h1><p>{t.recSignedInBody}</p><Link className="button button-primary" href={destination}>{t.recContinueCourses}</Link></>;
+  const signedInUser = await currentUser(await headers());
+  if (signedInUser?.managedByUserId) return <><h1>{t.recDiscoverCourses}</h1><Link className="button button-primary" href={destination}>{t.recContinueCourses}</Link></>;
+  if (signedInUser && signedInUser._id === affiliate._id) return <><h1>{t.recSignedInTitle}</h1><p>{t.recSignedInBody}</p><Link className="button button-primary" href={destination}>{t.recContinueCourses}</Link></>;
   return <><p className="eyebrow">{t.recEyebrow}</p><h1>{t.recTitle}</h1><p>{t.recIntro.replace("{days}", String(AFFILIATE_DAYS)).replace("{rate}", String(AFFILIATE_RATE_BPS / 100))}</p><ReferralConsent code={code} destination={destination} /></>;
 }
 

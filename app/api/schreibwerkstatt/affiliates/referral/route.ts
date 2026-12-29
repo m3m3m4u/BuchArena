@@ -5,16 +5,21 @@ import { apiError, readBody, requireOrigin, RequestError } from "@/lib/schreibwe
 import { currentUser } from "@/lib/schreibwerkstatt/auth";
 import { getSwDatabase } from "@/lib/schreibwerkstatt/db/client";
 import { AFFILIATE_COOKIE, referralConsentSchema, referralToken } from "@/lib/schreibwerkstatt/domain/affiliates";
-import { acceptReferral, referralHash } from "@/lib/schreibwerkstatt/db/affiliates";
+import { acceptReferral, revokeReferral } from "@/lib/schreibwerkstatt/db/affiliates";
 
 export async function POST(request: NextRequest) {
   try {
     requireOrigin(request);
     const input = referralConsentSchema.safeParse(await readBody(request, 1024));
     if (!input.success) throw new RequestError(400);
-    // Existing accounts cannot be retroactively assigned to an affiliate.
-    if (await currentUser(request.headers)) throw new RequestError(403);
-    const result = await acceptReferral(await getSwDatabase(), input.data.code, referralToken(request.headers));
+    const user = await currentUser(request.headers);
+    if (user?.managedByUserId) throw new RequestError(403);
+    const result = await acceptReferral(
+      await getSwDatabase(),
+      input.data.code,
+      referralToken(request.headers),
+      user?._id ?? null,
+    );
     const response = NextResponse.json({ accepted: true }, { headers: { "Cache-Control": "private, no-store" } });
     response.cookies.set(AFFILIATE_COOKIE, result.token, { httpOnly: true, secure: siteOrigin().startsWith("https:"), sameSite: "lax", path: "/", expires: result.expiresAt });
     return response;
@@ -23,8 +28,8 @@ export async function POST(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   try {
     requireOrigin(request);
-    const token = referralToken(request.headers);
-    if (token) await (await getSwDatabase()).collection<{ _id: string }>("sw_affiliate_visits").deleteOne({ _id: referralHash(token) });
+    const user = await currentUser(request.headers);
+    await revokeReferral(await getSwDatabase(), referralToken(request.headers), user?._id ?? null);
     const response = NextResponse.json({ removed: true }, { headers: { "Cache-Control": "private, no-store" } });
     response.cookies.set(AFFILIATE_COOKIE, "", { httpOnly: true, secure: siteOrigin().startsWith("https:"), sameSite: "lax", path: "/", maxAge: 0 });
     return response;

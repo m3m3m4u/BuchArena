@@ -56,6 +56,25 @@ export function saleShareStages(match: Document = {}): Document[] {
     },
     {
       $set: {
+        effectiveAffiliateId: {
+          $cond: [
+            { $ne: [{ $type: "$affiliateId" }, "missing"] },
+            "$affiliateId",
+            {
+              $cond: [
+                {
+                  $and: [
+                    { $gt: [{ $size: "$referralDocs" }, 0] },
+                    { $gte: ["$purchasedAt", "$referral.createdAt"] },
+                    { $lt: ["$purchasedAt", "$referral.expiresAt"] },
+                  ],
+                },
+                "$referral.affiliateId",
+                null,
+              ],
+            },
+          ],
+        },
         validAmounts: {
           $and: [
             { $gte: ["$amountCents", 0] },
@@ -77,13 +96,11 @@ export function saleShareStages(match: Document = {}): Document[] {
         },
         hasAffiliate: {
           $and: [
-            { $gt: [{ $size: "$referralDocs" }, 0] },
+            { $eq: [{ $type: "$effectiveAffiliateId" }, "string"] },
             "$validAmounts",
-            { $gte: ["$purchasedAt", "$referral.createdAt"] },
-            { $lt: ["$purchasedAt", "$referral.expiresAt"] },
-            { $ne: ["$userId", "$referral.affiliateId"] },
-            { $ne: ["$creatorId", "$referral.affiliateId"] },
-            { $not: [{ $in: ["$referral.affiliateId", "$sellerDocs.userId"] }] },
+            { $ne: ["$userId", "$effectiveAffiliateId"] },
+            { $ne: ["$creatorId", "$effectiveAffiliateId"] },
+            { $not: [{ $in: ["$effectiveAffiliateId", "$sellerDocs.userId"] }] },
           ],
         },
       },

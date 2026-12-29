@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@napi-rs/canvas", "sharp"],
   async rewrites() {
     return [
+      { source: "/r/:code", destination: "/schreibwerkstatt/empfehlung/:code" },
       { source: "/schreibwerkstatt/r/:code", destination: "/schreibwerkstatt/empfehlung/:code" },
     ];
   },

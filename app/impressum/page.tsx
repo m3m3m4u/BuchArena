@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RevokeReferral } from "@/components/schreibwerkstatt/referral-consent";
 import { AD_BUDGET_TERMS_PATH } from "@/lib/werbebudget-terms";
 
 export default function ImpressumPage() {
@@ -205,7 +206,7 @@ export default function ImpressumPage() {
             <li><strong>Widerrufsformular:</strong> Bei Nutzung des Formulars unter{" "}
               <Link href="/schreibwerkstatt/widerruf" className="text-arena-link underline">Vertrag widerrufen</Link>{" "}
               speichern wir Name, Vertragsangabe, Erklärung, serverseitigen Eingangszeitpunkt und Bearbeitungsstatus sowie bei gewünschter E-Mail-Bestätigung die angegebene E-Mail-Adresse.</li>
-            <li><strong>Affiliate-Programm:</strong> Auf Empfehlungsseiten wird der Empfehlungs-Cookie <code>bucharena_sw_referral</code> erst nach ausdrücklicher Einwilligung gesetzt (Laufzeit 30 Tage). Auf dem Server speichern wir ausschließlich einen kryptografischen Hash des Tokens; offene Besuchsdatensätze werden nach 30 Tagen automatisch gelöscht. Die Zuordnung gilt einmalig für eine Neuregistrierung und kann jederzeit widerrufen werden.</li>
+            <li id="affiliate"><strong>Affiliate-Programm:</strong> Auf Empfehlungsseiten wird der Empfehlungs-Cookie <code>bucharena_sw_referral</code> erst nach ausdrücklicher Einwilligung gesetzt (Laufzeit 30 Tage). Auf dem Server speichern wir ausschließlich einen kryptografischen Hash des Tokens; offene Besuchsdatensätze werden nach 30 Tagen automatisch gelöscht. Es gilt das Last-Touch-Prinzip (der zuletzt angenommene Empfehlungslink) für neue und bestehende BuchArena-Konten; die Zuordnung kann jederzeit widerrufen werden.<div className="mt-2"><RevokeReferral buttonClassName="btn btn-sm" /></div></li>
           </ul>
         </div>
 

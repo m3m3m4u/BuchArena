@@ -2,6 +2,7 @@ export const runtime = "nodejs";
 import { siteOrigin } from "@/lib/schreibwerkstatt/domain/site-url";
 import { apiError, requireOrigin, requireUser, readBody, RequestError } from "@/lib/schreibwerkstatt/api";
 import { checkoutInputSchema } from "@/lib/schreibwerkstatt/domain/payments";
+import { referralToken } from "@/lib/schreibwerkstatt/domain/affiliates";
 import { getSwDatabase } from "@/lib/schreibwerkstatt/db/client";
 import { createCheckout } from "@/lib/schreibwerkstatt/db/payments";
 import { getStripe, stripePaymentsAvailable } from "@/lib/schreibwerkstatt/stripe";
@@ -20,6 +21,7 @@ export async function POST(request: Request) {
       getStripe(),
       siteOrigin(),
       process.env.STRIPE_MODE === "live",
+      referralToken(request.headers),
     );
     return Response.json(checkout, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {

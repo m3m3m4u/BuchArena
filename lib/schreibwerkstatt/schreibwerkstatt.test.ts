@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { SW_COLLECTIONS } from "./db/collection-names";
 import { emptyDraft, localDraftSchema } from "./domain/local-draft";
 import { publicationIssues } from "./domain/publication";
-import { retainedNetCents, saleRevenueSplit, AFFILIATE_RATE_BPS } from "./domain/affiliates";
+import { retainedNetCents, saleRevenueSplit, pickLatestAffiliateCandidate, AFFILIATE_RATE_BPS } from "./domain/affiliates";
+import { authorSaleSchema } from "./domain/author-report";
 import { allocateCents, allocateRefund } from "./domain/payments";
 import { applyAiAssessment, quizActionSchema, applyQuizAction, learningQuizDto, learningQuizState } from "./domain/learning-quiz";
 import {
@@ -774,4 +775,78 @@ test("voucher domain validates codes, pricing, Stripe minimum, eligibility, and 
     enrollmentSchema.safeParse({ ...baseEnrollment, source: "free", voucherId: "55555555-5555-4555-8555-555555555555" }).success,
     false,
   );
+});
+
+test("pickLatestAffiliateCandidate uses Last-Touch, skips expired and self-referrals", () => {
+  const buyer = "11111111-1111-4111-8111-111111111111";
+  const affA = "22222222-2222-4222-8222-222222222222";
+  const affB = "33333333-3333-4333-8333-333333333333";
+  const now = new Date("2026-12-10T12:00:00Z");
+
+  assert.equal(pickLatestAffiliateCandidate([], buyer, now), null);
+  assert.equal(pickLatestAffiliateCandidate([null, undefined], buyer, now), null);
+
+  // Last-Touch picks candidate with latest createdAt
+  const picked = pickLatestAffiliateCandidate(
+    [
+      { affiliateId: affA, createdAt: new Date("2026-12-01T12:00:00Z"), expiresAt: new Date("2026-12-31T12:00:00Z") },
+      { affiliateId: affB, createdAt: new Date("2026-12-05T12:00:00Z"), expiresAt: new Date("2027-01-04T12:00:00Z") },
+    ],
+    buyer,
+    now,
+  );
+  assert.equal(picked?.affiliateId, affB);
+
+  // Ignores expired newer link and falls back to still-valid older link
+  const fallback = pickLatestAffiliateCandidate(
+    [
+      { affiliateId: affA, createdAt: new Date("2026-12-01T12:00:00Z"), expiresAt: new Date("2026-12-31T12:00:00Z") },
+      { affiliateId: affB, createdAt: new Date("2026-12-05T12:00:00Z"), expiresAt: new Date("2026-12-10T12:00:00Z") },
+    ],
+    buyer,
+    now,
+  );
+  assert.equal(fallback?.affiliateId, affA);
+
+  // Ignores self-referrals
+  const noSelf = pickLatestAffiliateCandidate(
+    [
+      { affiliateId: affA, createdAt: new Date("2026-12-01T12:00:00Z"), expiresAt: new Date("2026-12-31T12:00:00Z") },
+      { affiliateId: buyer, createdAt: new Date("2026-12-09T12:00:00Z"), expiresAt: new Date("2027-01-08T12:00:00Z") },
+    ],
+    buyer,
+    now,
+  );
+  assert.equal(noSelf?.affiliateId, affA);
+  assert.equal(
+    pickLatestAffiliateCandidate(
+      [{ affiliateId: buyer, createdAt: new Date("2026-12-09T12:00:00Z"), expiresAt: new Date("2027-01-08T12:00:00Z") }],
+      buyer,
+      now,
+    ),
+    null,
+  );
+});
+
+test("authorSaleSchema accepts optional affiliateId snapshot", () => {
+  const baseSale = {
+    _id: "11111111-1111-4111-8111-111111111111",
+    creatorId: "22222222-2222-4222-8222-222222222222",
+    courseId: "33333333-3333-4333-8333-333333333333",
+    userId: "44444444-4444-4444-8444-444444444444",
+    reference: "cs_test_123",
+    purchasedAt: new Date("2026-12-10T12:00:00Z"),
+    currency: "EUR" as const,
+    courseTitle: "Schreibkurs",
+    amountCents: 2900,
+    paymentStatus: "paid" as const,
+    payoutStatus: "pending" as const,
+  };
+  assert.equal(authorSaleSchema.safeParse(baseSale).success, true);
+  assert.equal(
+    authorSaleSchema.safeParse({ ...baseSale, affiliateId: "55555555-5555-4555-8555-555555555555" }).success,
+    true,
+  );
+  assert.equal(authorSaleSchema.safeParse({ ...baseSale, affiliateId: null }).success, true);
+  assert.equal(authorSaleSchema.safeParse({ ...baseSale, affiliateId: "invalid" }).success, false);
 });

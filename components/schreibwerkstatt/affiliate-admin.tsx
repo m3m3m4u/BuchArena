@@ -213,7 +213,7 @@ export function AffiliateAdmin() {
                     <strong>{row.affiliateName}</strong>
                     {row.affiliateEmail && <small>{row.affiliateEmail}</small>}
                     <small>
-                      {row.registrations} Registrierungen · {row.salesCount} Verkäufe
+                      {row.registrations} Empfehlungen · {row.salesCount} Verkäufe
                     </small>
                   </td>
                   <td>

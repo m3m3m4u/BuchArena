@@ -7,6 +7,7 @@ import {
   STANDARD_PLATFORM_RATE_BPS,
   affiliateAliasSchema,
   affiliateCodeSchema,
+  pickLatestAffiliateCandidate,
   saleRevenueSplit,
   type AdminAffiliatePayoutHistoryRow,
   type AdminAffiliatePayoutRow,
@@ -88,22 +89,55 @@ export async function findAffiliate(db: Db, code: string) {
   if (!row?.active || !await db.collection<User>("sw_users").findOne({ _id: row._id, disabledAt: { $exists: false }, deletedAt: { $exists: false }, managedByUserId: { $exists: false } })) return null;
   return row;
 }
-export async function acceptReferral(db: Db, code: string, existingToken: string | null, now = new Date()) {
+export async function acceptReferral(
+  db: Db,
+  code: string,
+  existingToken: string | null,
+  userId: string | null = null,
+  now = new Date(),
+) {
   const affiliate = await findAffiliate(db, code);
   if (!affiliate) throw new AffiliateError(404, "Dieser Empfehlungslink ist nicht mehr aktiv.");
-  // The first consented recommendation keeps its original expiry.
-  if (existingToken) {
-    const previous = await db.collection<ReferralVisit>("sw_affiliate_visits").findOne({ _id: referralHash(existingToken), expiresAt: { $gt: now } });
-    if (previous) return { token: existingToken, expiresAt: previous.expiresAt };
+  if (userId && userId === affiliate._id) {
+    throw new AffiliateError(400, "Du kannst deinen eigenen Empfehlungslink nicht für dich selbst annehmen.");
   }
   await ensureAffiliateIndexes(db);
+  // Last-Touch: replace any prior visit with the newly accepted recommendation.
+  if (existingToken) {
+    await db.collection<ReferralVisit>("sw_affiliate_visits").deleteOne({ _id: referralHash(existingToken) });
+  }
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(now.getTime() + AFFILIATE_DAYS * 86400000);
-  await db.collection<ReferralVisit>("sw_affiliate_visits").insertOne({ _id: referralHash(token), affiliateId: affiliate._id, createdAt: now, expiresAt });
+  await db.collection<ReferralVisit>("sw_affiliate_visits").insertOne({
+    _id: referralHash(token),
+    affiliateId: affiliate._id,
+    createdAt: now,
+    expiresAt,
+    ...(userId ? { userId } : {}),
+  });
+  if (userId) {
+    await db.collection<AffiliateReferral>("sw_affiliate_referrals").updateOne(
+      { _id: userId },
+      { $set: { affiliateId: affiliate._id, createdAt: now, expiresAt } },
+      { upsert: true },
+    );
+  }
   return { token, expiresAt };
 }
-/** Called only by the server's successful account-creation hook. A visit can
- * attribute one new account; login and client-provided identities cannot do so. */
+
+export async function revokeReferral(db: Db, token: string | null, userId: string | null = null) {
+  const ops: Promise<unknown>[] = [];
+  if (token) {
+    ops.push(db.collection<ReferralVisit>("sw_affiliate_visits").deleteOne({ _id: referralHash(token) }));
+  }
+  if (userId) {
+    ops.push(db.collection<AffiliateReferral>("sw_affiliate_referrals").deleteOne({ _id: userId }));
+  }
+  await Promise.all(ops);
+}
+
+/** Called by the server's successful account-creation hook. Uses Last-Touch
+ * so the latest accepted visit before registration is stored on the account. */
 export async function attributeAffiliateRegistration(db: Db, user: User, token: string | null) {
   if (!token || user.disabledAt || user.managedByUserId || !/^[a-zA-Z0-9_-]{43}$/.test(token)) return;
   const visits = db.collection<ReferralVisit>("sw_affiliate_visits");
@@ -111,7 +145,42 @@ export async function attributeAffiliateRegistration(db: Db, user: User, token: 
   if (!visit || !await db.collection<Affiliate>("sw_affiliates").findOne({ _id: visit.affiliateId, active: true }) || !await db.collection<User>("sw_users").findOne({ _id: visit.affiliateId, disabledAt: { $exists: false }, managedByUserId: { $exists: false } })) return;
   const claimed = await visits.findOneAndUpdate({ _id: visit._id, $or: [{ userId: { $exists: false } }, { userId: user._id }] }, { $set: { userId: user._id } }, { returnDocument: "after" });
   if (!claimed) return;
-  await db.collection<AffiliateReferral>("sw_affiliate_referrals").updateOne({ _id: user._id }, { $setOnInsert: { affiliateId: visit.affiliateId, createdAt: user.createdAt, expiresAt: visit.expiresAt } }, { upsert: true });
+  await db.collection<AffiliateReferral>("sw_affiliate_referrals").updateOne(
+    { _id: user._id },
+    { $set: { affiliateId: visit.affiliateId, createdAt: visit.createdAt, expiresAt: visit.expiresAt } },
+    { upsert: true },
+  );
+}
+
+/** Resolves the active Last-Touch affiliate for a purchase from either the
+ * current referral cookie visit or the buyer's saved referral record. */
+export async function resolveActiveAffiliateForPurchase(
+  db: Db,
+  userId: string,
+  token: string | null,
+  now = new Date(),
+): Promise<string | null> {
+  const validToken = token && /^[a-zA-Z0-9_-]{43}$/.test(token) ? token : null;
+  const [visit, referral] = await Promise.all([
+    validToken
+      ? db.collection<ReferralVisit>("sw_affiliate_visits").findOne({
+        _id: referralHash(validToken),
+        $or: [{ userId: { $exists: false } }, { userId }],
+      })
+      : Promise.resolve(null),
+    db.collection<AffiliateReferral>("sw_affiliate_referrals").findOne({ _id: userId }),
+  ]);
+  const winner = pickLatestAffiliateCandidate([visit, referral], userId, now);
+  if (!winner) return null;
+  const [affiliate, owner] = await Promise.all([
+    db.collection<Affiliate>("sw_affiliates").findOne({ _id: winner.affiliateId }, { projection: { _id: 1 } }),
+    db.collection<User>("sw_users").findOne(
+      { _id: winner.affiliateId, disabledAt: { $exists: false }, deletedAt: { $exists: false }, managedByUserId: { $exists: false } },
+      { projection: { _id: 1 } },
+    ),
+  ]);
+  if (!affiliate || !owner) return null;
+  return winner.affiliateId;
 }
 
 /** Derive money exclusively from the authoritative sales ledger using net
@@ -120,16 +189,40 @@ export async function attributeAffiliateRegistration(db: Db, user: User, token: 
 function saleStages(affiliateId?: string, saleId?: string): Document[] {
   return [
     { $match: { ...(saleId ? { _id: saleId } : {}), currency: "EUR", paymentStatus: { $in: ["paid", "refunded", "cancelled"] } } },
-    { $lookup: { from: "sw_affiliate_referrals", localField: "userId", foreignField: "_id", as: "referral" } },
-    { $unwind: "$referral" },
-    { $match: { ...(affiliateId ? { "referral.affiliateId": affiliateId } : {}), $expr: { $and: [
-      { $gte: ["$purchasedAt", "$referral.createdAt"] }, { $lt: ["$purchasedAt", "$referral.expiresAt"] },
-      { $ne: ["$userId", "$referral.affiliateId"] }, { $ne: ["$creatorId", "$referral.affiliateId"] },
-      { $gte: ["$amountCents", 0] }, { $lte: ["$amountCents", 10000000] },
-      { $gte: [{ $ifNull: ["$refundedCents", 0] }, 0] }, { $lte: [{ $ifNull: ["$refundedCents", 0] }, "$amountCents"] },
-    ] } } },
+    { $lookup: { from: "sw_affiliate_referrals", localField: "userId", foreignField: "_id", as: "referralDocs" } },
+    { $set: { legacyReferral: { $arrayElemAt: ["$referralDocs", 0] } } },
+    { $set: {
+      effectiveAffiliateId: {
+        $cond: [
+          { $ne: [{ $type: "$affiliateId" }, "missing"] },
+          "$affiliateId",
+          {
+            $cond: [
+              {
+                $and: [
+                  { $gt: [{ $size: "$referralDocs" }, 0] },
+                  { $gte: ["$purchasedAt", "$legacyReferral.createdAt"] },
+                  { $lt: ["$purchasedAt", "$legacyReferral.expiresAt"] },
+                ],
+              },
+              "$legacyReferral.affiliateId",
+              null,
+            ],
+          },
+        ],
+      },
+    } },
+    { $match: {
+      ...(affiliateId ? { effectiveAffiliateId: affiliateId } : { effectiveAffiliateId: { $type: "string" } }),
+      $expr: { $and: [
+        { $ne: ["$userId", "$effectiveAffiliateId"] }, { $ne: ["$creatorId", "$effectiveAffiliateId"] },
+        { $gte: ["$amountCents", 0] }, { $lte: ["$amountCents", 10000000] },
+        { $gte: [{ $ifNull: ["$refundedCents", 0] }, 0] }, { $lte: [{ $ifNull: ["$refundedCents", 0] }, "$amountCents"] },
+      ] },
+    } },
     { $lookup: { from: "sw_creators", localField: "creatorId", foreignField: "_id", as: "seller" } },
-    { $match: { $expr: { $not: [{ $in: ["$referral.affiliateId", "$seller.userId"] }] } } },
+    { $match: { $expr: { $not: [{ $in: ["$effectiveAffiliateId", "$seller.userId"] }] } } },
+    { $set: { referral: { affiliateId: "$effectiveAffiliateId" } } },
     { $lookup: { from: "sw_affiliate_payouts", localField: "_id", foreignField: "_id", as: "payout" } },
     { $match: { $or: [{ paymentStatus: { $in: ["paid", "refunded"] } }, { "payout.0": { $exists: true } }] } },
     { $set: {
@@ -197,7 +290,7 @@ type Sale = {
   commissionCents: number;
   paidCents: number;
   balanceCents: number;
-  referral: AffiliateReferral;
+  referral: { affiliateId: string };
   payout: AffiliatePayout[];
 };
 

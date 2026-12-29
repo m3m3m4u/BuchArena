@@ -23,6 +23,7 @@ export type AuthorReportQuery = z.infer<typeof authorReportQuerySchema>;
  */
 export const authorSaleSchema = z.object({
   _id: z.uuid(), creatorId: z.uuid(), courseId: z.uuid(), userId: z.uuid(),
+  affiliateId: z.uuid().nullable().optional(),
   reference: z.string().min(1).max(200), purchasedAt: z.date(), currency: z.literal("EUR"),
   courseTitle: z.string().min(1).max(200), amountCents: z.number().int().min(0).max(10_000_000),
   taxCents: z.number().int().min(0).default(0),

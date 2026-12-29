@@ -15,11 +15,12 @@ import {
   releaseOrderVoucherReservation,
   reserveDiscountVoucherForCheckout,
 } from "./vouchers";
+import { resolveActiveAffiliateForPurchase } from "./affiliates";
 
 type Gateway = Pick<Stripe, "checkout" | "paymentIntents" | "refunds" | "charges">;
 type OrderLine = { saleId: string; enrollmentId: string; courseId: string; creatorId: string; title: string; slug: string; amountCents: number };
 export type PaymentOrder = CheckoutInput & {
-  _id: string; userId: string; title: string; amountCents: number; currency: "EUR"; lines: OrderLine[];
+  _id: string; userId: string; affiliateId?: string; title: string; amountCents: number; currency: "EUR"; lines: OrderLine[];
   createdAt: Date; expiresAt: Date; integrationIdentifier: string; origin: string;
   livemode?: boolean; // Orders predating live checkout were sandbox-only.
   collectBusinessTaxId?: boolean; buyerEmail?: string; invoiceTaxCode?: string; invoiceTaxNote?: string; invoice?: CustomerInvoice;
@@ -91,7 +92,15 @@ async function consumeCheckoutLimit(db: Db, userId: string) {
   if (!row || row.count > 10) throw new PaymentError(429);
 }
 
-export async function createCheckout(db: Db, userId: string, input: CheckoutInput, stripe: Gateway, origin: string, livemode = false) {
+export async function createCheckout(
+  db: Db,
+  userId: string,
+  input: CheckoutInput,
+  stripe: Gateway,
+  origin: string,
+  livemode = false,
+  referralCookieToken: string | null = null,
+) {
   const purchaser = await buyer(db, userId);
   await ensurePaymentIndexes(db);
   const orders = db.collection<PaymentOrder>("sw_payment_orders");
@@ -128,8 +137,9 @@ export async function createCheckout(db: Db, userId: string, input: CheckoutInpu
 
     const amounts = allocateCents(amountCents, product.courses.map(course => course.priceCents));
     const now = new Date();
+    const affiliateId = await resolveActiveAffiliateForPurchase(db, userId, referralCookieToken, now);
     const candidate: PaymentOrder = {
-      ...input, _id: randomUUID(), userId, title, amountCents, currency: "EUR", origin, livemode,
+      ...input, _id: randomUUID(), userId, ...(affiliateId ? { affiliateId } : {}), title, amountCents, currency: "EUR", origin, livemode,
       buyerEmail: purchaser.email,
       collectBusinessTaxId: true,
       invoiceTaxCode, invoiceTaxNote,
@@ -217,7 +227,7 @@ async function reconcileCheckout(db: Db, stripe: Gateway, sessionId: string, liv
   const refunds = allocateRefund(current.refundedCents, order.lines.map(line => line.amountCents));
   const userExists = Boolean(await db.collection<User>("sw_users").findOne({ _id: order.userId, deletedAt: { $exists: false } }, { projection: { _id: 1 } }));
   for (const [index, line] of order.lines.entries()) {
-    const sale = authorSaleSchema.parse({ _id: line.saleId, creatorId: line.creatorId, courseId: line.courseId, userId: order.userId, reference: session.id, purchasedAt: paidAt, currency: "EUR", courseTitle: line.title, amountCents: line.amountCents, taxCents: taxes[index], paymentStatus: "paid", payoutStatus: "pending" });
+    const sale = authorSaleSchema.parse({ _id: line.saleId, creatorId: line.creatorId, courseId: line.courseId, userId: order.userId, affiliateId: order.affiliateId ?? null, reference: session.id, purchasedAt: paidAt, currency: "EUR", courseTitle: line.title, amountCents: line.amountCents, taxCents: taxes[index], paymentStatus: "paid", payoutStatus: "pending" });
     try { await db.collection<AuthorSale>("sw_sales").updateOne({ _id: sale._id }, { $setOnInsert: sale }, { upsert: true }); }
     catch (error) { if (!duplicate(error)) throw error; }
     // Absolute, monotonic refund totals prevent stale deliveries from undoing a refund.

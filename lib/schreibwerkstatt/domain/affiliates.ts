@@ -173,6 +173,31 @@ export function saleRevenueSplit(amountCents: number, refundedCents = 0, affilia
   const authorCents = netCents - affiliateCents - platformCents;
   return { retainedCents: netCents, retainedGrossCents, taxCents: retainedTaxCents, affiliateCents, authorCents, platformCents };
 }
+export type AffiliateAttributionCandidate = {
+  affiliateId: string;
+  createdAt: Date;
+  expiresAt: Date;
+};
+
+/** Selects the latest valid (Last-Touch) attribution candidate, ignoring expired entries and self-referrals. */
+export function pickLatestAffiliateCandidate(
+  candidates: readonly (AffiliateAttributionCandidate | null | undefined)[],
+  buyerUserId: string,
+  now = new Date(),
+): AffiliateAttributionCandidate | null {
+  const nowMs = now.getTime();
+  let winner: AffiliateAttributionCandidate | null = null;
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    if (candidate.affiliateId === buyerUserId) continue;
+    if (candidate.expiresAt.getTime() <= nowMs) continue;
+    if (!winner || candidate.createdAt.getTime() >= winner.createdAt.getTime()) {
+      winner = candidate;
+    }
+  }
+  return winner;
+}
+
 export function referralToken(headers: Headers) {
   const value = (headers.get("cookie") ?? "").split(";").map(value => value.trim()).find(value => value.startsWith(`${AFFILIATE_COOKIE}=`))?.slice(AFFILIATE_COOKIE.length + 1);
   return value && /^[a-zA-Z0-9_-]{43}$/.test(value) ? value : null;
