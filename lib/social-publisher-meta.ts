@@ -22,6 +22,7 @@ import {
   getSocialMediaCollection,
   getSocialPostsCollection,
   getSocialSlotsCollection,
+  toObjectId,
   type SocialPostDoc,
 } from "@/lib/social-publisher-db";
 
@@ -1043,8 +1044,9 @@ export async function checkDueFacebookReels(now: Date) {
       $unset: { facebookReelCheckAt: "", ...(clearVideoId && { remoteContainerId: "" }) },
     });
     try {
-      const account = post.accountId && await accounts.findOne({
-        _id: post.accountId, ownerUsername: post.ownerUsername, platform: "facebook", status: "active",
+      const accountObjectId = toObjectId(post.accountId);
+      const account = accountObjectId && await accounts.findOne({
+        _id: accountObjectId, ownerUsername: post.ownerUsername, platform: "facebook", status: "active",
       });
       if (!account || !post.remoteContainerId) {
         await fail("Die Facebook-Seitenverbindung fehlt oder wurde getrennt.");
@@ -1067,8 +1069,9 @@ export async function checkDueFacebookReels(now: Date) {
         continue;
       }
     } catch (error) {
-      if (error instanceof MetaGraphError && error.code === 190 && post.accountId) {
-        await accounts.updateOne({ _id: post.accountId }, {
+      const accountObjectId = toObjectId(post.accountId);
+      if (error instanceof MetaGraphError && error.code === 190 && accountObjectId) {
+        await accounts.updateOne({ _id: accountObjectId }, {
           $set: { status: "needs_reconnect", updatedAt: new Date(), lastError: "Facebook-Verbindung abgelaufen." },
         });
         await fail("Verbinde die Facebook-Seite erneut und prüfe dann das Reel.");
@@ -1127,9 +1130,10 @@ export async function publishSocialPost(
   ).replace(/\/+$/, "");
 
   try {
-    if (!claimed.accountId) throw new Error("Fehlende Kontoverbindung.");
+    const accountObjectId = toObjectId(claimed.accountId);
+    if (!accountObjectId) throw new Error("Fehlende Kontoverbindung.");
     const account = await accountsCol.findOne({
-      _id: claimed.accountId,
+      _id: accountObjectId,
       ownerUsername: claimed.ownerUsername,
       platform: claimed.platform,
     });
@@ -1146,8 +1150,14 @@ export async function publishSocialPost(
     const apiHost: "instagram" | "facebook" =
       account.authProvider === "instagram_login" ? "instagram" : "facebook";
 
-    const mediaIds = claimed.items.map((i) => i.mediaId);
-    if (claimed.coverMediaId) mediaIds.push(claimed.coverMediaId);
+    const mediaIdMap = new Map<string, ObjectId>();
+    for (const i of claimed.items) {
+      const mediaObjectId = toObjectId(i.mediaId);
+      if (mediaObjectId) mediaIdMap.set(mediaObjectId.toString(), mediaObjectId);
+    }
+    const coverObjectId = toObjectId(claimed.coverMediaId);
+    if (coverObjectId) mediaIdMap.set(coverObjectId.toString(), coverObjectId);
+    const mediaIds = [...mediaIdMap.values()];
 
     const mediaDocs = await mediaCol
       .find({
@@ -1403,10 +1413,11 @@ export async function publishSocialPost(
     const message =
       err instanceof Error ? err.message : "Unbekannter Fehler bei der Veröffentlichung.";
 
-    if (claimed.accountId && (err instanceof YouTubeReconnectError || (err instanceof MetaGraphError && err.code === 190))) {
+    const accountObjectId = toObjectId(claimed.accountId);
+    if (accountObjectId && (err instanceof YouTubeReconnectError || (err instanceof MetaGraphError && err.code === 190))) {
       await accountsCol
         .updateOne(
-          { _id: claimed.accountId },
+          { _id: accountObjectId },
           {
             $set: {
               status: "needs_reconnect",

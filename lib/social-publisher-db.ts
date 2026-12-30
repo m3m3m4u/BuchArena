@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Collection, ObjectId } from "mongodb";
+import { ObjectId, type Collection } from "mongodb";
 import { getDatabase } from "@/lib/mongodb";
 import { davPut } from "@/lib/bucharena-webdav";
 import { getWebdavClient, getWebdavUploadDir } from "@/lib/webdav-storage";
@@ -458,18 +458,39 @@ export function serializeMediaAsset(doc: SocialMediaAssetDoc) {
   };
 }
 
+export function toObjectId(value: ObjectId | string | null | undefined): ObjectId | null {
+  if (!value) return null;
+  if (value instanceof ObjectId) return value;
+  if (typeof value === "string" && ObjectId.isValid(value)) {
+    return new ObjectId(value);
+  }
+  return null;
+}
+
+export function objectIdMatchVariants(id: ObjectId): Array<ObjectId | string> {
+  return [id, id.toString()];
+}
+
 export async function enrichAndSerializePosts(
   ownerUsername: string,
   posts: SocialPostDoc[],
 ) {
   if (posts.length === 0) return [];
 
-  const accountIds = [...new Set(posts.flatMap((p) => p.accountId ? [p.accountId] : []))];
-  const mediaIds: ObjectId[] = [];
+  const accountIdMap = new Map<string, ObjectId>();
+  const mediaIdMap = new Map<string, ObjectId>();
   for (const p of posts) {
-    for (const item of p.items) mediaIds.push(item.mediaId);
-    if (p.coverMediaId) mediaIds.push(p.coverMediaId);
+    const accountObjectId = toObjectId(p.accountId);
+    if (accountObjectId) accountIdMap.set(accountObjectId.toString(), accountObjectId);
+    for (const item of p.items) {
+      const mediaObjectId = toObjectId(item.mediaId);
+      if (mediaObjectId) mediaIdMap.set(mediaObjectId.toString(), mediaObjectId);
+    }
+    const coverObjectId = toObjectId(p.coverMediaId);
+    if (coverObjectId) mediaIdMap.set(coverObjectId.toString(), coverObjectId);
   }
+  const accountIds = [...accountIdMap.values()];
+  const mediaIds = [...mediaIdMap.values()];
 
   const [accountsCol, mediaCol] = await Promise.all([
     getSocialAccountsCollection(),

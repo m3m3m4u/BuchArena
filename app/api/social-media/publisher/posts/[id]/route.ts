@@ -14,6 +14,8 @@ import {
   enrichAndSerializePosts,
   getSocialMediaCollection,
   getSocialPostsCollection,
+  objectIdMatchVariants,
+  toObjectId,
 } from "@/lib/social-publisher-db";
 
 export const runtime = "nodejs";
@@ -153,12 +155,15 @@ export async function PATCH(
           );
         }
         updatedItems.push({
-          mediaId: item.mediaId,
+          mediaId: toObjectId(item.mediaId) ?? item.mediaId,
           kind: item.kind,
           ...(alt ? { altText: alt } : {}),
         });
       } else {
-        updatedItems.push(item);
+        updatedItems.push({
+          ...item,
+          mediaId: toObjectId(item.mediaId) ?? item.mediaId,
+        });
       }
     }
     updates.items = updatedItems;
@@ -278,14 +283,23 @@ export async function DELETE(
   await postsCol.deleteOne({ _id: existing._id, ownerUsername: account.username });
 
   if (deleteMedia) {
-    const candidateIds = existing.items.map((i) => i.mediaId);
-    if (existing.coverMediaId) candidateIds.push(existing.coverMediaId);
+    const candidateIds: ObjectId[] = [];
+    for (const i of existing.items) {
+      const mediaObjectId = toObjectId(i.mediaId);
+      if (mediaObjectId) candidateIds.push(mediaObjectId);
+    }
+    const coverObjectId = toObjectId(existing.coverMediaId);
+    if (coverObjectId) candidateIds.push(coverObjectId);
 
     const mediaCol = await getSocialMediaCollection();
     for (const mediaId of candidateIds) {
+      const idVariants = objectIdMatchVariants(mediaId);
       const stillUsed = await postsCol.countDocuments({
         ownerUsername: account.username,
-        $or: [{ "items.mediaId": mediaId }, { coverMediaId: mediaId }],
+        $or: [
+          { "items.mediaId": { $in: idVariants } },
+          { coverMediaId: { $in: idVariants as ObjectId[] } },
+        ],
       });
       if (stillUsed === 0) {
         const asset = await mediaCol.findOne({

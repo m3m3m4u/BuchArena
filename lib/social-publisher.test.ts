@@ -1,4 +1,6 @@
+import { ObjectId } from "mongodb";
 import { Readable } from "node:stream";
+import { objectIdMatchVariants, toObjectId } from "./social-publisher-db";
 import { connectYouTube, uploadYouTubeVideo, youtubeScopes, YouTubeReconnectError } from "./social-publisher-youtube";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
@@ -566,4 +568,26 @@ test("YouTube: Refresh, Metadaten, WebDAV-Stream und erzwungene private Sichtbar
   assert.equal((await upload()).youtubePrivacy, "private");
   revoked = true;
   await assert.rejects(upload(), YouTubeReconnectError);
+});
+
+test("toObjectId and objectIdMatchVariants normalize string and ObjectId references", () => {
+  const id = new ObjectId("6b33d457d40f592106a8dccb");
+  const fromObj = toObjectId(id);
+  const fromStr = toObjectId(id.toString());
+
+  assert.ok(fromObj instanceof ObjectId);
+  assert.equal(fromObj.toString(), id.toString());
+  assert.ok(fromStr instanceof ObjectId);
+  assert.equal(fromStr.toString(), id.toString());
+
+  assert.equal(toObjectId("not-an-object-id"), null);
+  assert.equal(toObjectId(""), null);
+  assert.equal(toObjectId(null), null);
+  assert.equal(toObjectId(undefined), null);
+
+  const variants = objectIdMatchVariants(id);
+  assert.equal(variants.length, 2);
+  assert.ok(variants[0] instanceof ObjectId);
+  assert.equal(variants[0].toString(), id.toString());
+  assert.equal(variants[1], id.toString());
 });

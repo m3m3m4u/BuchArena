@@ -7,6 +7,7 @@ import {
   deleteWebdavAssetSafe,
   getSocialMediaCollection,
   getSocialPostsCollection,
+  objectIdMatchVariants,
   type SocialMediaAssetDoc,
 } from "@/lib/social-publisher-db";
 import { getWebdavClient } from "@/lib/webdav-storage";
@@ -170,10 +171,14 @@ export async function DELETE(
   }
 
   const postsCol = await getSocialPostsCollection();
+  const idVariants = objectIdMatchVariants(mediaId);
   const activeUsage = await postsCol.countDocuments({
     ownerUsername: account.username,
     status: { $in: ["scheduled", "publishing"] },
-    $or: [{ "items.mediaId": mediaId }, { coverMediaId: mediaId }],
+    $or: [
+      { "items.mediaId": { $in: idVariants } },
+      { coverMediaId: { $in: idVariants as ObjectId[] } },
+    ],
   });
 
   if (activeUsage > 0) {
