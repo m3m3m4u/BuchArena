@@ -32,7 +32,11 @@ import {
   IG_MAX_COLLABORATORS,
   WEEKDAY_LABELS,
   WEEKDAY_ORDER,
+  filterQueuePosts,
+  groupQueuePostsByDayAndTime,
+  isUpcomingQueueStatus,
   zonedDateTimeToUtc,
+  type QueueDayGroup,
   type YouTubeOptions,
   type ScheduleMode,
   type SocialMediaKind,
@@ -318,6 +322,8 @@ export default function SocialPublisherClient({ username, platform }: {
 
   /* ── Queue & Slot State ── */
   const [queueFilter, setQueueFilter] = useState<"all" | SocialPostStatus>("all");
+  const [queueFormatFilter, setQueueFormatFilter] = useState<"all" | SocialPostFormat>("all");
+  const [queueAccountFilter, setQueueAccountFilter] = useState<string>("all");
   const [newSlotWeekday, setNewSlotWeekday] = useState<number>(1);
   const [newSlotTime, setNewSlotTime] = useState<string>("18:00");
   const [newSlotTimezone, setNewSlotTimezone] = useState<string>(DEFAULT_PUBLISHER_TIMEZONE);
@@ -431,10 +437,164 @@ export default function SocialPublisherClient({ username, platform }: {
     [accounts, selectedAccountId],
   );
 
+  const browserTimeZone = useMemo(() => {
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || DEFAULT_PUBLISHER_TIMEZONE;
+    } catch {
+      return DEFAULT_PUBLISHER_TIMEZONE;
+    }
+  }, []);
+
+  const queueFormatOptions = useMemo<ReadonlyArray<readonly ["all" | SocialPostFormat, string]>>(() => {
+    if (isYouTube) {
+      return [
+        ["all", "Alle Arten"],
+        ["reel", "Video"],
+      ];
+    }
+    if (isFacebook) {
+      return [
+        ["all", "Alle Arten"],
+        ["reel", "Reel"],
+        ["image", "Einzelbild"],
+      ];
+    }
+    return [
+      ["all", "Alle Arten"],
+      ["reel", "Reel"],
+      ["image", "Einzelbild"],
+      ["carousel", "Karussell"],
+    ];
+  }, [isFacebook, isYouTube]);
+
+  const queueBrandOptions = useMemo(() => {
+    const map = new Map<string, string>();
+    const makeLabel = (usernameVal: string, displayNameVal: string) => {
+      const cleanUser = usernameVal.trim();
+      const cleanDisplay = displayNameVal.trim();
+      if (platform === "instagram") {
+        if (cleanDisplay && cleanDisplay.toLowerCase() !== cleanUser.toLowerCase()) {
+          return `${cleanDisplay} (@${cleanUser})`;
+        }
+        return `@${cleanUser}`;
+      }
+      return cleanDisplay || cleanUser;
+    };
+
+    for (const acc of accounts) {
+      map.set(acc.id, makeLabel(acc.username, acc.displayName));
+    }
+    for (const post of posts) {
+      if (post.account && !map.has(post.account.id)) {
+        map.set(post.account.id, makeLabel(post.account.username, post.account.displayName));
+      }
+    }
+
+    return [...map.entries()]
+      .map(([id, label]) => ({ id, label }))
+      .sort((a, b) => a.label.localeCompare(b.label, "de"));
+  }, [accounts, platform, posts]);
+
   const filteredPosts = useMemo(
-    () => queueFilter === "all" ? posts : posts.filter(post => post.status === queueFilter),
-    [posts, queueFilter],
+    () =>
+      filterQueuePosts(posts, {
+        status: queueFilter,
+        format: queueFormatFilter,
+        accountId: queueAccountFilter,
+      }),
+    [posts, queueAccountFilter, queueFilter, queueFormatFilter],
   );
+
+  const countForStatus = useCallback(
+    (status: "all" | SocialPostStatus) =>
+      filterQueuePosts(posts, {
+        status,
+        format: queueFormatFilter,
+        accountId: queueAccountFilter,
+      }).length,
+    [posts, queueAccountFilter, queueFormatFilter],
+  );
+
+  const countForFormat = useCallback(
+    (fmt: "all" | SocialPostFormat) =>
+      filterQueuePosts(posts, {
+        status: queueFilter,
+        format: fmt,
+        accountId: queueAccountFilter,
+      }).length,
+    [posts, queueAccountFilter, queueFilter],
+  );
+
+  const countForAccount = useCallback(
+    (accId: string) =>
+      filterQueuePosts(posts, {
+        status: queueFilter,
+        format: queueFormatFilter,
+        accountId: accId,
+      }).length,
+    [posts, queueFilter, queueFormatFilter],
+  );
+
+  const hasActiveQueueFilters =
+    queueFilter !== "all" || queueFormatFilter !== "all" || queueAccountFilter !== "all";
+
+  const queueSections = useMemo(() => {
+    const sections: Array<{
+      key: string;
+      title: string;
+      groups: QueueDayGroup<SocialPostItem>[];
+    }> = [];
+
+    if (queueFilter === "scheduled") {
+      const groups = groupQueuePostsByDayAndTime(filteredPosts, {
+        order: "asc",
+        mode: "upcoming",
+        timeZone: browserTimeZone,
+      });
+      if (groups.length > 0) {
+        sections.push({ key: "upcoming", title: "Geplant & anstehend", groups });
+      }
+      return sections;
+    }
+
+    if (queueFilter === "all") {
+      const upcoming = filteredPosts.filter((post) => isUpcomingQueueStatus(post.status));
+      const history = filteredPosts.filter((post) => !isUpcomingQueueStatus(post.status));
+      if (upcoming.length > 0) {
+        sections.push({
+          key: "upcoming",
+          title: "Geplant & anstehend",
+          groups: groupQueuePostsByDayAndTime(upcoming, {
+            order: "asc",
+            mode: "upcoming",
+            timeZone: browserTimeZone,
+          }),
+        });
+      }
+      if (history.length > 0) {
+        sections.push({
+          key: "history",
+          title: "Verlauf & weitere Beiträge",
+          groups: groupQueuePostsByDayAndTime(history, {
+            order: "desc",
+            mode: "history",
+            timeZone: browserTimeZone,
+          }),
+        });
+      }
+      return sections;
+    }
+
+    const groups = groupQueuePostsByDayAndTime(filteredPosts, {
+      order: "desc",
+      mode: "history",
+      timeZone: browserTimeZone,
+    });
+    if (groups.length > 0) {
+      sections.push({ key: "history", title: "", groups });
+    }
+    return sections;
+  }, [browserTimeZone, filteredPosts, queueFilter]);
 
   const hasPendingFacebookReel = isFacebook && posts.some(
     post => post.format === "reel" && (post.status === "publishing" || post.status === "scheduled"),
@@ -786,6 +946,8 @@ export default function SocialPublisherClient({ username, platform }: {
 
       setBanner({ type: "success", text: json.message || "Gespeichert!" });
       setQueueFilter("all");
+      setQueueFormatFilter("all");
+      setQueueAccountFilter("all");
       setComposerItems([]);
       setCaption("");
       setVideoTitle("");
@@ -1809,7 +1971,7 @@ export default function SocialPublisherClient({ username, platform }: {
                         onClick={() => setQueueFilter(statusKey)}
                         className={`btn btn-sm ${queueFilter === statusKey ? "btn-primary" : ""}`}
                       >
-                        {label}
+                        {label} ({countForStatus(statusKey)})
                       </button>
                     ))}
                   </div>
@@ -1822,156 +1984,292 @@ export default function SocialPublisherClient({ username, platform }: {
                   </button>
                 </div>
 
-                {filteredPosts.length === 0 ? (
-                  <p className="text-sm text-arena-muted py-4">
-                    Keine Beiträge in dieser Ansicht vorhanden.
-                  </p>
-                ) : (
-                  <div className="grid gap-3">
-                    {filteredPosts.map((post) => {
-                      const badge = STATUS_BADGES[post.status];
-                      const firstMedia = post.items[0]?.media ?? null;
-                      const isBusy = busyPostId === post.id;
+                {/* Filter nach Art & Marke */}
+                {(queueFormatOptions.length > 2 || queueBrandOptions.length > 0) && (
+                  <div className="rounded-lg border border-arena-border bg-arena-bg/40 p-3 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+                    {queueFormatOptions.length > 2 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-bold text-arena-muted mr-0.5">Art:</span>
+                        {queueFormatOptions.map(([fmtKey, fmtLabel]) => (
+                          <button
+                            key={fmtKey}
+                            type="button"
+                            onClick={() => setQueueFormatFilter(fmtKey)}
+                            className={`btn btn-sm ${queueFormatFilter === fmtKey ? "btn-primary" : ""}`}
+                          >
+                            {fmtLabel} ({countForFormat(fmtKey)})
+                          </button>
+                        ))}
+                      </div>
+                    )}
 
-                      return (
-                        <div
-                          key={post.id}
-                          className="card-base flex flex-col sm:flex-row items-start gap-4"
+                    {queueBrandOptions.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-xs font-bold text-arena-muted mr-0.5">Marke:</span>
+                        <button
+                          type="button"
+                          onClick={() => setQueueAccountFilter("all")}
+                          className={`btn btn-sm ${queueAccountFilter === "all" ? "btn-primary" : ""}`}
                         >
-                          {firstMedia?.kind === "image" ? (
-                            <img
-                              src={firstMedia.previewUrl}
-                              alt={firstMedia.originalName}
-                              className="size-20 rounded-lg object-cover border border-arena-border shrink-0"
-                            />
-                          ) : (
-                            <div className="size-20 rounded-lg bg-arena-blue/10 flex items-center justify-center shrink-0 text-arena-blue">
-                              <FilmIcon className="size-8" />
-                            </div>
-                          )}
+                          Alle Marken ({countForAccount("all")})
+                        </button>
+                        {queueBrandOptions.map((brand) => (
+                          <button
+                            key={brand.id}
+                            type="button"
+                            onClick={() => setQueueAccountFilter(brand.id)}
+                            className={`btn btn-sm ${queueAccountFilter === brand.id ? "btn-primary" : ""}`}
+                          >
+                            {brand.label} ({countForAccount(brand.id)})
+                          </button>
+                        ))}
+                      </div>
+                    )}
 
-                          <div className="min-w-0 flex-1 grid gap-1">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.cls}`}>
-                                {isFacebook && post.format === "reel" && post.status === "publishing"
-                                  ? "Facebook verarbeitet das Reel …"
-                                  : isYouTube && post.status === "published" ? "Hochgeladen" : badge.label}
-                              </span>
-                              <span className="text-xs font-bold text-arena-blue">
-                                {post.format === "image"
-                                  ? "Einzelbild"
-                                  : post.format === "carousel"
-                                    ? `Karussell (${post.items.length})`
-                                    : isYouTube ? "Video" : "Reel"}
-                              </span>
-                              {post.account && (
-                                <span className="text-xs text-arena-muted">
-                                  {platform === "instagram" && "@"}{post.account.username}
-                                </span>
-                              )}
-                              {post.isAiGenerated && (
-                                <span className="rounded-full bg-arena-blue/10 text-arena-blue px-2 py-0.5 text-xs font-semibold">
-                                  Mit KI erstellt
-                                </span>
-                              )}
-                            </div>
+                    {hasActiveQueueFilters && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQueueFilter("all");
+                          setQueueFormatFilter("all");
+                          setQueueAccountFilter("all");
+                        }}
+                        className="btn btn-sm ml-auto"
+                      >
+                        <XMarkIcon className="size-3.5" /> Filter zurücksetzen
+                      </button>
+                    )}
+                  </div>
+                )}
 
-                            <p className="m-0 text-sm line-clamp-2">
-                              {post.youtube && <strong className="block">{post.youtube.title} · {{
-                                public: "Öffentlich", private: "Privat", unlisted: "Nicht gelistet", unknown: "Sichtbarkeit prüfen",
-                              }[post.youtubePrivacy ?? post.youtube.privacyStatus]}</strong>}
-                              {post.caption || <span className="text-arena-muted">{isYouTube ? "(Ohne Beschreibung)" : "(Ohne Caption)"}</span>}
-                            </p>
-
-                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-arena-muted">
-                              {post.publishedAt ? (
-                                <span>Veröffentlicht: {formatDateTime(post.publishedAt)}</span>
-                              ) : post.scheduledFor ? (
-                                <span>Geplant für: {formatDateTime(post.scheduledFor)}</span>
-                              ) : (
-                                <span>Erstellt: {formatDateTime(post.createdAt)}</span>
-                              )}
-                              {post.collaborators.length > 0 && (
-                                <span>
-                                  Collab: {post.collaborators.map((c) => `@${c}`).join(", ")}
-                                </span>
-                              )}
-                              {post.firstComment && (
-                                <span>
-                                  1. Kommentar:{" "}
-                                  {post.firstCommentStatus === "posted"
-                                    ? "gepostet"
-                                    : post.firstCommentStatus === "failed"
-                                      ? `fehlgeschlagen (${post.firstCommentError || "Fehler"})`
-                                      : "vorgemerkt"}
-                                </span>
-                              )}
-                            </div>
-
-                            {post.errorMessage && (
-                              <p className="m-0 text-xs text-red-700 bg-red-50 rounded px-2 py-1 border border-red-200">
-                                {post.errorMessage}
-                              </p>
-                            )}
+                {filteredPosts.length === 0 ? (
+                  <div className="flex flex-wrap items-center gap-3 py-4">
+                    <p className="m-0 text-sm text-arena-muted">
+                      Keine Beiträge für die gewählten Filter vorhanden.
+                    </p>
+                    {hasActiveQueueFilters && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQueueFilter("all");
+                          setQueueFormatFilter("all");
+                          setQueueAccountFilter("all");
+                        }}
+                        className="btn btn-sm"
+                      >
+                        Filter zurücksetzen
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid gap-6">
+                    {queueSections.map((section) => (
+                      <div key={section.key} className="grid gap-4">
+                        {queueSections.length > 1 && section.title && (
+                          <div className="flex items-center gap-3">
+                            <h3 className="m-0 text-sm font-extrabold uppercase tracking-wide text-arena-blue">
+                              {section.title}
+                            </h3>
+                            <span className="h-px flex-1 bg-arena-border" />
                           </div>
+                        )}
 
-                          <div className="flex flex-wrap sm:flex-col gap-1.5 shrink-0">
-                            {post.remotePermalink && (
-                              <a
-                                href={post.remotePermalink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="btn btn-sm no-underline"
-                              >
-                                Auf {network} öffnen ↗
-                              </a>
-                            )}
-                            {(post.status === "draft" ||
-                              post.status === "scheduled" ||
-                              post.status === "failed") && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                onClick={() => void handlePublishNow(post.id)}
-                                className="btn btn-primary btn-sm"
-                              >
-                                {post.status === "failed" ? "Erneut posten" : "Jetzt posten"}
-                              </button>
-                            )}
-                            {post.status !== "publishing" && post.status !== "published" && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                onClick={() => openEditModal(post)}
-                                className="btn btn-sm"
-                              >
-                                <PencilSquareIcon className="size-4" /> Bearbeiten
-                              </button>
-                            )}
-                            {post.status === "scheduled" && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                onClick={() => void handleCancelPost(post.id)}
-                                className="btn btn-sm"
-                              >
-                                Abbrechen
-                              </button>
-                            )}
-                            {post.status !== "publishing" && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                onClick={() => void handleDeletePost(post.id)}
-                                className="btn btn-sm text-red-600"
-                              >
-                                Löschen
-                              </button>
-                            )}
+                        {section.groups.map((dayGroup) => (
+                          <div key={`${section.key}-${dayGroup.dayKey}`} className="grid gap-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-arena-border bg-arena-bg/70 px-3.5 py-2">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <CalendarDaysIcon className="size-4 text-arena-blue shrink-0" />
+                                <strong className="text-sm text-arena-blue">
+                                  {dayGroup.dayLabel}
+                                </strong>
+                                {dayGroup.relativeLabel && (
+                                  <span
+                                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                                      dayGroup.relativeLabel === "Heute"
+                                        ? "bg-arena-blue text-white"
+                                        : dayGroup.relativeLabel === "Morgen"
+                                          ? "bg-arena-blue/15 text-arena-blue"
+                                          : "bg-gray-200 text-gray-700"
+                                    }`}
+                                  >
+                                    {dayGroup.relativeLabel}
+                                  </span>
+                                )}
+                              </div>
+                              <span className="text-xs font-semibold text-arena-muted tabular-nums">
+                                {dayGroup.postCount === 1
+                                  ? "1 Beitrag"
+                                  : `${dayGroup.postCount} Beiträge`}
+                              </span>
+                            </div>
+
+                            <div className="grid gap-3 pl-1 sm:pl-2">
+                              {dayGroup.timeGroups.map((timeGroup) => (
+                                <div
+                                  key={`${section.key}-${dayGroup.dayKey}-${timeGroup.timeKey}`}
+                                  className="grid gap-2"
+                                >
+                                  <div className="flex items-center gap-2">
+                                    <ClockIcon className="size-3.5 text-arena-blue shrink-0" />
+                                    <span className="text-xs font-bold text-arena-blue tabular-nums whitespace-nowrap">
+                                      {timeGroup.timeLabel}
+                                    </span>
+                                    <span className="h-px flex-1 bg-arena-border/70" />
+                                  </div>
+
+                                  <div className="grid gap-2.5 border-l-2 border-arena-blue/20 pl-3">
+                                    {timeGroup.posts.map((post) => {
+                                      const badge = STATUS_BADGES[post.status];
+                                      const firstMedia = post.items[0]?.media ?? null;
+                                      const isBusy = busyPostId === post.id;
+
+                                      return (
+                                        <div
+                                          key={post.id}
+                                          className="card-base flex flex-col sm:flex-row items-start gap-4"
+                                        >
+                                          {firstMedia?.kind === "image" ? (
+                                            <img
+                                              src={firstMedia.previewUrl}
+                                              alt={firstMedia.originalName}
+                                              className="size-20 rounded-lg object-cover border border-arena-border shrink-0"
+                                            />
+                                          ) : (
+                                            <div className="size-20 rounded-lg bg-arena-blue/10 flex items-center justify-center shrink-0 text-arena-blue">
+                                              <FilmIcon className="size-8" />
+                                            </div>
+                                          )}
+
+                                          <div className="min-w-0 flex-1 grid gap-1">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                              <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.cls}`}>
+                                                {isFacebook && post.format === "reel" && post.status === "publishing"
+                                                  ? "Facebook verarbeitet das Reel …"
+                                                  : isYouTube && post.status === "published" ? "Hochgeladen" : badge.label}
+                                              </span>
+                                              <span className="text-xs font-bold text-arena-blue">
+                                                {post.format === "image"
+                                                  ? "Einzelbild"
+                                                  : post.format === "carousel"
+                                                    ? `Karussell (${post.items.length})`
+                                                    : isYouTube ? "Video" : "Reel"}
+                                              </span>
+                                              {post.account && (
+                                                <span className="rounded-full bg-arena-bg px-2 py-0.5 text-xs font-semibold text-arena-blue">
+                                                  {platform === "instagram" && "@"}{post.account.username}
+                                                </span>
+                                              )}
+                                              {post.isAiGenerated && (
+                                                <span className="rounded-full bg-arena-blue/10 text-arena-blue px-2 py-0.5 text-xs font-semibold">
+                                                  Mit KI erstellt
+                                                </span>
+                                              )}
+                                            </div>
+
+                                            <p className="m-0 text-sm line-clamp-2">
+                                              {post.youtube && <strong className="block">{post.youtube.title} · {{
+                                                public: "Öffentlich", private: "Privat", unlisted: "Nicht gelistet", unknown: "Sichtbarkeit prüfen",
+                                              }[post.youtubePrivacy ?? post.youtube.privacyStatus]}</strong>}
+                                              {post.caption || <span className="text-arena-muted">{isYouTube ? "(Ohne Beschreibung)" : "(Ohne Caption)"}</span>}
+                                            </p>
+
+                                            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-arena-muted">
+                                              {post.publishedAt ? (
+                                                <span>Veröffentlicht: {formatDateTime(post.publishedAt)}</span>
+                                              ) : post.scheduledFor ? (
+                                                <span>Geplant für: {formatDateTime(post.scheduledFor)}</span>
+                                              ) : (
+                                                <span>Erstellt: {formatDateTime(post.createdAt)}</span>
+                                              )}
+                                              {post.collaborators.length > 0 && (
+                                                <span>
+                                                  Collab: {post.collaborators.map((c) => `@${c}`).join(", ")}
+                                                </span>
+                                              )}
+                                              {post.firstComment && (
+                                                <span>
+                                                  1. Kommentar:{" "}
+                                                  {post.firstCommentStatus === "posted"
+                                                    ? "gepostet"
+                                                    : post.firstCommentStatus === "failed"
+                                                      ? `fehlgeschlagen (${post.firstCommentError || "Fehler"})`
+                                                      : "vorgemerkt"}
+                                                </span>
+                                              )}
+                                            </div>
+
+                                            {post.errorMessage && (
+                                              <p className="m-0 text-xs text-red-700 bg-red-50 rounded px-2 py-1 border border-red-200">
+                                                {post.errorMessage}
+                                              </p>
+                                            )}
+                                          </div>
+
+                                          <div className="flex flex-wrap sm:flex-col gap-1.5 shrink-0">
+                                            {post.remotePermalink && (
+                                              <a
+                                                href={post.remotePermalink}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="btn btn-sm no-underline"
+                                              >
+                                                Auf {network} öffnen ↗
+                                              </a>
+                                            )}
+                                            {(post.status === "draft" ||
+                                              post.status === "scheduled" ||
+                                              post.status === "failed") && (
+                                              <button
+                                                type="button"
+                                                disabled={isBusy}
+                                                onClick={() => void handlePublishNow(post.id)}
+                                                className="btn btn-primary btn-sm"
+                                              >
+                                                {post.status === "failed" ? "Erneut posten" : "Jetzt posten"}
+                                              </button>
+                                            )}
+                                            {post.status !== "publishing" && post.status !== "published" && (
+                                              <button
+                                                type="button"
+                                                disabled={isBusy}
+                                                onClick={() => openEditModal(post)}
+                                                className="btn btn-sm"
+                                              >
+                                                <PencilSquareIcon className="size-4" /> Bearbeiten
+                                              </button>
+                                            )}
+                                            {post.status === "scheduled" && (
+                                              <button
+                                                type="button"
+                                                disabled={isBusy}
+                                                onClick={() => void handleCancelPost(post.id)}
+                                                className="btn btn-sm"
+                                              >
+                                                Abbrechen
+                                              </button>
+                                            )}
+                                            {post.status !== "publishing" && (
+                                              <button
+                                                type="button"
+                                                disabled={isBusy}
+                                                onClick={() => void handleDeletePost(post.id)}
+                                                className="btn btn-sm text-red-600"
+                                              >
+                                                Löschen
+                                              </button>
+                                            )}
+                                          </div>
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        ))}
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>

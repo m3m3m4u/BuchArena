@@ -622,3 +622,205 @@ export function computeNextAvailableSlot(
     timezone: next.timezone,
   };
 }
+
+/* ── Warteschlangen-Sortierung, Filter & Tages-/Uhrzeit-Gruppierung ── */
+
+export interface QueuePostSortable {
+  id: string;
+  format: SocialPostFormat;
+  accountId: string | null;
+  status: SocialPostStatus;
+  scheduledFor: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+}
+
+export interface QueueTimeGroup<T extends QueuePostSortable> {
+  timeKey: string; // "HH:mm" oder "none"
+  timeLabel: string; // "14:00 Uhr" oder "Kein Zeitpunkt"
+  posts: T[];
+}
+
+export interface QueueDayGroup<T extends QueuePostSortable> {
+  dayKey: string; // "YYYY-MM-DD" oder "unscheduled"
+  dayLabel: string; // z. B. "Donnerstag, 31.12.2026" oder "Ohne Termin"
+  relativeLabel?: "Heute" | "Morgen" | "Gestern";
+  postCount: number;
+  timeGroups: QueueTimeGroup<T>[];
+}
+
+export function isUpcomingQueueStatus(status: SocialPostStatus): boolean {
+  return status === "scheduled" || status === "publishing";
+}
+
+export function filterQueuePosts<T extends QueuePostSortable>(
+  posts: T[],
+  filters: {
+    status: "all" | SocialPostStatus;
+    format: "all" | SocialPostFormat;
+    accountId: "all" | string;
+  },
+): T[] {
+  return posts.filter((post) => {
+    if (filters.status !== "all") {
+      if (filters.status === "scheduled") {
+        if (!isUpcomingQueueStatus(post.status)) return false;
+      } else if (post.status !== filters.status) {
+        return false;
+      }
+    }
+    if (filters.format !== "all" && post.format !== filters.format) {
+      return false;
+    }
+    if (filters.accountId !== "all" && post.accountId !== filters.accountId) {
+      return false;
+    }
+    return true;
+  });
+}
+
+function parseValidDate(iso: string | null | undefined): Date | null {
+  if (!iso) return null;
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function pad2(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
+function formatZonedDayKey(parts: { year: number; month: number; day: number }): string {
+  return `${parts.year}-${pad2(parts.month)}-${pad2(parts.day)}`;
+}
+
+function getQueueReferenceDate(
+  post: QueuePostSortable,
+  mode: "upcoming" | "history",
+): Date | null {
+  if (mode === "upcoming") {
+    return parseValidDate(post.scheduledFor);
+  }
+  if (post.status === "published") {
+    return (
+      parseValidDate(post.publishedAt) ??
+      parseValidDate(post.scheduledFor) ??
+      parseValidDate(post.createdAt)
+    );
+  }
+  if (post.status === "draft") {
+    return parseValidDate(post.scheduledFor);
+  }
+  return parseValidDate(post.scheduledFor) ?? parseValidDate(post.createdAt);
+}
+
+export function groupQueuePostsByDayAndTime<T extends QueuePostSortable>(
+  posts: T[],
+  opts: {
+    order: "asc" | "desc";
+    mode: "upcoming" | "history";
+    timeZone?: string;
+    now?: Date;
+  },
+): QueueDayGroup<T>[] {
+  const tz =
+    opts.timeZone && isValidTimeZone(opts.timeZone)
+      ? opts.timeZone
+      : DEFAULT_PUBLISHER_TIMEZONE;
+  const now = opts.now ?? new Date();
+  const nowParts = getZonedDateParts(now, tz);
+  const todayKey = formatZonedDayKey(nowParts);
+  const tomorrowKey = formatZonedDayKey(
+    getZonedDateParts(
+      new Date(Date.UTC(nowParts.year, nowParts.month - 1, nowParts.day + 1, 12, 0, 0)),
+      tz,
+    ),
+  );
+  const yesterdayKey = formatZonedDayKey(
+    getZonedDateParts(
+      new Date(Date.UTC(nowParts.year, nowParts.month - 1, nowParts.day - 1, 12, 0, 0)),
+      tz,
+    ),
+  );
+
+  const enriched = posts.map((post) => {
+    const refDate = getQueueReferenceDate(post, opts.mode);
+    const createdDate = parseValidDate(post.createdAt);
+    return {
+      post,
+      refMs: refDate ? refDate.getTime() : null,
+      refDate,
+      createdMs: createdDate ? createdDate.getTime() : 0,
+    };
+  });
+
+  enriched.sort((a, b) => {
+    if (a.refMs !== null && b.refMs === null) return -1;
+    if (a.refMs === null && b.refMs !== null) return 1;
+    if (a.refMs === null && b.refMs === null) {
+      if (b.createdMs !== a.createdMs) return b.createdMs - a.createdMs;
+      return a.post.id.localeCompare(b.post.id);
+    }
+    const diff = opts.order === "asc" ? a.refMs! - b.refMs! : b.refMs! - a.refMs!;
+    if (diff !== 0) return diff;
+    const createdDiff =
+      opts.order === "asc" ? a.createdMs - b.createdMs : b.createdMs - a.createdMs;
+    if (createdDiff !== 0) return createdDiff;
+    return a.post.id.localeCompare(b.post.id);
+  });
+
+  const dayMap = new Map<
+    string,
+    {
+      group: QueueDayGroup<T>;
+      timeMap: Map<string, QueueTimeGroup<T>>;
+    }
+  >();
+  const dayOrder: string[] = [];
+
+  for (const entry of enriched) {
+    let dayKey = "unscheduled";
+    let dayLabel = "Ohne Termin";
+    let relativeLabel: QueueDayGroup<T>["relativeLabel"];
+    let timeKey = "none";
+    let timeLabel = "Kein Zeitpunkt";
+
+    if (entry.refDate) {
+      const p = getZonedDateParts(entry.refDate, tz);
+      dayKey = formatZonedDayKey(p);
+      dayLabel = `${WEEKDAY_LABELS[p.weekday]}, ${pad2(p.day)}.${pad2(p.month)}.${p.year}`;
+      if (dayKey === todayKey) relativeLabel = "Heute";
+      else if (dayKey === tomorrowKey) relativeLabel = "Morgen";
+      else if (dayKey === yesterdayKey) relativeLabel = "Gestern";
+      timeKey = `${pad2(p.hour)}:${pad2(p.minute)}`;
+      timeLabel = `${timeKey} Uhr`;
+    }
+
+    let dayBucket = dayMap.get(dayKey);
+    if (!dayBucket) {
+      dayBucket = {
+        group: {
+          dayKey,
+          dayLabel,
+          ...(relativeLabel ? { relativeLabel } : {}),
+          postCount: 0,
+          timeGroups: [],
+        },
+        timeMap: new Map(),
+      };
+      dayMap.set(dayKey, dayBucket);
+      dayOrder.push(dayKey);
+    }
+
+    let timeGroup = dayBucket.timeMap.get(timeKey);
+    if (!timeGroup) {
+      timeGroup = { timeKey, timeLabel, posts: [] };
+      dayBucket.timeMap.set(timeKey, timeGroup);
+      dayBucket.group.timeGroups.push(timeGroup);
+    }
+
+    timeGroup.posts.push(entry.post);
+    dayBucket.group.postCount += 1;
+  }
+
+  return dayOrder.map((key) => dayMap.get(key)!.group);
+}

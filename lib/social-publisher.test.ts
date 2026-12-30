@@ -11,7 +11,9 @@ import {
   buildReelContainerParams,
   buildSingleImageContainerParams,
   computeNextAvailableSlot,
+  filterQueuePosts,
   getUpcomingSlotPreviews,
+  groupQueuePostsByDayAndTime,
   normalizeCollaborators,
   validateInstagramPostInput,
 } from "./social-publisher";
@@ -590,4 +592,179 @@ test("toObjectId and objectIdMatchVariants normalize string and ObjectId referen
   assert.ok(variants[0] instanceof ObjectId);
   assert.equal(variants[0].toString(), id.toString());
   assert.equal(variants[1], id.toString());
+});
+
+test("filterQueuePosts combines status, format, and brand filters", () => {
+  const posts = [
+    {
+      id: "1",
+      format: "reel" as const,
+      accountId: "brand-a",
+      status: "scheduled" as const,
+      scheduledFor: "2026-12-30T15:00:00Z",
+      publishedAt: null,
+      createdAt: "2026-12-29T10:00:00Z",
+    },
+    {
+      id: "2",
+      format: "reel" as const,
+      accountId: "brand-b",
+      status: "publishing" as const,
+      scheduledFor: "2026-12-30T14:00:00Z",
+      publishedAt: null,
+      createdAt: "2026-12-29T11:00:00Z",
+    },
+    {
+      id: "3",
+      format: "image" as const,
+      accountId: "brand-a",
+      status: "scheduled" as const,
+      scheduledFor: "2026-12-31T13:00:00Z",
+      publishedAt: null,
+      createdAt: "2026-12-29T12:00:00Z",
+    },
+    {
+      id: "4",
+      format: "carousel" as const,
+      accountId: "brand-a",
+      status: "published" as const,
+      scheduledFor: "2026-12-28T13:00:00Z",
+      publishedAt: "2026-12-28T13:01:00Z",
+      createdAt: "2026-12-27T12:00:00Z",
+    },
+  ];
+
+  // "scheduled" schließt laufende "publishing"-Jobs ein
+  assert.deepEqual(
+    filterQueuePosts(posts, { status: "scheduled", format: "all", accountId: "all" }).map((p) => p.id),
+    ["1", "2", "3"],
+  );
+  assert.deepEqual(
+    filterQueuePosts(posts, { status: "scheduled", format: "reel", accountId: "all" }).map((p) => p.id),
+    ["1", "2"],
+  );
+  assert.deepEqual(
+    filterQueuePosts(posts, { status: "scheduled", format: "reel", accountId: "brand-a" }).map((p) => p.id),
+    ["1"],
+  );
+  assert.deepEqual(
+    filterQueuePosts(posts, { status: "published", format: "carousel", accountId: "brand-a" }).map((p) => p.id),
+    ["4"],
+  );
+  assert.deepEqual(
+    filterQueuePosts(posts, { status: "all", format: "all", accountId: "brand-a" }).map((p) => p.id),
+    ["1", "3", "4"],
+  );
+});
+
+test("groupQueuePostsByDayAndTime sorts upcoming ascending and history descending by day and time", () => {
+  // 2026-12-30T12:00:00Z = 30.12.2026, 13:00 in Europe/Vienna (CET = UTC+1)
+  const now = new Date("2026-12-30T12:00:00Z");
+
+  const upcoming = [
+    {
+      id: "later-day",
+      format: "image" as const,
+      accountId: "a",
+      status: "scheduled" as const,
+      scheduledFor: "2026-12-31T13:00:00Z", // 31.12. 14:00 Wien (Morgen)
+      publishedAt: null,
+      createdAt: "2026-12-29T08:00:00Z",
+    },
+    {
+      id: "today-14",
+      format: "reel" as const,
+      accountId: "a",
+      status: "scheduled" as const,
+      scheduledFor: "2026-12-30T13:00:00Z", // 30.12. 14:00 Wien (Heute)
+      publishedAt: null,
+      createdAt: "2026-12-29T09:00:00Z",
+    },
+    {
+      id: "today-10-b",
+      format: "reel" as const,
+      accountId: "b",
+      status: "scheduled" as const,
+      scheduledFor: "2026-12-30T09:00:00Z", // 30.12. 10:00 Wien (Heute)
+      publishedAt: null,
+      createdAt: "2026-12-29T10:00:00Z",
+    },
+    {
+      id: "today-10-a",
+      format: "image" as const,
+      accountId: "a",
+      status: "scheduled" as const,
+      scheduledFor: "2026-12-30T09:00:00Z", // 30.12. 10:00 Wien (Heute, gleiche Uhrzeit)
+      publishedAt: null,
+      createdAt: "2026-12-29T09:30:00Z",
+    },
+  ];
+
+  const groupedUpcoming = groupQueuePostsByDayAndTime(upcoming, {
+    order: "asc",
+    mode: "upcoming",
+    timeZone: "Europe/Vienna",
+    now,
+  });
+
+  assert.equal(groupedUpcoming.length, 2);
+  assert.equal(groupedUpcoming[0].dayKey, "2026-12-30");
+  assert.equal(groupedUpcoming[0].relativeLabel, "Heute");
+  assert.equal(groupedUpcoming[0].postCount, 3);
+  assert.deepEqual(
+    groupedUpcoming[0].timeGroups.map((tg) => [tg.timeLabel, tg.posts.map((p) => p.id)]),
+    [
+      ["10:00 Uhr", ["today-10-a", "today-10-b"]],
+      ["14:00 Uhr", ["today-14"]],
+    ],
+  );
+  assert.equal(groupedUpcoming[1].dayKey, "2026-12-31");
+  assert.equal(groupedUpcoming[1].relativeLabel, "Morgen");
+  assert.equal(groupedUpcoming[1].timeGroups[0].timeLabel, "14:00 Uhr");
+
+  const history = [
+    {
+      id: "draft-no-date",
+      format: "image" as const,
+      accountId: "a",
+      status: "draft" as const,
+      scheduledFor: null,
+      publishedAt: null,
+      createdAt: "2026-12-30T11:00:00Z",
+    },
+    {
+      id: "old-pub",
+      format: "image" as const,
+      accountId: "a",
+      status: "published" as const,
+      scheduledFor: "2026-12-28T13:00:00Z",
+      publishedAt: "2026-12-28T13:05:00Z",
+      createdAt: "2026-12-27T10:00:00Z",
+    },
+    {
+      id: "new-pub",
+      format: "reel" as const,
+      accountId: "b",
+      status: "published" as const,
+      scheduledFor: "2026-12-29T13:00:00Z",
+      publishedAt: "2026-12-29T13:02:00Z",
+      createdAt: "2026-12-28T10:00:00Z",
+    },
+  ];
+
+  const groupedHistory = groupQueuePostsByDayAndTime(history, {
+    order: "desc",
+    mode: "history",
+    timeZone: "Europe/Vienna",
+    now,
+  });
+
+  assert.deepEqual(
+    groupedHistory.map((g) => g.dayKey),
+    ["2026-12-29", "2026-12-28", "unscheduled"],
+  );
+  assert.equal(groupedHistory[0].relativeLabel, "Gestern");
+  assert.equal(groupedHistory[0].timeGroups[0].timeLabel, "14:02 Uhr");
+  assert.equal(groupedHistory[2].dayLabel, "Ohne Termin");
+  assert.equal(groupedHistory[2].timeGroups[0].timeLabel, "Kein Zeitpunkt");
 });
