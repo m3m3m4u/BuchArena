@@ -37,6 +37,9 @@ export function LearningPlayer({ initial, labels, playerLabels, quizLabels, cert
   const next = lessons[index + 1];
   const path = `/api/schreibwerkstatt/learning/${course.slug}/${initial.lesson.id}`;
   const questionsPending = Boolean(quiz && quiz.state.phase !== "complete");
+  const questionsPendingRef = useRef(questionsPending);
+  questionsPendingRef.current = questionsPending;
+  const finishedTrailingContentRef = useRef(false);
 
   function save(patch: SaveCommand): Promise<void> {
     if (blocked.current) return Promise.resolve();
@@ -69,6 +72,10 @@ export function LearningPlayer({ initial, labels, playerLabels, quizLabels, cert
           if (isQuiz && task.action === "answer" && result.quiz?.aiAvailable && result.quiz.state.active[0] === task.questionId && result.quiz.items.find((item) => item.id === result.quiz?.state.active[0])?.type === "freeText") {
             command = { action: "aiGrade", questionId: task.questionId }; continue;
           }
+          if (isQuiz && result.quiz?.state.phase === "complete" && !result.progress.completed && finishedTrailingContentRef.current) {
+            finishedTrailingContentRef.current = false;
+            command = { completed: true }; continue;
+          }
           break;
         }
       } catch (error) {
@@ -92,7 +99,13 @@ export function LearningPlayer({ initial, labels, playerLabels, quizLabels, cert
     </details>
     <div className="learning-layout">
       <article className="learning-lesson"><p className="small-label">{labels.lessonNumber.replace("{number}", String(index + 1)).replace("{total}", String(lessons.length))}</p><h1 className="detail-title">{initial.lesson.title}</h1>
-        <OrderedLessonStudy blocks={initial.lesson.blocks} sequence={sequence} activeQuestionId={quiz?.state.active[0]} complete={!quiz || quiz.state.phase === "complete" || quiz.state.phase === "deferred"} answered={Boolean(quiz?.answers[quiz?.state.active[0] ?? ""])} contentId={`learn-${initial.lesson.id}`} renderBlocks={renderInputs} renderQuiz={renderQuiz} onContentComplete={setContentComplete} />
+        <OrderedLessonStudy blocks={initial.lesson.blocks} sequence={sequence} activeQuestionId={quiz?.state.active[0]} complete={!quiz || quiz.state.phase === "complete" || quiz.state.phase === "deferred"} answered={Boolean(quiz?.answers[quiz?.state.active[0] ?? ""])} contentId={`learn-${initial.lesson.id}`} renderBlocks={renderInputs} renderQuiz={renderQuiz} onContentComplete={setContentComplete} onFinishContent={() => {
+          if (questionsPendingRef.current) {
+            finishedTrailingContentRef.current = true;
+            return;
+          }
+          if (!current.current.completed) void save({ completed: true });
+        }} />
           {error && <div className="form-error" role="alert"><p>{error}</p>{conflict ? <button className="text-button" type="button" onClick={() => window.location.reload()}>{labels.reload}</button> : <button className="text-button" type="button" onClick={() => { const patch = failed.current; blocked.current = false; if (patch) save(patch); }}>{labels.retry}</button>}</div>}
         {(!questionsPending || quiz?.state.phase === "deferred") && contentComplete && <footer className="learning-actions">
           {!questionsPending && <button className="button button-primary" type="button" disabled={saving || Boolean(error) || conflict || (!progress.completed && questionsPending)} onClick={() => save({ completed: !progress.completed })}>{progress.completed ? labels.markIncomplete : labels.markComplete}</button>}

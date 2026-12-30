@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { LocalDraft } from "@/lib/schreibwerkstatt/domain/local-draft";
 import { isQuestionReady } from "@/lib/schreibwerkstatt/domain/quiz";
 import type { Dictionary } from "@/lib/schreibwerkstatt/i18n/dictionary";
 import { LessonInputs } from "./lesson-inputs";
 import { QuizPreview, type PreviewQuizSession } from "./quiz-preview";
 import { Icon } from "./icon";
-import { lessonSequence } from "@/lib/schreibwerkstatt/domain/lesson-sequence";
+import { hasTrailingInputs, lessonSequence } from "@/lib/schreibwerkstatt/domain/lesson-sequence";
 import type { LessonInput } from "@/lib/schreibwerkstatt/domain/lesson-input";
 import { OrderedLessonStudy } from "./ordered-lesson-study";
 import { PrivacySettingsButton } from "./cookie-preferences";
@@ -23,6 +23,8 @@ export function DraftPreview({ draft, lessonId, initialBlockId, selectLesson, la
   const [completed, setCompleted] = useState<string[]>([]);
   const [quizSessions, setQuizSessions] = useState<Record<string, PreviewQuizSession>>({});
   const [videoPositions, setVideoPositions] = useState<Record<string, number>>({});
+  const previousPhases = useRef<Record<string, string | undefined>>({});
+  const finishedTrailingContent = useRef<Record<string, boolean>>({});
   const preview = labels.preview;
   const lessons = draft.lessons;
   const lesson = lessons.find((item) => item.id === lessonId) ?? lessons[0];
@@ -33,7 +35,20 @@ export function DraftPreview({ draft, lessonId, initialBlockId, selectLesson, la
   const selectedId = lesson?.id;
   function updateQuiz(session: PreviewQuizSession) {
     if (!selectedId) return;
+    const prevPhase = previousPhases.current[selectedId];
+    previousPhases.current[selectedId] = session.state.phase;
     setQuizSessions((current) => current[selectedId]?.state === session.state && current[selectedId]?.started === session.started ? current : { ...current, [selectedId]: session });
+    if (
+      audience === "enrolled" &&
+      lesson &&
+      prevPhase !== "complete" &&
+      session.state.phase === "complete" &&
+      !lesson.questions.some((q) => !isQuestionReady(q)) &&
+      (!hasTrailingInputs(lessonSequence(lesson)) || finishedTrailingContent.current[selectedId])
+    ) {
+      finishedTrailingContent.current[selectedId] = false;
+      setCompleted((current) => current.includes(selectedId) ? current : [...current, selectedId]);
+    }
     if (session.state.phase !== "complete") setCompleted((current) => current.includes(selectedId) ? current.filter((id) => id !== selectedId) : current);
   }
   const updatePosition = useCallback((id: string, seconds: number) => setVideoPositions((current) => ({ ...current, [id]: seconds })), []);
@@ -47,7 +62,16 @@ export function DraftPreview({ draft, lessonId, initialBlockId, selectLesson, la
   const renderQuiz = (hasInformation: boolean) => lesson && <QuizPreview key={`${lesson.id}-${run}`} questions={lesson.questions} labels={labels.quiz} contentId={`lesson-content-${lesson.id}`} hasInformation={hasInformation} initialSession={session} onSessionChange={updateQuiz} />;
   return <section className="draft-preview study-session" aria-label={labels.previewTitle}>
     <div className="creator-learning-preview">
-      {lesson ? <article className="learning-lesson draft-lesson-preview"><p className="small-label">{preview.lessonPosition.replace("{current}", String(index + 1)).replace("{total}", String(lessons.length))}</p><h1 className="detail-title">{lesson.title || labels.untitledLesson}</h1>{freeVideos.length > 0 && <><p>{preview.freeYoutube}</p><LessonInputs blocks={freeVideos} glossary={[]} labels={playerLabels} idPrefix={`draft-public-${lesson.id}`} /></>}{locked ? <div className="preview-locked"><Icon name="lock" /><h4>{freeVideos.length ? preview.lockedPartial : preview.lockedFull}</h4><p>{preview.lockedHint}</p><button className="button button-primary" type="button" onClick={() => setAudience("enrolled")}>{preview.simulateEnrollment}</button></div> : <OrderedLessonStudy key={`${lesson.id}-${run}-${initialBlockId ?? ""}`} blocks={lesson.blocks} sequence={sequence} activeQuestionId={activeQuestionId} complete={!requiresQuiz || session?.state.phase === "complete" || session?.state.phase === "deferred"} answered={session?.state.phase === "feedback" || (session?.state.round ?? 1) > 1} contentId={`lesson-content-${lesson.id}`} initialBlockId={initialBlockId} renderBlocks={renderInputs} renderQuiz={renderQuiz} onContentComplete={setContentComplete} />}
+      {lesson ? <article className="learning-lesson draft-lesson-preview"><p className="small-label">{preview.lessonPosition.replace("{current}", String(index + 1)).replace("{total}", String(lessons.length))}</p><h1 className="detail-title">{lesson.title || labels.untitledLesson}</h1>{freeVideos.length > 0 && <><p>{preview.freeYoutube}</p><LessonInputs blocks={freeVideos} glossary={[]} labels={playerLabels} idPrefix={`draft-public-${lesson.id}`} /></>}{locked ? <div className="preview-locked"><Icon name="lock" /><h4>{freeVideos.length ? preview.lockedPartial : preview.lockedFull}</h4><p>{preview.lockedHint}</p><button className="button button-primary" type="button" onClick={() => setAudience("enrolled")}>{preview.simulateEnrollment}</button></div> : <OrderedLessonStudy key={`${lesson.id}-${run}-${initialBlockId ?? ""}`} blocks={lesson.blocks} sequence={sequence} activeQuestionId={activeQuestionId} complete={!requiresQuiz || session?.state.phase === "complete" || session?.state.phase === "deferred"} answered={session?.state.phase === "feedback" || (session?.state.round ?? 1) > 1} contentId={`lesson-content-${lesson.id}`} initialBlockId={initialBlockId} renderBlocks={renderInputs} renderQuiz={renderQuiz} onContentComplete={setContentComplete} onFinishContent={() => {
+        if (audience !== "enrolled" || !lesson) return;
+        if (requiresQuiz && quizSessions[lesson.id]?.state.phase !== "complete") {
+          finishedTrailingContent.current[lesson.id] = true;
+          return;
+        }
+        if (!lesson.questions.some((q) => !isQuestionReady(q))) {
+          setCompleted((current) => current.includes(lesson.id) ? current : [...current, lesson.id]);
+        }
+      }} />}
       {!blockLessonChange && contentComplete && <footer className="learning-actions">{audience === "enrolled" && <><button className="button button-primary" type="button" disabled={!completed.includes(lesson.id) && (lesson.questions.some((question) => !isQuestionReady(question)) || Boolean(requiresQuiz && quizSessions[lesson.id]?.state.phase !== "complete"))} onClick={() => setCompleted((current) => current.includes(lesson.id) ? current.filter((id) => id !== lesson.id) : [...current, lesson.id])}>{completed.includes(lesson.id) ? preview.markIncomplete : preview.markComplete}</button>{requiresQuiz && quizSessions[lesson.id]?.state.phase !== "complete" && !completed.includes(lesson.id) && <p className="muted">{preview.answerQuestionsFirst}</p>}{done === lessons.length && <p role="status">{preview.allCompleted}</p>}</>}<nav className="lesson-pagination" aria-label={preview.paginationLabel}>{index > 0 && <button type="button" className="button button-secondary" disabled={blockLessonChange} onClick={() => selectLesson(lessons[index - 1].id)}>{preview.previous}</button>}{index < lessons.length - 1 && <button type="button" className="button button-secondary" disabled={blockLessonChange} onClick={() => selectLesson(lessons[index + 1].id)}>{preview.next}</button>}</nav></footer>}
       </article> : <div className="learning-lesson draft-lesson-preview"><p className="draft-empty">{labels.emptyPreview}</p></div>}
       <aside className="draft-preview-sidebar" aria-label={preview.sidebarLabel}>
@@ -64,7 +88,7 @@ export function DraftPreview({ draft, lessonId, initialBlockId, selectLesson, la
             <button type="button" aria-pressed={audience === "guest"} onClick={() => setAudience("guest")}>{preview.guest}</button>
           </div>
           <div className="preview-sidebar-actions">
-            <button className="text-button" type="button" onClick={() => { setCompleted([]); setQuizSessions({}); setVideoPositions({}); setRun((value) => value + 1); }}>{preview.resetRun}</button>
+            <button className="text-button" type="button" onClick={() => { setCompleted([]); setQuizSessions({}); setVideoPositions({}); previousPhases.current = {}; finishedTrailingContent.current = {}; setRun((value) => value + 1); }}>{preview.resetRun}</button>
             <PrivacySettingsButton />
           </div>
         </section>

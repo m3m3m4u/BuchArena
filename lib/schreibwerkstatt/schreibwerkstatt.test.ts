@@ -23,6 +23,8 @@ import { videoSource } from "./domain/video-source";
 import { hasVideoSignature } from "./domain/video-upload";
 import { isFullscreenCourseStudyPath } from "./fullscreen-study";
 import { enrollmentSchema } from "./domain/schemas";
+import { hasTrailingInputs } from "./domain/lesson-sequence";
+import { shouldAutoCompleteAfterQuiz } from "./db/lesson-completion";
 import {
   calculateVoucherPricing,
   checkVoucherEligibility,
@@ -886,4 +888,59 @@ test("isValidSwStorageKey allows storage keys for all 24 supported upload extens
   }
   assert.equal(isValidSwStorageKey(`documents/${id}/${fileId}.exe`), false);
   assert.equal(isValidSwStorageKey(`documents/../${id}/${fileId}.pdf`), false);
+});
+
+test("hasTrailingInputs and shouldAutoCompleteAfterQuiz handle lesson completion transitions", () => {
+  const b1 = "11111111-1111-4111-8111-111111111111";
+  const b2 = "22222222-2222-4222-8222-222222222222";
+  const q1 = "33333333-3333-4333-8333-333333333333";
+
+  // Pure input lesson (no questions)
+  assert.equal(hasTrailingInputs([{ kind: "input", id: b1 }, { kind: "input", id: b2 }]), false);
+  // Inputs then questions
+  assert.equal(hasTrailingInputs([{ kind: "input", id: b1 }, { kind: "question", id: q1 }]), false);
+  // Interleaved ending with question
+  assert.equal(
+    hasTrailingInputs([
+      { kind: "input", id: b1 },
+      { kind: "question", id: q1 },
+      { kind: "input", id: b2 },
+      { kind: "question", id: "44444444-4444-4444-8444-444444444444" },
+    ]),
+    false,
+  );
+  // Trailing input after last question
+  assert.equal(
+    hasTrailingInputs([
+      { kind: "input", id: b1 },
+      { kind: "question", id: q1 },
+      { kind: "input", id: b2 },
+    ]),
+    true,
+  );
+
+  const block = (id: string) => ({ id, type: "richText" as const, title: "", document: { type: "doc" as const, content: [{ type: "paragraph" }] } });
+  const question = (id: string) => ({ ...duplicateDraftQuestion(EXAMPLE_COURSE_DRAFT.lessons[1].questions[0]), id });
+
+  const lessonNoTrailing = {
+    blocks: [block(b1)],
+    questions: [question(q1)],
+    sequence: [{ kind: "input" as const, id: b1 }, { kind: "question" as const, id: q1 }],
+  };
+  const lessonWithTrailing = {
+    blocks: [block(b1), block(b2)],
+    questions: [question(q1)],
+    sequence: [
+      { kind: "input" as const, id: b1 },
+      { kind: "question" as const, id: q1 },
+      { kind: "input" as const, id: b2 },
+    ],
+  };
+
+  assert.equal(shouldAutoCompleteAfterQuiz("feedback", "complete", lessonNoTrailing), true);
+  assert.equal(shouldAutoCompleteAfterQuiz("answer", "complete", lessonNoTrailing), true);
+  assert.equal(shouldAutoCompleteAfterQuiz("complete", "complete", lessonNoTrailing), false);
+  assert.equal(shouldAutoCompleteAfterQuiz("answer", "feedback", lessonNoTrailing), false);
+  assert.equal(shouldAutoCompleteAfterQuiz("answer", "deferred", lessonNoTrailing), false);
+  assert.equal(shouldAutoCompleteAfterQuiz("feedback", "complete", lessonWithTrailing), false);
 });

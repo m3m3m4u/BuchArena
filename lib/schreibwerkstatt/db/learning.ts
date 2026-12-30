@@ -1,7 +1,7 @@
 import type { DraftLesson } from "../domain/local-draft";
 import { lessonSequence } from "../domain/lesson-sequence";
 import { questionSummaryPrompt } from "../domain/quiz";
-import { isLessonCompleted, lessonContentHash } from "./lesson-completion";
+import { isLessonCompleted, lessonContentHash, shouldAutoCompleteAfterQuiz } from "./lesson-completion";
 import type { Db } from "mongodb";
 import { enrollmentSchema, lessonProgressSchema, type Enrollment, type LessonProgress } from "../domain/schemas";
 import { publicationSchema, type Publication } from "../domain/publication";
@@ -132,9 +132,10 @@ export async function saveLearningQuiz(db: Db, userId: string, slug: string, les
   const collection = db.collection<LessonProgress>("sw_lesson_progress");
   const existing = await collection.findOne({ userId, courseId: course.id, lessonId });
   if ((existing?.version ?? 0) !== input.version) throw new LearningError(409);
+  const previousState = learningQuizState(lesson.questions, course.publication.version, existing ? lessonProgressSchema.parse(existing).quiz : undefined);
   let quiz;
   try {
-    const state = learningQuizState(lesson.questions, course.publication.version, existing ? lessonProgressSchema.parse(existing).quiz : undefined);
+    const state = previousState;
     if (input.action === "aiGrade") {
       const question = lesson.questions.find(q => q.id === input.questionId);
       const saved = state.answers[input.questionId];
@@ -156,11 +157,12 @@ export async function saveLearningQuiz(db: Db, userId: string, slug: string, les
       questionId: question.id, prompt: questionSummaryPrompt(question), publicationVersion: input.publicationVersion, ...quiz.problems![question.id],
     });
   }
+  const autoComplete = shouldAutoCompleteAfterQuiz(previousState.state.phase, quiz.state.phase, lesson);
   const now = new Date();
   try {
     const saved = await collection.findOneAndUpdate({ userId, courseId: course.id, lessonId, version: input.version }, {
-      $set: { quiz, updatedAt: now },
-      $setOnInsert: { _id: crypto.randomUUID(), userId, courseId: course.id, lessonId, completed: false, videoPositions: {}, quizStates: {}, createdAt: now }, $inc: { version: 1 },
+      $set: { quiz, ...(autoComplete ? { completed: true, completedContentHash: lessonContentHash(lesson) } : {}), updatedAt: now },
+      $setOnInsert: { _id: crypto.randomUUID(), userId, courseId: course.id, lessonId, ...(autoComplete ? {} : { completed: false }), videoPositions: {}, quizStates: {}, createdAt: now }, $inc: { version: 1 },
     }, { upsert: input.version === 0, returnDocument: "after" });
     if (!saved) throw new LearningError(409);
     return { progress: progressDto(lessonProgressSchema.parse(saved), lesson), quiz: learningQuizDto(lesson.questions, quiz, false, true) };

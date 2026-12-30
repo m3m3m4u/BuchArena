@@ -29,3 +29,8 @@ export function isInterleaved(sequence: LessonReference[]) {
   const firstQuestion = sequence.findIndex((entry) => entry.kind === "question");
   return firstQuestion >= 0 && sequence.slice(firstQuestion + 1).some((entry) => entry.kind === "input");
 }
+
+export function hasTrailingInputs(sequence: readonly LessonReference[]): boolean {
+  const lastQuestion = sequence.findLastIndex((entry) => entry.kind === "question");
+  return lastQuestion >= 0 && sequence.slice(lastQuestion + 1).some((entry) => entry.kind === "input");
+}

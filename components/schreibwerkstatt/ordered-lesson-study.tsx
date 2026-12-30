@@ -19,9 +19,9 @@ function resolveCurrentBlocks(blocks: LessonInput[], sequence: LessonReference[]
 }
 
 /** Show one input or the active question, keeping the quiz mounted between views. */
-export function OrderedLessonStudy({ blocks, sequence, activeQuestionId, complete, answered, contentId, initialBlockId, renderBlocks, renderQuiz, onContentComplete }: {
+export function OrderedLessonStudy({ blocks, sequence, activeQuestionId, complete, answered, contentId, initialBlockId, renderBlocks, renderQuiz, onContentComplete, onFinishContent }: {
   blocks: LessonInput[]; sequence: LessonReference[]; activeQuestionId?: string; complete: boolean; answered: boolean; contentId: string; initialBlockId?: string;
-  renderBlocks: (blocks: LessonInput[]) => ReactNode; renderQuiz: (hasInformation: boolean) => ReactNode; onContentComplete?: (complete: boolean) => void;
+  renderBlocks: (blocks: LessonInput[]) => ReactNode; renderQuiz: (hasInformation: boolean) => ReactNode; onContentComplete?: (complete: boolean) => void; onFinishContent?: () => void;
 }) {
   const locale = ("de" as const);
   const ui = getDictionary(locale).workshop.overview.editorUi;
@@ -55,7 +55,9 @@ export function OrderedLessonStudy({ blocks, sequence, activeQuestionId, complet
   useEffect(() => { onContentComplete?.(!needsRead); }, [needsRead, onContentComplete]);
   function advance() {
     if (currentPosition < currentBlocks.length - 1) { setPosition(currentPosition + 1); return; }
-    setRead((previous) => [...previous, key]); setReviewing(false); setPosition(0);
+    const firstFinish = complete && !read.includes(key);
+    setRead((previous) => previous.includes(key) ? previous : [...previous, key]); setReviewing(false); setPosition(0);
+    if (firstFinish) onFinishContent?.();
     requestAnimationFrame(() => quiz.current?.querySelector<HTMLElement>(".quiz-attempt")?.focus());
   }
   return <div className="ordered-lesson-study" onClickCapture={(event) => {
