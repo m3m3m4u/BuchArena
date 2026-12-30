@@ -98,7 +98,7 @@ export default function AmazonAdminClient() {
       <section className="card gap-4 font-sans">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
-            <h1 className="font-sans text-2xl font-bold text-arena-blue tracking-tight m-0">
+            <h1 className="page-title">
               Amazon-Links verwalten (Registrierte Autoren)
             </h1>
             <p className="text-arena-muted text-sm mt-1">
@@ -112,7 +112,7 @@ export default function AmazonAdminClient() {
         </div>
 
         {unclaimedExcludedCount > 0 && (
-          <div className="text-xs bg-blue-50 text-blue-800 border border-blue-200/80 rounded-xl p-3 flex items-center gap-2">
+          <div className="text-xs bg-arena-selected text-arena-blue-light border border-arena-border/80 rounded-xl p-3 flex items-center gap-2">
             <span><InformationCircleIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /></span>
             <span>
               <strong>{unclaimedExcludedCount} Bücher von Katalogautoren</strong> werden hier nicht aufgeführt, da sie bereits deine Partnerprogramm-Links nutzen.

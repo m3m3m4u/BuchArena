@@ -177,7 +177,7 @@ export default function BucharenaAdminSubmissions() {
 
   const filterBtn = (f: string) => {
     const active = filter === f;
-    return `px-3 py-1.5 rounded-lg text-[0.82rem] font-medium cursor-pointer border-none min-h-[44px] sm:min-h-0 ${active ? "bg-arena-link text-white" : "bg-[#f3f4f6] text-arena-text"}`;
+    return `px-3 py-1.5 rounded-lg text-[0.82rem] font-medium cursor-pointer border-none min-h-[44px] sm:min-h-0 ${active ? "bg-arena-link text-white" : "bg-arena-bg text-arena-text"}`;
   };
 
   return (
@@ -195,7 +195,7 @@ export default function BucharenaAdminSubmissions() {
 
         {/* Filter */}
         <div className="flex items-center gap-2 flex-wrap">
-          <FunnelIcon className="w-4 h-4 text-[#888]" /><span className="font-medium text-[0.9rem]">Status:</span>
+          <FunnelIcon className="w-4 h-4 text-arena-muted" /><span className="font-medium text-[0.9rem]">Status:</span>
           <div className="flex flex-wrap gap-1">
             <button onClick={() => setFilter("all")} className={filterBtn("all")}>Alle</button>
             <button onClick={() => setFilter("pending")} className={filterBtn("pending")}>Ausstehend</button>
@@ -213,9 +213,9 @@ export default function BucharenaAdminSubmissions() {
 
         {/* Content */}
         {loading ? (
-          <p className="text-center text-[#888] py-8">Lade Einreichungen...</p>
+          <p className="text-center text-arena-muted py-8">Lade Einreichungen...</p>
         ) : submissions.length === 0 ? (
-          <div className="text-center py-8 text-[#888]"><DocumentTextIcon className="w-10 h-10 mx-auto mb-2 text-[#ccc]" /><p>Keine Einreichungen gefunden.</p></div>
+          <div className="text-center py-8 text-arena-muted"><DocumentTextIcon className="w-10 h-10 mx-auto mb-2 text-[#ccc]" /><p>Keine Einreichungen gefunden.</p></div>
         ) : (
           <div className="grid gap-3">
             {submissions.map(sub => (
@@ -228,10 +228,10 @@ export default function BucharenaAdminSubmissions() {
                   {statusBadge(sub.status)}
                 </div>
                 <div className="grid grid-cols-2 gap-1 text-[0.82rem] mb-2 max-[500px]:grid-cols-1">
-                  <div><span className="text-[#888]">Genre:</span> {sub.genre || "-"}</div>
-                  <div><span className="text-[#888]">Alter:</span> {sub.ageRange || "-"}</div>
+                  <div><span className="text-arena-muted">Genre:</span> {sub.genre || "-"}</div>
+                  <div><span className="text-arena-muted">Alter:</span> {sub.ageRange || "-"}</div>
                   <div className="col-span-full">
-                    <span className="text-[#888]">Dateien:</span>{" "}
+                    <span className="text-arena-muted">Dateien:</span>{" "}
                     {sub.files && sub.files.length > 0
                       ? sub.files.map((f, i) => (
                           <span key={i}>
@@ -243,12 +243,12 @@ export default function BucharenaAdminSubmissions() {
                     }
                   </div>
                   <div className="col-span-full flex items-center gap-1 min-w-0">
-                    {sub.contactType === "email" ? <EnvelopeIcon className="w-3.5 h-3.5 text-[#888] shrink-0" /> : <SvgIg />}
+                    {sub.contactType === "email" ? <EnvelopeIcon className="w-3.5 h-3.5 text-arena-muted shrink-0" /> : <SvgIg />}
                     <span className="break-all">{sub.contactType === "instagram" ? sub.contact.replace(/[?#].*$/, "") : sub.contact}</span>
                   </div>
                   {sub.submittedBy && (
                     <div className="col-span-full flex items-center gap-1">
-                      <span className="text-[#888]">Hochgeladen von:</span>
+                      <span className="text-arena-muted">Hochgeladen von:</span>
                       <Link href={`/profil?user=${encodeURIComponent(sub.submittedBy)}`} className="text-arena-link no-underline hover:underline font-medium">{sub.submittedBy}</Link>
                     </div>
                   )}
@@ -265,11 +265,11 @@ export default function BucharenaAdminSubmissions() {
                       </div>
                     );
                   })()}
-                  {sub.notes && <div className="col-span-full text-[#555]">Notiz: {sub.notes}</div>}
-                  {sub.reviewNotes && <div className="col-span-full text-[#555]">Admin: {sub.reviewNotes}</div>}
+                  {sub.notes && <div className="col-span-full text-arena-muted">Notiz: {sub.notes}</div>}
+                  {sub.reviewNotes && <div className="col-span-full text-arena-muted">Admin: {sub.reviewNotes}</div>}
                 </div>
-                <div className="flex justify-between items-center border-t border-[#e5e7eb] pt-2">
-                  <span className="text-[0.75rem] text-[#888]">{fmtDate(sub.createdAt)}</span>
+                <div className="flex justify-between items-center border-t border-arena-border-light pt-2">
+                  <span className="text-[0.75rem] text-arena-muted">{fmtDate(sub.createdAt)}</span>
                   <div className="flex gap-1 flex-wrap justify-end">
                     {sub.files && sub.files.length > 1 ? (
                       sub.files.map((f, i) => (
@@ -329,7 +329,7 @@ export default function BucharenaAdminSubmissions() {
                 </select>
               </label>
               <label className="grid gap-1 text-[0.95rem]">Admin-Notizen<textarea className="input-base resize-y" rows={3} placeholder="Interne Notizen..." value={editingSubmission.reviewNotes || ""} onChange={e => setEditingSubmission({ ...editingSubmission, reviewNotes: e.target.value })} /></label>
-              <div className="text-[0.82rem] text-[#888]">
+              <div className="text-[0.82rem] text-arena-muted">
                 <p className="my-0.5"><strong>Datei:</strong> {editingSubmission.fileName} ({fmtSize(editingSubmission.fileSize)})</p>
                 <p className="my-0.5"><strong>Eingereicht am:</strong> {fmtDate(editingSubmission.createdAt)}</p>
               </div>

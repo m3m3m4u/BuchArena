@@ -197,7 +197,7 @@ export default function AdminGewinnspielePage() {
     <main className="centered-main font-sans">
       <section className="card font-sans">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-4 font-sans">
-          <h1 className="font-sans text-2xl font-bold text-arena-blue tracking-tight m-0">Gewinnspiele</h1>
+          <h1 className="page-title">Gewinnspiele</h1>
           <Link href="/admin" className="btn btn-sm font-sans">
             ← Admin
           </Link>
@@ -386,19 +386,19 @@ export default function AdminGewinnspielePage() {
                     {editId === g._id ? (
                       <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs border border-arena-border-light bg-arena-bg-light rounded-xl p-4 font-sans">
                         <label className="flex flex-col gap-1 font-sans">
-                          <span className="font-bold text-arena-blue text-[10px] uppercase">Anmeldung von</span>
+                          <span className="font-bold text-arena-blue text-xs">Anmeldung von</span>
                           <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                             value={editFields.anmeldungVon?.slice(0, 16) ?? ""}
                             onChange={(e) => setEditFields((f) => ({ ...f, anmeldungVon: e.target.value }))} />
                         </label>
                         <label className="flex flex-col gap-1 font-sans">
-                          <span className="font-bold text-arena-blue text-[10px] uppercase">Anmeldung bis</span>
+                          <span className="font-bold text-arena-blue text-xs">Anmeldung bis</span>
                           <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                             value={editFields.anmeldungBis?.slice(0, 16) ?? ""}
                             onChange={(e) => setEditFields((f) => ({ ...f, anmeldungBis: e.target.value }))} />
                         </label>
                         <label className="flex flex-col gap-1 font-sans">
-                          <span className="font-bold text-arena-blue text-[10px] uppercase">Ziehung am</span>
+                          <span className="font-bold text-arena-blue text-xs">Ziehung am</span>
                           <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                             value={editFields.ziehungAm?.slice(0, 16) ?? ""}
                             onChange={(e) => setEditFields((f) => ({ ...f, ziehungAm: e.target.value }))} />
@@ -420,19 +420,19 @@ export default function AdminGewinnspielePage() {
                         <p className="text-xs font-bold text-arena-blue mb-3">Zeiträume festlegen und Gewinnspiel aktivieren</p>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           <label className="flex flex-col gap-1 font-sans">
-                            <span className="font-bold text-arena-blue text-[10px] uppercase">Anmeldung von *</span>
+                            <span className="font-bold text-arena-blue text-xs">Anmeldung von *</span>
                             <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                               value={aktivFields.anmeldungVon}
                               onChange={(e) => setAktivFields((f) => ({ ...f, anmeldungVon: e.target.value }))} />
                           </label>
                           <label className="flex flex-col gap-1 font-sans">
-                            <span className="font-bold text-arena-blue text-[10px] uppercase">Anmeldung bis *</span>
+                            <span className="font-bold text-arena-blue text-xs">Anmeldung bis *</span>
                             <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                               value={aktivFields.anmeldungBis}
                               onChange={(e) => setAktivFields((f) => ({ ...f, anmeldungBis: e.target.value }))} />
                           </label>
                           <label className="flex flex-col gap-1 font-sans">
-                            <span className="font-bold text-arena-blue text-[10px] uppercase">Ziehung am *</span>
+                            <span className="font-bold text-arena-blue text-xs">Ziehung am *</span>
                             <input type="datetime-local" className="input-base font-normal text-xs min-h-[2rem]"
                               value={aktivFields.ziehungAm}
                               onChange={(e) => setAktivFields((f) => ({ ...f, ziehungAm: e.target.value }))} />

@@ -335,8 +335,8 @@ export async function PATCH(request: Request) {
         const conversationsCol = await getMessageConversationsCollection();
         const now = new Date();
 
-        const msgSubject = `🎉 MATCH! Buch-Match für "${offer.bookTitle}" & "${appDoc.applicantBookTitle}"`;
-        const msgBody = `Hallo ${appDoc.applicantUsername}!\n\n${account.username} hat deine Bewerbung für ein Buch-Match akzeptiert! 🎉\n\n- Buch von ${account.username}: "${offer.bookTitle}"\n- Buch von ${appDoc.applicantUsername}: "${appDoc.applicantBookTitle}"\n\nIhr könnt euch hier im Chat über Rezensionsexemplare, Veröffentlichungstermine und Verlinkungen austauschen. Viel Erfolg bei eurer gemeinsamen Buch-Vorstellung!`;
+        const msgSubject = `Buch-Match für "${offer.bookTitle}" & "${appDoc.applicantBookTitle}"`;
+        const msgBody = `Hallo ${appDoc.applicantUsername}!\n\n${account.username} hat deine Bewerbung für ein Buch-Match akzeptiert!\n\n- Buch von ${account.username}: "${offer.bookTitle}"\n- Buch von ${appDoc.applicantUsername}: "${appDoc.applicantBookTitle}"\n\nIhr könnt euch hier im Chat über Rezensionsexemplare, Veröffentlichungstermine und Verlinkungen austauschen. Viel Erfolg bei eurer gemeinsamen Buch-Vorstellung!`;
 
         const msgResult = await messagesCol.insertOne({
           senderUsername: account.username,

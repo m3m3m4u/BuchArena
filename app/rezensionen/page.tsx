@@ -47,7 +47,7 @@ export default function BucharenaReviewsPage() {
       <section className="card gap-4">
         {/* Header */}
         <div className="text-center">
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Rezensionen einreichen</h1>
+          <h1 className="page-title">Rezensionen einreichen</h1>
           <p className="font-sans mt-2 text-[0.95rem] text-arena-muted leading-relaxed">
             Kopiere einfach alle Rezensionen über dein Buch hier rein – alles, was du hast.
           </p>
@@ -80,7 +80,7 @@ export default function BucharenaReviewsPage() {
               className="input-base font-normal" placeholder="z.B. Harry Potter und der Stein der Weisen"
               required maxLength={200} disabled={submitting}
             />
-            <span className="font-sans text-xs text-[#888]">{bookTitle.length}/200 Zeichen</span>
+            <span className="font-sans text-xs text-arena-muted">{bookTitle.length}/200 Zeichen</span>
           </label>
 
           <label className="font-sans grid gap-1 text-sm font-bold text-arena-blue mt-2">
@@ -109,7 +109,7 @@ export default function BucharenaReviewsPage() {
               placeholder="Füge hier alle Rezensionen ein, die du über dein Buch hast – einfach alles rein ..."
               required maxLength={5000} disabled={submitting}
             />
-            <span className="font-sans text-xs text-[#888]">{review.length}/5000 Zeichen (mindestens 10 Zeichen erforderlich)</span>
+            <span className="font-sans text-xs text-arena-muted">{review.length}/5000 Zeichen (mindestens 10 Zeichen erforderlich)</span>
           </label>
 
           <button

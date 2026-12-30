@@ -42,7 +42,7 @@ export default function CookieBanner() {
               Aktuelle Wahl: <strong>{currentChoice === "all" ? "Alle Cookies" : "Nur notwendige"}</strong>
             </p>
           )}
-          <p className="mt-2 text-sm leading-snug text-[#444]">
+          <p className="mt-2 text-sm leading-snug text-arena-text">
             Wir verwenden <strong>notwendige Cookies</strong> für die Grundfunktionen der Seite (Login-Status, Cookie-Einwilligung).
             <strong> Optionale Cookies</strong> (z.&nbsp;B. YouTube-Embeds) werden nur mit deiner Einwilligung aktiviert.
           </p>
@@ -56,7 +56,7 @@ export default function CookieBanner() {
           </button>
 
           {showDetails && (
-            <div className="mt-2 rounded-lg bg-gray-50 p-3 text-xs text-[#555] space-y-3">
+            <div className="mt-2 rounded-lg bg-gray-50 p-3 text-xs text-arena-muted space-y-3">
               <div>
                 <p className="font-semibold mb-1">Notwendige Cookies (immer aktiv)</p>
                 <ul className="pl-4 space-y-0.5 list-disc">
@@ -74,7 +74,7 @@ export default function CookieBanner() {
             </div>
           )}
 
-          <p className="mt-2 text-xs text-[#888]">
+          <p className="mt-2 text-xs text-arena-muted">
             Details in der{" "}
             <Link href="/impressum#datenschutz" className="text-arena-link hover:underline">Datenschutzerklärung</Link>.
           </p>

@@ -204,7 +204,7 @@ export default function QuizPage() {
     return (
       <main className="top-centered-main">
         <section className="card">
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Quiz</h1>
+          <h1 className="page-title">Quiz</h1>
           {error && <p className="font-sans text-red-700 text-sm mt-4">{error}</p>}
           {!data && !error && <p className="font-sans text-arena-muted text-sm mt-4">Lade Quiz-Daten …</p>}
           {data && (
@@ -238,7 +238,7 @@ export default function QuizPage() {
       return (
         <main className="top-centered-main">
           <section className="card">
-            <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Ergebnis</h1>
+            <h1 className="page-title">Ergebnis</h1>
             <div className="rounded-lg bg-arena-bg border border-arena-border-light p-5 text-center mt-3 font-sans">
               <p className="font-sans text-3xl font-bold m-0 text-arena-blue">
                 {mcScore} Punkte
@@ -348,7 +348,7 @@ export default function QuizPage() {
               } else if (answer === mcSelected) {
                 cls += " border-arena-blue bg-arena-blue/5 ring-2 ring-arena-blue";
               } else {
-                cls += " border-arena-border-light bg-arena-bg hover:bg-[#f5f5f5]";
+                cls += " border-arena-border-light bg-arena-bg hover:bg-arena-bg-light";
               }
               return (
                 <button key={answer} className={cls} onClick={() => mcSelect(answer)}>
@@ -489,7 +489,7 @@ export default function QuizPage() {
                 } else if (isSelected) {
                   cls += " border-arena-blue bg-arena-blue/5 ring-2 ring-arena-blue cursor-pointer";
                 } else {
-                  cls += " border-arena-border-light bg-arena-bg hover:bg-[#f5f5f5] cursor-pointer";
+                  cls += " border-arena-border-light bg-arena-bg hover:bg-arena-bg-light cursor-pointer";
                 }
                 return (
                   <button

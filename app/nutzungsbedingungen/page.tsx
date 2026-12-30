@@ -17,11 +17,11 @@ export default function NutzungsbedingungenPage() {
 
         <div className="mb-8">
           <h2 className="mb-3 text-xl font-bold text-arena-blue">1. Geltungsbereich und Anbieter</h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Diese Nutzungsbedingungen regeln die Nutzung der Plattform <strong>BuchArena</strong>{" "}
             (<code>bucharena.org</code>), betrieben von:
           </p>
-          <div className="my-2 space-y-0.5 text-[#444]">
+          <div className="my-2 space-y-0.5 text-arena-text">
             <p className="m-0">Matthias Gmeiner</p>
             <p className="m-0">Herrengutgasse 16b</p>
             <p className="m-0">6923 Lauterach, Österreich</p>
@@ -35,7 +35,7 @@ export default function NutzungsbedingungenPage() {
               </a>
             </p>
           </div>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Mit der Registrierung oder Nutzung von BuchArena erklären Sie sich mit diesen
             Nutzungsbedingungen einverstanden.
           </p>
@@ -43,7 +43,7 @@ export default function NutzungsbedingungenPage() {
 
         <div className="mb-8">
           <h2 className="mb-3 text-xl text-arena-text">2. Registrierung, Nutzerkonto und Pflichten</h2>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li>
               Bestimmte Funktionen (z.&nbsp;B. Autoren-, Sprecher-, Blogger-, Testleser- oder
               Verlagsprofile, Buchverwaltung, Nachrichten und Social-Media-Tools) setzen ein
@@ -63,13 +63,13 @@ export default function NutzungsbedingungenPage() {
 
         <div className="mb-8">
           <h2 className="mb-3 text-xl text-arena-text">3. Community- und Verlagsrichtlinien</h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Die BuchArena ist eine freundliche und positive Plattform für den literarischen
             Austausch. Beleidigungen, Diskriminierung, Hassrede, Belästigung oder sonstige
             rechtswidrige Inhalte werden nicht toleriert und führen zur sofortigen Deaktivierung
             des Kontos.
           </p>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Die Registrierung und Präsentation als Verlag richtet sich ausschließlich an seriöse
             Publikumsverlage, bei denen für Autorinnen und Autoren keine Kosten anfallen.
             Druckkostenzuschussverlage oder Dienstleister mit finanzieller Beteiligung von Autoren
@@ -81,7 +81,7 @@ export default function NutzungsbedingungenPage() {
           <h2 className="mb-3 text-xl text-arena-text">
             4. Nutzerinhalte, Urheberrechte und Nutzungsrechte
           </h2>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li>
               Sie behalten sämtliche Urheber- und Eigentumsrechte an Ihren eigenen Texten,
               Buchcovern, Bildern, Audioaufnahmen und Videos.
@@ -104,7 +104,7 @@ export default function NutzungsbedingungenPage() {
           <h2 className="mb-3 text-xl text-arena-text">
             5. Social-Media-Anbindung (Instagram / Facebook / YouTube API)
           </h2>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li>
               Nutzer können optional eigene professionelle Social-Media-Konten (z.&nbsp;B.
               Instagram Business- oder Creator-Konten über Facebook Login) via OAuth verbinden, um
@@ -149,7 +149,7 @@ export default function NutzungsbedingungenPage() {
           <h2 className="mb-3 text-xl text-arena-text">
             6. Schreibwerkstatt (Onlinekurse, Käufe, Widerruf &amp; Affiliate-Programm)
           </h2>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li>
               <strong>Kurserstellung &amp; Rechte:</strong> Freigeschaltete Mitglieder können in
               der Schreibwerkstatt ohne Monatsgebühr Onlinekurse erstellen und veröffentlichen. Die
@@ -211,12 +211,12 @@ export default function NutzungsbedingungenPage() {
           <h2 className="mb-3 text-xl text-arena-text">
             7. Verfügbarkeit, Änderungen und Haftung
           </h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Die Nutzung der Grundfunktionen von BuchArena erfolgt unentgeltlich. Es besteht kein
             Rechtsanspruch auf eine ständige oder unterbrechungsfreie Verfügbarkeit. Wir behalten uns
             vor, Funktionen zu erweitern, anzupassen oder einzustellen.
           </p>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Für Schäden haften wir – außer bei Verletzung von Leben, Körper oder Gesundheit sowie bei
             zwingender gesetzlicher Haftung – ausschließlich bei Vorsatz und grober
             Fahrlässigkeit. Für Inhalte, die von Nutzern eingestellt oder über verknüpfte
@@ -227,7 +227,7 @@ export default function NutzungsbedingungenPage() {
 
         <div className="mb-8">
           <h2 className="mb-3 text-xl text-arena-text">8. Laufzeit, Sperrung und Beendigung</h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Sie können Ihr Konto und gespeicherte Inhalte jederzeit beenden bzw. deren Löschung über
             die Kontofunktionen oder per E-Mail an{" "}
             <a href="mailto:info@erklaerung-und-mehr.org" className="text-arena-link underline">
@@ -241,7 +241,7 @@ export default function NutzungsbedingungenPage() {
 
         <div className="mb-8">
           <h2 className="mb-3 text-xl text-arena-text">9. Datenschutz &amp; Schlussbestimmungen</h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Informationen zur Verarbeitung personenbezogener Daten finden Sie in unserer{" "}
             <Link href="/impressum#datenschutz" className="text-arena-link underline">
               Datenschutzerklärung

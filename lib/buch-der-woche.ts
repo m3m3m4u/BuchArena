@@ -211,7 +211,7 @@ export async function runBuchDerWocheSelection(options?: {
       targetDisplayName: string,
       role: "Autor" | "Sprecher"
     ) => {
-      const subject = "Dein Buch wurde als Buch der Woche ausgewählt! 🎉";
+      const subject = "Dein Buch wurde als Buch der Woche ausgewählt!";
       const body = `Hallo ${targetDisplayName},\n\ndein eingereichtes Buch „${winner.title}“ wurde vom System für den aktuellen Wochenzyklus (${cycleInfo.cycleStartDateStr}) als Buch der Woche ausgewählt.\n\nEs wird ab sofort auf der Startseite und auf dem Dashboard aller Mitglieder mit Video präsentiert.\n\nVielen Dank für deine Aktivität in der BuchArena!`;
 
       // 1. Interne Nachricht & messageConversations aktualisieren
@@ -285,11 +285,11 @@ export async function runBuchDerWocheSelection(options?: {
           const safeTitle = escHtml(winner.title);
           const safeAuthor = escHtml(winner.author);
           const safeSpeaker = escHtml(winner.speaker);
-          const emailSubject = `BuchArena – Dein Buch „${winner.title}“ ist Buch der Woche! 🎉`;
+          const emailSubject = `BuchArena – Dein Buch „${winner.title}“ ist Buch der Woche!`;
           const emailHtml = `
             <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);">
               <div style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); padding: 32px 24px; text-align: center; color: #ffffff;">
-                <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">Buch der Woche! 🏆</h1>
+                <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">Buch der Woche!</h1>
                 <p style="margin: 8px 0 0 0; font-size: 15px; opacity: 0.9;">Herzlichen Glückwunsch von der BuchArena</p>
               </div>
 
@@ -301,11 +301,11 @@ export async function runBuchDerWocheSelection(options?: {
 
                 <div style="background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 0 8px 8px 0; padding: 18px 20px; margin: 24px 0;">
                   <div style="font-size: 18px; font-weight: bold; color: #0f172a; margin-bottom: 6px;">
-                    📖 ${safeTitle}
+                    ${safeTitle}
                   </div>
                   <div style="font-size: 14px; color: #475569; line-height: 1.6;">
                     ✍️ <strong>Autor:</strong> ${safeAuthor}<br/>
-                    ${winner.speaker ? `🎙️ <strong>Sprecher:</strong> ${safeSpeaker}<br/>` : ""}
+                    ${winner.speaker ? `<strong>Sprecher:</strong> ${safeSpeaker}<br/>` : ""}
                     <span style="display:inline-block; margin-top: 6px; font-size: 12px; background: #e0e7ff; color: #3730a3; padding: 2px 8px; border-radius: 4px; font-weight: 600;">Rolle: ${escHtml(role)}</span>
                   </div>
                 </div>
@@ -321,7 +321,7 @@ export async function runBuchDerWocheSelection(options?: {
                 </div>
 
                 <div style="background: #f1f5f9; border-radius: 8px; padding: 14px 18px; margin-top: 24px; font-size: 13px; color: #64748b;">
-                  💡 <strong>Tipp:</strong> Du kannst deine aktuellen Einreichungen und Auslosungsstatistiken jederzeit unter <a href="${baseUrl}/lesezeichen" style="color: #2563eb; text-decoration: underline;">Lesezeichen &rarr; Buch der Woche</a> einsehen.
+                  <strong>Tipp:</strong> Du kannst deine aktuellen Einreichungen und Auslosungsstatistiken jederzeit unter <a href="${baseUrl}/lesezeichen" style="color: #2563eb; text-decoration: underline;">Lesezeichen &rarr; Buch der Woche</a> einsehen.
                 </div>
               </div>
 

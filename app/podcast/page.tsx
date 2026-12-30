@@ -62,7 +62,7 @@ export default function PodcastPage() {
   return (
     <main className="top-centered-main">
       <section className="card gap-6">
-        <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Podcast</h1>
+        <h1 className="page-title">Podcast</h1>
 
         {loading && <p className="font-sans text-arena-muted text-sm mt-4">Wird geladen …</p>}
 
@@ -81,7 +81,7 @@ export default function PodcastPage() {
               {pageFolgen.map((folge) => {
                 const ytId = extractYoutubeId(folge.youtubeUrl);
                 return (
-                  <article key={folge._id} className="card-base flex flex-col gap-3 p-4 hover:shadow-xs hover:-translate-y-0.5 transition-all duration-200">
+                  <article key={folge._id} className="card-base flex flex-col gap-3 p-4">
                     {folge.coverUrl && (
                       <Link href={`/podcast/${folge._id}`} className="block overflow-hidden rounded-lg border border-arena-border-light">
                         <NextImage width={640} height={360} unoptimized style={{ height: "auto" }}
@@ -109,7 +109,7 @@ export default function PodcastPage() {
                           <Link
                             key={`${p.username}-${p.profileType}`}
                             href={p.profilePath}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-300 text-xs text-arena-blue no-underline transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-50 hover:bg-arena-selected border border-gray-200 hover:border-blue-300 text-xs text-arena-blue no-underline transition-colors"
                             title={`${p.displayName} (${p.roleLabel})`}
                           >
                             {p.profileImage ? (

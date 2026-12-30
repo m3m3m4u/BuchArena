@@ -80,7 +80,7 @@ export default function PodcastFolgePage() {
         {folge && (
           <>
             <h1 className="page-title">{folge.title}</h1>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-arena-muted">
               {formatDate(folge.createdAt)} · {folge.views} Aufruf{folge.views !== 1 ? "e" : ""}
             </p>
 
@@ -108,7 +108,7 @@ export default function PodcastFolgePage() {
                     <Link
                       key={`${p.username}-${p.profileType}`}
                       href={p.profilePath}
-                      className="inline-flex max-w-full min-h-11 items-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-300 text-sm text-arena-blue no-underline transition-colors"
+                      className="inline-flex max-w-full min-h-11 items-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 hover:bg-arena-selected border border-gray-200 hover:border-blue-300 text-sm text-arena-blue no-underline transition-colors"
                     >
                       {p.profileImage ? (
                         <NextImage width={24} height={24} unoptimized
@@ -122,7 +122,7 @@ export default function PodcastFolgePage() {
                         </span>
                       )}
                       <span className="min-w-0 font-medium">{p.displayName}</span>
-                      <span className="text-xs text-gray-500">({p.roleLabel})</span>
+                      <span className="text-xs text-arena-muted">({p.roleLabel})</span>
                     </Link>
                   ))}
                 </div>

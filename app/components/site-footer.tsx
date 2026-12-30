@@ -63,10 +63,14 @@ export default function SiteFooter() {
     };
   }, []);
 
-  /* Close menu on outside click */
+  /* Das mobile Menü beim Verlassen oder Wechsel zur Desktopansicht schließen. */
   useEffect(() => {
     if (!menuOpen) return;
-    function handleClick(e: MouseEvent) {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function closeOnDesktop() {
+      if (desktop.matches) setMenuOpen(false);
+    }
+    function closeOutsideMenu(e: Event) {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setMenuOpen(false);
       }
@@ -77,10 +81,14 @@ export default function SiteFooter() {
         menuRef.current?.querySelector("button")?.focus();
       }
     }
-    document.addEventListener("pointerdown", handleClick);
+    desktop.addEventListener("change", closeOnDesktop);
+    document.addEventListener("pointerdown", closeOutsideMenu);
+    document.addEventListener("focusin", closeOutsideMenu);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", handleClick);
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.removeEventListener("pointerdown", closeOutsideMenu);
+      document.removeEventListener("focusin", closeOutsideMenu);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -116,22 +124,22 @@ export default function SiteFooter() {
         <div className="flex flex-wrap items-center gap-1 lg:gap-1.5 text-xs sm:text-sm">
           {/* Social media icons */}
           <div className="footer-social flex items-center gap-1 lg:gap-1.5 mr-1 lg:mr-2">
-            <a href="https://www.instagram.com/bucharena365/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-[#888] hover:text-[#E1306C] transition-colors">
+            <a href="https://www.instagram.com/bucharena365/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-arena-muted hover:text-arena-blue transition-colors">
               <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.25-2.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
             </a>
-            <a href="https://www.facebook.com/profile.php?id=61582857106661" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-[#888] hover:text-[#1877F2] transition-colors">
+            <a href="https://www.facebook.com/profile.php?id=61582857106661" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-arena-muted hover:text-arena-blue transition-colors">
               <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
             </a>
-            <a href="https://www.youtube.com/channel/UClRXr_luGtkJwoVK2N-pWHQ/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="text-[#888] hover:text-[#FF0000] transition-colors">
+            <a href="https://www.youtube.com/channel/UClRXr_luGtkJwoVK2N-pWHQ/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="text-arena-muted hover:text-arena-blue transition-colors">
               <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.84.55 9.38.55 9.38.55s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
             </a>
-            <a href="https://www.reddit.com/user/BuchArena/" target="_blank" rel="noopener noreferrer" aria-label="Reddit" className="text-[#888] hover:text-[#FF4500] transition-colors">
+            <a href="https://www.reddit.com/user/BuchArena/" target="_blank" rel="noopener noreferrer" aria-label="Reddit" className="text-arena-muted hover:text-arena-blue transition-colors">
               <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm6.34 13.2a1.8 1.8 0 0 1-.27.95 4.46 4.46 0 0 1-1.8 1.6c-1.1.6-2.6.95-4.27.95s-3.16-.35-4.27-.95a4.46 4.46 0 0 1-1.8-1.6 1.8 1.8 0 0 1-.27-.95c0-.45.17-.87.46-1.2a1.65 1.65 0 0 1-.18-.75 1.7 1.7 0 0 1 2.9-1.2c1-.6 2.22-.96 3.55-1.01l.8-3.7a.34.34 0 0 1 .4-.27l2.64.56a1.18 1.18 0 1 1-.13.6l-2.36-.5-.7 3.28c1.28.07 2.46.43 3.43 1.01a1.7 1.7 0 0 1 2.9 1.2c0 .27-.06.52-.18.75.3.33.46.75.46 1.2h-.1ZM9.5 12.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm5 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm-4.92 3.38a.33.33 0 0 1 .46 0c.47.47 1.34.7 1.96.7s1.49-.23 1.96-.7a.33.33 0 0 1 .46.47c-.6.6-1.6.9-2.42.9s-1.82-.3-2.42-.9a.33.33 0 0 1 0-.47Z"/></svg>
             </a>
-            <a href="https://www.linkedin.com/company/112014980/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-[#888] hover:text-[#0A66C2] transition-colors">
+            <a href="https://www.linkedin.com/company/112014980/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-arena-muted hover:text-arena-blue transition-colors">
               <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77A1.75 1.75 0 0 0 0 1.73v20.54A1.75 1.75 0 0 0 1.77 24h20.45A1.75 1.75 0 0 0 24 22.27V1.73A1.75 1.75 0 0 0 22.22 0Z"/></svg>
             </a>
-            <a href="https://www.tiktok.com/@bucharena" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-[#888] hover:text-black transition-colors">
+            <a href="https://www.tiktok.com/@bucharena" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="text-arena-muted hover:text-arena-blue transition-colors">
               <svg className="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M19.32 6.95A4.46 4.46 0 0 1 16.5 4.5V4h-3.23v11.25a2.62 2.62 0 1 1-1.78-2.48V9.45a5.94 5.94 0 1 0 5.05 5.88V9.9a7.65 7.65 0 0 0 4.46 1.43V8.1a4.46 4.46 0 0 1-1.68-1.15Z"/></svg>
             </a>
           </div>
@@ -165,7 +173,7 @@ export default function SiteFooter() {
               type="button"
               className="btn btn-sm flex items-center gap-1"
               onClick={() => setMenuOpen((v) => !v)}
-              aria-label="Menü"
+              aria-label={menuOpen ? "Fußmenü schließen" : "Fußmenü öffnen"}
               aria-expanded={menuOpen}
               aria-controls="footer-menu"
             >
@@ -189,7 +197,7 @@ export default function SiteFooter() {
                 {account && (
                   <>
                     <div className="my-1 border-t border-gray-100" />
-                    <div className="px-4 py-1.5 text-xs text-gray-400"><strong>{account.username}</strong></div>
+                    <div className="px-4 py-1.5 text-xs text-arena-muted wrap-anywhere"><strong>{account.username}</strong></div>
                     <button type="button" disabled={loggingOut} className="block w-full text-left px-4 py-2 text-sm hover:bg-gray-50" onClick={() => { void onLogout(); setMenuOpen(false); }}>{loggingOut ? "Wird abgemeldet…" : "Ausloggen"}</button>
                   </>
                 )}
@@ -199,7 +207,7 @@ export default function SiteFooter() {
                     <Link href="/auth" className="block px-4 py-2 text-sm font-semibold text-arena-accent hover:bg-gray-50" onClick={() => setMenuOpen(false)}>
                       Jetzt kostenlos registrieren
                     </Link>
-                    <div className="px-4 pb-1.5 text-xs text-gray-400">oder <Link href="/auth" className="underline hover:text-arena-accent" onClick={() => setMenuOpen(false)}>einloggen</Link></div>
+                    <div className="px-4 pb-1.5 text-xs text-arena-muted">oder <Link href="/auth" className="underline hover:text-arena-accent" onClick={() => setMenuOpen(false)}>einloggen</Link></div>
                   </>
                 )}
               </div>
@@ -208,10 +216,10 @@ export default function SiteFooter() {
         </div>
 
         {/* Desktop: account status */}
-        <div className="hidden lg:flex items-center gap-2.5 text-sm">
+        <div className="hidden lg:flex min-w-0 items-center gap-2.5 text-sm">
           {account ? (
             <>
-              <span className="text-xs sm:text-sm text-arena-muted">Online als <strong className="text-arena-blue">{account.username}</strong></span>
+              <span className="text-xs sm:text-sm text-arena-muted wrap-anywhere">Online als <strong className="text-arena-blue">{account.username}</strong></span>
               <button type="button" className="btn btn-sm" disabled={loggingOut} onClick={() => void onLogout()}>{loggingOut ? "Wird abgemeldet…" : "Ausloggen"}</button>
             </>
           ) : (

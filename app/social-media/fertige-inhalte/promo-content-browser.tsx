@@ -76,7 +76,7 @@ export default function PromoContentBrowser({ mediaType, title, description, ite
   const categoryPath = mediaType === "video" ? "/social-media/fertige-inhalte/reels" : "/social-media/fertige-inhalte/beitraege";
   const categoryLabel = mediaType === "video" ? "Reels" : "Beiträge";
   const categoryChipClassName =
-    "inline-flex w-fit items-center rounded-full bg-arena-blue/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue";
+    "inline-flex w-fit items-center rounded-full bg-arena-blue/10 px-3 py-1 text-xs font-semibold text-arena-blue";
   const noticeClassName = notice?.tone === "blue"
     ? "card-info text-sm leading-relaxed text-arena-text"
     : "card-tip text-sm leading-relaxed text-arena-text";
@@ -132,13 +132,13 @@ export default function PromoContentBrowser({ mediaType, title, description, ite
               <Link
                 key={item.id}
                 href={`${categoryPath}/${item.id}`}
-                className="card-base no-underline text-inherit transition-all hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5"
+                className="card-base no-underline text-inherit transition-colors hover:border-arena-blue"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="grid gap-1">
                     <span className={mediaType === "video"
-                      ? "inline-flex w-fit items-center rounded-full bg-arena-yellow/20 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue"
-                      : "inline-flex w-fit items-center rounded-full bg-arena-blue/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue"
+                      ? "inline-flex w-fit items-center rounded-full bg-arena-yellow/20 px-2.5 py-1 text-xs font-semibold text-arena-blue"
+                      : "inline-flex w-fit items-center rounded-full bg-arena-blue/10 px-2.5 py-1 text-xs font-semibold text-arena-blue"
                     }>{categoryLabel}</span>
                     <h3 className="text-lg font-bold m-0 text-arena-blue">{item.title}</h3>
                     <p className="text-sm text-arena-muted m-0">

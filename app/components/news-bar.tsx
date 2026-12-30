@@ -47,7 +47,7 @@ export default function NewsBar() {
   }
 
   return (
-    <div className="border-b border-[#c8dff7] text-sm" style={{ background: "#eaf3fc", color: "var(--color-arena-blue)" }}>
+    <div className="border-b border-arena-border-light bg-arena-bg-light text-sm text-arena-blue">
       {/* Kompakte Leiste */}
       <div className="site-shell flex items-center gap-2 py-1.5 min-h-0">
         <span className="text-base shrink-0"><NewspaperIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /></span>
@@ -63,23 +63,23 @@ export default function NewsBar() {
         <div className="flex items-center gap-1 shrink-0 ml-2">
           {posts.length > 1 && (
             <>
-              <button type="button" onClick={prev}
-                className="w-5 h-5 flex items-center justify-center rounded hover:bg-[#c8dff7] text-arena-blue font-bold text-xs leading-none">
+              <button type="button" aria-label="Vorherige Meldung" onClick={prev}
+                className="w-7 h-7 flex items-center justify-center rounded hover:bg-arena-selected text-arena-blue font-bold text-xs leading-none">
                 ‹
               </button>
-              <span className="text-xs text-gray-500 tabular-nums">{currentIndex + 1}/{posts.length}</span>
-              <button type="button" onClick={next}
-                className="w-5 h-5 flex items-center justify-center rounded hover:bg-[#c8dff7] text-arena-blue font-bold text-xs leading-none">
+              <span className="text-xs text-arena-muted tabular-nums">{currentIndex + 1}/{posts.length}</span>
+              <button type="button" aria-label="Nächste Meldung" onClick={next}
+                className="w-7 h-7 flex items-center justify-center rounded hover:bg-arena-selected text-arena-blue font-bold text-xs leading-none">
                 ›
               </button>
             </>
           )}
           <button type="button" onClick={() => setExpanded((v) => !v)}
-            className="ml-1 px-2 py-0.5 rounded border border-[#9ac4e8] text-xs hover:bg-[#c8dff7] transition-colors whitespace-nowrap">
+            className="ml-1 px-2 py-0.5 rounded border border-arena-border text-xs hover:bg-arena-selected transition-colors whitespace-nowrap">
             {expanded ? "Schließen" : "Lesen"}
           </button>
-          <button type="button" onClick={() => setDismissed(true)}
-            className="ml-1 w-5 h-5 flex items-center justify-center rounded hover:bg-[#c8dff7] text-gray-400 hover:text-gray-600 text-base leading-none font-bold">
+          <button type="button" aria-label="Meldungen ausblenden" onClick={() => setDismissed(true)}
+            className="ml-1 w-7 h-7 flex items-center justify-center rounded hover:bg-arena-selected text-arena-muted hover:text-arena-blue text-base leading-none font-bold">
             ×
           </button>
         </div>
@@ -87,10 +87,10 @@ export default function NewsBar() {
 
       {/* Ausgeklappter Vollinhalt */}
       {expanded && (
-        <div className="border-t border-[#c8dff7] bg-white">
+        <div className="border-t border-arena-border-light bg-white">
           <div className="site-shell py-5">
             <h2 className="text-lg font-bold mb-1 text-arena-blue">{post.title}</h2>
-            <p className="text-xs text-gray-400 mb-4">
+            <p className="text-xs text-arena-muted mb-4">
               {new Date(post.createdAt).toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" })}
             </p>
 

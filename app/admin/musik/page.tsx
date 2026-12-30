@@ -216,7 +216,7 @@ export default function AdminMusikPage() {
               type="file"
               accept=".mp3,audio/mpeg"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="w-full text-sm text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+              className="w-full text-sm text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-arena-selected file:text-arena-blue-light hover:file:bg-arena-blue/15 cursor-pointer"
             />
           </div>
           <div className="flex items-center gap-4">
@@ -245,7 +245,7 @@ export default function AdminMusikPage() {
       {/* SoundCloud-Formular */}
       <div className="mb-8 p-5 bg-white rounded-xl border border-gray-200 shadow-sm">
         <h2 className="text-base font-semibold text-gray-800 mb-1">Track via SoundCloud hinzufügen</h2>
-        <p className="text-sm text-gray-500 mb-4">Direkt eine SoundCloud-Track-URL eintragen – kein Datei-Upload nötig.</p>
+        <p className="text-sm text-arena-muted mb-4">Direkt eine SoundCloud-Track-URL eintragen – kein Datei-Upload nötig.</p>
         <form onSubmit={handleSoundcloud} className="grid gap-3">
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
@@ -279,9 +279,9 @@ export default function AdminMusikPage() {
         Vorhandene Tracks ({tracks.length})
       </h2>
       {loading ? (
-        <p className="text-gray-400 text-sm">Lade…</p>
+        <p className="text-arena-muted text-sm">Lade…</p>
       ) : tracks.length === 0 ? (
-        <p className="text-gray-400 text-sm">Noch keine Tracks hochgeladen.</p>
+        <p className="text-arena-muted text-sm">Noch keine Tracks hochgeladen.</p>
       ) : (
         <div className="grid gap-3">
           {tracks.map((track) => (
@@ -290,9 +290,9 @@ export default function AdminMusikPage() {
                 <div className="flex items-center gap-2 mb-0.5">
                   <span className="font-semibold text-gray-900 truncate">{track.title}</span>
                   <span className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full shrink-0">{track.style}</span>
-                  {track.fileSize && <span className="text-xs text-gray-400 shrink-0">{formatBytes(track.fileSize)}</span>}
+                  {track.fileSize && <span className="text-xs text-arena-muted shrink-0">{formatBytes(track.fileSize)}</span>}
                 </div>
-                <p className="text-sm text-gray-500 mb-2">{track.description}</p>
+                <p className="text-sm text-arena-muted mb-2">{track.description}</p>
                 {track.soundcloudUrl ? (
                   <iframe
                     width="100%"

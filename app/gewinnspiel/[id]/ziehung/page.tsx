@@ -164,7 +164,7 @@ function drawSlotFrame(
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     const wLabel = namen[winnerIdx].length > 36 ? namen[winnerIdx].slice(0, 35) + "…" : namen[winnerIdx];
-    ctx.fillText(`🎉 ${wLabel}`, SIZE / 2, SIZE - 42);
+    ctx.fillText(`${wLabel}`, SIZE / 2, SIZE - 42);
   }
 }
 

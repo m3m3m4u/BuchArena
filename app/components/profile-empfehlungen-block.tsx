@@ -133,7 +133,7 @@ export default function ProfileEmpfehlungenBlock({
       <h2 className="mb-3 text-lg">Empfehlungen</h2>
 
       {isLoggedIn && !isProfileOwner && !alreadyRecommended && (
-        <div className="mb-4 rounded-lg border border-arena-border-light bg-[#fafafa] p-4">
+        <div className="mb-4 rounded-lg border border-arena-border-light bg-arena-bg-light p-4">
           <textarea
             className="input w-full"
             rows={3}
@@ -182,7 +182,7 @@ export default function ProfileEmpfehlungenBlock({
             return (
               <div
                 key={e.id}
-                className="rounded-lg border border-arena-border-light bg-[#fafafa] p-4"
+                className="rounded-lg border border-arena-border-light bg-arena-bg-light p-4"
               >
                 <div className="mb-1 flex items-baseline gap-2 flex-wrap">
                   <span className="font-medium">{e.displayName}</span>

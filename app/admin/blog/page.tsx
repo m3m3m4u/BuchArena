@@ -627,7 +627,7 @@ export default function BlogAdminPage() {
             <Link href="/admin" className="btn btn-sm font-sans" title="Zurück zur Admin-Zentrale">
               ← Admin
             </Link>
-            <h1 className="font-sans text-2xl font-bold text-arena-blue tracking-tight m-0">Blog-Verwaltung</h1>
+            <h1 className="page-title">Blog-Verwaltung</h1>
           </div>
           <button type="button" className="btn btn-primary btn-sm font-sans" onClick={openNew}>
             Neuer Beitrag

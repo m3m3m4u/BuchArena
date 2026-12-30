@@ -134,15 +134,15 @@ export default function ReviewsAdminPage() {
         <div className="grid grid-cols-3 gap-2.5 max-[500px]:grid-cols-1">
           <div className="bg-gray-50 rounded-lg p-3">
             <div className="text-2xl font-bold">{reviews.length}</div>
-            <div className="text-[0.85rem] text-[#888]">Gesamt</div>
+            <div className="text-[0.85rem] text-arena-muted">Gesamt</div>
           </div>
           <div className="bg-arena-yellow/10 border border-arena-yellow/25 rounded-lg p-3">
             <div className="text-2xl font-bold text-arena-blue">{pendingCount}</div>
-            <div className="text-[0.85rem] text-[#888]">Ausstehend</div>
+            <div className="text-[0.85rem] text-arena-muted">Ausstehend</div>
           </div>
           <div className="bg-green-50 rounded-lg p-3">
             <div className="text-2xl font-bold text-green-600">{processedCount}</div>
-            <div className="text-[0.85rem] text-[#888]">Bearbeitet</div>
+            <div className="text-[0.85rem] text-arena-muted">Bearbeitet</div>
           </div>
         </div>
 
@@ -184,7 +184,7 @@ export default function ReviewsAdminPage() {
                     <div className="bg-gray-50 rounded-lg p-3">
                       <p className="m-0 text-[0.9rem] whitespace-pre-wrap">{review.review}</p>
                     </div>
-                    <div className="text-[0.82rem] text-[#888] grid gap-0.5">
+                    <div className="text-[0.82rem] text-arena-muted grid gap-0.5">
                       <div><strong>Eingereicht von:</strong> {review.authorName || review.authorEmail} ({review.authorEmail})</div>
                       {review.instagram && <div><strong>Instagram:</strong> {review.instagram}</div>}
                       <div><strong>Eingereicht am:</strong> {new Date(review.createdAt).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}</div>

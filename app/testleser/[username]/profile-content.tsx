@@ -151,7 +151,7 @@ export default function TestleserProfileContent({ username, displayName, profile
             {!profileImageUrl && <span className="font-sans">Kein Bild</span>}
           </div>
           <div>
-            <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">
+            <h1 className="page-title">
               {visibleName}
               {testleserProfile.verfuegbar && (
                 <span className="font-sans ml-2 inline-block rounded-full bg-green-100 text-green-700 text-xs font-semibold px-2.5 py-1 align-middle">
@@ -204,7 +204,7 @@ export default function TestleserProfileContent({ username, displayName, profile
             <h2 className="font-sans text-xl font-bold text-arena-blue tracking-tight mt-6 mb-3">Buchzirkel-Bewertungen</h2>
             <div className="flex flex-col gap-3">
               {buchzirkelBewertungen.map((b) => (
-                <div key={b.buchzirkelId} className="card-base bg-[#fafafa]/50 shadow-none p-4">
+                <div key={b.buchzirkelId} className="card-base bg-arena-bg-light/50 shadow-none p-4">
                   <div className="mb-1 flex flex-wrap items-baseline gap-2 font-sans">
                     <span className="font-sans font-bold text-arena-blue">{b.buchzirkelTitel}</span>
                     <span className="font-sans text-arena-muted text-xs">

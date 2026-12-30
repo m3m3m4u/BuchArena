@@ -557,7 +557,7 @@ export default function SprechervideoEditorPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs rounded-full bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-0.5 font-semibold">
+                <span className="text-xs rounded-full bg-arena-bg-light text-arena-blue border border-arena-border-light px-2.5 py-0.5 font-semibold">
                   Sprechervorstellung · 5 Folien
                 </span>
                 {projectId && (

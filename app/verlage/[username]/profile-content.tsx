@@ -130,7 +130,7 @@ export default function VerlageProfileContent({ username, displayName, profile, 
             {!profileImageUrl && <span className="font-sans">Kein Bild</span>}
           </div>
           <div>
-            <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">{visibleName}</h1>
+            <h1 className="page-title">{visibleName}</h1>
             {verlageProfile.motto && <p className="font-sans mt-1 text-sm italic text-arena-muted">„{verlageProfile.motto}“</p>}
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function VerlageProfileContent({ username, displayName, profile, 
                 return (
                   <span
                     key={m}
-                    className={`font-sans inline-block rounded-full text-xs font-semibold px-2.5 py-1 ${hasCapacity ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-400"}`}
+                    className={`font-sans inline-block rounded-full text-xs font-semibold px-2.5 py-1 ${hasCapacity ? "bg-green-100 text-green-700" : "bg-gray-100 text-arena-muted"}`}
                   >
                     {monthLabels[m - 1]}
                   </span>

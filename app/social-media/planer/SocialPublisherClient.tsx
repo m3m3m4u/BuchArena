@@ -1180,7 +1180,7 @@ export default function SocialPublisherClient({ username, platform }: {
                   <div className="card-base grid gap-4">
                     <div className="grid gap-3 sm:grid-cols-2">
                       <label className="grid gap-1">
-                        <span className="text-xs font-bold uppercase tracking-wide text-arena-muted">
+                        <span className="text-xs font-bold text-arena-muted">
                           {accountLabel}
                         </span>
                         {accounts.length === 0 ? (
@@ -1208,7 +1208,7 @@ export default function SocialPublisherClient({ username, platform }: {
                       </label>
 
                       <div className="grid gap-1">
-                        <span className="text-xs font-bold uppercase tracking-wide text-arena-muted">
+                        <span className="text-xs font-bold text-arena-muted">
                           Format
                         </span>
                         <div className={isYouTube ? "grid" : isFacebook ? "grid grid-cols-2 gap-1.5" : "grid grid-cols-3 gap-1.5"}>
@@ -1857,7 +1857,7 @@ export default function SocialPublisherClient({ username, platform }: {
                                   ? "Facebook verarbeitet das Reel …"
                                   : isYouTube && post.status === "published" ? "Hochgeladen" : badge.label}
                               </span>
-                              <span className="text-xs font-bold uppercase text-arena-blue">
+                              <span className="text-xs font-bold text-arena-blue">
                                 {post.format === "image"
                                   ? "Einzelbild"
                                   : post.format === "carousel"

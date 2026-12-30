@@ -200,7 +200,7 @@ export default function BookDetailClient({
             )}
           </div>
           <div>
-            <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight mb-2.5">
+            <h1 className="page-title mb-2.5">
               {book.title}
               {book.subtitle && (
                 <span className="block text-xl font-semibold text-arena-blue/80 mt-1 font-sans">
@@ -347,7 +347,7 @@ export default function BookDetailClient({
             <h2 className="font-sans text-xl font-bold text-arena-blue tracking-tight mb-2">Textausschnitte</h2>
             <div className="flex flex-col gap-4">
               {book.excerpts.map((ex) => (
-                <div key={ex.id} className="card-base bg-[#fafafa]/50 shadow-none p-4">
+                <div key={ex.id} className="card-base bg-arena-bg-light/50 shadow-none p-4">
                   <h3 className="font-sans mb-2 mt-0 flex items-center gap-2 text-base font-bold text-arena-blue">
                     {ex.title}
                     <span className="font-sans text-xs text-arena-muted bg-arena-bg px-2 py-0.5 rounded-full border border-arena-border-light/40 font-semibold">{ex.type === "mp3" ? "MP3" : "Text"}</span>
@@ -412,7 +412,7 @@ export default function BookDetailClient({
           <h2 className="font-sans text-xl font-bold text-arena-blue tracking-tight mb-3">Empfehlungen</h2>
 
           {account && !alreadyRecommended && (
-            <div className="card-base bg-[#fafafa]/50 shadow-none p-4 mb-4">
+            <div className="card-base bg-arena-bg-light/50 shadow-none p-4 mb-4">
               <textarea
                 className="input-base font-normal w-full"
                 rows={3}
@@ -450,7 +450,7 @@ export default function BookDetailClient({
                 const isEditing = editingId === e.id;
 
                 return (
-                  <div key={e.id} className="card-base bg-[#fafafa]/50 shadow-none p-4">
+                  <div key={e.id} className="card-base bg-arena-bg-light/50 shadow-none p-4">
                     <div className="mb-1 flex items-baseline gap-2 flex-wrap">
                       <span className="font-sans font-bold text-arena-blue">{e.displayName}</span>
                       <span className="font-sans text-xs text-arena-muted">

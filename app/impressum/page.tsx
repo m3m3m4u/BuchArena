@@ -5,7 +5,7 @@ import { AD_BUDGET_TERMS_PATH } from "@/lib/werbebudget-terms";
 export default function ImpressumPage() {
   return (
     <main className="centered-main">
-      <section className="card block">
+      <section className="card block wrap-anywhere">
         <h1 className="page-title mb-8 border-b border-arena-border-light pb-4">Impressum &amp; Datenschutz</h1>
 
         {/* ── Impressum ── */}
@@ -21,7 +21,7 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h2 className="mb-3 text-xl text-arena-text">Kontakt</h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             E-Mail:{" "}
             <a href="mailto:info@erklaerung-und-mehr.org" className="text-arena-link no-underline hover:underline">
               info@erklaerung-und-mehr.org
@@ -31,7 +31,7 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h2 className="mb-3 text-xl text-arena-text">Haftungsausschluss</h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt
             erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der
             Inhalte übernehmen wir jedoch keine Gewähr.
@@ -40,7 +40,7 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h2 className="mb-3 text-xl text-arena-text">Verbraucherstreitbeilegung</h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
           </p>
         </div>
@@ -48,16 +48,16 @@ export default function ImpressumPage() {
         {/* ── Community-Richtlinien ── */}
         <div className="mb-8 rounded-lg bg-arena-bg-light p-6 border border-arena-border">
           <h2 className="mb-3 text-xl text-arena-text">Community-Richtlinien</h2>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Die BuchArena ist eine <strong>freundliche und positive Plattform</strong> für den literarischen Austausch. 
             Wir legen großen Wert auf einen respektvollen Umgang miteinander. 
           </p>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Beleidigungen, Diskriminierung, Hassrede oder ähnliches Fehlverhalten werden nicht toleriert. 
             Verstöße gegen diese Grundsätze führen zur <strong>sofortigen Deaktivierung des Profils</strong>.
           </p>
           <h3 className="mt-4 mb-2 text-lg font-semibold text-arena-text">Richtlinien für Verlage</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Die Registrierung und Präsentation als Verlag richtet sich ausschließlich an <strong>seriöse Publikumsverlage</strong>, bei denen für Autorinnen und Autoren keine Kosten anfallen. 
             Druckkostenzuschussverlage, Pseudoverlage oder Dienstleister, die finanzielle Beteiligungen, Mindestabnahmen oder sonstige Zahlungen von Autoren verlangen, sind auf der BuchArena nicht zulässig. 
             Bei Verstößen behalten wir uns die sofortige Löschung des Profils vor.
@@ -69,10 +69,10 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">1. Verantwortlicher</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Verantwortlich für die Datenverarbeitung auf dieser Website ist:
           </p>
-          <div className="my-2 space-y-0.5 text-[#444]">
+          <div className="my-2 space-y-0.5 text-arena-text">
             <p className="m-0">Matthias Gmeiner</p>
             <p className="m-0">Herrengutgasse 16b</p>
             <p className="m-0">6923 Lauterach, Österreich</p>
@@ -85,7 +85,7 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">2. Überblick über die Datenverarbeitung</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Die BuchArena ist eine Community-Plattform für Autorinnen, Autoren, Sprecherinnen, Sprecher und Buchbegeisterte.
             Wir verarbeiten personenbezogene Daten ausschließlich im erforderlichen Umfang auf Grundlage der
             DSGVO (Datenschutz-Grundverordnung) sowie des österreichischen DSG (Datenschutzgesetz).
@@ -94,10 +94,10 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">3. Verarbeitete Daten und Rechtsgrundlagen</h3>
-          <p className="my-2 leading-relaxed text-[#444]">Im Rahmen der Nutzung werden folgende Daten verarbeitet:</p>
+          <p className="my-2 leading-relaxed text-arena-text">Im Rahmen der Nutzung werden folgende Daten verarbeitet:</p>
 
           <div className="my-4 overflow-x-auto">
-            <table className="w-full text-sm max-sm:text-xs text-[#444] border border-arena-border rounded-lg">
+            <table className="w-full text-sm max-sm:text-xs text-arena-text border border-arena-border rounded-lg">
               <thead>
                 <tr className="bg-gray-50">
                   <th className="text-left p-2.5 max-sm:p-1.5 border-b border-arena-border font-semibold">Datenart</th>
@@ -125,7 +125,7 @@ export default function ImpressumPage() {
 
         <div className="mb-8" id="werbebudget-datenschutz">
           <h3 className="mb-3 text-xl text-arena-text">Monatliche Aktion: 100 € Werbebudget</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Für die kostenlose Bewerbung verarbeiten wir Konto- und Buchzuordnung, Social-Media-Profil,
             Wohnsitzland, gewählte Teilnahmevariante, Prüfstatus sowie Version und Zeitpunkt der Bestätigungen.
             Die Teilnahme erfolgt per Selbsterklärung; Beitragslinks, Screenshots oder Uploads werden nicht verlangt.
@@ -133,7 +133,7 @@ export default function ImpressumPage() {
             Durchführung zusätzlich auf Art. 6 Abs. 1 lit. f DSGVO. Eine öffentliche Gewinnernennung ist freiwillig,
             beruht auf einer gesonderten Einwilligung und kann unabhängig von der Bewerbung widerrufen werden.
           </p>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Bewerbungsdaten werden 180 Tage nach dem Bewerbungsschluss automatisiert gelöscht. Bei Rückzug
             werden Profilangaben und etwaige Hinweise aus älteren Bewerbungen sofort aus der aktiven Bewerbung entfernt; ein minimaler
             Teilnahme- und Rückzugsnachweis bleibt bis zum regulären Löschtermin bestehen. Gesetzlich aufzubewahrende
@@ -145,16 +145,16 @@ export default function ImpressumPage() {
 
         <div className="mb-8" id="social-media-api">
           <h3 className="mb-3 text-xl text-arena-text">Social-Media-Veröffentlichung (Meta / Instagram / Facebook API)</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Wenn Nutzer ihre professionellen Social-Media-Konten (z.&nbsp;B. Instagram Business- oder
             Creator-Konten über Facebook Login) freiwillig mit der BuchArena verbinden, verarbeiten wir
             folgende Meta-Plattformdaten und vom Nutzer bereitgestellte Inhalte:
           </p>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li><strong>Meta-Kontodaten:</strong> App-spezifische Meta User ID, verknüpfte Facebook-Seiten-ID und -Name, Instagram-Business-/Creator-Account-ID, Benutzername, Anzeigename, Profilbild-URL, erteilte Berechtigungs-Scopes sowie das AES-256-GCM-verschlüsselte OAuth-Zugriffstoken.</li>
             <li><strong>Veröffentlichungs- und Planungsdaten:</strong> Vom Nutzer hochgeladene Bilder und Videos (gespeichert auf unserem EU-WebDAV-Speicher und bei Veröffentlichung über zeitlich begrenzt signierte HTTPS-URLs für Meta bereitgestellt), Captions, Collabpartner-Benutzernamen, „Mit KI erstellt“-Kennzeichnung (<code>is_ai_generated</code>), optionaler erster Kommentar, Alt-Text, Veröffentlichungszeitpunkte/Zeitslots sowie die von Meta zurückgelieferte Media-ID und Permalink-URL.</li>
           </ul>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Zweck und Umfang der genutzten Meta-/Instagram-Berechtigungen: Beim direkten Instagram-Login{" "}
             <code>instagram_business_basic</code> (Anzeige von Benutzername, Profilbild und Konto-ID),{" "}
             <code>instagram_business_content_publish</code> (Erstellen und Veröffentlichen von
@@ -167,13 +167,13 @@ export default function ImpressumPage() {
             Meta-Plattformdaten werden ausschließlich für die vom Nutzer selbst ausgelöste Veröffentlichung
             genutzt – es erfolgt <strong>kein Verkauf, kein Werbe-Tracking oder Profiling und keine Weitergabe an unbefugte Dritte</strong>.
           </p>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO (ausdrückliche Einwilligung über den
             OAuth-Dialog) sowie Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO (Bereitstellung der
             Veröffentlichungsfunktion). Empfänger bei aktiver Veröffentlichung ist Meta Platforms Ireland Ltd.
             bzw. Meta Platforms, Inc. (USA, zertifiziert unter dem EU-US Data Privacy Framework).
           </p>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Nutzer können die Verknüpfung jederzeit direkt im Social-Media-Planer („Trennen“ bzw.
             „Konto trennen &amp; alle zugehörigen Daten löschen“), über die Facebook-/Instagram-Kontoeinstellungen
             (automatischer Deauthorize- und Datenlöschungs-Callback) oder per E-Mail an{" "}
@@ -193,11 +193,11 @@ export default function ImpressumPage() {
 
         <div className="mb-8" id="schreibwerkstatt-datenschutz">
           <h3 className="mb-3 text-xl text-arena-text">Schreibwerkstatt (Onlinekurse, Zahlungen, Widerruf &amp; Affiliate-Programm)</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             In der BuchArena Schreibwerkstatt (<code>/schreibwerkstatt</code>) können Mitglieder Onlinekurse
             erstellen, veröffentlichen und belegen. Dabei verarbeiten wir folgende Daten:
           </p>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li><strong>Kurserstellung &amp; Medien:</strong> Kursentwürfe, veröffentlichte Kursinhalte, Glossare, Evaluationsformulare sowie hochgeladene Bilder, Videos und PDF-Dateien werden in unserem EU-WebDAV-Speicher abgelegt. Für Bildstabilität und schnelle Auslieferung speichern wir zusätzlich private Bildkopien und WebP-Varianten in unserer MongoDB-Datenbank.</li>
             <li><strong>Lernen &amp; Kommunikation:</strong> Einschreibungen, Lektionsfortschritte (inkl. Videopositionen), Quiz-Antworten und Wiederholungsstände, privates Kursfeedback, Evaluationen sowie Kurs-Nachrichten werden kontogebunden gespeichert.</li>
             <li><strong>Freitextbewertung:</strong> Wenn du im Kurs die KI-Prüfung startest, senden wir Aufgabentext, Musterlösung, Bewertungskriterien und deine Antwort an OpenAI. Die Bewertung wird mit deinem Lernfortschritt gespeichert. Die Vorschau verwendet keine KI-Bewertung.</li>
@@ -212,7 +212,7 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">4. Speicherdauer</h3>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li><strong>Konto-Daten</strong> (Benutzername, E-Mail, Passwort): Bis zur Kontolöschung durch den Nutzer oder auf Anfrage.</li>
             <li><strong>Vom Nutzer erstellte Inhalte</strong> (Bücher, Nachrichten, Diskussionen, Rezensionen, Schnipsel, Sprechproben, Medien): Bis zur Löschung durch den Nutzer oder auf Anfrage.</li>
             <li><strong>Social-Media-OAuth-Tokens &amp; Meta-Kontodaten</strong>: Nur solange die Verbindung aktiv ist; sofortige Löschung beim Trennen im Planer oder bei Meta-Deauthorize-/Datenlöschungs-Callback; automatische Löschung ungültiger oder inaktiver Verbindungen nach spätestens <strong>90 Tagen</strong>.</li>
@@ -229,11 +229,11 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">5. Cookies</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Wir verwenden folgende Cookies bzw. lokale Speichertechnologien:
           </p>
           <div className="my-4 overflow-x-auto">
-            <table className="w-full text-sm max-sm:text-xs text-[#444] border border-arena-border rounded-lg">
+            <table className="w-full text-sm max-sm:text-xs text-arena-text border border-arena-border rounded-lg">
               <thead>
                 <tr className="bg-gray-50">
                   <th className="text-left p-2.5 max-sm:p-1.5 border-b border-arena-border font-semibold">Name</th>
@@ -252,7 +252,7 @@ export default function ImpressumPage() {
               </tbody>
             </table>
           </div>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Optionale Cookies werden erst nach ausdrücklicher Einwilligung über den Cookie-Banner gesetzt.
             Sie können Ihre Einstellungen jederzeit über den &quot;Cookies&quot;-Link im Footer ändern.
           </p>
@@ -260,10 +260,10 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">6. Auftragsverarbeiter &amp; Drittanbieter</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Zur Erbringung unserer Dienste setzen wir folgende Dienstleister ein:
           </p>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li><strong>Hetzner Online GmbH</strong> – Hosting der BuchArena-Datenbank in Deutschland. BuchArena betreibt die MongoDB-Datenbank auf einem Hetzner-Server und verwaltet sie mit Coolify. <a href="https://www.hetzner.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie von Hetzner</a></li>
             <li><strong>WebDAV-Hosting</strong> – Speicherung von Profilbildern, Buchcovern, Audiodateien und Medien. Serverstandort: EU.</li>
             <li><strong>Google LLC</strong> (YouTube) – Einbettung von Videos, nur nach Einwilligung. Datenübertragung in die USA möglich. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-arena-link no-underline hover:underline">Datenschutzrichtlinie</a></li>
@@ -275,12 +275,12 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">7. Amazon Partnerprogramm (Affiliate)</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             BuchArena ist Teilnehmer des Partnerprogramms von Amazon EU, das zur Bereitstellung eines
             Mediums für Websites konzipiert wurde, mittels dessen durch die Platzierung von
             Werbeanzeigen und Links zu amazon.de Werbekostenerstattung verdient werden kann.
           </p>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Amazon setzt Cookies ein, um die Herkunft der Bestellungen nachvollziehen zu können.
             Dadurch kann Amazon erkennen, dass Sie den Partnerlink auf unserer Website geklickt haben.
             Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse an der
@@ -290,14 +290,14 @@ export default function ImpressumPage() {
               Datenschutzerklärung von Amazon
             </a>.
           </p>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Die BuchArena ist berechtigt, bei vorgestellten Büchern einen Amazon-Affiliate-Link einzurichten.
           </p>
         </div>
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">8. Datenübermittlung in Drittländer</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Beim Abspielen von YouTube-Videos können Daten an Google LLC in den USA übermittelt werden.
             Bei aktiver Verbindung und Veröffentlichung über die Instagram-/Facebook-API können
             Kontodaten und veröffentlichte Inhalte an Meta Platforms, Inc. in den USA übermittelt werden.
@@ -314,10 +314,10 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">9. Ihre Rechte</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Nach der DSGVO stehen Ihnen folgende Rechte zu:
           </p>
-          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-[#444] list-disc">
+          <ul className="my-3 space-y-1.5 pl-6 leading-relaxed text-arena-text list-disc">
             <li><strong>Auskunft</strong> (Art.&nbsp;15 DSGVO) – Informationen über Ihre gespeicherten Daten</li>
             <li><strong>Berichtigung</strong> (Art.&nbsp;16 DSGVO) – Korrektur unrichtiger Daten</li>
             <li><strong>Löschung</strong> (Art.&nbsp;17 DSGVO) – Löschung Ihrer Daten (&quot;Recht auf Vergessenwerden&quot;)</li>
@@ -330,10 +330,10 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">10. Beschwerderecht</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Sie haben das Recht, eine Beschwerde bei der zuständigen Aufsichtsbehörde einzureichen:
           </p>
-          <div className="my-2 space-y-0.5 text-[#444]">
+          <div className="my-2 space-y-0.5 text-arena-text">
             <p className="m-0 font-semibold">Österreichische Datenschutzbehörde</p>
             <p className="m-0">Barichgasse 40–42, 1030 Wien</p>
             <p className="m-0">
@@ -347,7 +347,7 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">11. Kontakt für Datenschutzanfragen</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Bei Fragen zum Datenschutz oder zur Ausübung Ihrer Rechte wenden Sie sich bitte an:{" "}
             <a href="mailto:info@erklaerung-und-mehr.org" className="text-arena-link no-underline hover:underline">
               info@erklaerung-und-mehr.org
@@ -357,7 +357,7 @@ export default function ImpressumPage() {
 
         <div className="mb-8">
           <h3 className="mb-3 text-xl text-arena-text">12. Änderungen</h3>
-          <p className="my-2 leading-relaxed text-[#444]">
+          <p className="my-2 leading-relaxed text-arena-text">
             Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen, um sie an geänderte
             Rechtslagen oder Änderungen des Dienstes anzupassen. Die aktuelle Version gilt ab dem Datum
             des letzten Updates.

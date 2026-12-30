@@ -108,11 +108,11 @@ export async function POST(req: Request, { params }: Params) {
           : "";
     await sendMail(
       gewinner.email,
-      `🎉 Du hast gewonnen! – ${doc.buchTitel}`,
+      `Du hast gewonnen! – ${doc.buchTitel}`,
       `<p>Herzlichen Glückwunsch, <strong>${escapeHtml(gewinner.displayName)}</strong>!</p>
        <p>Du hast das Gewinnspiel für das Buch <strong>${escapeHtml(doc.buchTitel)}</strong> von ${escapeHtml(doc.autorName)} gewonnen!</p>
        ${versandInfo}
-       <p>Viel Spaß beim Lesen! 📚</p>
+       <p>Viel Spaß beim Lesen!</p>
        <p>Dein BuchArena-Team</p>`
     );
   } catch (e) {

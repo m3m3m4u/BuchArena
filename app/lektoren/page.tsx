@@ -92,7 +92,7 @@ export default function LektorenPage() {
     <main className="top-centered-main">
       <section className="card">
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Lektoren entdecken</h1>
+          <h1 className="page-title">Lektoren entdecken</h1>
           <Link href="/wohnort-karte/lektoren" className="btn">Suche nach Wohnort</Link>
         </div>
         <p className="font-sans text-arena-muted text-sm mt-1.5">

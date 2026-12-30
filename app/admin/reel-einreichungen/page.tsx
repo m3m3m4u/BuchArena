@@ -392,7 +392,7 @@ export default function ReelEinreichungenAdminPage() {
                   <SparklesIcon className="w-3.5 h-3.5" /> Version 02 bereit
                 </span>
               </div>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-arena-muted">
                 Alte PowerPoint-Einreichungen (9:16) verwalten, mit <strong>Kurzvideo2.pptx</strong> neu erzeugen &amp; Excel mit Captions exportieren
               </p>
             </div>
@@ -526,7 +526,7 @@ export default function ReelEinreichungenAdminPage() {
 
           {filter === "done" && (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-gray-500 font-medium">Nur Erledigte:</span>
+              <span className="text-xs text-arena-muted font-medium">Nur Erledigte:</span>
               <button
                 onClick={() => handleExportExcelV2(true)}
                 className="btn btn-xs btn-outline text-arena-blue border-arena-border-light bg-arena-bg hover:bg-arena-blue/5 gap-1"
@@ -562,7 +562,7 @@ export default function ReelEinreichungenAdminPage() {
             </div>
 
             {selected.size > 0 && (
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-arena-muted">
                 Aktionen für die {selected.size} ausgewählten Einreichungen stehen oben in der Leiste bereit.
               </span>
             )}
@@ -575,7 +575,7 @@ export default function ReelEinreichungenAdminPage() {
             <span className="loading loading-spinner loading-lg text-arena-blue" />
           </div>
         ) : submissions.length === 0 ? (
-          <div className="text-center py-20 text-gray-400">
+          <div className="text-center py-20 text-arena-muted">
             <FilmIcon className="h-12 w-12 mx-auto mb-3 opacity-30" />
             <p>Keine Einreichungen gefunden.</p>
           </div>
@@ -620,7 +620,7 @@ export default function ReelEinreichungenAdminPage() {
                             von <span className="font-semibold text-gray-800">{sub.author}</span>
                           </span>
                           {sub.submittedBy && (
-                            <span className="text-gray-400 text-xs">(@{sub.submittedBy})</span>
+                            <span className="text-arena-muted text-xs">(@{sub.submittedBy})</span>
                           )}
                           {instaHandle ? (
                             <a
@@ -632,13 +632,13 @@ export default function ReelEinreichungenAdminPage() {
                               {instaHandle}
                             </a>
                           ) : (
-                            <span className="text-xs text-gray-400 italic">Kein Instagram angegeben</span>
+                            <span className="text-xs text-arena-muted italic">Kein Instagram angegeben</span>
                           )}
                         </div>
 
                         {/* Genre & Meta */}
                         {sub.genre && (
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-arena-muted mt-1">
                             <span className="font-medium text-gray-600">Genre:</span> {sub.genre}
                           </p>
                         )}
@@ -652,10 +652,10 @@ export default function ReelEinreichungenAdminPage() {
                         )}
 
                         {sub.notes && (
-                          <p className="text-xs text-gray-400 mt-1 italic">Notiz: {sub.notes}</p>
+                          <p className="text-xs text-arena-muted mt-1 italic">Notiz: {sub.notes}</p>
                         )}
 
-                        <div className="flex items-center gap-3 text-xs text-gray-400 mt-2">
+                        <div className="flex items-center gap-3 text-xs text-arena-muted mt-2">
                           <span>{fmtDate(sub.createdAt)}</span>
                           <span>·</span>
                           <span>{fmtSize(sub.fileSize)}</span>
@@ -730,7 +730,7 @@ export default function ReelEinreichungenAdminPage() {
 
                         <button
                           onClick={() => toggleCaptionExpand(sub._id)}
-                          className="btn btn-xs btn-ghost text-gray-500 gap-0.5"
+                          className="btn btn-xs btn-outline gap-0.5"
                           title="Caption-Vorschlag ansehen"
                         >
                           {captionExpanded ? (
@@ -748,7 +748,7 @@ export default function ReelEinreichungenAdminPage() {
                       {/* Fallback v1 Download */}
                       <button
                         onClick={() => handleDownloadPptx(sub._id, sub.fileName, "v1")}
-                        className="btn btn-xs btn-ghost text-gray-400 hover:text-gray-600 gap-1"
+                        className="btn btn-xs btn-outline gap-1"
                         title="Originale Version 01 mit altem Template herunterladen"
                       >
                         <ArrowDownTrayIcon className="h-3 w-3" />
@@ -788,7 +788,7 @@ export default function ReelEinreichungenAdminPage() {
                           <button
                             onClick={() => updateStatus(sub._id, "pending")}
                             disabled={updatingId === sub._id}
-                            className="btn btn-xs btn-ghost gap-1 text-gray-500"
+                            className="btn btn-xs btn-outline gap-1"
                           >
                             <ArrowPathIcon className="h-3 w-3" /> Zurücksetzen
                           </button>

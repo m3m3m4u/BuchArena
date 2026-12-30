@@ -3217,7 +3217,7 @@ function BeitragToolPage() {
                   ? "bg-red-50 border-red-200 text-red-800"
                   : pixabayNotice.kind === "success"
                     ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                    : "bg-blue-50 border-blue-200 text-blue-800"
+                    : "bg-arena-selected border-arena-border text-arena-blue-light"
               }`}>
                 {pixabayNotice.text}
               </div>
@@ -3281,7 +3281,7 @@ function BeitragToolPage() {
                             <p className="text-[10px] text-red-700 font-semibold mt-0.5">Gesperrt{hit.blockReason ? `: ${hit.blockReason}` : ""}</p>
                           )}
                           {!hit.blocked && pixabayBusyId === hit.id && (
-                            <p className="text-[10px] text-blue-700 font-semibold mt-0.5">Prüfung läuft …</p>
+                            <p className="text-[10px] text-arena-blue-light font-semibold mt-0.5">Prüfung läuft …</p>
                           )}
                           {isAdmin && !hit.blocked && (
                             <button

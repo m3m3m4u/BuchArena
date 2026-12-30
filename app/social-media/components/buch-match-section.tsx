@@ -416,7 +416,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
                     )}
                     <div className="grid gap-1.5 min-w-0 flex-1">
                       <span className="font-sans text-xs font-bold text-arena-blue/80">@{offer.authorUsername}</span>
-                      <h3 className="font-serif text-base sm:text-lg font-bold text-arena-blue m-0 leading-snug break-words">{offer.bookTitle}</h3>
+                      <h3 className="font-sans text-base sm:text-lg font-bold text-arena-blue m-0 leading-snug break-words">{offer.bookTitle}</h3>
                       <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                         <PlatformBadge platform={offer.offeredPlatform} labelPrefix="Bietet" />
                         {offer.offeredFormat && (
@@ -471,7 +471,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
       {subTab === "create" && account && (
         <div className="card-base grid gap-4">
           <div className="border-b border-arena-border-light pb-3">
-            <h3 className="font-serif text-base font-bold text-arena-blue m-0">{editingOfferId ? "Inserat bearbeiten" : "Neues Inserat erstellen"}</h3>
+            <h3 className="font-sans text-base font-bold text-arena-blue m-0">{editingOfferId ? "Inserat bearbeiten" : "Neues Inserat erstellen"}</h3>
             <p className="font-sans text-xs text-arena-muted m-0 mt-1">
               Wähle dein Buch und gib an, was du anbietest und was du dir wünschst.
             </p>
@@ -613,7 +613,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
                             {app.status === "matched" ? "Gematcht" : app.status === "declined" ? "Abgelehnt" : "Ausstehend"}
                           </span>
                         </div>
-                        <p className="font-serif font-bold text-arena-text text-base m-0 leading-snug">{app.applicantBookTitle}</p>
+                        <p className="font-sans font-bold text-arena-text text-base m-0 leading-snug">{app.applicantBookTitle}</p>
                         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
                           <PlatformBadge platform={app.applicantPlatform} />
                           <span className="font-sans text-xs text-arena-muted">{app.applicantFormat}</span>
@@ -684,7 +684,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
                 <div key={m.id} className="card-base grid gap-4 p-3.5 sm:p-5 border-arena-blue/30 shadow-xs">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-arena-border-light pb-3">
                     <div>
-                      <h3 className="font-serif text-base sm:text-lg font-bold text-arena-blue m-0">Match mit @{m.partnerUsername}</h3>
+                      <h3 className="font-sans text-base sm:text-lg font-bold text-arena-blue m-0">Match mit @{m.partnerUsername}</h3>
                       <p className="font-sans text-xs text-arena-muted m-0">
                         Seit {m.matchedAt ? new Date(m.matchedAt).toLocaleDateString("de-DE") : "kürzlich"}
                       </p>
@@ -696,7 +696,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                     <div className="card-info grid gap-2 p-3">
-                      <span className="font-sans text-xs font-bold text-arena-muted uppercase tracking-wider">Dein Buch</span>
+                      <span className="font-sans text-xs font-bold text-arena-muted">Dein Buch</span>
                       <div className="flex items-center gap-3">
                         {m.myBookCoverUrl ? (
                           /* eslint-disable-next-line @next/next/no-img-element */
@@ -707,7 +707,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="font-serif font-bold text-arena-blue text-sm m-0 truncate">{m.myBookTitle}</p>
+                          <p className="font-sans font-bold text-arena-blue text-sm m-0 truncate">{m.myBookTitle}</p>
                           <div className="mt-1">
                             <PlatformBadge platform={m.partnerPlatform} labelPrefix="Partner stellt vor auf" />
                           </div>
@@ -716,7 +716,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
                     </div>
 
                     <div className="card-info grid gap-2 p-3">
-                      <span className="font-sans text-xs font-bold text-arena-muted uppercase tracking-wider">Buch von @{m.partnerUsername}</span>
+                      <span className="font-sans text-xs font-bold text-arena-muted">Buch von @{m.partnerUsername}</span>
                       <div className="flex items-center gap-3">
                         {m.partnerBookCoverUrl ? (
                           /* eslint-disable-next-line @next/next/no-img-element */
@@ -727,7 +727,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
-                          <p className="font-serif font-bold text-arena-blue text-sm m-0 truncate">{m.partnerBookTitle}</p>
+                          <p className="font-sans font-bold text-arena-blue text-sm m-0 truncate">{m.partnerBookTitle}</p>
                           <div className="mt-1">
                             <PlatformBadge platform={m.myPlatform} labelPrefix="Du stellst vor auf" />
                           </div>
@@ -738,7 +738,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
 
                   {/* Veröffentlichungslinks */}
                   <div className="card-base border-arena-border-light grid gap-3 p-3.5 sm:p-4 bg-arena-bg/40">
-                    <h4 className="font-sans text-xs font-bold text-arena-text uppercase tracking-wider m-0">Veröffentlichungsnachweis</h4>
+                    <h4 className="font-sans text-xs font-bold text-arena-text m-0">Veröffentlichungsnachweis</h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div className="grid gap-1">
                         <label className="font-sans text-xs font-bold text-arena-muted">Dein Beitrags-Link:</label>
@@ -792,7 +792,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
         <div className="overlay-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4 z-50">
           <div className="card grid gap-4 max-w-lg w-full max-h-[92vh] sm:max-h-[85vh] rounded-t-2xl sm:rounded-2xl p-4 sm:p-6 overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between border-b border-arena-border-light pb-3">
-              <h3 className="font-serif text-base sm:text-lg font-bold text-arena-blue m-0">Jetzt bewerben</h3>
+              <h3 className="font-sans text-base sm:text-lg font-bold text-arena-blue m-0">Jetzt bewerben</h3>
               <button onClick={() => setSelectedOfferForApply(null)} className="btn btn-sm p-1 min-h-[38px] min-w-[38px] flex items-center justify-center">
                 <XMarkIcon className="h-5 w-5" />
               </button>
@@ -800,7 +800,7 @@ export default function BuchMatchSection({ account }: { account: LoggedInAccount
 
             <div className="card-info text-sm p-3">
               <p className="font-sans text-xs font-bold text-arena-blue m-0">@{selectedOfferForApply.authorUsername}:</p>
-              <p className="font-serif font-bold text-arena-text text-base m-0 leading-tight">{selectedOfferForApply.bookTitle}</p>
+              <p className="font-sans font-bold text-arena-text text-base m-0 leading-tight">{selectedOfferForApply.bookTitle}</p>
               <div className="mt-1 flex flex-wrap items-center gap-1.5">
                 <PlatformBadge platform={selectedOfferForApply.offeredPlatform} labelPrefix="Bietet" />
                 {selectedOfferForApply.offeredFormat && (

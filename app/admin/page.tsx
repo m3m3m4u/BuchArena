@@ -938,7 +938,7 @@ export default function AdminPage() {
                 </h4>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-arena-muted uppercase text-[10px]">
+                    <thead className="bg-slate-50 border-b border-slate-200 text-arena-muted text-xs">
                       <tr>
                         <th className="p-2">Titel & Autor</th>
                         <th className="p-2">Autor-Username</th>
@@ -1398,7 +1398,7 @@ export default function AdminPage() {
                             "Titel", "Typ", "Status", "Veranstalter", "Insta", "Genre",
                             "Bewerbung bis", "Bew.", "Angenom.", "Abgel.", "Teiln.", "Max.", "Abschn.", "Erstellt"
                           ].map((h) => (
-                            <th key={h} style={{ padding: "0.4rem 0.5rem", textAlign: "left", whiteSpace: "nowrap", background: "var(--color-arena-bg)", color: "var(--color-arena-muted)", fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.03em" }}>{h}</th>
+                            <th key={h} style={{ padding: "0.4rem 0.5rem", textAlign: "left", whiteSpace: "nowrap", background: "var(--color-arena-bg)", color: "var(--color-arena-muted)", fontSize: "0.75rem", fontWeight: 600 }}>{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -1406,7 +1406,7 @@ export default function AdminPage() {
                         {filtered.length === 0 ? (
                           <tr><td colSpan={14} style={{ padding: "1rem", color: "var(--color-arena-muted)" }}>Keine Buchzirkel gefunden.</td></tr>
                         ) : filtered.map((z) => (
-                          <tr key={z._id} style={{ borderBottom: "1px solid var(--color-arena-border-light)" }} className="hover:bg-[#f5f5f5]">
+                          <tr key={z._id} style={{ borderBottom: "1px solid var(--color-arena-border-light)" }} className="hover:bg-arena-bg-light">
                             <td style={{ padding: "0.4rem 0.5rem", fontWeight: 500, maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                               <a href={`/buchzirkel/${z._id}`} target="_blank" rel="noreferrer" className="hover:underline">{z.titel}</a>
                             </td>
@@ -1549,12 +1549,12 @@ export default function AdminPage() {
             <table className="hidden sm:table w-full border-collapse text-[0.85rem]" style={{ minWidth: "900px" }}>
               <thead>
                 <tr>
-                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] uppercase tracking-wider text-arena-muted whitespace-nowrap">Name / E-Mail</th>
-                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] uppercase tracking-wider text-arena-muted whitespace-nowrap">Status</th>
-                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] uppercase tracking-wider text-arena-muted whitespace-nowrap">Registriert</th>
-                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] uppercase tracking-wider text-arena-muted whitespace-nowrap">Zuletzt online</th>
-                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] uppercase tracking-wider text-arena-muted whitespace-nowrap">Profile / Bücher</th>
-                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] uppercase tracking-wider text-arena-muted whitespace-nowrap">Aktionen</th>
+                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] text-arena-muted whitespace-nowrap">Name / E-Mail</th>
+                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] text-arena-muted whitespace-nowrap">Status</th>
+                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] text-arena-muted whitespace-nowrap">Registriert</th>
+                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] text-arena-muted whitespace-nowrap">Zuletzt online</th>
+                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] text-arena-muted whitespace-nowrap">Profile / Bücher</th>
+                  <th className="bg-arena-bg text-left p-2 border-b border-arena-border font-semibold text-[0.8rem] text-arena-muted whitespace-nowrap">Aktionen</th>
                 </tr>
               </thead>
               <tbody>
@@ -1565,7 +1565,7 @@ export default function AdminPage() {
                   const isBusy = busyUser === user.username;
 
                   return (
-                    <tr key={user.username} className={`hover:bg-[#f5f5f5] ${isDeactivated ? "opacity-50" : ""}`}>
+                    <tr key={user.username} className={`hover:bg-arena-bg-light ${isDeactivated ? "opacity-50" : ""}`}>
                       <td className="p-2 border-b border-arena-border-light">
                         <div className="font-medium flex items-center gap-1.5 flex-wrap">
                           <span>{user.username}</span>
@@ -1619,7 +1619,7 @@ export default function AdminPage() {
                             className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                               user.hasProfile
                                 ? "bg-green-100 text-green-800 hover:bg-green-200"
-                                : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                : "bg-gray-100 text-arena-muted hover:bg-gray-200"
                             }`}
                             title={user.hasProfile ? "Autorenprofil ausgefüllt" : "Autorenprofil leer"}
                           >
@@ -1630,7 +1630,7 @@ export default function AdminPage() {
                             className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                               user.hasSpeakerProfile
                                 ? "bg-green-100 text-green-800 hover:bg-green-200"
-                                : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                : "bg-gray-100 text-arena-muted hover:bg-gray-200"
                             }`}
                             title={user.hasSpeakerProfile ? "Sprecherprofil ausgefüllt" : "Sprecherprofil leer"}
                           >
@@ -1641,7 +1641,7 @@ export default function AdminPage() {
                             className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                               user.hasBloggerProfile
                                 ? "bg-green-100 text-green-800 hover:bg-green-200"
-                                : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                : "bg-gray-100 text-arena-muted hover:bg-gray-200"
                             }`}
                             title={user.hasBloggerProfile ? "Bloggerprofil ausgefüllt" : "Bloggerprofil leer"}
                           >
@@ -1652,7 +1652,7 @@ export default function AdminPage() {
                             className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                               user.hasTestleserProfile
                                 ? "bg-green-100 text-green-800 hover:bg-green-200"
-                                : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                : "bg-gray-100 text-arena-muted hover:bg-gray-200"
                             }`}
                             title={user.hasTestleserProfile ? "Testleserprofil ausgefüllt" : "Testleserprofil leer"}
                           >
@@ -1663,7 +1663,7 @@ export default function AdminPage() {
                             className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                               user.hasLektorenProfile
                                 ? "bg-green-100 text-green-800 hover:bg-green-200"
-                                : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                : "bg-gray-100 text-arena-muted hover:bg-gray-200"
                             }`}
                             title={user.hasLektorenProfile ? "Lektorenprofil ausgefüllt" : "Lektorenprofil leer"}
                           >
@@ -1673,8 +1673,8 @@ export default function AdminPage() {
                             href={`/profil?user=${encodeURIComponent(user.username)}&tab=buecher`}
                             className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                               (user.bookCount ?? 0) > 0
-                                ? "bg-blue-100 text-blue-800 hover:bg-blue-200"
-                                : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                ? "bg-arena-selected text-arena-blue-light hover:bg-arena-blue/15"
+                                : "bg-gray-100 text-arena-muted hover:bg-gray-200"
                             }`}
                             title={`${user.bookCount ?? 0} Bücher`}
                           >
@@ -1684,7 +1684,7 @@ export default function AdminPage() {
                             className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                               user.schreibwerkstattCreator || isAdmin || isSuperAdmin
                                 ? "bg-amber-100 text-amber-900"
-                                : "bg-gray-100 text-gray-500"
+                                : "bg-gray-100 text-arena-muted"
                             }`}
                             title={
                               user.schreibwerkstattCreator || isAdmin || isSuperAdmin
@@ -1852,7 +1852,7 @@ export default function AdminPage() {
                       </div>
                       <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                         isSuperAdmin ? "bg-arena-blue/10 text-arena-blue"
-                        : isAdmin ? "bg-blue-100 text-blue-800"
+                        : isAdmin ? "bg-arena-selected text-arena-blue-light"
                         : isDeactivated ? "bg-red-100 text-red-700"
                         : "bg-green-100 text-green-800"
                       }`}>
@@ -1870,7 +1870,7 @@ export default function AdminPage() {
                         className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                           user.hasProfile
                             ? "bg-green-100 text-green-800"
-                            : "bg-gray-100 text-gray-500"
+                            : "bg-gray-100 text-arena-muted"
                         }`}
                       >
                         Autor {user.hasProfile ? "✓" : "✗"}
@@ -1880,7 +1880,7 @@ export default function AdminPage() {
                         className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                           user.hasSpeakerProfile
                             ? "bg-green-100 text-green-800"
-                            : "bg-gray-100 text-gray-500"
+                            : "bg-gray-100 text-arena-muted"
                         }`}
                       >
                         Sprecher {user.hasSpeakerProfile ? "✓" : "✗"}
@@ -1890,7 +1890,7 @@ export default function AdminPage() {
                         className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                           user.hasBloggerProfile
                             ? "bg-green-100 text-green-800"
-                            : "bg-gray-100 text-gray-500"
+                            : "bg-gray-100 text-arena-muted"
                         }`}
                       >
                         Blogger {user.hasBloggerProfile ? "✓" : "✗"}
@@ -1900,7 +1900,7 @@ export default function AdminPage() {
                         className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                           user.hasTestleserProfile
                             ? "bg-green-100 text-green-800"
-                            : "bg-gray-100 text-gray-500"
+                            : "bg-gray-100 text-arena-muted"
                         }`}
                       >
                         Testleser {user.hasTestleserProfile ? "✓" : "✗"}
@@ -1910,7 +1910,7 @@ export default function AdminPage() {
                         className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                           user.hasLektorenProfile
                             ? "bg-green-100 text-green-800"
-                            : "bg-gray-100 text-gray-500"
+                            : "bg-gray-100 text-arena-muted"
                         }`}
                       >
                         Lektor {user.hasLektorenProfile ? "✓" : "✗"}
@@ -1919,8 +1919,8 @@ export default function AdminPage() {
                         href={`/profil?user=${encodeURIComponent(user.username)}&tab=buecher`}
                         className={`text-xs px-2 py-0.5 rounded-full font-medium no-underline ${
                           (user.bookCount ?? 0) > 0
-                            ? "bg-blue-100 text-blue-800"
-                            : "bg-gray-100 text-gray-500"
+                            ? "bg-arena-selected text-arena-blue-light"
+                            : "bg-gray-100 text-arena-muted"
                         }`}
                       >
                         <BookOpenIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /> {user.bookCount ?? 0} Bücher
@@ -1929,7 +1929,7 @@ export default function AdminPage() {
                         className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                           user.schreibwerkstattCreator || isAdmin || isSuperAdmin
                             ? "bg-amber-100 text-amber-900"
-                            : "bg-gray-100 text-gray-500"
+                            : "bg-gray-100 text-arena-muted"
                         }`}
                       >
                         Kurse {user.schreibwerkstattCreator || isAdmin || isSuperAdmin ? "✓" : "✗"}
@@ -2214,7 +2214,7 @@ export default function AdminPage() {
                           <strong className="text-sm text-arena-blue">{claim.authorDisplayName}</strong>
                           <span className="text-xs text-arena-muted ml-2">(@{claim.authorUsername})</span>
                         </div>
-                        <span className={`text-[0.7rem] uppercase font-bold px-2 py-0.5 rounded-full ${
+                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                           claim.status === "approved" ? "bg-emerald-100 text-emerald-800" :
                           claim.status === "rejected" ? "bg-red-100 text-red-800" :
                           "bg-amber-100 text-amber-800"
@@ -2260,9 +2260,9 @@ export default function AdminPage() {
             </div>
 
             {/* Informations-Box zur Autoren-Regel */}
-            <div className="card-tip p-4 flex items-start gap-3 bg-blue-50/70 border border-blue-200/80 rounded-lg">
+            <div className="card-tip p-4 flex items-start gap-3 bg-arena-selected/70 border border-arena-border/80 rounded-lg">
               <span className="text-xl"><InformationCircleIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /></span>
-              <div className="text-xs text-blue-900 leading-relaxed">
+              <div className="text-xs text-arena-blue-light leading-relaxed">
                 <strong className="block text-sm font-bold mb-1">Automatische Autoren-Schutzregel:</strong>
                 Registrierte Benutzer, die selbst ein Autorenprofil besitzen, sehen auf BuchArena <strong>stets nur manuell eingegebene Profile und Bücher</strong>. Unbeanspruchte Einträge werden für sie serverseitig immer herausgefiltert, unabhängig von den obigen Schaltern.
               </div>

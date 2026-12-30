@@ -156,7 +156,7 @@ export default function GewinnspielUebersichtPage() {
               <Link
                 key={g._id}
                 href={`/gewinnspiel/${g._id}`}
-                className="card-base p-0 flex flex-row group overflow-hidden no-underline text-inherit hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
+                className="card-base p-0 flex flex-row group overflow-hidden no-underline text-inherit hover:border-arena-blue transition-colors"
               >
                 {/* Cover – hochkant */}
                 <div className="relative shrink-0 w-24 sm:w-32 min-h-[144px] sm:min-h-[192px] bg-arena-bg flex items-center justify-center overflow-hidden border-r border-arena-border-light">

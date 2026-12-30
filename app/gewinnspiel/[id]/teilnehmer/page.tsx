@@ -70,7 +70,7 @@ function TeilnehmerContent({ id }: { id: string }) {
         </div>
 
       {info?.gewinnerName && (
-        <div className="mb-4 card-tip border-arena-yellow/45 p-3 font-bold text-center text-arena-blue">
+        <div className="mb-4 card-tip p-3 font-bold text-center text-arena-blue">
           Gewinner: {info.gewinnerName}
         </div>
       )}

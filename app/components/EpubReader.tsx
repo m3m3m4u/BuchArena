@@ -213,7 +213,7 @@ export default function EpubReader({ url, onClose, initialCfi, onCfiChange }: Ep
         style={{ height: "100dvh", maxHeight: "100dvh" }}
       >
         {/* Header mit Navigation */}
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-2 sm:px-4 py-2 sm:py-3 border-b border-arena-border bg-[#1a1a2e] shrink-0 sm:rounded-t-xl sm:flex sm:justify-between">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-2 sm:px-4 py-2 sm:py-3 border-b border-arena-border bg-arena-blue shrink-0 sm:rounded-t-xl sm:flex sm:justify-between">
           <button
             onClick={() => renditionRef.current?.prev?.()}
             disabled={loading || !!error}
@@ -271,7 +271,7 @@ export default function EpubReader({ url, onClose, initialCfi, onCfiChange }: Ep
         <div className="flex items-center gap-3 px-4 py-2 border-t border-arena-border bg-gray-50 shrink-0">
           <div className="flex-1 bg-gray-200 rounded-full h-1.5 overflow-hidden">
             <div
-              className="bg-[#1a1a2e] h-1.5 rounded-full transition-all duration-300"
+              className="bg-arena-blue h-1.5 rounded-full transition-all duration-300"
               style={{ width: totalPages > 0 ? `${Math.round((currentPage / totalPages) * 100)}%` : "0%" }}
             />
           </div>

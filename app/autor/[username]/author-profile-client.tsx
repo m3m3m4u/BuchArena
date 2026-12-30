@@ -198,7 +198,7 @@ export default function AuthorProfileClient({
           )}
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">{visibleName}</h1>
+              <h1 className="page-title">{visibleName}</h1>
               {isUnclaimed && (
                 <span className="inline-block text-[0.7rem] font-medium tracking-wide px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
                   Katalogeintrag

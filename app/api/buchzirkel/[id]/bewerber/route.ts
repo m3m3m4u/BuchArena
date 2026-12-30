@@ -167,7 +167,7 @@ export async function PATCH(
           : `Buchzirkel „${zirkel.titel}" – Bewerbung`,
         angenommen
           ? `<p>Hallo ${bewerbung.bewerberUsername},</p>
-             <p>du wurdest für den Buchzirkel <strong>${zirkel.titel}</strong> angenommen. 🎉</p>
+             <p>du wurdest für den Buchzirkel <strong>${zirkel.titel}</strong> angenommen.</p>
              <p><a href="${process.env.NEXT_PUBLIC_BASE_URL ?? "https://bucharena.org"}/buchzirkel/${id}/teilnehmer">Zum Buchzirkel →</a></p>
              <p>Viel Spaß beim Lesen!<br/>Dein BuchArena-Team</p>`
           : `<p>Hallo ${bewerbung.bewerberUsername},</p>

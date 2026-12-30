@@ -128,7 +128,7 @@ export default function BuchzirkelPage() {
       <section className="card">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Buchzirkel</h1>
+            <h1 className="page-title">Buchzirkel</h1>
             <p className="font-sans text-arena-muted text-sm mt-1.5">
               (Test)Leser- und Betaleser-Runden – direkt von Autoren und Verlagen
             </p>
@@ -155,7 +155,7 @@ export default function BuchzirkelPage() {
 
       {/* Erklär-Karten */}
       <section className="card mt-3 flex flex-col gap-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-arena-muted m-0">Zirkel-Typen</p>
+        <p className="text-xs font-semibold text-arena-muted m-0">Zirkel-Typen</p>
         <div className="flex gap-3 items-start">
           <div>
             <p className="font-semibold m-0 text-arena-blue text-sm">Buchzirkel</p>
@@ -182,7 +182,7 @@ export default function BuchzirkelPage() {
           {meineAktive.length > 0 && (
             <>
               {sichtbareTeilnahmen.length > 0 && (
-                <p className="font-sans text-xs font-bold uppercase tracking-wider text-arena-muted mb-2">Als Veranstalter</p>
+                <p className="font-sans text-xs font-bold text-arena-muted mb-2">Als Veranstalter</p>
               )}
               <div className="w-full grid grid-cols-1 gap-2">
                 {meineAktive.map((z) => (
@@ -203,7 +203,7 @@ export default function BuchzirkelPage() {
           {sichtbareTeilnahmen.length > 0 && (
             <>
               {meineAktive.length > 0 && <hr className="border-arena-border-light my-3" />}
-              <p className="font-sans text-xs font-bold uppercase tracking-wider text-arena-muted mb-2">Als Teilnehmer</p>
+              <p className="font-sans text-xs font-bold text-arena-muted mb-2">Als Teilnehmer</p>
               <div className="w-full grid grid-cols-1 gap-2">
                 {sichtbareTeilnahmen.map((z) => (
                   <ZirkelKarte key={z._id} zirkel={z} showStatus />
@@ -217,7 +217,7 @@ export default function BuchzirkelPage() {
       {/* Filter */}
       <section className="card mt-3">
         <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
-          <p className="font-sans text-xs font-bold uppercase tracking-wider text-arena-muted m-0">
+          <p className="font-sans text-xs font-bold text-arena-muted m-0">
             Buchzirkel filtern {!loading && `(${filteredZirkel.length})`}
           </p>
           {hasActiveFilter && (

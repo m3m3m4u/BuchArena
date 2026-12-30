@@ -96,7 +96,7 @@ export default function BucharenaSnippetsPage() {
     <main className="top-centered-main">
       <section className="card gap-4">
         <div className="text-center">
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Schnipsel einreichen</h1>
+          <h1 className="page-title">Schnipsel einreichen</h1>
           <p className="font-sans text-arena-muted mt-1.5 text-sm">Teile einen Text-Schnipsel aus einem Buch – optional mit Audio-Aufnahme!</p>
         </div>
 
@@ -114,13 +114,13 @@ export default function BucharenaSnippetsPage() {
           <label className="font-sans grid gap-1 text-sm font-bold text-arena-blue mt-2">
             Buchtitel <span className="text-red-600">*</span>
             <input type="text" value={bookTitle} onChange={e => setBookTitle(e.target.value)} className="input-base font-normal" placeholder="z.B. Harry Potter und der Stein der Weisen" required maxLength={200} disabled={submitting} />
-            <span className="font-sans text-xs text-[#888]">{bookTitle.length}/200 Zeichen</span>
+            <span className="font-sans text-xs text-arena-muted">{bookTitle.length}/200 Zeichen</span>
           </label>
 
           <label className="font-sans grid gap-1 text-sm font-bold text-arena-blue mt-2">
             Text-Schnipsel <span className="text-red-600">*</span>
             <textarea value={text} onChange={e => setText(e.target.value)} className="input-base font-normal min-h-[150px] resize-y" placeholder="Schreibe hier deinen Lieblings-Schnipsel aus dem Buch..." required maxLength={3000} disabled={submitting} />
-            <span className="font-sans text-xs text-[#888]">{text.length}/3000 Zeichen</span>
+            <span className="font-sans text-xs text-arena-muted">{text.length}/3000 Zeichen</span>
           </label>
 
           <div>
@@ -134,11 +134,11 @@ export default function BucharenaSnippetsPage() {
               {audioFile && (
                 <span className="font-sans text-sm">
                   <strong className="font-sans">{audioFile.name}</strong>
-                  <span className="font-sans text-[#888] ml-1.5">({(audioFile.size / 1024 / 1024).toFixed(2)} MB)</span>
+                  <span className="font-sans text-arena-muted ml-1.5">({(audioFile.size / 1024 / 1024).toFixed(2)} MB)</span>
                 </span>
               )}
             </div>
-            <p className="font-sans text-xs text-[#888] mt-1">Maximal 10MB, nur MP3-Format</p>
+            <p className="font-sans text-xs text-arena-muted mt-1">Maximal 10MB, nur MP3-Format</p>
           </div>
 
           <button
@@ -151,7 +151,7 @@ export default function BucharenaSnippetsPage() {
         </form>
 
         <div className="card-info p-4">
-          <p className="font-sans m-0 text-sm text-blue-800 leading-relaxed">
+          <p className="font-sans m-0 text-sm text-arena-blue-light leading-relaxed">
             <strong className="font-sans">Tipp:</strong> Du kannst deinen Lieblings-Textabschnitt auch selbst vorlesen und als MP3 hochladen. Das macht deinen Schnipsel noch persönlicher!
           </p>
         </div>

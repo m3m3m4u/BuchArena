@@ -323,7 +323,7 @@ export default function BuchzirkelDetailPage() {
           </div>
 
           {zirkel.buchformateAngebot && zirkel.buchformateAngebot.length > 0 && (
-            <div className="rounded-lg bg-arena-blue/5 border border-blue-200 p-3 mb-3 text-sm text-arena-blue">
+            <div className="rounded-lg bg-arena-blue/5 border border-arena-border p-3 mb-3 text-sm text-arena-blue">
               <span className="font-semibold">Verfügbare Formate: </span>
               {zirkel.buchformateAngebot.map((f) => (
                 <span key={f} className="inline-block font-medium mr-2">
@@ -341,8 +341,8 @@ export default function BuchzirkelDetailPage() {
           )}
 
           {!zirkel.viewerHasTestleserProfile && (
-            <div className="rounded-lg bg-arena-yellow/15 border border-arena-yellow p-3 mb-3 text-sm text-arena-blue font-medium">
-              Für eine Bewerbung ist es notwendig, ein <a href="/profil?tab=testleser" className="underline hover:text-arena-yellow">(Test)Leser-Profil</a> anzulegen!
+            <div className="card-info p-3 mb-3 text-sm text-arena-blue">
+              Für eine Bewerbung ist es notwendig, ein <a href="/profil?tab=testleser" className="text-arena-link underline hover:text-arena-blue">(Test)Leser-Profil</a> anzulegen!
             </div>
           )}
 

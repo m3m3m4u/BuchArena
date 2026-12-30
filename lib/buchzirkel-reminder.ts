@@ -104,7 +104,7 @@ export async function sendBuchzirkelDeadlineReminders(): Promise<{ sent: number;
 
       const html = `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
-          <h2 style="color: #1d4ed8;">📚 Buchzirkel-Erinnerung: „${esc(zirkel.titel)}"</h2>
+          <h2 style="color: #1d4ed8;">Buchzirkel-Erinnerung: „${esc(zirkel.titel)}"</h2>
           <p>Hallo ${esc(teilnahme.teilnehmerUsername)},</p>
           <p>morgen läuft die Deadline für folgende Leseabschnitte im Buchzirkel <strong>„${esc(zirkel.titel)}"</strong> ab:</p>
           <ul>${abschnittListe}</ul>
@@ -124,7 +124,7 @@ export async function sendBuchzirkelDeadlineReminders(): Promise<{ sent: number;
       try {
         await sendMail(
           email,
-          `📚 Erinnerung: Deadline morgen im Buchzirkel „${zirkel.titel}"`,
+          `Erinnerung: Deadline morgen im Buchzirkel „${zirkel.titel}"`,
           html
         );
         sent++;

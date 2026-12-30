@@ -184,7 +184,7 @@ export default function SprecherTextePage() {
     const map: Record<string, { classes: string; icon: typeof ClockIcon; label: string }> = {
       offen: { classes: "bg-green-50 text-green-800", icon: ClockIcon, label: "Offen" },
       gebucht: { classes: "bg-amber-50 text-amber-800", icon: UserIcon, label: "Gebucht" },
-      erledigt: { classes: "bg-blue-50 text-blue-800", icon: CheckCircleIcon, label: "Erledigt" },
+      erledigt: { classes: "bg-arena-selected text-arena-blue-light", icon: CheckCircleIcon, label: "Erledigt" },
     };
     const m = map[status];
     if (!m) return null;
@@ -202,7 +202,7 @@ export default function SprecherTextePage() {
     <main className="top-centered-main">
       <section className="card gap-4">
         <div className="text-center">
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight">Sprecher-Texte</h1>
+          <h1 className="page-title">Sprecher-Texte</h1>
           <p className="font-sans text-arena-muted mt-1.5 text-sm">Wähle einen Text aus, trage deinen Namen ein und lade deine Aufnahme hoch.</p>
         </div>
 
@@ -286,7 +286,7 @@ export default function SprecherTextePage() {
                           <div key={idx} className="font-sans flex items-center gap-1.5 text-[0.82rem] bg-black/5 px-2.5 py-1.5 rounded-md flex-wrap">
                             <MusicalNoteIcon className="w-3.5 h-3.5 text-green-600 shrink-0" />
                             <span className="flex-1 min-w-0 break-all">{mp3.fileName}</span>
-                            {mp3.uploadedBy && <span className="text-gray-400">von {mp3.uploadedBy}</span>}
+                            {mp3.uploadedBy && <span className="text-arena-muted">von {mp3.uploadedBy}</span>}
                             <a href={proxyUrl(mp3.path, mp3.fileName)} download={mp3.fileName} className="text-arena-blue p-1.5 -m-1 inline-flex" title="Herunterladen"><ArrowDownTrayIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" /></a>
                             {isAdmin && <button onClick={() => handleDeleteMp3(text._id, idx)} className="text-red-600 bg-transparent border-none cursor-pointer p-1.5 -m-1" title="Löschen"><TrashIcon className="w-4 h-4 sm:w-3.5 sm:h-3.5" /></button>}
                           </div>

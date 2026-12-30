@@ -631,7 +631,7 @@ export default function DiskussionenPage() {
                     onClick={() => setOpenPollId(poll.id)}
                     className="card-base p-4 cursor-pointer hover:border-gray-500 hover:shadow-xs transition-all duration-200 no-underline text-inherit flex gap-3 items-start"
                   >
-                    <div className="p-2.5 bg-blue-50 text-blue-700 rounded-xl flex-shrink-0 mt-0.5">
+                    <div className="p-2.5 bg-arena-selected text-arena-blue-light rounded-xl flex-shrink-0 mt-0.5">
                       <ChartBarIcon className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
@@ -655,7 +655,7 @@ export default function DiskussionenPage() {
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm text-arena-muted mt-1.5">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded font-medium whitespace-nowrap flex-shrink-0">Abstimmung</span>
+                          <span className="text-xs bg-arena-selected text-arena-blue-light px-1.5 py-0.5 rounded font-medium whitespace-nowrap flex-shrink-0">Abstimmung</span>
                           <span>von {poll.displayName || poll.authorUsername}</span>
                         </div>
                         <span className="text-xs text-arena-muted">{timeAgo(poll.createdAt)}</span>
@@ -772,7 +772,7 @@ export default function DiskussionenPage() {
                       type="button"
                       disabled={votingPoll === poll.id}
                       onClick={() => handleVote(poll.id, idx)}
-                      className="w-full text-left px-3 py-2.5 rounded-lg border border-arena-border hover:border-blue-400 hover:bg-blue-50 transition-colors text-sm cursor-pointer disabled:opacity-50"
+                      className="w-full text-left px-3 py-2.5 rounded-lg border border-arena-border hover:border-blue-400 hover:bg-arena-selected transition-colors text-sm cursor-pointer disabled:opacity-50"
                     >
                       {opt}
                     </button>

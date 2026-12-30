@@ -400,7 +400,7 @@ export default function AdminReelsNeuPage() {
                   <SparklesIcon className="w-3.5 h-3.5" /> MP4 + TXT
                 </span>
               </div>
-              <p className="text-sm text-gray-500 m-0">
+              <p className="text-sm text-arena-muted m-0">
                 Nur direkt generierte MP4-Reels (1080×1920) samt Begleit-<strong>.txt</strong> (Titel, Autor, Instagram, Beschreibung).
               </p>
             </div>
@@ -515,7 +515,7 @@ export default function AdminReelsNeuPage() {
         {loading ? (
           <div className="text-center py-16 text-arena-muted">Lade neue Reels…</div>
         ) : submissions.length === 0 ? (
-          <div className="text-center py-16 text-gray-400">
+          <div className="text-center py-16 text-arena-muted">
             <FilmIcon className="h-12 w-12 mx-auto mb-3 opacity-30" />
             <p className="m-0">Noch keine neuen MP4-Reels vorhanden.</p>
             <p className="text-xs mt-1 m-0">
@@ -571,7 +571,7 @@ export default function AdminReelsNeuPage() {
                             von <span className="font-semibold text-gray-800">{sub.author}</span>
                           </span>
                           {sub.submittedBy && (
-                            <span className="text-gray-400 text-xs">(@{sub.submittedBy})</span>
+                            <span className="text-arena-muted text-xs">(@{sub.submittedBy})</span>
                           )}
                           {instaHandle ? (
                             <a
@@ -583,7 +583,7 @@ export default function AdminReelsNeuPage() {
                               {instaHandle}
                             </a>
                           ) : (
-                            <span className="text-xs text-gray-400 italic">
+                            <span className="text-xs text-arena-muted italic">
                               Kein Instagram angegeben
                             </span>
                           )}
@@ -596,7 +596,7 @@ export default function AdminReelsNeuPage() {
                           </div>
                         )}
 
-                        <div className="flex items-center gap-2 text-xs text-gray-400 mt-2 flex-wrap">
+                        <div className="flex items-center gap-2 text-xs text-arena-muted mt-2 flex-wrap">
                           <span>{fmtDate(sub.createdAt)}</span>
                           <span>·</span>
                           <span>

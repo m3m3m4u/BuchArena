@@ -986,7 +986,7 @@ function NachrichtenPageInner() {
                   {/* Buchzirkel-Gruppen-Chats */}
                   {buchzirkelChats.length > 0 && (
                     <div>
-                      <p className="text-[10px] font-semibold text-arena-muted uppercase tracking-wide px-4 py-2 bg-gray-50 border-b border-arena-border-light m-0">
+                      <p className="text-xs font-semibold text-arena-muted px-4 py-2 bg-gray-50 border-b border-arena-border-light m-0">
                         Buchzirkel-Chats
                       </p>
                       {buchzirkelChats.map((bz) => (
@@ -994,7 +994,7 @@ function NachrichtenPageInner() {
                           key={bz.buchzirkelId}
                           type="button"
                           className={`w-full text-left px-4 py-3 border-b border-arena-border-light cursor-pointer transition-colors flex items-center gap-3 ${
-                            activeBzId === bz.buchzirkelId ? "bg-blue-50" : "bg-white hover:bg-gray-50"
+                            activeBzId === bz.buchzirkelId ? "bg-arena-selected" : "bg-white hover:bg-gray-50"
                           }`}
                           onClick={() => void openBzChat(bz)}
                         >
@@ -1033,7 +1033,7 @@ function NachrichtenPageInner() {
                   )}
                   {/* Private Chats */}
                   {conversations.length > 0 && buchzirkelChats.length > 0 && (
-                    <p className="text-[10px] font-semibold text-arena-muted uppercase tracking-wide px-4 py-2 bg-gray-50 border-b border-arena-border-light m-0">
+                    <p className="text-xs font-semibold text-arena-muted px-4 py-2 bg-gray-50 border-b border-arena-border-light m-0">
                       Private Chats
                     </p>
                   )}
@@ -1042,13 +1042,13 @@ function NachrichtenPageInner() {
                     key={`${conv.partner}-${idx}`}
                     className={`w-full text-left px-4 py-3 border-b border-arena-border-light cursor-pointer transition-colors flex items-center gap-3 ${
                       activePartner === conv.partner
-                        ? "bg-blue-50"
+                        ? "bg-arena-selected"
                         : "bg-white hover:bg-gray-50"
                     }`}
                     onClick={() => openChat(conv.partner, conv.displayName, conv.profileImage)}
                   >
                     {/* Avatar-Kreis */}
-                    <div className="w-10 h-10 rounded-full bg-arena-blue text-white flex items-center justify-center text-sm font-bold flex-shrink-0 uppercase overflow-hidden">
+                    <div className="w-10 h-10 rounded-full bg-arena-blue text-white flex items-center justify-center text-sm font-bold flex-shrink-0 overflow-hidden">
                       {conv.profileImage ? (
                         <NextImage width={64} height={64} unoptimized src={toProxyUrl(conv.profileImage, 100) || conv.profileImage} alt={conv.partner} className="w-full h-full object-cover" />
                       ) : (
@@ -1188,7 +1188,7 @@ function NachrichtenPageInner() {
                   >
                     ← Chats
                   </button>
-                  <div className="w-9 h-9 shrink-0 rounded-full bg-arena-blue text-white flex items-center justify-center text-sm font-bold uppercase overflow-hidden font-sans">
+                  <div className="w-9 h-9 shrink-0 rounded-full bg-arena-blue text-white flex items-center justify-center text-sm font-bold overflow-hidden font-sans">
                     {activePartnerImage ? (
                       <NextImage width={64} height={64} unoptimized src={toProxyUrl(activePartnerImage, 100) || activePartnerImage} alt={activePartner} className="w-full h-full object-cover" />
                     ) : (
@@ -1288,7 +1288,7 @@ function NachrichtenPageInner() {
                       </button>
                     </div>
                   ) : activePartner === "BuchArena" ? (
-                    <div className="p-3 bg-blue-50 border border-blue-100 rounded-lg text-center text-xs text-arena-blue font-sans">
+                    <div className="p-3 bg-arena-selected border border-arena-border rounded-lg text-center text-xs text-arena-blue font-sans">
                       Dies ist ein offizieller Benachrichtigungskanal der BuchArena. Antworten sind hier nicht möglich.
                     </div>
                   ) : (
@@ -1355,7 +1355,7 @@ function NachrichtenPageInner() {
                             className="font-sans w-full text-left px-3 py-2 flex items-center gap-2.5 hover:bg-arena-blue/5 transition-colors cursor-pointer border-none bg-transparent"
                             onClick={() => selectSuggestion(u.username)}
                           >
-                            <div className="w-8 h-8 rounded-full bg-arena-blue text-white flex items-center justify-center text-xs font-bold flex-shrink-0 uppercase overflow-hidden font-sans">
+                            <div className="w-8 h-8 rounded-full bg-arena-blue text-white flex items-center justify-center text-xs font-bold flex-shrink-0 overflow-hidden font-sans">
                               {u.profileImage ? (
                                 <NextImage width={64} height={64} unoptimized
                                   src={u.profileImage}

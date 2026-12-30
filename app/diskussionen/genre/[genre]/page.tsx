@@ -442,7 +442,7 @@ export default function GenreDiskussionenPage() {
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm text-arena-muted mt-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-medium whitespace-nowrap flex-shrink-0">Abstimmung</span>
+                          <span className="text-xs bg-arena-selected text-arena-blue-light px-1.5 py-0.5 rounded font-medium whitespace-nowrap flex-shrink-0">Abstimmung</span>
                           <span>von {poll.displayName || poll.authorUsername}</span>
                         </div>
                         <span className="text-xs text-arena-muted">{timeAgo(poll.createdAt)}</span>
@@ -605,7 +605,7 @@ export default function GenreDiskussionenPage() {
                       type="button"
                       disabled={votingPoll === poll.id}
                       onClick={() => handleVote(poll.id, idx)}
-                      className="w-full text-left px-3 py-2.5 rounded-lg border border-arena-border hover:border-blue-400 hover:bg-blue-50 transition-colors text-sm cursor-pointer disabled:opacity-50"
+                      className="w-full text-left px-3 py-2.5 rounded-lg border border-arena-border hover:border-blue-400 hover:bg-arena-selected transition-colors text-sm cursor-pointer disabled:opacity-50"
                     >
                       {opt}
                     </button>

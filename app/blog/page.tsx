@@ -101,7 +101,7 @@ export default function BlogPage() {
                   <h3 className="font-sans text-lg font-bold text-arena-blue tracking-tight m-0">
                     {post.title}
                   </h3>
-                  <p className="font-sans text-xs text-gray-400 mt-0.5 m-0">
+                  <p className="font-sans text-xs text-arena-muted mt-0.5 m-0">
                     {formatDate(post.createdAt)}
                   </p>
                 </div>
@@ -174,7 +174,7 @@ export default function BlogPage() {
             >
               {post.title}
             </Link>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-arena-muted">
               von{" "}
               <Link href={`/profil?user=${encodeURIComponent(post.authorUsername)}`} className="hover:underline">
                 {post.authorDisplayName}
@@ -202,7 +202,7 @@ export default function BlogPage() {
             >
               ← Zurück
             </button>
-            <span className="text-sm text-gray-500 self-center">
+            <span className="text-sm text-arena-muted self-center">
               Seite {page} von {Math.ceil(total / 10)}
             </span>
             <button

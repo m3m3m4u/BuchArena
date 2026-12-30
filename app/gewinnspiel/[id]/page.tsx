@@ -173,7 +173,7 @@ function GewinnspielDetailContent({ id }: { id: string }) {
             const ichHabTeilgenommen = g.hatTeilgenommen;
             if (ichHabGewonnen) {
               return (
-                <div className="mb-4 card-tip border-arena-yellow/45 text-center text-arena-blue">
+                <div className="mb-4 card-tip text-center text-arena-blue">
                   <p className="text-2xl font-bold mb-1">Du hast gewonnen!</p>
                   <p className="text-sm font-medium">Du hast das Buch <strong>{g.buchTitel}</strong> gewonnen.</p>
                   <p className="text-xs opacity-70 mt-1">Der Autor wird sich bei dir melden.</p>
@@ -189,7 +189,7 @@ function GewinnspielDetailContent({ id }: { id: string }) {
               );
             }
             return (
-              <div className="mb-4 card-tip border-arena-yellow/45 text-center font-bold text-lg text-arena-blue">
+              <div className="mb-4 card-tip text-center font-bold text-lg text-arena-blue">
                 Gewinner: {g.gewinnerName}
               </div>
             );

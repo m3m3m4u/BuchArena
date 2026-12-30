@@ -7,15 +7,17 @@
   --color-arena-blue-light: #0f3460;
   --color-arena-accent: #0f3460;
   --color-arena-yellow: #e2b714;
-  --color-arena-bg: #f4f4f4;
+  --color-arena-bg: #f3f5f8;
   --color-arena-bg-light: #f8f9fb;
   --color-arena-card-light: #f8f9fb;
-  --color-arena-border: #d0d0d0;
-  --color-arena-border-light: #e0e0e0;
+  --color-arena-border: #c5cbd5;
+  --color-arena-border-light: #dfe3ea;
   --color-arena-danger: #c0392b;
-  --color-arena-text: #333;
-  --color-arena-muted: #666;
-  --color-arena-link: #2563eb;
+  --color-arena-text: #292e3a;
+  --color-arena-muted: #596273;
+  --color-arena-link: #20558c;
+  --color-arena-selected: #e8eef6;
+  --shadow-arena-card: 0 1px 3px rgb(26 26 46 / 6%);
 
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-lora), Georgia, serif;
@@ -152,6 +154,7 @@
 }
 
 @utility page-title {
+  overflow-wrap: anywhere;
   font-family: var(--font-sans);
   font-size: 1.5rem;
   line-height: 1.2;
@@ -172,7 +175,7 @@
   max-width: 1100px;
   background: #ffffff;
   border: 1px solid var(--color-arena-border-light);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 1rem;
   box-sizing: border-box;
   display: grid;
@@ -180,7 +183,7 @@
   gap: 1rem;
   min-width: 0;
   overflow-x: clip;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-arena-card);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   @media (min-width: 640px) {
@@ -193,7 +196,7 @@
   background-color: #ffffff;
   border-radius: 12px;
   padding: 1rem;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow-arena-card);
 
   @media (min-width: 640px) {
     padding: 1.25rem;
@@ -201,8 +204,8 @@
 }
 
 @utility card-info {
-  border: 1px solid color-mix(in srgb, var(--color-arena-blue) 15%, transparent);
-  background-color: color-mix(in srgb, var(--color-arena-blue) 5%, transparent);
+  border: 1px solid var(--color-arena-border-light);
+  background-color: var(--color-arena-bg-light);
   border-radius: 12px;
   padding: 1rem;
 
@@ -212,14 +215,7 @@
 }
 
 @utility card-tip {
-  border: 1px solid color-mix(in srgb, var(--color-arena-yellow) 20%, transparent);
-  background-color: color-mix(in srgb, var(--color-arena-yellow) 5%, transparent);
-  border-radius: 12px;
-  padding: 1rem;
-
-  @media (min-width: 640px) {
-    padding: 1.25rem;
-  }
+  @apply card-info;
 }
 
 @utility card-danger {
@@ -241,7 +237,7 @@
   justify-content: center;
   gap: 0.375rem;
   border: 1px solid var(--color-arena-border);
-  border-radius: 10px;
+  border-radius: 8px;
   background: #ffffff;
   color: var(--color-arena-text);
   text-decoration: none;
@@ -361,11 +357,11 @@
 
 @utility btn-info {
   color: var(--color-arena-blue-light);
-  border-color: #bfdbfe;
-  background: #eff6ff;
+  border-color: var(--color-arena-border);
+  background: var(--color-arena-bg-light);
 
   &:hover:not(:disabled) {
-    background: #dbeafe;
+    background: var(--color-arena-selected);
     border-color: var(--color-arena-blue-light);
   }
 }
@@ -478,9 +474,8 @@
   font-size: 0.75rem;
   font-weight: 600;
   border-radius: 4px;
-  background: #e8e8e8;
-  color: #555;
-  text-transform: uppercase;
+  background: var(--color-arena-bg);
+  color: var(--color-arena-muted);
   flex-shrink: 0;
 }
 
@@ -509,7 +504,7 @@
   border: none;
   background-color: transparent;
   color: var(--color-arena-muted);
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.15s, color 0.15s;
 
   &:hover {
     color: var(--color-arena-blue);
@@ -541,7 +536,7 @@
   border: none;
   background-color: transparent;
   color: var(--color-arena-muted);
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.15s, color 0.15s;
 
   &:hover {
     color: var(--color-arena-blue);
@@ -636,27 +631,31 @@
 
   /* Dashboard & member cards */
   .dashboard-stat-card {
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
   .dashboard-stat-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 6px rgb(26 26 46 / 8%);
   }
 
   .member-card {
+    box-shadow: var(--shadow-arena-card);
     display: grid;
     gap: 0.625rem;
     border: 1px solid var(--color-arena-border-light);
-    border-radius: 16px;
+    border-radius: 12px;
     background-color: #ffffff;
     padding: 1rem;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.15s, box-shadow 0.15s;
     height: 100%;
   }
+  :is(a, button):is(.card-base, .member-card):focus-visible {
+    outline: 2px solid var(--color-arena-blue-light);
+    outline-offset: 2px;
+  }
+
   .member-card:hover {
     border-color: var(--color-arena-blue);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-    transform: translateY(-2px);
+    box-shadow: 0 2px 6px rgb(26 26 46 / 8%);
   }
 
   /* Hide scrollbars for mobile horizontal touch sliders */

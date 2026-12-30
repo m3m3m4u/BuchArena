@@ -20,10 +20,10 @@ export default function SocialMediaPromoContentOverviewPage() {
         <div className="grid gap-4 md:grid-cols-2">
           <Link
             href="/social-media/fertige-inhalte/beitraege"
-            className="card-base no-underline text-inherit transition-all hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5"
+            className="card-base no-underline text-inherit transition-colors hover:border-arena-blue"
           >
             <div className="grid gap-2">
-              <span className="inline-flex w-fit items-center rounded-full bg-arena-blue/10 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue">Beiträge</span>
+              <span className="inline-flex w-fit items-center rounded-full bg-arena-blue/10 px-2.5 py-1 text-xs font-semibold text-arena-blue">Beiträge</span>
               <h3 className="text-lg font-bold m-0 text-arena-blue">Fertige Bilder mit Caption-Vorschlägen</h3>
               <p className="text-sm text-arena-muted m-0 leading-relaxed">
                 Für klassische Feed-Posts. Die Bilder bekommen auf der Detailseite ihre volle Breite, die Captions stehen darunter.
@@ -34,10 +34,10 @@ export default function SocialMediaPromoContentOverviewPage() {
 
           <Link
             href="/social-media/fertige-inhalte/reels"
-            className="card-base no-underline text-inherit transition-all hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5"
+            className="card-base no-underline text-inherit transition-colors hover:border-arena-blue"
           >
             <div className="grid gap-2">
-              <span className="inline-flex w-fit items-center rounded-full bg-arena-yellow/20 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-arena-blue">Reels</span>
+              <span className="inline-flex w-fit items-center rounded-full bg-arena-yellow/20 px-2.5 py-1 text-xs font-semibold text-arena-blue">Reels</span>
               <h3 className="text-lg font-bold m-0 text-arena-blue">Fertige Videos mit Caption-Vorschlägen</h3>
               <p className="text-sm text-arena-muted m-0 leading-relaxed">
                 Für vertikale Clips. Die Reels bleiben zentriert und werden nicht mehr durch danebenliegende Texte optisch zusammengedrückt.

@@ -27,14 +27,14 @@ type Bewerbung = {
 const statusColors: Record<string, string> = {
   offen: "bg-green-100 text-green-700",
   reserviert: "bg-yellow-100 text-yellow-700",
-  abgeschlossen: "bg-gray-200 text-gray-500",
+  abgeschlossen: "bg-gray-200 text-arena-muted",
 };
 
 const bewerbungStatusColors: Record<string, string> = {
   ausstehend: "bg-yellow-100 text-yellow-700",
   angenommen: "bg-green-100 text-green-700",
   abgelehnt: "bg-red-100 text-red-600",
-  zurueckgezogen: "bg-gray-200 text-gray-500",
+  zurueckgezogen: "bg-gray-200 text-arena-muted",
 };
 
 const bewerbungStatusLabel: Record<string, string> = {
@@ -279,7 +279,7 @@ export default function TauschboersePage() {
     return (
       <main className="top-centered-main">
         <section className="card">
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Tauschboerse</h1>
+          <h1 className="page-title">Tauschboerse</h1>
           <p className="font-sans text-sm text-arena-text mt-4">Bitte <Link href="/auth" className="text-arena-link hover:underline">melde dich an</Link>, um die Tauschboerse zu nutzen.</p>
         </section>
       </main>
@@ -290,7 +290,7 @@ export default function TauschboersePage() {
     <main className="top-centered-main">
       <section className="card [overflow-wrap:anywhere]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Tauschboerse</h1>
+          <h1 className="page-title">Tauschboerse</h1>
           <div className="flex flex-wrap gap-2">
             <Link href="/diskussionen" className="btn font-sans">← Treffpunkt</Link>
             <button className="btn font-sans" onClick={() => setShowOverlay(true)}>Neues Angebot</button>

@@ -59,7 +59,7 @@ function VideoContent() {
   return (
     <main className="centered-main">
       <section className="card">
-        <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">{title || "Vorstellungsvideo"}</h1>
+        <h1 className="page-title">{title || "Vorstellungsvideo"}</h1>
         {!embedUrl ? (
           <p className="font-sans text-arena-muted text-sm mt-4">Kein gültiger YouTube-Link vorhanden.</p>
         ) : !showVideo ? (

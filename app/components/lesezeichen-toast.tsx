@@ -45,11 +45,11 @@ export default function LesezeichenToast() {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none">
+    <div role="status" className="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none">
       {toasts.map((t) => (
         <div
           key={t.id}
-          className="pointer-events-auto animate-[slideIn_0.3s_ease-out] rounded-xl bg-arena-yellow text-arena-blue px-5 py-3 shadow-lg font-bold text-lg flex items-center gap-2"
+          className="motion-safe:animate-[slideIn_0.2s_ease-out] rounded-xl border border-arena-border-light bg-white text-arena-blue px-4 py-3 shadow-sm font-semibold text-sm flex items-center gap-2"
         >
           <BookmarkIcon className="h-5 w-5 text-arena-blue flex-shrink-0" />
           <span>+{t.amount} Lesezeichen</span>

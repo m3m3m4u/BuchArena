@@ -786,7 +786,7 @@ export default function PodcastAdminPage() {
   };
 
   /* ── Zugriffskontrolle ── */
-  if (isAdmin === null) return <div className="p-8 text-sm text-gray-500">Wird geladen …</div>;
+  if (isAdmin === null) return <div className="p-8 text-sm text-arena-muted">Wird geladen …</div>;
   if (!isAdmin) return <div className="p-8 text-sm text-red-600">Kein Zugriff.</div>;
 
   return (
@@ -810,7 +810,7 @@ export default function PodcastAdminPage() {
             className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors -mb-px ${
               tab === t
                 ? "border-arena-blue text-arena-blue"
-                : "border-transparent text-gray-500 hover:text-gray-800"
+                : "border-transparent text-arena-muted hover:text-gray-800"
             }`}
           >
             {t === "startseite" ? "Startseite" : "Folgen"}
@@ -821,7 +821,7 @@ export default function PodcastAdminPage() {
       {/* ── Tab: Startseite ── */}
       {tab === "startseite" && (
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-arena-muted">
             Gestalte die Einführungsseite des Podcasts. Dieser Inhalt erscheint ganz oben auf <strong>/podcast</strong>.
           </p>
           <div>
@@ -933,7 +933,7 @@ export default function PodcastAdminPage() {
                         ? "MP3 ersetzen"
                         : "MP3 hochladen"}
                   </button>
-                  <span className="text-xs text-gray-500">Max. 250 MB (.mp3)</span>
+                  <span className="text-xs text-arena-muted">Max. 250 MB (.mp3)</span>
                 </div>
                 {audioUploading && (
                   <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
@@ -997,7 +997,7 @@ export default function PodcastAdminPage() {
                         ? "Vorschaubild ersetzen"
                         : "Vorschaubild hochladen"}
                   </button>
-                  <span className="text-xs text-gray-500">JPEG, PNG, WebP oder GIF (max. 10 MB)</span>
+                  <span className="text-xs text-arena-muted">JPEG, PNG, WebP oder GIF (max. 10 MB)</span>
                 </div>
                 {coverUploadError && (
                   <p className="text-xs text-red-600 m-0">{coverUploadError}</p>
@@ -1034,7 +1034,7 @@ export default function PodcastAdminPage() {
                   {(profileSearching || profileSearchResults.length > 0) && profileSearchQuery.trim() && (
                     <div className="absolute left-0 right-0 top-full mt-1 z-20 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto">
                       {profileSearching && (
-                        <div className="px-3 py-2 text-xs text-gray-500">Suche …</div>
+                        <div className="px-3 py-2 text-xs text-arena-muted">Suche …</div>
                       )}
                       {!profileSearching && profileSearchResults.map((u) => (
                         <button
@@ -1056,7 +1056,7 @@ export default function PodcastAdminPage() {
                           )}
                           <div className="min-w-0 flex-1">
                             <div className="text-sm font-medium text-gray-800 truncate">{u.displayName}</div>
-                            <div className="text-xs text-gray-400 truncate">
+                            <div className="text-xs text-arena-muted truncate">
                               @{u.username} · {u.availableRoles.map((r) => ROLLE_LABELS[r]).join(", ")}
                             </div>
                           </div>
@@ -1065,7 +1065,7 @@ export default function PodcastAdminPage() {
                     </div>
                   )}
                   {!profileSearching && profileSearchQuery.trim().length > 0 && profileSearchResults.length === 0 && (
-                    <p className="text-xs text-gray-400 mt-1 mb-0">Keine passenden Profile gefunden.</p>
+                    <p className="text-xs text-arena-muted mt-1 mb-0">Keine passenden Profile gefunden.</p>
                   )}
                 </div>
 
@@ -1089,7 +1089,7 @@ export default function PodcastAdminPage() {
                             </span>
                           )}
                           <span className="text-sm font-medium text-gray-800 truncate">{p.displayName}</span>
-                          <span className="text-xs text-gray-400 truncate">@{p.username}</span>
+                          <span className="text-xs text-arena-muted truncate">@{p.username}</span>
                         </div>
                         <div className="flex items-center gap-2 flex-shrink-0">
                           <select
@@ -1160,10 +1160,10 @@ export default function PodcastAdminPage() {
           )}
 
           {/* Folgen-Liste */}
-          {folgenLoading && <p className="text-sm text-gray-400">Wird geladen …</p>}
+          {folgenLoading && <p className="text-sm text-arena-muted">Wird geladen …</p>}
 
           {!folgenLoading && folgen.length === 0 && (
-            <p className="text-sm text-gray-400">Noch keine Folgen vorhanden.</p>
+            <p className="text-sm text-arena-muted">Noch keine Folgen vorhanden.</p>
           )}
 
           <div className="flex flex-col gap-3">
@@ -1182,14 +1182,14 @@ export default function PodcastAdminPage() {
                       )}
                       <div className="flex flex-col gap-0.5 min-w-0">
                         <span className="font-semibold text-gray-800 text-sm">{f.title}</span>
-                        <span className="text-xs text-gray-400">
+                        <span className="text-xs text-arena-muted">
                           {formatDate(f.createdAt)} · {f.views} Aufruf{f.views !== 1 ? "e" : ""}
                           {ytId && <> · Video-ID: <code className="font-mono">{ytId}</code></>}
                           {f.audioUrl && (
                             <> · <span className="text-arena-blue font-medium">MP3{f.audioFileSize ? ` (${formatBytes(f.audioFileSize)})` : ""}</span></>
                           )}
                         </span>
-                        {f.text && <p className="text-xs text-gray-500 mt-1 line-clamp-2">{f.text}</p>}
+                        {f.text && <p className="text-xs text-arena-muted mt-1 line-clamp-2">{f.text}</p>}
                         {f.linkedProfiles && f.linkedProfiles.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 mt-1.5">
                             {f.linkedProfiles.map((p) => (

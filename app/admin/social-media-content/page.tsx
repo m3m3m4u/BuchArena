@@ -173,7 +173,7 @@ export default function AdminSocialMediaContentPage() {
     }
   }
 
-  if (isAdmin === null) return <div className="p-8 text-gray-500">Lade…</div>;
+  if (isAdmin === null) return <div className="p-8 text-arena-muted">Lade…</div>;
   if (!isAdmin) return <div className="p-8 text-red-600 font-semibold">Kein Zugriff.</div>;
 
   const filteredItems = selectedMediaType ? items.filter((item) => item.mediaType === selectedMediaType) : [];
@@ -258,7 +258,7 @@ export default function AdminSocialMediaContentPage() {
                 className="rounded-xl border border-arena-border bg-white p-5 text-left cursor-pointer hover:border-arena-blue"
               >
                 <div className="grid gap-2">
-                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-arena-blue m-0">Beiträge</p>
+                  <p className="text-sm font-semibold text-arena-blue m-0">Beiträge</p>
                   <h3 className="text-lg font-bold m-0">Fertige Bilder</h3>
                   <p className="text-sm text-arena-muted m-0">Öffne zuerst die Beitragsliste und klicke danach auf den gewünschten Titel.</p>
                   <span className="text-sm font-medium text-arena-blue">Zu den Beiträgen →</span>
@@ -274,7 +274,7 @@ export default function AdminSocialMediaContentPage() {
                 className="rounded-xl border border-arena-border bg-white p-5 text-left cursor-pointer hover:border-arena-blue"
               >
                 <div className="grid gap-2">
-                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-arena-blue m-0">Reels</p>
+                  <p className="text-sm font-semibold text-arena-blue m-0">Reels</p>
                   <h3 className="text-lg font-bold m-0">Fertige Videos</h3>
                   <p className="text-sm text-arena-muted m-0">Öffne zuerst die Reelliste und klicke danach auf den gewünschten Titel.</p>
                   <span className="text-sm font-medium text-arena-blue">Zu den Reels →</span>

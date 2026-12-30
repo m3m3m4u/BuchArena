@@ -418,7 +418,7 @@ function EditorToolbar({ editor, htmlMode, onToggleHtml, showPreview, onTogglePr
               <button
                 type="button"
                 onMouseDown={(e) => { e.preventDefault(); setImgWidthInput(""); applyImageWidth(""); }}
-                className="px-2 py-0.5 rounded border text-xs bg-white text-gray-500 border-gray-300 hover:bg-gray-100 transition-colors"
+                className="px-2 py-0.5 rounded border text-xs bg-white text-arena-muted border-gray-300 hover:bg-gray-100 transition-colors"
               >
                 Original
               </button>
@@ -811,7 +811,7 @@ export default function NewsletterAdminPage() {
     setArchive((prev) => prev.filter((e) => e._id !== id));
   }, []);
 
-  if (isAdmin === null) return <div className="p-8 text-gray-500">Lade…</div>;
+  if (isAdmin === null) return <div className="p-8 text-arena-muted">Lade…</div>;
   if (!isAdmin) return <div className="p-8 text-red-600 font-semibold">Kein Zugriff.</div>;
 
   const tabs: { id: "erstellen" | "entwürfe" | "archiv" | "abonnenten"; label: string }[] = [
@@ -840,7 +840,7 @@ export default function NewsletterAdminPage() {
             className={`px-4 py-2 text-sm font-medium rounded-t-lg transition-colors border-b-2 -mb-px ${
               tab === t.id
                 ? "border-arena-blue text-arena-blue bg-white"
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50"
+                : "border-transparent text-arena-muted hover:text-gray-700 hover:bg-gray-50"
             }`}
           >
             {t.label}
@@ -892,7 +892,7 @@ export default function NewsletterAdminPage() {
                 <EditorContent editor={editor} className="bg-white" />
               )}
             </div>
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs text-arena-muted mt-1">
               Abmelde-Link wird automatisch angehängt. Die Vorschau zeigt das Layout im 600px-E-Mail-Container.
             </p>
           </div>
@@ -986,9 +986,9 @@ export default function NewsletterAdminPage() {
             <button type="button" onClick={loadDrafts} className="text-sm text-arena-blue hover:underline">Aktualisieren</button>
           </div>
           {draftsLoading ? (
-            <p className="text-gray-400 text-sm">Lade Entwürfe…</p>
+            <p className="text-arena-muted text-sm">Lade Entwürfe…</p>
           ) : drafts.length === 0 ? (
-            <p className="text-gray-400 text-sm">Noch keine Entwürfe gespeichert.</p>
+            <p className="text-arena-muted text-sm">Noch keine Entwürfe gespeichert.</p>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-gray-200">
               <table className="w-full text-sm">
@@ -1005,12 +1005,12 @@ export default function NewsletterAdminPage() {
                   {drafts.map((draft) => (
                     <tr key={draft._id} className={`hover:bg-gray-50 ${currentDraftId === draft._id ? "bg-arena-bg" : ""}`}>
                       <td className="px-4 py-2 font-medium text-gray-800 max-w-xs truncate">
-                        {draft.subject || <span className="text-gray-400 italic">Kein Betreff</span>}
+                        {draft.subject || <span className="text-arena-muted italic">Kein Betreff</span>}
                         {currentDraftId === draft._id && <span className="ml-2 text-xs text-arena-blue font-normal">(in Bearbeitung)</span>}
                       </td>
-                      <td className="px-4 py-2 text-gray-500 max-w-xs truncate">{draft.note || "—"}</td>
-                      <td className="px-4 py-2 text-gray-500">{draft.savedBy}</td>
-                      <td className="px-4 py-2 text-gray-500 whitespace-nowrap">
+                      <td className="px-4 py-2 text-arena-muted max-w-xs truncate">{draft.note || "—"}</td>
+                      <td className="px-4 py-2 text-arena-muted">{draft.savedBy}</td>
+                      <td className="px-4 py-2 text-arena-muted whitespace-nowrap">
                         {new Date(draft.updatedAt).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}
                       </td>
                       <td className="px-4 py-2">
@@ -1035,9 +1035,9 @@ export default function NewsletterAdminPage() {
             <button type="button" onClick={loadArchive} className="text-sm text-arena-blue hover:underline">Aktualisieren</button>
           </div>
           {archiveLoading ? (
-            <p className="text-gray-400 text-sm">Lade Archiv…</p>
+            <p className="text-arena-muted text-sm">Lade Archiv…</p>
           ) : archive.length === 0 ? (
-            <p className="text-gray-400 text-sm">Noch keine Newsletter verschickt.</p>
+            <p className="text-arena-muted text-sm">Noch keine Newsletter verschickt.</p>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-gray-200">
               <table className="w-full text-sm">
@@ -1065,7 +1065,7 @@ export default function NewsletterAdminPage() {
                                 <span className="text-green-700">✓ {p.sent}</span>
                                 {p.failed > 0 && <span className="text-red-600">✗ {p.failed}</span>}
                                 {p.pending > 0 && <span className="text-amber-700"><ArrowPathIcon className="inline-block h-5 w-5 shrink-0" aria-hidden="true" /> {p.pending}</span>}
-                                <span className="text-gray-400">/ {p.total}</span>
+                                <span className="text-arena-muted">/ {p.total}</span>
                               </div>
                               <div className="w-full bg-gray-200 rounded-full h-1.5">
                                 <div className="h-1.5 rounded-full bg-green-500" style={{ width: `${pct}%` }} />
@@ -1074,8 +1074,8 @@ export default function NewsletterAdminPage() {
                           );
                         })()}
                       </td>
-                      <td className="px-4 py-2 text-gray-500">{entry.sentBy}</td>
-                      <td className="px-4 py-2 text-gray-500 whitespace-nowrap">
+                      <td className="px-4 py-2 text-arena-muted">{entry.sentBy}</td>
+                      <td className="px-4 py-2 text-arena-muted whitespace-nowrap">
                         {new Date(entry.createdAt).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}
                       </td>
                       <td className="px-4 py-2">
@@ -1097,7 +1097,7 @@ export default function NewsletterAdminPage() {
               <div className="bg-white rounded-xl shadow-2xl w-[min(860px,95vw)] max-h-[90vh] flex flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-center justify-between px-5 py-3 border-b border-gray-200">
                   <h3 className="font-semibold text-gray-800 truncate">{previewEntry.subject}</h3>
-                  <button type="button" onClick={() => setPreviewEntry(null)} className="text-gray-400 hover:text-gray-600 text-xl leading-none">×</button>
+                  <button type="button" onClick={() => setPreviewEntry(null)} className="text-arena-muted hover:text-gray-600 text-xl leading-none">×</button>
                 </div>
                 <div className="flex-1 overflow-y-auto p-5 prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(previewEntry.htmlContent) }} />
               </div>
@@ -1194,7 +1194,7 @@ function SubscriberManager() {
           type="button"
           onClick={() => setActiveSection("extern")}
           className={`px-4 py-2 text-sm font-medium rounded-t border-b-2 -mb-px transition-colors ${
-            activeSection === "extern" ? "border-arena-blue text-arena-blue" : "border-transparent text-gray-500 hover:text-gray-700"
+            activeSection === "extern" ? "border-arena-blue text-arena-blue" : "border-transparent text-arena-muted hover:text-gray-700"
           }`}
         >
           Externe Anmeldungen ({subscribers.length})
@@ -1203,7 +1203,7 @@ function SubscriberManager() {
           type="button"
           onClick={() => setActiveSection("registriert")}
           className={`px-4 py-2 text-sm font-medium rounded-t border-b-2 -mb-px transition-colors ${
-            activeSection === "registriert" ? "border-arena-blue text-arena-blue" : "border-transparent text-gray-500 hover:text-gray-700"
+            activeSection === "registriert" ? "border-arena-blue text-arena-blue" : "border-transparent text-arena-muted hover:text-gray-700"
           }`}
         >
           Registrierte Nutzer ({registeredOptIns.length})
@@ -1211,7 +1211,7 @@ function SubscriberManager() {
       </div>
 
       {loading ? (
-        <p className="text-gray-400 text-sm">Lade Abonnenten…</p>
+        <p className="text-arena-muted text-sm">Lade Abonnenten…</p>
       ) : activeSection === "extern" ? (
         <>
           {/* Neue externe E-Mail hinzufügen */}
@@ -1231,7 +1231,7 @@ function SubscriberManager() {
           </div>
           {addStatus && <p className="text-sm text-gray-600 mb-3">{addStatus}</p>}
           {subscribers.length === 0 ? (
-            <p className="text-gray-400 text-sm">Noch keine externen Anmeldungen.</p>
+            <p className="text-arena-muted text-sm">Noch keine externen Anmeldungen.</p>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-gray-200">
               <table className="w-full text-sm">
@@ -1248,12 +1248,12 @@ function SubscriberManager() {
                       <td className="px-4 py-2 text-gray-800">{sub.email}</td>
                       <td className="px-4 py-2">
                         <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
-                          sub.status === "active" ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"
+                          sub.status === "active" ? "bg-green-100 text-green-700" : "bg-gray-100 text-arena-muted"
                         }`}>
                           {sub.status === "active" ? "Aktiv" : "Abgemeldet"}
                         </span>
                       </td>
-                      <td className="px-4 py-2 text-gray-500">{new Date(sub.createdAt).toLocaleDateString("de-DE")}</td>
+                      <td className="px-4 py-2 text-arena-muted">{new Date(sub.createdAt).toLocaleDateString("de-DE")}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1263,9 +1263,9 @@ function SubscriberManager() {
         </>
       ) : (
         <>
-          <p className="text-xs text-gray-400 mb-3">Registrierte Nutzer, die Newsletter-Benachrichtigungen in ihrem Profil aktiviert haben.</p>
+          <p className="text-xs text-arena-muted mb-3">Registrierte Nutzer, die Newsletter-Benachrichtigungen in ihrem Profil aktiviert haben.</p>
           {registeredOptIns.length === 0 ? (
-            <p className="text-gray-400 text-sm">Keine registrierten Nutzer mit Newsletter-Opt-in.</p>
+            <p className="text-arena-muted text-sm">Keine registrierten Nutzer mit Newsletter-Opt-in.</p>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-gray-200">
               <table className="w-full text-sm">
@@ -1281,7 +1281,7 @@ function SubscriberManager() {
                     <tr key={u.username} className="hover:bg-gray-50">
                       <td className="px-4 py-2 font-medium text-gray-800">{u.username}</td>
                       <td className="px-4 py-2 text-gray-600 break-all">{u.email}</td>
-                      <td className="px-4 py-2 text-gray-500">
+                      <td className="px-4 py-2 text-arena-muted">
                         {u.createdAt ? new Date(u.createdAt).toLocaleDateString("de-DE") : "–"}
                       </td>
                     </tr>

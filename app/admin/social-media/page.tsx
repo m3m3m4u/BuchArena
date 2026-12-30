@@ -114,7 +114,7 @@ export default function AdminSocialMediaGalleryPage() {
     setDeleteConfirm(null);
   }
 
-  if (isAdmin === null) return <div className="p-8 text-gray-500">Lade&hellip;</div>;
+  if (isAdmin === null) return <div className="p-8 text-arena-muted">Lade&hellip;</div>;
   if (!isAdmin) return <div className="p-8 text-red-600 font-semibold">Kein Zugriff.</div>;
 
   const filtered = search.trim()

@@ -103,11 +103,11 @@ export default function HomeClient() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:divide-x md:divide-arena-border-light">
             {/* Left: Begrüßung */}
             <div className="flex items-center gap-4 md:col-span-1">
-              <div className="flex items-center justify-center w-14 h-14 rounded-full bg-linear-to-br from-arena-blue to-arena-blue-light text-white text-2xl font-bold shrink-0">
+              <div className="flex items-center justify-center w-14 h-14 rounded-full bg-arena-blue text-white text-2xl font-bold shrink-0">
                 {account.username.charAt(0).toUpperCase()}
               </div>
               <div>
-                <h1 className="font-sans text-xl font-bold text-arena-blue m-0">Hallo, {account.username}!</h1>
+                <h1 className="font-sans text-xl font-bold text-arena-blue m-0 wrap-anywhere">Hallo, {account.username}!</h1>
                 <p className="font-sans text-arena-muted text-sm m-0 mt-0.5">Willkommen zurück in der BuchArena</p>
               </div>
             </div>
@@ -120,7 +120,7 @@ export default function HomeClient() {
             >
               <NextImage width={64} height={64} unoptimized src="/beyondbooks.png" alt="BeyondBooks" className="h-16 w-auto shrink-0 rounded" />
               <div>
-                <p className="text-[10px] uppercase tracking-wide text-arena-muted m-0 mb-0.5">Empfehlung der BuchArena</p>
+                <p className="text-xs text-arena-muted m-0 mb-0.5">Empfehlung der BuchArena</p>
                 <p className="font-sans text-xs text-arena-muted m-0 leading-snug group-hover:text-arena-blue transition-colors">
                   BeyondBooks begleitet dein Buch von der ersten Idee bis zur Veröffentlichung – alles an einem Ort. Vernetze dich mit Dienstleistern für Lektorat, Cover, Satz und mehr, und finde die richtigen Menschen für dein Buch.
                 </p>
@@ -130,28 +130,28 @@ export default function HomeClient() {
         </section>
 
         {/* Quick Stats */}
-        <section className="w-full max-w-[1100px] grid grid-cols-3 gap-3 mt-3 overflow-x-clip">
+        <section className="w-full max-w-[1100px] grid grid-cols-3 gap-2 sm:gap-3 mt-3 overflow-x-clip">
           <Link href="/lesezeichen" className="no-underline text-inherit group">
-            <div className="card-base p-3 sm:p-5 flex flex-col items-center dashboard-stat-card hover:border-arena-blue">
-              <BookmarkIcon className="h-5 w-5 sm:h-6 sm:w-6 text-arena-blue mb-1.5 sm:mb-2 transition-transform group-hover:scale-110" />
+            <div className="card-base h-full px-1 py-3 sm:p-5 flex flex-col items-center dashboard-stat-card hover:border-arena-blue">
+              <BookmarkIcon className="h-5 w-5 sm:h-6 sm:w-6 text-arena-blue mb-1.5 sm:mb-2" />
               <p className="font-sans text-xl sm:text-2xl font-bold m-0 text-arena-blue">{lesezeichen?.total ?? "–"}</p>
-              <p className="font-sans text-arena-muted text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wider mt-1 m-0 text-center">Lesezeichen</p>
+              <p className="font-sans text-arena-muted text-xs font-semibold mt-1 m-0 text-center wrap-anywhere">Lesezeichen</p>
             </div>
           </Link>
           <Link href="/nachrichten" className="no-underline text-inherit group">
-            <div className="card-base p-3 sm:p-5 flex flex-col items-center dashboard-stat-card hover:border-arena-blue">
-              <EnvelopeIcon className="h-5 w-5 sm:h-6 sm:w-6 text-arena-blue mb-1.5 sm:mb-2 transition-transform group-hover:scale-110" />
+            <div className="card-base h-full px-1 py-3 sm:p-5 flex flex-col items-center dashboard-stat-card hover:border-arena-blue">
+              <EnvelopeIcon className="h-5 w-5 sm:h-6 sm:w-6 text-arena-blue mb-1.5 sm:mb-2" />
               <p className="font-sans text-xl sm:text-2xl font-bold m-0 text-arena-blue">{unreadMessages}</p>
-              <p className="font-sans text-arena-muted text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wider mt-1 m-0 text-center">
+              <p className="font-sans text-arena-muted text-xs font-semibold mt-1 m-0 text-center wrap-anywhere">
                 {unreadMessages === 1 ? "Nachricht" : "Nachrichten"}
               </p>
             </div>
           </Link>
           <Link href="/lesezeichen" className="no-underline text-inherit group">
-            <div className="card-base p-3 sm:p-5 flex flex-col items-center dashboard-stat-card hover:border-arena-blue">
-              <CalendarIcon className="h-5 w-5 sm:h-6 sm:w-6 text-arena-blue mb-1.5 sm:mb-2 transition-transform group-hover:scale-110" />
+            <div className="card-base h-full px-1 py-3 sm:p-5 flex flex-col items-center dashboard-stat-card hover:border-arena-blue">
+              <CalendarIcon className="h-5 w-5 sm:h-6 sm:w-6 text-arena-blue mb-1.5 sm:mb-2" />
               <p className="font-sans text-xl sm:text-2xl font-bold m-0 text-arena-blue">{lesezeichen?.loginDays ?? "–"}</p>
-              <p className="font-sans text-arena-muted text-[0.65rem] sm:text-xs font-semibold uppercase tracking-wider mt-1 m-0 text-center">Login-Tage</p>
+              <p className="font-sans text-arena-muted text-xs font-semibold mt-1 m-0 text-center wrap-anywhere">Login-Tage</p>
             </div>
           </Link>
         </section>
@@ -172,6 +172,7 @@ export default function HomeClient() {
             <button
               type="button"
               role="switch"
+                aria-label="Newsletter abonnieren"
               aria-checked={newsletterOptIn}
               disabled={isSavingNewsletter}
               style={{
@@ -211,42 +212,42 @@ export default function HomeClient() {
             Schnellzugriff
           </h2>
           <div className="grid grid-cols-2 gap-2 mt-3 max-sm:grid-cols-1">
-            <Link href="/buecher" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200">
+            <Link href="/buecher" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue transition-colors">
               <BookOpenIcon className="h-6 w-6 text-arena-blue flex-shrink-0" />
               <div>
                 <p className="font-sans font-bold m-0 text-[0.95rem] text-arena-blue">Bücher entdecken</p>
                 <p className="font-sans text-arena-muted text-xs m-0">Stöbere durch alle Bücher</p>
               </div>
             </Link>
-            <Link href="/diskussionen" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200">
+            <Link href="/diskussionen" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue transition-colors">
               <ChatBubbleLeftRightIcon className="h-6 w-6 text-arena-blue flex-shrink-0" />
               <div>
                 <p className="font-sans font-bold m-0 text-[0.95rem] text-arena-blue">Treffpunkt</p>
                 <p className="font-sans text-arena-muted text-xs m-0">Diskutiere mit der Community</p>
               </div>
             </Link>
-            <Link href="/quiz" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200">
+            <Link href="/quiz" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue transition-colors">
               <AcademicCapIcon className="h-6 w-6 text-arena-blue flex-shrink-0" />
               <div>
                 <p className="font-sans font-bold m-0 text-[0.95rem] text-arena-blue">Quiz spielen</p>
                 <p className="font-sans text-arena-muted text-xs m-0">Teste dein Buchwissen</p>
               </div>
             </Link>
-            <Link href="/profil" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200">
+            <Link href="/profil" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue transition-colors">
               <UserIcon className="h-6 w-6 text-arena-blue flex-shrink-0" />
               <div>
                 <p className="font-sans font-bold m-0 text-[0.95rem] text-arena-blue">Mein Profil</p>
                 <p className="font-sans text-arena-muted text-xs m-0">Profil bearbeiten</p>
               </div>
             </Link>
-            <Link href="/buchempfehlung" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200">
+            <Link href="/buchempfehlung" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue transition-colors">
               <HeartIcon className="h-6 w-6 text-arena-blue flex-shrink-0" />
               <div>
                 <p className="font-sans font-bold m-0 text-[0.95rem] text-arena-blue">Buchempfehlung</p>
                 <p className="font-sans text-arena-muted text-xs m-0">Empfiehl dein Lieblingsbuch</p>
               </div>
             </Link>
-            <Link href="/nachrichten" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue hover:shadow-sm hover:-translate-y-0.5 transition-all duration-200">
+            <Link href="/nachrichten" className="card-base flex items-center gap-3 px-4 py-3 no-underline text-inherit hover:border-arena-blue transition-colors">
               <EnvelopeIcon className="h-6 w-6 text-arena-blue flex-shrink-0" />
               <div>
                 <p className="font-sans font-bold m-0 text-[0.95rem] text-arena-blue">Nachrichten</p>
@@ -327,7 +328,7 @@ export default function HomeClient() {
   return (
     <main className="flex flex-1 flex-col">
       {/* Hero */}
-      <section className="bg-linear-to-br from-arena-blue via-arena-blue-mid to-arena-blue-light px-4 py-16 text-center text-white">
+      <section className="bg-arena-blue px-4 py-8 sm:py-12 text-center text-white">
         <div className="mx-auto max-w-[1100px]">
           <NextImage unoptimized priority
             src="/logo.png"
@@ -348,25 +349,25 @@ export default function HomeClient() {
 
           <button
             onClick={() => setShowVideo(true)}
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-white/15 px-5 py-2.5 text-base font-semibold text-white backdrop-blur transition hover:bg-white/25 font-sans"
+            className="btn btn-ghost mt-3 px-5 py-2.5 text-base"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-arena-yellow"><path d="M8 5v14l11-7z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5"><path d="M8 5v14l11-7z"/></svg>
             Erklärvideo: Was ist die BuchArena?
           </button>
 
-          <div className="mt-10 border-t border-white/20 pt-6">
+          <div className="mt-8 border-t border-white/20 pt-5">
             <p className="font-sans mb-4 text-sm opacity-80">
               Ein Projekt von{" "}
-              <a href="https://lernarena.org" target="_blank" rel="noopener noreferrer" className="text-arena-yellow hover:underline font-semibold font-sans">lernarena.org</a>
+              <a href="https://lernarena.org" target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-2">lernarena.org</a>
               {" "}und{" "}
-              <a href="https://www.martinamedia.at/" target="_blank" rel="noopener noreferrer" className="text-arena-yellow hover:underline font-semibold font-sans">martinamedia.at</a>
+              <a href="https://www.martinamedia.at/" target="_blank" rel="noopener noreferrer" className="text-white underline underline-offset-2">martinamedia.at</a>
             </p>
-            <div className="flex items-center justify-center gap-10 flex-wrap">
+            <div className="flex items-center justify-center gap-5 sm:gap-10 flex-wrap">
               <a href="https://lernarena.org" target="_blank" rel="noopener noreferrer">
-                <NextImage unoptimized src="/logolang.png" alt="LernArena" width={240} height={75} />
+                <NextImage unoptimized src="/logolang.png" alt="LernArena" width={160} height={50} />
               </a>
               <a href="https://www.martinamedia.at/" target="_blank" rel="noopener noreferrer">
-                <NextImage unoptimized src="/logoohnebgweiss.png" alt="martinamedia" width={192} height={60} />
+                <NextImage unoptimized src="/logoohnebgweiss.png" alt="martinamedia" width={128} height={40} />
               </a>
             </div>
           </div>
@@ -376,7 +377,7 @@ export default function HomeClient() {
       {/* Features */}
       <section className="mx-auto max-w-[1100px] px-4 py-12 text-center">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div className="card-base p-6 text-left hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex gap-4 items-start">
+          <div className="card-base p-6 text-left flex gap-4 items-start">
             <div className="p-3 bg-arena-blue/5 rounded-xl text-arena-blue flex-shrink-0">
               <BookOpenIcon className="h-6 w-6" />
             </div>
@@ -387,7 +388,7 @@ export default function HomeClient() {
               </p>
             </div>
           </div>
-          <div className="card-base p-6 text-left hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex gap-4 items-start">
+          <div className="card-base p-6 text-left flex gap-4 items-start">
             <div className="p-3 bg-arena-blue/5 rounded-xl text-arena-blue flex-shrink-0">
               <ChatBubbleLeftRightIcon className="h-6 w-6" />
             </div>
@@ -398,7 +399,7 @@ export default function HomeClient() {
               </p>
             </div>
           </div>
-          <div className="card-base p-6 text-left hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex gap-4 items-start">
+          <div className="card-base p-6 text-left flex gap-4 items-start">
             <div className="p-3 bg-arena-blue/5 rounded-xl text-arena-blue flex-shrink-0">
               <ShareIcon className="h-6 w-6" />
             </div>
@@ -409,7 +410,7 @@ export default function HomeClient() {
               </p>
             </div>
           </div>
-          <div className="card-base p-6 text-left hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex gap-4 items-start">
+          <div className="card-base p-6 text-left flex gap-4 items-start">
             <div className="p-3 bg-arena-blue/5 rounded-xl text-arena-blue flex-shrink-0">
               <AcademicCapIcon className="h-6 w-6" />
             </div>
@@ -420,7 +421,7 @@ export default function HomeClient() {
               </p>
             </div>
           </div>
-          <div className="card-base p-6 text-left hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex gap-4 items-start">
+          <div className="card-base p-6 text-left flex gap-4 items-start">
             <div className="p-3 bg-arena-blue/5 rounded-xl text-arena-blue flex-shrink-0">
               <UserGroupIcon className="h-6 w-6" />
             </div>
@@ -431,7 +432,7 @@ export default function HomeClient() {
               </p>
             </div>
           </div>
-          <div className="card-base p-6 text-left hover:border-arena-blue hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex gap-4 items-start">
+          <div className="card-base p-6 text-left flex gap-4 items-start">
             <div className="p-3 bg-arena-blue/5 rounded-xl text-arena-blue flex-shrink-0">
               <ArrowPathIcon className="h-6 w-6" />
             </div>

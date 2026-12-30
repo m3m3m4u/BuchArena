@@ -236,7 +236,7 @@ export async function PATCH(
       const discussions = await getDiscussionsCollection();
       const discussionResult = await discussions.insertOne({
         authorUsername: account.username,
-        title: `💬 Buchzirkel-Highlight: ${zirkel.titel}`,
+        title: `Buchzirkel-Highlight: ${zirkel.titel}`,
         body: `${beitrag.titel ? `**${beitrag.titel}**\n\n` : ""}${beitrag.body}\n\n*Geteilt aus dem Buchzirkel „${zirkel.titel}"*`,
         topic: "Allgemein",
         replies: [],

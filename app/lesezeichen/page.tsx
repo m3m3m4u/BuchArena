@@ -107,7 +107,7 @@ export default function LesezeichenPage() {
         {/* Eigener Stand */}
         {loggedIn && myStats && (
           <section className="card flex-shrink-0">
-            <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight flex items-center gap-2">
+            <h1 className="page-title flex items-center gap-2">
               Deine Lesezeichen
             </h1>
             <div className="card-info text-center py-4">

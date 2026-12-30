@@ -179,7 +179,7 @@ export default function SupportPage() {
     <main className="top-centered-main">
       <section className="card [overflow-wrap:anywhere]">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight">Support</h1>
+          <h1 className="page-title">Support</h1>
           {username && (
             <button className="btn" onClick={openNew}>
               Neuer Beitrag

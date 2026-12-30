@@ -367,11 +367,11 @@ export function AdminNav({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-sans text-2xl font-bold text-arena-blue tracking-tight m-0">
+              <h1 className="page-title">
                 Admin-Zentrale
               </h1>
               {account?.role && (
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-arena-yellow/20 text-arena-blue border border-arena-yellow/40">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-arena-yellow/20 text-arena-blue border border-arena-yellow/40">
                   {account.role}
                 </span>
               )}
@@ -481,7 +481,7 @@ export function AdminNav({
       {/* ── Ebene 2: Werkzeuge der aktiven Kategorie ── */}
       {activeCategory !== "overview" && (
         <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-xl bg-white border border-arena-border-light shadow-2xs">
-          <span className="text-[11px] font-bold text-arena-muted uppercase tracking-wider px-1 shrink-0">
+          <span className="text-xs font-bold text-arena-muted px-1 shrink-0">
             Werkzeuge:
           </span>
 
@@ -566,7 +566,7 @@ export function AdminOverviewDashboard({
         >
           <div className="flex items-center justify-between text-arena-blue mb-1">
             <span className="text-xs font-semibold">Community & User</span>
-            <UsersIcon className="w-4 h-4 text-arena-blue group-hover:scale-110 transition-transform" />
+            <UsersIcon className="w-4 h-4 text-arena-blue" />
           </div>
           <div className="text-2xl font-bold text-arena-blue tracking-tight">
             {stats.totalUsers}
@@ -586,7 +586,7 @@ export function AdminOverviewDashboard({
         >
           <div className="flex items-center justify-between text-arena-blue mb-1">
             <span className="text-xs font-semibold">Buch der Woche</span>
-            <TrophyIcon className="w-4 h-4 text-arena-blue group-hover:scale-110 transition-transform" />
+            <TrophyIcon className="w-4 h-4 text-arena-blue" />
           </div>
           <div className="text-sm font-bold text-arena-blue truncate tracking-tight">
             {stats.bdwTitle ? `„${stats.bdwTitle}“` : "Aktiv"}
@@ -606,7 +606,7 @@ export function AdminOverviewDashboard({
         >
           <div className="flex items-center justify-between text-slate-700 mb-1">
             <span className="text-xs font-semibold">Sicherheit</span>
-            <ShieldCheckIcon className="w-4 h-4 text-slate-500 group-hover:scale-110 transition-transform" />
+            <ShieldCheckIcon className="w-4 h-4 text-slate-500" />
           </div>
           <div className="text-2xl font-bold text-arena-blue tracking-tight">
             {stats.spamCount ?? 0}
@@ -626,7 +626,7 @@ export function AdminOverviewDashboard({
         >
           <div className="flex items-center justify-between text-arena-blue mb-1">
             <span className="text-xs font-semibold">Besucher heute</span>
-            <ChartBarIcon className="w-4 h-4 text-arena-blue group-hover:scale-110 transition-transform" />
+            <ChartBarIcon className="w-4 h-4 text-arena-blue" />
           </div>
           <div className="text-2xl font-bold text-arena-blue tracking-tight">
             {stats.todayViews !== undefined ? stats.todayViews : "–"}

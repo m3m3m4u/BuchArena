@@ -102,10 +102,10 @@ export async function POST(
       const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL ?? "https://bucharena.org").replace(/\/+$/, "");
       sendMail(
         veranstalter.email,
-        `📬 Neue Bewerbung für deinen Buchzirkel „${zirkel.titel}"`,
+        `Neue Bewerbung für deinen Buchzirkel „${zirkel.titel}"`,
         `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
-          <h2 style="color: #1d4ed8;">📬 Neue Bewerbung eingegangen</h2>
+          <h2 style="color: #1d4ed8;">Neue Bewerbung eingegangen</h2>
           <p>Hallo ${zirkel.veranstalterUsername},</p>
           <p><strong>${account.username}</strong> hat sich soeben für deinen Buchzirkel <strong>„${zirkel.titel}"</strong> beworben.</p>
           <p>Im Dashboard kannst du die Antworten auf deine Bewerbungsfragen einsehen und entscheiden, wer teilnehmen darf.</p>

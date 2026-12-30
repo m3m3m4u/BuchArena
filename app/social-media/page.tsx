@@ -161,7 +161,7 @@ export default function SocialMediaPage() {
   return (
     <main className="top-centered-main">
       <section className="card">
-        <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight">BuchArena – Social Media</h1>
+        <h1 className="page-title">BuchArena – Social Media</h1>
 
         {wizardStep !== "start" && (
           <button
@@ -206,7 +206,7 @@ export default function SocialMediaPage() {
                 <div className="grid gap-0.5 flex-1">
                   <div className="flex items-center gap-2">
                     <strong className="text-[0.95rem] text-arena-blue">Buch-Match: Autoren Cross-Promotion &amp; SEO-Boost</strong>
-                    <span className="text-[0.65rem] font-bold uppercase px-2 py-0.5 rounded-full bg-arena-yellow text-arena-blue">NEU</span>
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-arena-yellow text-arena-blue">NEU</span>
                   </div>
                   <span className="text-sm text-arena-muted">
                     Finde Partner-Autoren für gegenseitige Buch-Vorstellungen auf Instagram, TikTok, Blogs &amp; Podcasts.

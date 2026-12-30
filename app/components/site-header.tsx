@@ -96,6 +96,11 @@ export default function SiteHeader() {
     const content = document.getElementById("main-content");
     const previousOverflow = content?.style.overflowY ?? "";
     if (content) content.style.overflowY = "hidden";
+    function closeOutsideHeader(event: FocusEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    }
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -105,10 +110,12 @@ export default function SiteHeader() {
     const desktop = window.matchMedia("(min-width: 1280px)");
     const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
     desktop.addEventListener("change", closeOnDesktop);
+    document.addEventListener("focusin", closeOutsideHeader);
     window.addEventListener("keydown", onKeyDown);
     return () => {
       if (content) content.style.overflowY = previousOverflow;
       desktop.removeEventListener("change", closeOnDesktop);
+      document.removeEventListener("focusin", closeOutsideHeader);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -220,7 +227,7 @@ export default function SiteHeader() {
       <div className="border-b border-arena-blue-light bg-arena-blue text-white">
         <div className="site-shell flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 no-underline text-white">
-            <Image src="/logo.png" alt="BuchArena" width={32} height={32} className="rounded-full" />
+            <Image src="/logo.png" alt="" width={32} height={32} className="rounded-full" />
             <strong>BuchArena</strong>
           </Link>
 
@@ -261,7 +268,9 @@ export default function SiteHeader() {
       {menuOpen && (
         <>
           <div className="xl:hidden fixed inset-0 bg-black/30 z-40" style={{ top: headerHeight }} onClick={toggle} />
-          <nav id="mobile-navigation" aria-label="Mobile Navigation" className="xl:hidden fixed right-0 bottom-0 w-[320px] max-w-[90vw] z-50 border-l border-arena-border overflow-y-auto overscroll-contain flex flex-col gap-0 p-0 bg-white" style={{ top: headerHeight }}>
+          <nav id="mobile-navigation" aria-label="Mobile Navigation" onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
+          }} className="xl:hidden fixed right-0 bottom-0 w-[320px] max-w-[90vw] z-50 border-l border-arena-border overflow-y-auto overscroll-contain flex flex-col gap-0 p-0 bg-white" style={{ top: headerHeight }}>
             <div className="flex flex-col gap-1 p-4 bg-arena-blue text-white">
               {publicLinks}
             </div>

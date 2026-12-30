@@ -519,7 +519,7 @@ export default function NewsAdminPage() {
             <Link href="/admin" className="btn btn-sm font-sans" title="Zurück zur Admin-Zentrale">
               ← Admin
             </Link>
-            <h1 className="font-sans text-2xl font-bold text-arena-blue tracking-tight m-0">News-Beiträge</h1>
+            <h1 className="page-title">News-Beiträge</h1>
           </div>
           {view === "list" ? (
             <button type="button" onClick={openNew} className="btn btn-sm btn-primary font-sans">

@@ -298,14 +298,14 @@ export default function AutorGewinnspielPage() {
                       g.status === "vorschlag" ? "bg-gray-100 text-gray-600" :
                       g.status === "anmeldung" ? "bg-green-100 text-green-800" :
                       g.status === "verlost" ? "bg-yellow-100 text-yellow-800" :
-                      g.status === "versendet" ? "bg-blue-100 text-blue-800" :
+                      g.status === "versendet" ? "bg-arena-selected text-arena-blue-light" :
                       "bg-gray-100 text-gray-600"
                     }`}>
                       {STATUS_LABEL[g.status] ?? g.status}
                     </span>
-                    <span className="text-xs text-gray-500">{FORMAT_LABEL[g.format]}</span>
+                    <span className="text-xs text-arena-muted">{FORMAT_LABEL[g.format]}</span>
                     {g.teilnehmerAnzahl !== undefined && (
-                      <span className="text-xs text-gray-500">{g.teilnehmerAnzahl} Teilnehmer</span>
+                      <span className="text-xs text-arena-muted">{g.teilnehmerAnzahl} Teilnehmer</span>
                     )}
                   </div>
 
@@ -359,7 +359,7 @@ export default function AutorGewinnspielPage() {
 
                   {/* Gewinner-Info (nur nach Ziehung) */}
                   {g.status !== "anmeldung" && g.gewinnerName && (
-                    <div className="mt-2 card-tip border-arena-yellow/45 p-3 text-sm text-arena-blue">
+                    <div className="mt-2 card-tip p-3 text-sm text-arena-blue">
                       <p className="font-bold text-base mb-1">Ziehung abgeschlossen!</p>
                       <p className="font-semibold">Gewinner: {g.gewinnerName}</p>
                       {g.format === "ebook" ? (

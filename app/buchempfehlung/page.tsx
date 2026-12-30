@@ -358,7 +358,7 @@ export default function BuchempfehlungPage() {
   return (
     <main className="top-centered-main">
       <section className="card">
-        <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Persönliche Buchempfehlung</h1>
+        <h1 className="page-title">Persönliche Buchempfehlung</h1>
 
         {/* ── Chat-Verlauf ── */}
         <div className="flex flex-col gap-3 pr-1 mt-4">

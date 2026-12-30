@@ -116,15 +116,15 @@ export default function SnippetsAdminPage() {
         <div className="grid grid-cols-3 gap-2.5 max-[500px]:grid-cols-1">
           <div className="bg-gray-50 rounded-lg p-3">
             <div className="text-2xl font-bold">{snippets.length}</div>
-            <div className="text-sm text-[#888]">Gesamt</div>
+            <div className="text-sm text-arena-muted">Gesamt</div>
           </div>
           <div className="bg-arena-yellow/10 border border-arena-yellow/25 rounded-lg p-3">
             <div className="text-2xl font-bold text-arena-blue">{pendingCount}</div>
-            <div className="text-sm text-[#888]">Ausstehend</div>
+            <div className="text-sm text-arena-muted">Ausstehend</div>
           </div>
           <div className="bg-green-50 rounded-lg p-3">
             <div className="text-2xl font-bold text-green-600">{processedCount}</div>
-            <div className="text-sm text-[#888]">Bearbeitet</div>
+            <div className="text-sm text-arena-muted">Bearbeitet</div>
           </div>
         </div>
 
@@ -166,12 +166,12 @@ export default function SnippetsAdminPage() {
                       <div className="flex items-center gap-1.5 text-sm flex-wrap">
                         <MusicalNoteIcon className="w-4 h-4 text-arena-link shrink-0" />
                         <strong className="break-all">{snippet.audioFileName}</strong>
-                        <span className="text-[#888]">({((snippet.audioFileSize || 0) / 1024 / 1024).toFixed(2)} MB)</span>
-                        <button onClick={() => handleDownloadAudio(snippet.id)} className="btn btn-ghost text-sm p-0">Herunterladen</button>
+                        <span className="text-arena-muted">({((snippet.audioFileSize || 0) / 1024 / 1024).toFixed(2)} MB)</span>
+                        <button onClick={() => handleDownloadAudio(snippet.id)} className="btn btn-outline btn-sm">Herunterladen</button>
                       </div>
                     )}
 
-                    <div className="text-[0.82rem] text-[#888] grid gap-0.5">
+                    <div className="text-[0.82rem] text-arena-muted grid gap-0.5">
                       <div><strong>Eingereicht von:</strong> {snippet.authorName || snippet.authorEmail || "Anonym"}{snippet.authorEmail && ` (${snippet.authorEmail})`}</div>
                       <div><strong>Eingereicht am:</strong> {new Date(snippet.createdAt).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}</div>
                       {snippet.processedBy && <div><strong>Bearbeitet von:</strong> {snippet.processedBy}</div>}

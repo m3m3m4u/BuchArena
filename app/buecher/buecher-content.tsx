@@ -156,8 +156,8 @@ export default function BuecherContent({
   return (
     <main className="top-centered-main">
       {/* Buchtipp-Banner */}
-      <Link href="/buchempfehlung" className="w-full max-w-[1100px] rounded-2xl border border-arena-yellow/45 bg-white shadow-xs no-underline hover:border-arena-blue hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex gap-4 items-center text-arena-blue p-4 sm:p-5">
-        <div className="p-3 bg-arena-yellow/15 rounded-xl flex-shrink-0">
+      <Link href="/buchempfehlung" className="w-full max-w-[1100px] card-base no-underline hover:border-arena-blue transition-colors flex gap-4 items-center text-arena-blue">
+        <div className="p-3 bg-arena-bg rounded-xl flex-shrink-0">
           <SparklesIcon className="h-6 w-6 text-arena-blue" />
         </div>
         <div className="min-w-0 flex-1 font-sans">
@@ -176,7 +176,7 @@ export default function BuecherContent({
               <span className="text-arena-text font-medium">{activeGenre}</span>
             </nav>
             <div className="flex items-baseline justify-between gap-3 flex-wrap">
-              <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">{activeGenre}</h1>
+              <h1 className="page-title">{activeGenre}</h1>
               {typeof totalBooksCount === "number" && (
                 <span className="font-sans text-sm text-arena-muted">
                   {totalBooksCount} {totalBooksCount === 1 ? "Buch" : "Bücher"}
@@ -188,7 +188,7 @@ export default function BuecherContent({
             )}
           </>
         ) : (
-          <h1 className="font-sans text-3xl font-extrabold text-arena-blue max-sm:text-2xl tracking-tight m-0">Bücher entdecken</h1>
+          <h1 className="page-title">Bücher entdecken</h1>
         )}
 
         <div className="grid gap-3 w-full">
