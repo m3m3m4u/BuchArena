@@ -12,6 +12,7 @@ import { requirePublisherAccess } from "@/lib/social-publisher-auth";
 import {
   deleteWebdavAssetSafe,
   enrichAndSerializePosts,
+  findCollaboratorDayConflicts,
   getSocialMediaCollection,
   getSocialPostsCollection,
   objectIdMatchVariants,
@@ -231,6 +232,30 @@ export async function PATCH(
     updates.scheduledFor = date;
     updates.status = "scheduled";
     updates.errorMessage = null;
+  }
+
+  {
+    const effCollabs = (updates.collaborators as string[] | undefined) ?? existing.collaborators ?? [];
+    const effDate = (updates.scheduledFor as Date | undefined) ?? existing.scheduledFor;
+    const effTz = (updates.timezone as string | undefined) ?? existing.timezone ?? "Europe/Vienna";
+    const effStatus = (updates.status as string | undefined) ?? existing.status;
+    if (effStatus !== "draft" && effDate instanceof Date && effCollabs.length > 0) {
+      const conflicts = await findCollaboratorDayConflicts(
+        account.username,
+        effCollabs,
+        effDate,
+        effTz,
+        existing._id,
+      );
+      if (conflicts.length > 0) {
+        return NextResponse.json(
+          {
+            message: `Gestoppt: ${conflicts.map((c) => `@${c}`).join(", ")} ist an diesem Tag bereits als Collabpartner eingeplant (max. 1× pro Tag).`,
+          },
+          { status: 409 },
+        );
+      }
+    }
   }
 
   const updated = await postsCol.findOneAndUpdate(

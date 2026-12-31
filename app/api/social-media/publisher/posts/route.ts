@@ -9,6 +9,7 @@ import {
 import { getPublicAppBaseUrl, requirePublisherAccess } from "@/lib/social-publisher-auth";
 import {
   enrichAndSerializePosts,
+  findCollaboratorDayConflicts,
   getSocialAccountsCollection,
   getSocialMediaCollection,
   getSocialPostsCollection,
@@ -208,6 +209,23 @@ export async function POST(request: Request) {
       // Sofort posten
       status = "scheduled";
       scheduledFor = now;
+    }
+  }
+
+  if (!data.saveAsDraft && scheduledFor && data.collaborators.length > 0) {
+    const conflicts = await findCollaboratorDayConflicts(
+      account.username,
+      data.collaborators,
+      scheduledFor,
+      data.timezone || DEFAULT_PUBLISHER_TIMEZONE,
+    );
+    if (conflicts.length > 0) {
+      return NextResponse.json(
+        {
+          message: `Gestoppt: ${conflicts.map((c) => `@${c}`).join(", ")} ist an diesem Tag bereits als Collabpartner eingeplant (max. 1× pro Tag).`,
+        },
+        { status: 409 },
+      );
     }
   }
 

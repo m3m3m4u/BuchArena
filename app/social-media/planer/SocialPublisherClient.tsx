@@ -226,6 +226,28 @@ function scheduleInputToIso(value: string, timeZone: string): string | undefined
   return toLocalScheduleInput(scheduledFor, timeZone) === value ? scheduledFor.toISOString() : undefined;
 }
 
+const COLLAB_BLOCKING_STATUSES = new Set<string>(["scheduled", "publishing", "published"]);
+
+function dayKeyOf(iso: string, timeZone: string): string {
+  return toLocalScheduleInput(new Date(iso), timeZone).slice(0, 10);
+}
+
+/** Collabpartner, die an diesem Tag bereits in einem anderen Beitrag verwendet werden. */
+function collabsUsedOnDay(
+  posts: SocialPostItem[],
+  dayKey: string,
+  timeZone: string,
+  excludePostId?: string,
+): Set<string> {
+  const used = new Set<string>();
+  for (const p of posts) {
+    if (p.id === excludePostId || !p.scheduledFor || !COLLAB_BLOCKING_STATUSES.has(p.status)) continue;
+    if (dayKeyOf(p.scheduledFor, timeZone) !== dayKey) continue;
+    for (const c of p.collaborators ?? []) used.add(c.toLowerCase());
+  }
+  return used;
+}
+
 function defaultScheduleDateTimeLocal(): string {
   return toLocalScheduleInput(new Date(Date.now() + 2 * 60 * 60 * 1000), DEFAULT_PUBLISHER_TIMEZONE);
 }
@@ -812,18 +834,32 @@ export default function SocialPublisherClient({ username, platform }: {
     }
   }
 
+  function composerDayKey(): string | null {
+    if (scheduleMode === "scheduled") {
+      return /^\d{4}-\d{2}-\d{2}T/.test(scheduledDateTime) ? scheduledDateTime.slice(0, 10) : null;
+    }
+    return nextSlots[0] ? dayKeyOf(nextSlots[0].scheduledFor, timezone) : null;
+  }
+
   function addCollaboratorsFromInput() {
     const rawParts = collabInput.split(/[\s,;]+/).filter(Boolean);
     if (rawParts.length === 0) return;
 
     const next = [...collaborators];
     const invalid: string[] = [];
+    const dayKey = composerDayKey();
+    const usedToday = dayKey ? collabsUsedOnDay(posts, dayKey, timezone) : new Set<string>();
+    const excluded: string[] = [];
 
     for (const part of rawParts) {
       const cleaned = part.trim().replace(/^@+/, "").toLowerCase();
       if (!cleaned) continue;
       if (!/^[a-z0-9._]{1,30}$/.test(cleaned) || cleaned.includes("..")) {
         invalid.push(part);
+        continue;
+      }
+      if (usedToday.has(cleaned)) {
+        excluded.push(`@${cleaned}`);
         continue;
       }
       if (!next.includes(cleaned)) {
@@ -834,12 +870,12 @@ export default function SocialPublisherClient({ username, platform }: {
 
     setCollaborators(next);
     setCollabInput("");
-    if (invalid.length > 0) {
-      setBanner({
-        type: "error",
-        text: `Ungültige Instagram-Benutzernamen übersprungen: ${invalid.join(", ")}`,
-      });
+    const msgs: string[] = [];
+    if (invalid.length > 0) msgs.push(`Ungültige Instagram-Benutzernamen übersprungen: ${invalid.join(", ")}`);
+    if (excluded.length > 0) {
+      msgs.push(`Ausgeschlossen (an diesem Tag bereits als Collabpartner eingeplant): ${excluded.join(", ")}`);
     }
+    if (msgs.length > 0) setBanner({ type: "error", text: msgs.join(" · ") });
   }
 
   function captureCurrentVideoFrame() {
@@ -888,6 +924,21 @@ export default function SocialPublisherClient({ username, platform }: {
     if (isYouTube && (!videoTitle.trim() || !audience)) {
       setBanner({ type: "error", text: "Bitte Titel und Zielgruppe für YouTube angeben." });
       return;
+    }
+
+    if (!saveAsDraft && collaborators.length > 0) {
+      const dayKey = composerDayKey();
+      if (dayKey) {
+        const used = collabsUsedOnDay(posts, dayKey, timezone);
+        const conflicts = collaborators.filter((c) => used.has(c));
+        if (conflicts.length > 0) {
+          setBanner({
+            type: "error",
+            text: `Gestoppt: ${conflicts.map((c) => `@${c}`).join(", ")} ist am ${dayKey} bereits als Collabpartner eingeplant (max. 1× pro Tag). Bitte Partner entfernen oder das Datum ändern.`,
+          });
+          return;
+        }
+      }
     }
     setSubmittingPost(true);
     try {
@@ -1056,12 +1107,19 @@ export default function SocialPublisherClient({ username, platform }: {
 
     const next = [...editCollaborators];
     const invalid: string[] = [];
+    const excluded: string[] = [];
+    const editDay = /^\d{4}-\d{2}-\d{2}T/.test(editScheduledDateTime) ? editScheduledDateTime.slice(0, 10) : null;
+    const usedToday = editDay ? collabsUsedOnDay(posts, editDay, editTimezone, editingPost?.id) : new Set<string>();
 
     for (const part of rawParts) {
       const cleaned = part.trim().replace(/^@+/, "").toLowerCase();
       if (!cleaned) continue;
       if (!/^[a-z0-9._]{1,30}$/.test(cleaned) || cleaned.includes("..")) {
         invalid.push(part);
+        continue;
+      }
+      if (usedToday.has(cleaned)) {
+        excluded.push(`@${cleaned}`);
         continue;
       }
       if (!next.includes(cleaned)) {
@@ -1072,9 +1130,12 @@ export default function SocialPublisherClient({ username, platform }: {
 
     setEditCollaborators(next);
     setEditCollabInput("");
-    if (invalid.length > 0) {
-      setEditError(`Ungültige Instagram-Benutzernamen übersprungen: ${invalid.join(", ")}`);
+    const msgs: string[] = [];
+    if (invalid.length > 0) msgs.push(`Ungültige Instagram-Benutzernamen übersprungen: ${invalid.join(", ")}`);
+    if (excluded.length > 0) {
+      msgs.push(`Ausgeschlossen (an diesem Tag bereits als Collabpartner eingeplant): ${excluded.join(", ")}`);
     }
+    if (msgs.length > 0) setEditError(msgs.join(" · "));
   }
 
   async function handleSaveEdit() {
@@ -1103,6 +1164,18 @@ export default function SocialPublisherClient({ username, platform }: {
         return;
       }
       payload.scheduledFor = iso;
+    }
+
+    if (editingPost.platform === "instagram" && editCollaborators.length > 0 && editScheduledDateTime.trim()) {
+      const editDay = editScheduledDateTime.slice(0, 10);
+      const used = collabsUsedOnDay(posts, editDay, editTimezone, editingPost.id);
+      const conflicts = editCollaborators.filter((c) => used.has(c));
+      if (conflicts.length > 0) {
+        setEditError(
+          `Gestoppt: ${conflicts.map((c) => `@${c}`).join(", ")} ist am ${editDay} bereits als Collabpartner eingeplant (max. 1× pro Tag). Bitte Partner entfernen oder das Datum ändern.`,
+        );
+        return;
+      }
     }
 
     if (editingPost.items.some((item) => item.kind === "image")) {
